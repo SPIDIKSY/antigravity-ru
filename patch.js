@@ -201,10 +201,19 @@ function patchExtractedAsar(extractedDir) {
   const overlayPath = path.join(extractedDir, 'dist/loadingOverlay.js');
   if (fs.existsSync(overlayPath)) {
     let overlay = fs.readFileSync(overlayPath, 'utf8');
+    overlay = overlay
+      .replace("minimize: 'Minimize'", "minimize: 'Свернуть'")
+      .replace("maximize: 'Maximize'", "maximize: 'Развернуть'")
+      .replace("close: 'Close'", "close: 'Закрыть'");
     if (overlay.includes('Loading Antigravity...')) {
       overlay = overlay.replace('Loading Antigravity...', 'Загрузка Antigravity...');
-    } else if (overlay.includes('</svg>') && !overlay.includes('Загрузка Antigravity...')) {
-      overlay = overlay.replace('</svg>', '</svg>\n  <div style="margin-top: 16px; font-size: 13px; font-family: system-ui, sans-serif; opacity: 0.7;">Загрузка Antigravity...</div>');
+    } else if (!overlay.includes('Загрузка Antigravity...')) {
+      const svgIdx = overlay.lastIndexOf('</svg>');
+      if (svgIdx !== -1) {
+        overlay = overlay.slice(0, svgIdx + 6)
+          + '\n  <div style="margin-top: 16px; font-size: 13px; font-family: system-ui, sans-serif; opacity: 0.7;">Загрузка Antigravity...</div>'
+          + overlay.slice(svgIdx + 6);
+      }
     }
     fs.writeFileSync(overlayPath, overlay, 'utf8');
     console.log('[+] dist/loadingOverlay.js успешно пропатчен');
