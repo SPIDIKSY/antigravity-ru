@@ -14,15 +14,11 @@
   "Open in SSH Host": "Открыть на SSH-сервере",
 
   // --- Antigravity 2.33.0 & 2.32.2 New UI Strings and HTTP Errors ---
-  "Connect to SSH Host": "Подключиться к SSH-серверу",
   "Connect to SSH Host…": "Подключиться к SSH-серверу…",
-  "Open SSH Host": "Открыть SSH-сервер",
   "SSH Host…": "SSH-сервер…",
   "Insert into main conversation": "Вставить в основной диалог",
   "Unarchive the main conversation to insert": "Разархивируйте основной диалог для вставки",
   "Promote subagent to Full View": "Развернуть подагента на весь экран",
-  "Side Question": "Боковой вопрос",
-  "Side Questions": "Боковые вопросы",
   "Nord": "Nord",
   "Tokyo Night": "Tokyo Night",
   "Everforest Light": "Everforest Светлая",
@@ -305,7 +301,6 @@
   "Model": "Модель",
   "View Usage": "Просмотр расхода",
   "View usage": "Просмотр расхода",
-  "Unavailable": "Недоступно",
   "Remaining weekly quota": "Остаток недельного лимита",
   "Notice": "Уведомление",
   "Models within this group:": "Модели в этой группе:",
@@ -1521,7 +1516,6 @@
   "Search branches": "Поиск веток",
   "No branches found": "Ветки не найдены",
   "Couldn't load branches": "Не удалось загрузить ветки",
-  "Not on a branch": "Не на ветке",
   "No commits yet": "Коммитов пока нет",
   "Open Remote Control": "Открыть Remote Control",
   "Cloud Permissions": "Права доступа в облаке",
@@ -1599,7 +1593,6 @@
   "Running command": "Выполняется команда",
   "Exploring": "Изучаю",
   "Rejected": "Отклонено",
-  "Canceled": "Отменено",
   "Interrupted": "Прервано",
   "Ran": "Выполнено",
 
@@ -1661,10 +1654,8 @@
   "Pushing...": "Отправка...",
   "Push succeeded": "Успешно отправлено",
   "Failed to Push": "Не удалось отправить",
-  "No changes to amend": "Нет изменений для дополнения",
   "No commit to amend": "Нет коммита для дополнения",
   "No remote configured": "Удалённый репозиторий не настроен",
-  "No commits to push": "Нет коммитов для отправки",
   "Resolve conflicts first": "Сначала разрешите конфликты",
   "Created a new branch on GitHub.": "Создана новая ветка на GitHub.",
   "Open a pull request": "Открыть pull request",
@@ -3471,10 +3462,13 @@
           translateNode(m.target);
         } else if (m.type === 'attributes') {
           if (['placeholder', 'title', 'aria-label', 'data-tooltip', 'data-title', 'data-tip'].includes(m.attributeName)) {
-            const val = m.target.getAttribute(m.attributeName);
-            const trans = translateString(val);
-            if (trans && trans !== val) {
-              m.target.setAttribute(m.attributeName, trans);
+            const isField = m.target && (m.target.tagName === 'INPUT' || m.target.tagName === 'TEXTAREA');
+            if (!isIgnored(isField ? m.target.parentElement : m.target)) {
+              const val = m.target.getAttribute(m.attributeName);
+              const trans = translateString(val);
+              if (trans && trans !== val) {
+                m.target.setAttribute(m.attributeName, trans);
+              }
             }
           }
         }
@@ -3716,10 +3710,6 @@
       return info;
     };
 
-    window.__ruRegisterProject = function(project) {
-      return window.__ruGetProjectInfo(project);
-    };
-
     window.__ruRegisterProjects = function(projects) {
       if (!Array.isArray(projects)) return;
       for (const p of projects) {
@@ -3845,23 +3835,6 @@
         if (next.length === list.length && next.some((e, i) => e.id !== list[i].id)) {
           writeList(next);
         }
-      },
-      sort(ids, uriMap) {
-        if (!Array.isArray(ids) || ids.length <= 1) return ids;
-        const list = readList();
-        if (list.length === 0) return ids;
-        const map = uriMap || window.__ruProjectUriCache;
-        const pinned = [];
-        const rest = [];
-        for (const id of ids) {
-          const info = (map && map.get ? map.get(id) : null) || projectRegistry.get(id);
-          const idx = findIndex(list, id, info && info.uris, info && info.name);
-          if (idx !== -1) pinned.push({ id: id, order: idx });
-          else rest.push(id);
-        }
-        if (pinned.length === 0) return ids;
-        pinned.sort((a, b) => a.order - b.order);
-        return [...pinned.map((x) => x.id), ...rest];
       },
       orderGroups(groups, uriMapOrProjects) {
         if (!Array.isArray(groups)) return { pinned: [], unpinned: [] };
@@ -4175,21 +4148,6 @@
         if (typeof fn !== 'function') return () => {};
         listeners.add(fn);
         return () => { listeners.delete(fn); };
-      },
-      insertPromptIntoChat(content, navigate) {
-        if (!content) return false;
-        if (typeof window.__ruInsertIntoActiveEditor === 'function' && window.__ruInsertIntoActiveEditor(content)) {
-          return true;
-        }
-        window.__ruPendingPromptToInsert = content;
-        if (typeof navigate === 'function') {
-          navigate({ to: '/' });
-        } else {
-          try {
-            window.location.hash = '#/';
-          } catch {}
-        }
-        return true;
       }
     };
 
@@ -4220,6 +4178,12 @@
         return Array.from(s);
       }, [prompts]);
 
+      D.useEffect(() => {
+        if (selectedTag !== 'all' && !allTags.includes(selectedTag)) {
+          setSelectedTag('all');
+        }
+      }, [allTags, selectedTag]);
+
       const q = (searchQuery || '').trim().toLowerCase();
       const filtered = D.useMemo(() => {
         return prompts.filter(p => {
@@ -4235,27 +4199,31 @@
       }, [prompts, selectedTag, q]);
 
       const handleCopy = D.useCallback((p) => {
+        const markCopied = () => {
+          setCopiedId(p.id);
+          setTimeout(() => setCopiedId((prev) => (prev === p.id ? null : prev)), 2000);
+        };
+        const fallbackCopy = () => {
+          const ta = document.createElement('textarea');
+          ta.value = p.content;
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          if (ok) markCopied();
+        };
         try {
           if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(p.content);
+            navigator.clipboard.writeText(p.content).then(markCopied).catch(() => {
+              try { fallbackCopy(); } catch (err) { console.error('Ошибка копирования промпта:', err); }
+            });
           } else {
-            const ta = document.createElement('textarea');
-            ta.value = p.content;
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand('copy');
-            document.body.removeChild(ta);
+            fallbackCopy();
           }
-          setCopiedId(p.id);
-          setTimeout(() => setCopiedId(null), 2000);
         } catch (err) {
           console.error('Ошибка копирования промпта:', err);
         }
       }, []);
-
-      const handleInsert = D.useCallback((p) => {
-        window.__ruPrompts.insertPromptIntoChat(p.content, navigate);
-      }, [navigate]);
 
       const handleDelete = D.useCallback((p) => {
         if (confirm('Удалить промпт «' + p.title + '»?')) {
@@ -4537,10 +4505,15 @@
     }
 
     // Компонент быстрой кнопки и выпадающего меню в панели ввода чата
+    const quickPickerOpeners = [];
+    window.__ruOpenQuickPicker = () => {
+      const opener = quickPickerOpeners[quickPickerOpeners.length - 1];
+      if (typeof opener === 'function') opener();
+    };
     let __PromptQuickButtonComp = null;
-    window.__ruRenderPromptQuickButton = function renderPromptQuickButton(D, Nq, lexicalRef, SI, TooltipComp) {
+    window.__ruRenderPromptQuickButton = function renderPromptQuickButton(D, Nq, _lexicalRef, SI, TooltipComp) {
       if (!__PromptQuickButtonComp) {
-        __PromptQuickButtonComp = function PromptQuickButton({ D, Nq, lexicalRef, SI, TooltipComp }) {
+        __PromptQuickButtonComp = function PromptQuickButton({ D, Nq, SI, TooltipComp }) {
           const [isOpen, setIsOpen] = D.useState(false);
       const [query, setQuery] = D.useState('');
       const [prompts, setPrompts] = D.useState(() => window.__ruPrompts.getPrompts());
@@ -4555,8 +4528,12 @@
       }, []);
 
       D.useEffect(() => {
-        window.__ruOpenQuickPicker = () => setIsOpen(true);
-        return () => { window.__ruOpenQuickPicker = null; };
+        const opener = () => setIsOpen(true);
+        quickPickerOpeners.push(opener);
+        return () => {
+          const idx = quickPickerOpeners.lastIndexOf(opener);
+          if (idx !== -1) quickPickerOpeners.splice(idx, 1);
+        };
       }, []);
 
       D.useEffect(() => {
@@ -4682,7 +4659,7 @@
       );
         };
       }
-      return D.createElement(__PromptQuickButtonComp, { D, Nq, lexicalRef, SI, TooltipComp });
+      return D.createElement(__PromptQuickButtonComp, { D, Nq, SI, TooltipComp });
     };
   })();
 
