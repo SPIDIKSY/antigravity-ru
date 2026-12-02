@@ -1,12 +1,12 @@
-name: "Feature Request / New Language"
-description: "Suggest an improvement, feature, or request support for a new language"
+name: "💡 Feature / New Language · Предложить идею или новый язык"
+description: "Suggest an improvement or request a new language / Предложить улучшение, новую функцию или перевод на другой язык"
 title: "[Feature]: "
 labels: ["enhancement"]
 body:
   - type: textarea
     id: idea
     attributes:
-      label: Describe your idea or language request
-      placeholder: What feature or language would you like to see?
+      label: Describe your idea or language request / Опишите идею или нужный язык
+      placeholder: What feature or language would you like to see? / Какую функцию или язык вы бы хотели добавить?
     validations:
       required: true

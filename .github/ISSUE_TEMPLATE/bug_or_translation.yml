@@ -1,12 +1,12 @@
-name: "Bug Report / Untranslated String"
-description: "Report a bug, layout overflow, or untranslated UI phrase"
+name: "🐞 Bug / Untranslated String · Ошибка или непереведённая строка"
+description: "Report a bug, UI overflow, or untranslated text / Сообщить о проблеме в работе или фразе без перевода"
 title: "[Bug]: "
 labels: ["bug"]
 body:
   - type: dropdown
     id: os
     attributes:
-      label: Operating System
+      label: Operating System / Операционная система
       options:
         - Windows
         - macOS (Apple Silicon)
@@ -18,7 +18,7 @@ body:
   - type: dropdown
     id: language
     attributes:
-      label: Localization Language
+      label: Localization Language / Язык локализации
       options:
         - ru (Русский)
         - zh-CN (简体中文)
@@ -37,14 +37,14 @@ body:
   - type: input
     id: version
     attributes:
-      label: Antigravity Version
+      label: Antigravity Version / Версия Antigravity
       placeholder: "2.37.0"
     validations:
       required: true
   - type: textarea
     id: description
     attributes:
-      label: What happened / Untranslated text
-      description: Paste the exact English phrase or describe the bug (screenshots help a lot!)
+      label: What happened / Что произошло или какая фраза не переведена
+      description: Paste the exact English phrase or describe the issue (screenshots help!) / Вставьте английскую фразу или опишите проблему (приложите скриншот, если можно)
     validations:
       required: true

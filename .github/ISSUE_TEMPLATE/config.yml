@@ -1,14 +1,14 @@
 blank_issues_enabled: true
 contact_links:
-  - name: Telegram Chat / Support
+  - name: "💬 Telegram Chat & Support · Чат поддержки в Telegram"
     url: https://t.me/spididyanty
-    about: Ask questions, send screenshots, or discuss localization issues in Telegram
-  - name: Support the Project (Tribute in Telegram)
+    about: "Ask questions, send screenshots, or discuss localization / Задать вопрос, прислать скриншот или обсудить перевод"
+  - name: "💜 Support in Telegram (Tribute) · Поддержать в Telegram"
     url: https://t.me/tribute/app?startapp=dVri
-    about: Support further development directly inside Telegram via Tribute
-  - name: Support the Project (Tribute in Browser / Cards / Crypto)
+    about: "Support development directly inside Telegram / Поддержать развитие проекта прямо внутри Telegram"
+  - name: "🌐 Support in Browser (Tribute) · Поддержать в браузере (Карты / Crypto)"
     url: https://web.tribute.tg/d/Vri
-    about: Support further development via Tribute in your browser
-  - name: Support the Project (daLink)
+    about: "Support via Tribute in your browser / Поддержать разработку в браузере через Tribute"
+  - name: "⚡ Support on daLink · Поддержать на daLink"
     url: https://dalink.to/spidiksy
-    about: Support further development via daLink
+    about: "Support further updates via daLink / Поддержать автора и будущие обновления на daLink"
