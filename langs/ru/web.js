@@ -9,14 +9,11 @@
   }
 
   const DICT = {
-  // --- Context menu additions ---
   "Reveal in File Explorer": "Показать в проводнике",
   "Open in Cider": "Открыть в Cider",
   "Archive Project": "Архивировать проект",
   "Sort By": "Сортировка",
   "Open in SSH Host": "Открыть на SSH-сервере",
-
-  // --- Antigravity 2.33.0 & 2.32.2 New UI Strings and HTTP Errors ---
   "Connect to SSH Host…": "Подключиться к SSH-серверу…",
   "SSH Host…": "SSH-сервер…",
   "Insert into main conversation": "Вставить в основной диалог",
@@ -45,10 +42,6 @@
   "Saved setup routine": "Сценарий настройки сохранён",
   "Open in settings": "Открыть в настройках",
   "Setting up environment": "Настройка окружения",
-
-  // --- Antigravity 2.25.0 Translations & UI Updates ---
-  // --- Extended 2.25.0 UI Strings (deep scan) ---
-  // --- Antigravity 2.26.0 New UI Strings ---
   "Apps connected to your account": "Приложения, подключённые к аккаунту",
   "Connected apps": "Подключённые приложения",
   "Connect an account so the agent can use this app.": "Подключите аккаунт, чтобы агент мог использовать это приложение.",
@@ -110,8 +103,6 @@
   "Offline": "Не в сети",
   "Themes": "Темы",
   "Thumbnails": "Миниатюры",
-
-  // --- Batch 2: buttons, dialogs, settings labels ---
   "Account connected.": "Аккаунт подключён.",
   "Authentication Required": "Требуется авторизация",
   "Authorization Required": "Требуется разрешение",
@@ -202,8 +193,6 @@
   "Ask the agent to diagnose and fix this server": "Попросить агента проверить и исправить этот сервер",
   "Agent can run": "Агент может выполнять",
   "Agent can": "Агент может",
-
-  // Context menus
   "Open in new tab": "Открыть в новой вкладке",
   "Open in new Tab": "Открыть в новой вкладке",
   "Copy link": "Скопировать ссылку",
@@ -216,19 +205,16 @@
   "Open in Preview": "Открыть в просмотре",
   "Open in Remote Control": "Открыть в удалённом управлении",
   "Preview unavailable": "Предпросмотр недоступен",
-  // Auth
   "Sign out": "Выйти из аккаунта",
   "Sign in": "Войти в аккаунт",
   "Setup required": "Требуется настройка",
   "Having trouble signing in?": "Проблемы со входом?",
-  // Task management
   "Background Task": "Фоновая задача",
   "Background Task Output": "Вывод фоновой задачи",
   "Cancel Task": "Отменить задачу",
   "Queue Message": "Поставить в очередь",
   "Require Review": "Требует проверки",
   "Proceed in Sandbox": "Продолжить в песочнице",
-  // Agent/permissions
   "Autonomous Mode": "Автономный режим",
   "Inherit Global": "Наследовать глобальные",
   "Permission Preset": "Набор разрешений",
@@ -237,7 +223,6 @@
   "Controls the actions the agent can take.": "Управление допустимыми действиями агента.",
   "Agent can scroll on browser pages to access more content.": "Агент может прокручивать страницы браузера для доступа к дополнительному содержимому.",
   "Read URLs": "Чтение URL",
-  // Viewers and panels
   "File Viewer": "Просмотр файла",
   "Virtual File Viewer": "Просмотр виртуального файла",
   "Artifact Viewer": "Просмотр артефакта",
@@ -246,7 +231,6 @@
   "Custom View": "Настраиваемый вид",
   "Sidecar View": "Боковой вид",
   "Auxiliary Pane": "Боковая панель",
-  // Conversations
   "Untitled Conversation": "Диалог без названия",
   "Copied to clipboard": "Скопировано в буфер обмена",
   "No description available.": "Описание недоступно.",
@@ -254,12 +238,10 @@
   "New Project": "Новый проект",
   "Canceled edit to": "Отменено редактирование:",
   "See less": "Свернуть",
-  // Models
   "Auto (detected)": "Авто (определяется)",
   "Chief of Staff": "Главный ассистент",
   "Notification": "Уведомление",
   "No notifications": "Нет уведомлений",
-  // Status / errors
   "Request timed out": "Истекло время ожидания запроса",
   "Request aborted": "Запрос прерван",
   "Unknown Server": "Неизвестный сервер",
@@ -268,10 +250,7 @@
   "Failed to load plugins. Please try again.": "Не удалось загрузить плагины. Попробуйте ещё раз.",
   "Built In": "Встроенный",
   "Maximum number of attachments reached": "Достигнут максимум вложений",
-  // VCS
-  // Google
   "Google Drive": "Google Диск",
-
   "Open File Search": "Поиск файлов",
   "Open file search": "Поиск файлов",
   "Previous Pane Tab": "Предыдущая вкладка",
@@ -334,7 +313,6 @@
   "NAVIGATION": "НАВИГАЦИЯ",
   "RECOMMENDED": "РЕКОМЕНДУЕТСЯ",
   "CONVERSATION": "ДИАЛОГ",
-
   "New Conversation": "Новый диалог",
   "New conversation": "Новый диалог",
   "Conversation History": "История диалогов",
@@ -573,7 +551,6 @@
   "Model Quota": "Квота модели",
   "Model quota reached": "Квота модели исчерпана",
   "Recommended": "Рекомендуется",
-  // Уровень «усилия» модели в выборе модели
   "Low": "Низкий",
   "Medium": "Средний",
   "High": "Высокий",
@@ -1062,8 +1039,6 @@
   "Google Privacy Policy": "Политика конфиденциальности Google",
   "Email": "Электронная почта",
   "You cannot sign out from Remote Control. Please sign out on your local application.": "Нельзя выйти через Remote Control. Выйдите в локальном приложении.",
-
-  // --- 2.26.0: строки со скриншотов (выбор проекта, дополнения, автоматизации, история) ---
   "No Project": "Без проекта",
   "Search Projects": "Поиск проектов",
   "Search Recent Workspaces": "Поиск недавних рабочих областей",
@@ -1085,8 +1060,6 @@
   "menu).": "меню).",
   "Conversation Archived": "Диалог перенесён в архив",
   "now": "сейчас",
-
-  // --- 2.26.0: палитра команд, боковая панель, меню отображения ---
   "Commands": "Команды",
   "Search for commands...": "Поиск команд...",
   "Open Project Picker": "Открыть выбор проекта",
@@ -1104,13 +1077,9 @@
   "Show All": "Показать все",
   "Show Less": "Свернуть",
   "See more": "Показать ещё",
-
-  // --- 2.26.0: настройки (общие, внешний вид, уведомления, проект) ---
-  // "Type" в подсказке «Type / and select plan…» не переводится: та же строка — заголовок «Тип» в фильтрах.
   "Global Permissions": "Глобальные разрешения",
   "Configure global allowed and denied resource permissions.": "Настройка глобально разрешённых и запрещённых ресурсов.",
   "Modified in": "Изменено в",
-  // Кнопка «Modified in N projects»: число и « projects» — отдельные куски текста, шаблон (\d+) projects их не видит.
   "projects": "проектах",
   "Tool Permissions": "Разрешения инструментов",
   "Modify permissions for file, terminal, and MCP tools.": "Разрешения для файлов, терминала и MCP-инструментов.",
@@ -1134,8 +1103,6 @@
   "tokens (": "токенов (",
   "Other Customizations": "Прочие дополнения",
   "The breakdown below shows token usage from customizations like rules, skills, and MCP. If a budget is exceeded, large rules are demoted to path pointers and large customizations are excluded automatically.": "Ниже — расход токенов на дополнения: правила, навыки и MCP. При превышении лимита крупные правила заменяются ссылками на файлы, а крупные дополнения автоматически отключаются.",
-
-  // --- 2.26.0: Marketplace. Тексты приходят с сервера; оригиналы — в ~/.gemini/antigravity/cache/marketplaces/*/marketplace.json ---
   "Connect to Google Workspace, including Docs, Sheets, Slides, Drive, and Calendar.": "Подключение к Google Workspace: Документы, Таблицы, Презентации, Диск и Календарь.",
   "Build on Google's developer platforms, including Android, Chrome, Gemini, and Google Cloud.": "Разработка на платформах Google: Android, Chrome, Gemini и Google Cloud.",
   "This plugin provides a specialized suite of skills for data engineers and database practitioners working on Google Cloud. It acts as an expert assistant, allowing you to use natural language prompts in your preferred coding agent to architect complex data pipelines, transform data with dbt, write Spark and BigQuery SQL notebooks, and orchestrate end-to-end workflows across GCP's data ecosystem.": "Набор навыков для инженеров данных и специалистов по базам данных в Google Cloud. Помогает на естественном языке проектировать сложные конвейеры данных, преобразовывать данные с dbt, писать блокноты Spark и BigQuery SQL и управлять сквозными процессами в экосистеме данных GCP.",
@@ -1156,8 +1123,6 @@
   "Keep your coding agent up to date with the latest web best practices.": "Держит агента в курсе актуальных практик веб-разработки.",
   "Official plugin for Dart and Flutter that installs Flutter/Dart Skills, Rules, Custom Agents, and Dart MCP server for building natively compiled, visually stunning applications for mobile, web, desktop, and embedded devices from a single codebase": "Официальный плагин Dart и Flutter: устанавливает навыки, правила и агентов Flutter/Dart и MCP-сервер Dart для нативных приложений под мобильные, веб, десктоп и встраиваемые устройства из одной кодовой базы",
   "Connect to your managed Looker MCP server to explore data, run saved Looks, build dashboards, and validate LookML.": "Подключение к управляемому MCP-серверу Looker: исследование данных, запуск сохранённых отчётов Look, создание дашбордов и проверка LookML.",
-
-  // --- 2.26.0: меню проекта, добавление контекста, слэш-команды, режимы разрешений ---
   "Copy Project Name": "Скопировать название проекта",
   "Copy Workspace Name": "Скопировать название рабочей области",
   "Show in File Explorer": "Показать в проводнике",
@@ -1181,13 +1146,11 @@
   "Run all commands without restrictions.": "Выполнять все команды без ограничений.",
   "Waiting for user input": "Ожидание ответа пользователя",
   "Other (write your answer)": "Другое (свой вариант)",
-  // Приставка перед «N вопросов» (сами вопросы — шаблон в rules.js)
   "Asking": "Задаёт",
   "Asked": "Задал",
   "Worktrees are available for Git repositories": "Рабочие деревья доступны для Git-репозиториев",
   "Worktrees are not available for this project": "Рабочие деревья недоступны для этого проекта",
   "Local Checkout": "Локально",
-  // Настройки: встроенный браузер и субагент браузера
   "Built-in Browser": "Встроенный браузер",
   "External Browser": "Внешний браузер",
   "Configure link opening and built-in browser preferences.": "Настройка открытия ссылок и встроенного браузера.",
@@ -1196,9 +1159,7 @@
   "Open Links In": "Где открывать ссылки",
   "Choose where links open by default when clicked.": "Где по умолчанию открываются ссылки при нажатии.",
   "Browser Subagent": "Субагент браузера",
-  // Хвост фразы «Configure the browser subagent. It requires Google Chrome to be installed…»
   "to be installed. The browser subagent can be invoked by typing /browser in the conversation input box.": "— установите его, если ещё нет. Субагент вызывается командой /browser в поле ввода.",
-  // Горячие клавиши
   "New Tab": "Новая вкладка",
   "Reopen Closed Tab": "Открыть закрытую вкладку",
   "Move Conversation Up": "Переместить диалог вверх",
@@ -1206,7 +1167,6 @@
   "Navigation": "Навигация",
   "Conversation": "Диалог",
   "Layout Controls": "Управление панелями",
-  // Меню ⋮ в чате и его подменю
   "Pin": "Закрепить",
   "Unpin": "Открепить",
   "Archive": "Архивировать",
@@ -1221,13 +1181,11 @@
   "Conversation Name": "Название диалога",
   "Mark Unread": "Отметить как непрочитанное",
   "Mark Read": "Отметить как прочитанное",
-  // Вкладка артефакта (план агента task.md) и её меню
   "Task": "Задача",
   "Export Artifact": "Экспортировать артефакт",
   "Saved!": "Сохранено!",
   "Export as PDF": "Экспорт в PDF",
   "Toggle sidebar": "Показать/скрыть боковую панель",
-  // Панель обзора
   "Review": "Проверка",
   "Customize Sections": "Настроить разделы",
   "Background Commands": "Фоновые команды",
@@ -1235,11 +1193,7 @@
   "Documents": "Документы",
   "Links": "Ссылки",
   "Modified Files": "Изменённые файлы",
-  // Подсказка к квоте Argon приходит с сервера, текст взят со скриншота
   "For paid Pro plans, Argon quota is separate. Higher Argon quota (included as part of the larger Gemini quota bucket) is available on Ultra plans.": "На платных тарифах Pro квота Argon отдельная. Увеличенная квота Argon (в составе общей квоты Gemini) доступна на тарифах Ultra.",
-
-  // --- Antigravity 2.29.0 New UI Strings ---
-  // Боковые вопросы (Side questions)
   "Ask a side question without interrupting the main conversation": "Задать боковой вопрос, не прерывая основной диалог",
   "Stop side question": "Остановить боковой вопрос",
   "Stop Side Question": "Остановить боковой вопрос",
@@ -1251,20 +1205,14 @@
   "Cannot promote during Battle Mode — end the battle first": "Нельзя превратить в диалог в режиме битвы — сначала завершите битву",
   "Side Question": "Боковой вопрос",
   "Battle Mode": "Режим битвы",
-
-  // Вкладки и панели
   "Close Tabs to the Left": "Закрыть вкладки слева",
   "Toggle Side Panel": "Показать/скрыть боковую панель",
   "Toggle Terminal Panel": "Показать/скрыть панель терминала",
   "Terminal Panel": "Панель терминала",
   "The aux pane is not supported here": "Боковая панель здесь не поддерживается",
   "UI Extension (SidePanel)": "Расширение интерфейса (боковая панель)",
-
-  // Темы оформления
   "Legacy Dark": "Классическая тёмная",
   "Legacy Light": "Классическая светлая",
-
-  // Автоматизации и расписание
   "Add schedule": "Добавить расписание",
   "Add trigger": "Добавить триггер",
   "Change schedule": "Изменить расписание",
@@ -1311,8 +1259,6 @@
   "Search triggers…": "Поиск триггеров…",
   "Started during": "Начато во время",
   "Started from": "Запущено из",
-
-  // Встроенный браузер (WebContentsView)
   "Address bar suggestions": "Подсказки адресной строки",
   "Search or enter a URL": "Поиск или ввод адреса",
   "Search tabs, files and more": "Поиск вкладок, файлов и др.",
@@ -1329,8 +1275,6 @@
   "You're viewing a blank page": "Отображается пустая страница",
   "You're viewing a local or shared file": "Отображается локальный или общий файл",
   "CitC workspace paths cannot be used as a browser download directory": "Пути рабочего пространства CitC нельзя использовать как папку загрузок браузера",
-
-  // Голосовой режим (Voice mode)
   "Voice mode": "Голосовой режим",
   "Voice mode in progress": "Идёт голосовой режим",
   "Voice transcript": "Расшифровка голоса",
@@ -1338,28 +1282,20 @@
   "Listening. Ask anything.": "Слушаю. Спрашивайте что угодно.",
   "End Voice mode": "Завершить голосовой режим",
   "Microphone open timed out": "Время ожидания микрофона истекло",
-
-  // Опросники и карточки
   "Collapse questionnaire": "Свернуть опросник",
   "Collapse Questionnaire": "Свернуть опросник",
   "Expand questionnaire": "Развернуть опросник",
   "Expand Questionnaire": "Развернуть опросник",
   "Next card": "Следующая карточка",
   "Previous card": "Предыдущая карточка",
-
-  // Превью и медиа
   "Open Mermaid diagram preview": "Открыть предпросмотр диаграммы Mermaid",
   "Open image preview": "Открыть предпросмотр изображения",
   "Open video preview": "Открыть предпросмотр видео",
   "Failed to open media in a new tab:": "Не удалось открыть медиафайл в новой вкладке:",
   "Image exceeds the 20 MB maximum size": "Размер изображения превышает максимум 20 МБ",
-
-  // Очередь сообщений
   "Couldn't edit queued message": "Не удалось изменить сообщение в очереди",
   "Removing the message from the queue…": "Удаление сообщения из очереди…",
   "It was already sent or couldn't be removed from the queue.": "Оно уже отправлено или его не удалось удалить из очереди.",
-
-  // Разное и статус
   "Add filter": "Добавить фильтр",
   "Search filters…": "Поиск фильтров…",
   "Always on": "Всегда включено",
@@ -1381,7 +1317,7 @@
   "Marketplace notice": "Уведомление Маркетплейса",
   "One or more, comma-separated": "Один или несколько через запятую",
   "Only for": "Только для",
-  "Pull Requests": "Pull Requests",
+  "Pull Requests": "Pull-запросы",
   "Rate limited": "Превышен лимит запросов",
   "Remote agents are busy": "Удалённые агенты заняты",
   "Repository access required": "Требуется доступ к репозиторию",
@@ -1394,7 +1330,6 @@
   "Too many environments running": "Запущено слишком много окружений",
   "Untrusted sidecar": "Недоверенный sidecar",
   "What can we get done today?": "Чем займёмся сегодня?",
-  // Общие действия и кнопки
   "Accept all": "Принять все",
   "Reject all": "Отклонить все",
   "Delete all": "Удалить все",
@@ -1412,8 +1347,6 @@
   "Copy gh auth login command": "Скопировать команду gh auth login",
   "Dismiss microphone warning": "Скрыть предупреждение о микрофоне",
   "Switch mic": "Сменить микрофон",
-
-  // Встроенный браузер и WebContentsView
   "Allow remote debugging for this browser instance": "Разрешить удалённую отладку для этого окна браузера",
   "Folder where files downloaded in the built-in browser are saved.": "Папка, куда сохраняются файлы, скачанные во встроенном браузере.",
   "Download Location": "Место для загрузок",
@@ -1429,8 +1362,6 @@
   "This page says": "Страница сообщает",
   "Pressing key": "Нажатие клавиши",
   "Switching tabs": "Переключение вкладок",
-
-  // Голосовой режим и аудио
   "Start Voice mode": "Включить голосовой режим",
   "Mute Voice Mic": "Отключить микрофон голоса",
   "Mute Voice Speaker": "Отключить звук голоса",
@@ -1451,8 +1382,6 @@
   "Light and precise": "Лёгкий и точный",
   "Warm and approachable": "Тёплый и открытый",
   "Warm and engaging": "Тёплый и выразительный",
-
-  // Панели, вкладки и интерфейс
   "Bottom Panel": "Нижняя панель",
   "Next Side Panel Tab": "Следующая вкладка боковой панели",
   "Previous Side Panel Tab": "Предыдущая вкладка боковой панели",
@@ -1476,8 +1405,6 @@
   "Antigravity Interactive HTML": "Интерактивный HTML Antigravity",
   "Mermaid diagram": "Диаграмма Mermaid",
   "Failed to render diagram": "Не удалось отрисовать диаграмму",
-
-  // Диалоги и задачи
   "New Conversation Button": "Кнопка «Новый диалог»",
   "Which workspace the New Conversation button and keyboard shortcut start you in.": "В какой рабочей области вас запускает кнопка нового диалога и сочетание клавиш.",
   "Last Workspace": "Последняя рабочая область",
@@ -1495,8 +1422,6 @@
   "Nothing is running right now": "Сейчас ничего не запущено",
   "Still running": "Всё ещё выполняется",
   "Couldn’t send. Try again.": "Не удалось отправить. Попробуйте снова.",
-
-  // Проекты, Git, GitHub и Remote
   "Repo default": "По умолчанию для репозитория",
   "Uses your local clone,": "Использует ваш локальный клон,",
   "Clones this repo in a cloud environment": "Клонирует этот репозиторий в облачное окружение",
@@ -1529,8 +1454,6 @@
   "Confirm the command is safe to run outside of the sandbox with full network and disk access.": "Подтвердите, что команду безопасно запускать вне песочницы с полным доступом к сети и диску.",
   "GitHub API rate limit exceeded. Try again shortly.": "Превышен лимит запросов к GitHub API. Повторите попытку позже.",
   "More cloud environments": "Больше облачных окружений",
-
-  // Поиск, маркетплейс, правила, коннекторы
   "Browse rules": "Обзор правил",
   "Search workspace files": "Поиск файлов рабочей области",
   "Search workspace folders": "Поиск папок рабочей области",
@@ -1553,13 +1476,9 @@
   "Google Chat": "Google Chat",
   "Group Chat": "Групповой чат",
   "Not responding": "Не отвечает",
-
-  // Тарифы и подписка Gemini
   "Choose a Subscription": "Выберите подписку",
   "Use Antigravity through your Gemini subscription.": "Используйте Antigravity через вашу подписку Gemini.",
   "Pay only for the tokens you use, billed through Gemini platform.": "Оплата только за использованные токены с расчётом через платформу Gemini.",
-
-  // Одиночные элементы интерфейса и статусы
   "Downloads": "Загрузки",
   "Subscription": "Подписка",
   "Accessibility": "Специальные возможности",
@@ -1573,22 +1492,16 @@
   "Draft": "Черновик",
   "Merged": "Влит",
   "Closed": "Закрыт",
-
-  // Расход и лимиты
   "Usage": "Расход",
   "Weekly limit": "Недельный лимит",
   "Daily limit": "Дневной лимит",
   "% left": "% осталось",
   "See Activity": "История расхода",
   "Get More AI Credits": "Получить кредиты AI",
-
-  // Окна и управление интерфейсом
   "Minimize": "Свернуть",
   "Maximize": "Развернуть",
   "This Computer": "Этот компьютер",
   "Edit Conversation Title": "Изменить название диалога",
-
-  // Статусы задач и шагов
   "Working": "Работаю",
   "Worked": "Работал",
   "Compacting": "Сжатие контекста",
@@ -1598,16 +1511,12 @@
   "Rejected": "Отклонено",
   "Interrupted": "Прервано",
   "Ran": "Выполнено",
-
-  // Автоматизации (в родительном падеже для шаблонов «Пока нет …», «Нет … по запросу»)
   "automations": "автоматизаций",
   "scheduled tasks": "запланированных задач",
   "Add automation": "Добавить автоматизацию",
   "Add scheduled task": "Добавить запланированную задачу",
   "Refresh all credentials": "Обновить все учётные данные",
   "Sidecar feature is not available.": "Функция sidecar недоступна.",
-
-  // Строка поиска (Find bar)
   "Find": "Найти",
   "No Results": "Нет результатов",
   "No results": "Нет результатов",
@@ -1624,8 +1533,6 @@
   "Next Match (Enter)": "Следующее совпадение (Enter)",
   "Previous match": "Предыдущее совпадение",
   "Next match": "Следующее совпадение",
-
-  // Меню и управление diff
   "View Split Diff": "Раздельный вид diff",
   "View Stacked Diff": "Единый вид diff",
   "Hide Whitespace Changes": "Скрыть изменения пробелов",
@@ -1634,8 +1541,6 @@
   "Expand Diffs": "Развернуть diff",
   "Viewing Diff": "Просмотр diff",
   "View File": "Просмотреть файл",
-
-  // Контроль версий (Git)
   "Changes": "Изменения",
   "Commit": "Зафиксировать",
   "Amend": "Дополнить коммит",
@@ -1669,13 +1574,9 @@
   "Open the change": "Открыть изменение",
   "The remote shared a link for this push.": "Удалённый сервер предоставил ссылку для этой отправки.",
   "Open link": "Открыть ссылку",
-
-  // Выделение текста и всплывающие действия
   "Quote": "Цитировать",
   "Comment": "Комментировать",
   "Include unstaged changes": "Включить неиндексированные изменения",
-
-  // Ошибки шагов агента и сервера
   "Error": "Ошибка",
   "Error:": "Ошибка:",
   "Error ID": "ID ошибки",
@@ -1700,9 +1601,6 @@
   "Error while searching the web": "Ошибка поиска в интернете",
   "Error while running MCP tool": "Ошибка выполнения инструмента MCP",
   "Error during tool execution": "Ошибка при выполнении инструмента",
-
-  // --- Antigravity 2.31.0 New UI Strings ---
-  // Координаторы (Coordinators)
   "Coordinator": "Координатор",
   "Coordinators": "Координаторы",
   "New coordinator": "Новый координатор",
@@ -1714,8 +1612,6 @@
   "No coordinators": "Нет координаторов",
   "What should this coordinator accomplish?": "Что должен выполнять этот координатор?",
   "Couldn't create the coordinator. Try again.": "Не удалось создать координатора. Попробуйте снова.",
-
-  // Боковые вопросы (Side questions)
   "Delete Side Question": "Удалить боковой вопрос",
   "Are you sure you want to delete this side question? This action cannot be undone.": "Вы уверены, что хотите удалить этот боковой вопрос? Это действие нельзя отменить.",
   "Failed to delete side question": "Не удалось удалить боковой вопрос",
@@ -1723,8 +1619,6 @@
   "New Side Question": "Новый боковой вопрос",
   "Side Questions": "Боковые вопросы",
   "Send a message in the main conversation first to start a side question": "Сначала отправьте сообщение в основном диалоге, чтобы начать боковой вопрос",
-
-  // Загрузки браузера и данные сайтов
   "Browser downloads": "Загрузки браузера",
   "Allow the browser agent to download a file?": "Разрешить агенту-браузеру скачать файл?",
   "Yes, allow this download": "Да, разрешить эту загрузку",
@@ -1738,8 +1632,6 @@
   "Back to safety": "Вернуться в безопасность",
   "Attackers might be trying to steal your information from": "Злоумышленники могут пытаться похитить ваши данные с",
   "Your connection is not private": "Подключение не защищено",
-
-  // Микрофон и голос
   "Allow microphone access to start Voice": "Разрешите доступ к микрофону, чтобы включить голос",
   "Microphone blocked": "Микрофон заблокирован",
   "Microphone blocked in browser site settings.": "Микрофон заблокирован в настройках сайта в браузере.",
@@ -1751,8 +1643,6 @@
   "Your sign-in needs an update. Sign in again to use Voice.": "Требуется обновить вход. Войдите снова, чтобы использовать голос.",
   "Agent said": "Агент сказал",
   "You said": "Вы сказали",
-
-  // Приветствия и онбординг
   "Hey there, what should we build today?": "Привет! Что будем создавать сегодня?",
   "Good to see you. What's next?": "Рад вас видеть. Что делаем дальше?",
   "Welcome back. Where should we pick up?": "С возвращением. С чего продолжим?",
@@ -1764,8 +1654,6 @@
   "Optimized for you": "Оптимизировано для вас",
   "Stay up to date.": "Будьте в курсе обновлений.",
   "Sign up for newsletters, tips and tricks, and other notifications about": "Подпишитесь на новости, советы и другие уведомления о",
-
-  // Авторизация кодом
   "Authorization code": "Код авторизации",
   "Paste authorization code": "Вставить код авторизации",
   "Paste a code instead": "Вставить код вместо этого",
@@ -1780,8 +1668,6 @@
   "Sign-in didn't finish. Try again.": "Вход не был завершён. Попробуйте снова.",
   "Account connection was not completed.": "Подключение аккаунта не завершено.",
   "You are logged in using environment credentials and cannot sign out from the application.": "Вы вошли с учётными данными окружения и не можете выйти из приложения.",
-
-  // Интерфейс, фильтры и навигация
   "Chat Layout": "Макет чата",
   "Interface Layout": "Макет интерфейса",
   "Filter files": "Фильтровать файлы",
@@ -1814,8 +1700,6 @@
   "Invite now": "Пригласить",
   "Share your referral link with friends": "Поделитесь реферальной ссылкой с друзьями",
   "Gemini Flash Next": "Gemini Flash Next",
-
-  // --- Antigravity 2.32.1 New UI Strings & Settings ---
   "Delete All Remote Agents Data?": "Удалить все данные удалённых агентов?",
   "Delete All Remote Agents Data": "Удалить все данные удалённых агентов",
   "Delete All Data": "Удалить все данные",
@@ -1920,8 +1804,6 @@
   "This project was created for": "Этот проект создан для",
   "Toggle Word Wrap": "Переключить перенос строк",
   "Use Default": "Использовать по умолчанию",
-
-  // --- Маркетплейс и описания плагинов ---
   "Featured": "Рекомендуемое",
   "Add": "Добавить",
   "Details": "Подробнее",
@@ -1994,8 +1876,6 @@
   "Run Zoho Books from Antigravity: invoicing, bills, banking, journals, projects, items, taxes, customization and automation.": "Работа с Zoho Books из Antigravity: счета, оплаты, банк, журналы, проекты, товары, налоги, настройки и автоматизация.",
   "Open in Side Panel": "Открыть на боковой панели",
   "View Debug": "Просмотр отладки",
-
-  // --- Настройки (Общие) и Swarm ---
   "Knowledge Work": "Работа со знаниями",
   "Simplified interface for research, writing, and everyday tasks.": "Упрощённый интерфейс для исследований, текстов и повседневных задач.",
   "Software Engineering": "Разработка ПО",
@@ -2015,8 +1895,6 @@
   "Environment": "Окружение",
   "Project Name": "Название проекта",
   "Archive Conversation": "Архивировать диалог",
-
-  // === Новые строки Antigravity 2.35.0 ===
   "Enable sounds for agent": "Звуковые сигналы агента",
   "Enable notifications for agent": "Уведомления от агента",
   "Notification settings": "Настройки уведомлений",
@@ -2383,7 +2261,256 @@
   "Europe": "Европа",
   "Agents": "Агенты",
   "Environments": "Окружения",
-  "Remove": "Удалить"
+  "Remove": "Удалить",
+  "Default and Auto need the terminal sandbox, which isn't available on this host.": "Для режимов «По умолчанию» и «Авто» нужна изолированная среда терминала, которая недоступна на этом компьютере.",
+  "For speed and efficiency in execution tasks": "Для быстрого и эффективного выполнения задач",
+  "Thinking effort": "Уровень рассуждений",
+  "Controls how much time and quota the model spends reasoning before responding. Higher effort improves accuracy on hard problems, at the cost of slower responses and higher quota use.": "Определяет, сколько времени и ресурсов модель потратит на рассуждения перед ответом. Более высокий уровень повышает точность в сложных задачах, но замедляет ответы и расходует больше ресурсов.",
+  "Extra High": "Очень высокий",
+  "Use Hydrogen for better quality with lower quota usage. Leaving on Nov 30.": "Используйте Hydrogen для более качественных ответов при меньшем расходе ресурсов. Модель будет удалена 30 ноября.",
+  "GPT-OSS will be removed from Antigravity on November 30, 2026.": "GPT-OSS будет удалена из Antigravity 30 ноября 2026 года.",
+  "Edit in chat": "Изменить в чате",
+  "Set up in chat": "Настроить в чате",
+  "Set up remote automation in chat": "Настроить удалённую автоматизацию в чате",
+  "Set up or change a remote automation in chat": "Настроить или изменить удалённую автоматизацию в чате",
+  "Copy thread link": "Копировать ссылку на ветку",
+  "Copied thread link": "Ссылка на ветку скопирована",
+  "Thread link copied": "Ссылка на ветку скопирована",
+  "Quoted message": "Цитируемое сообщение",
+  "Remove your reaction": "Убрать свою реакцию",
+  "Starter Quota": "Стартовая квота",
+  "Antigravity Starter Quota": "Стартовая квота Antigravity",
+  "Higher limits on AI Pro": "Повышенные лимиты на AI Pro",
+  "Higher limits on AI Ultra": "Повышенные лимиты на AI Ultra",
+  "Start paid Pro for Argon & Neon": "Подключить платный Pro для Argon и Neon",
+  "Upgrade to AI Ultra": "Перейти на AI Ultra",
+  "Upgrade for highest rate limits": "Обновиться для максимальных лимитов",
+  "Upgrade for access": "Обновитесь для доступа",
+  "Add & apply": "Добавить и применить",
+  "Enable & apply": "Включить и применить",
+  "Adding...": "Добавление...",
+  "Enabling...": "Включение...",
+  "Applied": "Применено",
+  "Adding": "Добавление",
+  "Enabling": "Включение",
+  "From settings": "Из настроек",
+  "Sandbox is not running": "Песочница не запущена",
+  "Server-Sent Events are not supported in sandbox preview": "Server-Sent Events не поддерживаются в предпросмотре песочницы",
+  "Too many queued sandbox preview requests": "Слишком много запросов предпросмотра песочницы в очереди",
+  "Sign-in is currently unavailable.": "Вход сейчас недоступен.",
+  "Describe what should run and when — the agent will ask any follow-up questions and configure the schedule for you.": "Опишите, что и когда должно запускаться — агент задаст уточняющие вопросы и настроит расписание за вас.",
+  "Toggle Between Light/Dark Themes": "Переключить светлую/тёмную тему",
+  "Sign in again": "Войти снова",
+  "Log back in": "Войти снова",
+  "Saved securely. Secret values are hidden after saving.": "Надёжно сохранено. Секретные значения скрываются после сохранения.",
+  "Send feedback as": "Отправить отзыв от имени",
+  "Paste code": "Вставить код",
+  "Upload Files": "Загрузить файлы",
+  "Search settings": "Поиск в настройках",
+  "Reply in Thread": "Ответить в ветке",
+  "Reply in thread": "Ответить в ветке",
+  "Open conversation": "Открыть диалог",
+  "Next (newer) match (Enter)": "Следующее (более новое) совпадение (Enter)",
+  "Close search (Esc)": "Закрыть поиск (Esc)",
+  "Command prompt": "Командная строка",
+  "Best-of-N Started": "Режим Best-of-N запущен",
+  "Best-of-N Ended": "Режим Best-of-N завершён",
+  "Purchase Credits": "Купить кредиты",
+  "See Plans": "Посмотреть тарифы",
+  "Select another model": "Выбрать другую модель",
+  "Enable Overages": "Включить перерасход",
+  "System default app": "Системное приложение по умолчанию",
+  "Recent files": "Недавние файлы",
+  "Search file contents...": "Поиск по содержимому файлов...",
+  "Search for conversations...": "Поиск диалогов...",
+  "Comment on the plan before your agent starts, and get a walkthrough when it finishes.": "Прокомментируйте план до запуска агента и получите обзор после его завершения.",
+  "Manifest Changes": "Изменения манифеста",
+  "File explorer": "Проводник файлов",
+  "The conversation was compacted while generating this response.": "Во время генерации этого ответа диалог был сжат.",
+  "Revert file changes": "Откатить изменения файлов",
+  "Undo to Here": "Отменить до этого места",
+  "Good Response": "Хороший ответ",
+  "Bad Response": "Плохой ответ",
+  "Unsandboxed commands": "Команды вне песочницы",
+  "Read files": "Чтение файлов",
+  "Write files": "Запись файлов",
+  "Folders these agents can access.": "Папки, к которым эти агенты имеют доступ.",
+  "No plugin loads from this folder.": "Из этой папки плагины не загружаются.",
+  "Enter authorization code...": "Введите код авторизации...",
+  "Set up authentication": "Настроить аутентификацию",
+  "Go to Accounts": "Перейти к аккаунтам",
+  "Enter the configuration values this MCP server needs. Saving restarts the server with them.": "Введите параметры конфигурации, необходимые этому серверу MCP. Сохранение перезапустит сервер с ними.",
+  "Attach terminal output": "Прикрепить вывод терминала",
+  "This chat's environment is paused": "Окружение этого чата приостановлено",
+  "Environment paused": "Окружение приостановлено",
+  "Resume it to load this file.": "Возобновите его, чтобы загрузить этот файл.",
+  "Download File": "Скачать файл",
+  "Open Blame in Code Search": "Открыть Blame в Code Search",
+  "Resume it to see its git changes.": "Возобновите его, чтобы увидеть изменения Git.",
+  "Conversation name": "Название диалога",
+  "Group name": "Название группы",
+  "New Group": "Новая группа",
+  "Move to Group": "Переместить в группу",
+  "Needs attention": "Требует внимания",
+  "Needs Attention": "Требует внимания",
+  "Hide from Sidebar": "Скрыть из боковой панели",
+  "Send reply": "Отправить ответ",
+  "Previous question": "Предыдущий вопрос",
+  "Next question": "Следующий вопрос",
+  "Too many surveys": "Слишком много опросов",
+  "Prompt too simple": "Слишком простой запрос",
+  "Not suitable for Best-of-N": "Не подходит для Best-of-N",
+  "In a rush": "Спешу",
+  "Don't show this for 2 days": "Не показывать 2 дня",
+  "Text attachment": "Текстовое вложение",
+  "Interrupt Agent": "Прервать агента",
+  "Hand off a feature and come back to working code.": "Передайте задачу агенту и вернитесь к готовому рабочему коду.",
+  "No longer available": "Больше не доступно",
+  "Removed from the marketplace. Stays installed until you uninstall it.": "Удалено из маркетплейса. Остаётся установленным, пока вы не удалите его.",
+  "Installed separately": "Установлено отдельно",
+  "Disabling or removing this bundle doesn't affect it.": "Отключение или удаление этого набора на него не влияет.",
+  "Runs on this computer": "Выполняется на этом компьютере",
+  "Copy Config File Path": "Скопировать путь к файлу конфигурации",
+  "Loading installed plugins...": "Загрузка установленных плагинов...",
+  "See more results": "Показать больше результатов",
+  "Needs you": "Ждёт вас",
+  "Main Agent": "Основной агент",
+  "Getting scripts...": "Получение скриптов...",
+  "New Agent Script": "Новый скрипт агента",
+  "Move Up": "Переместить вверх",
+  "Move Down": "Переместить вниз",
+  "Any time": "В любое время",
+  "Manual Order": "Вручную",
+  "Needs Input": "Требуется ввод",
+  "Kill Terminal": "Завершить терминал",
+  "Resume it to open a new terminal. Anything that was running in this one has stopped.": "Возобновите окружение, чтобы открыть новый терминал. Всё, что работало в этом, остановлено.",
+  "Loading subagent...": "Загрузка субагента...",
+  "Subagent ended": "Субагент завершил работу",
+  "Unread message": "Непрочитанное сообщение",
+  "Open project settings": "Открыть настройки проекта",
+  "Open Folder (Interactive)": "Открыть папку (интерактивно)",
+  "Font size": "Размер шрифта",
+  "Fit Mode": "Режим масштабирования",
+  "Text Selection": "Выделение текста",
+  "Target text in PDF...": "Искомый текст в PDF...",
+  "Write a comment...": "Напишите комментарий...",
+  "Fork conversation in this folder": "Ответвить диалог в этой папке",
+  "Keeps working in this folder. Nothing is copied.": "Продолжает работу в этой папке. Ничего не копируется.",
+  "Fork in Current Folder": "Ответвить в текущей папке",
+  "Fork in New Git Worktree": "Ответвить в новом рабочем дереве Git",
+  "Creates a git worktree of this repository, with a working copy of its own.": "Создаёт рабочее дерево Git этого репозитория с отдельной рабочей копией.",
+  "Current workspace": "Текущая рабочая область",
+  "Loading media...": "Загрузка медиа...",
+  "Image rendering blocked (strict mode enabled)": "Отображение изображений заблокировано (включён строгий режим)",
+  "Not available": "Недоступно",
+  "Web Preview": "Веб-предпросмотр",
+  "Taking longer than usual to load": "Загрузка занимает больше времени, чем обычно",
+  "No compatible devices found.": "Совместимые устройства не найдены.",
+  "Certificate details": "Сведения о сертификате",
+  "Failed to parse settings. Fix and restart.": "Не удалось разобрать настройки. Исправьте и перезапустите.",
+  "Select License": "Выберите лицензию",
+  "Select Billing Model": "Выберите модель оплаты",
+  "Other License": "Другая лицензия",
+  "Loading licenses...": "Загрузка лицензий...",
+  "Environment error": "Ошибка окружения",
+  "Custom Flags": "Пользовательские флаги",
+  "Voice Mode": "Голосовой режим",
+  "Steps to Reproduce": "Шаги воспроизведения",
+  "Running processes are killed. This cannot be undone.": "Запущенные процессы будут завершены. Это действие нельзя отменить.",
+  "Press keys...": "Нажмите клавиши...",
+  "No token data available.": "Нет данных о токенах.",
+  "Path copied!": "Путь скопирован!",
+  "No Plugins Available": "Нет доступных плагинов",
+  "MCP Servers Disabled": "Серверы MCP отключены",
+  "Your administrator has disabled MCP servers for this workspace.": "Ваш администратор отключил серверы MCP для этой рабочей области.",
+  "Needs re-auth": "Требуется повторная авторизация",
+  "Enable the plugin to sign in.": "Включите плагин, чтобы войти.",
+  "Not connected": "Не подключено",
+  "No matching resources found.": "Подходящие ресурсы не найдены.",
+  "No project selected or project management not available.": "Проект не выбран или управление проектами недоступно.",
+  "No matches on this page.": "На этой странице совпадений нет.",
+  "Creating projects for your conversations": "Создание проектов для ваших диалогов",
+  "This may take a few minutes": "Это может занять несколько минут",
+  "This link wants to open an app on your device.": "Эта ссылка пытается открыть приложение на вашем устройстве.",
+  "Are you sure you want to delete this conversation? This action cannot be undone.": "Вы уверены, что хотите удалить этот диалог? Это действие нельзя отменить.",
+  "Terms and Privacy:": "Условия и конфиденциальность:",
+  "Here's how you and your agents work together": "Вот как вы и ваши агенты работаете вместе",
+  "Please sign in using the Antigravity sidebar panel to view this page.": "Пожалуйста, войдите через боковую панель Antigravity, чтобы просмотреть эту страницу.",
+  "Access restricted": "Доступ ограничен",
+  "File Diff Comments": "Комментарии к изменениям файлов",
+  "File Comments": "Комментарии к файлам",
+  "Failed to load image": "Не удалось загрузить изображение",
+  "Drag to select a region to comment": "Перетащите, чтобы выбрать область для комментария",
+  "Error loading Browser recording": "Ошибка загрузки записи браузера",
+  "Loading Browser recording...": "Загрузка записи браузера...",
+  "View could not be opened": "Не удалось открыть представление",
+  "Select text in the artifact to add a comment": "Выделите текст в артефакте, чтобы добавить комментарий",
+  "Empty log": "Пустой журнал",
+  "Models Tab": "Вкладка моделей",
+  "Commented on:": "Комментарий к:",
+  "Resolving permissions...": "Проверка прав доступа...",
+  "Needs reconnect": "Требуется переподключение",
+  "Sent Message": "Отправленное сообщение",
+  "Loading logs...": "Загрузка журналов...",
+  "Task Logs": "Журналы задач",
+  "Recent Events": "Недавние события",
+  "No events recorded": "События не зафиксированы",
+  "No events recorded.": "События не зафиксированы.",
+  "No files or folders found": "Файлы и папки не найдены",
+  "Empty table": "Пустая таблица",
+  "Failed to load some diffs": "Не удалось загрузить часть изменений",
+  "Failed to fetch diffs": "Не удалось получить изменения",
+  "New Terminal": "Новый терминал",
+  "Fetched network request for page.": "Получен сетевой запрос для страницы.",
+  "Fetched network requests for page.": "Получены сетевые запросы для страницы.",
+  "Denied Sites": "Запрещённые сайты",
+  "The agent was prevented from accessing some sites": "Агенту был заблокирован доступ к некоторым сайтам",
+  "No browser pages open": "Нет открытых страниц браузера",
+  "Tool arguments": "Аргументы инструмента",
+  "Tool Output": "Вывод инструмента",
+  "Full output written to": "Полный вывод записан в",
+  "Page contents": "Содержимое страницы",
+  "Show more": "Показать больше",
+  "Read URL rejected": "Чтение URL отклонено",
+  "Image Answers": "Ответы с изображениями",
+  "No content available for this resource": "Для этого ресурса нет доступного содержимого",
+  "Found references to": "Найдены ссылки на",
+  "User Intent": "Намерение пользователя",
+  "Session Summary": "Сводка сеанса",
+  "Open extracted DOM in editor": "Открыть извлечённый DOM в редакторе",
+  "View network requests": "Просмотреть сетевые запросы",
+  "View network request": "Просмотреть сетевой запрос",
+  "Loading worktrees...": "Загрузка рабочих деревьев...",
+  "No environments found": "Окружения не найдены",
+  "Log in": "Войти",
+  "There was an unexpected issue setting up your account.": "При настройке вашего аккаунта произошла непредвиденная ошибка.",
+  "Loading plugins...": "Загрузка плагинов...",
+  "No plugins available.": "Нет доступных плагинов.",
+  "What's in this bundle": "Что входит в этот набор",
+  "This bundle has no plugins yet.": "В этом наборе пока нет плагинов.",
+  "Curated sets of plugins for common workflows and roles.": "Подборки плагинов для типовых рабочих процессов и ролей.",
+  "Loading bundles...": "Загрузка наборов...",
+  "Loading customizations...": "Загрузка настроек...",
+  "No customizations match your search.": "Нет настроек, соответствующих вашему запросу.",
+  "Sign in required": "Требуется вход",
+  "No matching plugins found.": "Подходящие плагины не найдены.",
+  "More Plugins": "Другие плагины",
+  "Loading available plugins...": "Загрузка доступных плагинов...",
+  "Run error": "Ошибка выполнения",
+  "Best of N mode is not available": "Режим Best of N недоступен",
+  "Forked from": "Ответвлено из",
+  "Loading conversations...": "Загрузка диалогов...",
+  "Connecting to terminal...": "Подключение к терминалу...",
+  "Select workspace": "Выберите рабочую область",
+  "Loading trajectory...": "Загрузка траектории...",
+  "Screen locked: agents can't use this Mac until you unlock it": "Экран заблокирован: агенты не смогут использовать этот Mac, пока вы его не разблокируете",
+  "Read access to code, refs, commits, and other repository contents.": "Доступ на чтение кода, веток, тегов, коммитов и другого содержимого репозитория.",
+  "Read access": "Доступ на чтение",
+  "Issue creation": "Создание задач (Issues)",
+  "Pull requests": "Pull-запросы",
+  "Remote branches": "Удалённые ветки",
+  "Grant create, update, or delete access to specific branches.": "Предоставить доступ на создание, обновление или удаление определённых веток.",
+  "Workflow runs": "Запуски рабочих процессов"
 };
 
   function formatTime(str) {
@@ -2457,47 +2584,7 @@
     "Unauthenticated": "Требуется авторизация"
   };
 
-  Object.assign(DICT, {
-    "Default and Auto need the terminal sandbox, which isn't available on this host.": "Для режимов «По умолчанию» и «Авто» нужна изолированная среда терминала, которая недоступна на этом компьютере.",
-    "For speed and efficiency in execution tasks": "Для быстрого и эффективного выполнения задач",
-    "Thinking effort": "Уровень рассуждений",
-    "Controls how much time and quota the model spends reasoning before responding. Higher effort improves accuracy on hard problems, at the cost of slower responses and higher quota use.": "Определяет, сколько времени и ресурсов модель потратит на рассуждения перед ответом. Более высокий уровень повышает точность в сложных задачах, но замедляет ответы и расходует больше ресурсов.",
-    "Extra High": "Очень высокий",
-    "Use Hydrogen for better quality with lower quota usage. Leaving on Nov 30.": "Используйте Hydrogen для более качественных ответов при меньшем расходе ресурсов. Модель будет удалена 30 ноября.",
-    "GPT-OSS will be removed from Antigravity on November 30, 2026.": "GPT-OSS будет удалена из Antigravity 30 ноября 2026 года.",
-    "Edit in chat": "Изменить в чате",
-    "Set up in chat": "Настроить в чате",
-    "Set up remote automation in chat": "Настроить удалённую автоматизацию в чате",
-    "Set up or change a remote automation in chat": "Настроить или изменить удалённую автоматизацию в чате",
-    "Copy thread link": "Копировать ссылку на ветку",
-    "Copied thread link": "Ссылка на ветку скопирована",
-    "Thread link copied": "Ссылка на ветку скопирована",
-    "Quoted message": "Цитируемое сообщение",
-    "Remove your reaction": "Убрать свою реакцию",
-    "Starter Quota": "Стартовая квота",
-    "Antigravity Starter Quota": "Стартовая квота Antigravity",
-    "Higher limits on AI Pro": "Повышенные лимиты на AI Pro",
-    "Higher limits on AI Ultra": "Повышенные лимиты на AI Ultra",
-    "Start paid Pro for Argon & Neon": "Подключить платный Pro для Argon и Neon",
-    "Upgrade to AI Ultra": "Перейти на AI Ultra",
-    "Upgrade for highest rate limits": "Обновиться для максимальных лимитов",
-    "Upgrade for access": "Обновитесь для доступа",
-    "Add & apply": "Добавить и применить",
-    "Enable & apply": "Включить и применить",
-    "Adding...": "Добавление...",
-    "Enabling...": "Включение...",
-    "Applied": "Применено",
-    "Adding": "Добавление",
-    "Enabling": "Включение",
-    "From settings": "Из настроек",
-    "Sandbox is not running": "Песочница не запущена",
-    "Server-Sent Events are not supported in sandbox preview": "Server-Sent Events не поддерживаются в предпросмотре песочницы",
-    "Too many queued sandbox preview requests": "Слишком много запросов предпросмотра песочницы в очереди",
-    "Sign-in is currently unavailable.": "Вход сейчас недоступен.",
-    "Describe what should run and when \u2014 the agent will ask any follow-up questions and configure the schedule for you.": "Опишите, что и когда должно запускаться \u2014 агент задаст уточняющие вопросы и настроит расписание за вас."
-  });
-
-  const RULES = [
+const RULES = [
       // --- HTTP Errors & Status Codes (400, etc.) ---
       {
         regex: /^HTTP ERROR\s*(\d+)$/i,
@@ -3360,44 +3447,52 @@
     rules: RULES,
     defaultPrompts: DEFAULT_PROMPTS,
     ui: {
-      pinnedProjects: 'Закреплённые проекты',
-      pinProject: 'Закрепить проект',
-      unpinProject: 'Открепить проект',
-      myPrompts: 'Мои промпты',
-      promptsLoading: 'Раздел промптов загружается...',
-      untitledPrompt: 'Без названия',
-      newPromptDefaultTitle: 'Новый промпт',
-      deletePromptConfirm: 'Удалить промпт «{title}»?',
-      resetPromptsConfirm: 'Сбросить список промптов к стандартным шаблонам? Пользовательские изменения будут заменены.',
-      promptTitleRequired: 'Введите название промпта',
-      promptContentRequired: 'Введите текст промпта',
-      filterAll: 'Все',
-      resetBtnTitle: 'Сбросить к исходным шаблонам',
-      resetBtn: 'Сброс',
-      addPromptBtn: 'Добавить промпт',
-      noPromptsFound: 'Промпты не найдены',
-      noPromptsHint: 'Попробуйте изменить поисковый запрос или добавьте новый промпт.',
-      createFirstPromptBtn: 'Создать первый промпт',
-      editTooltip: 'Редактировать',
-      deleteTooltip: 'Удалить',
-      copiedBtn: 'Скопировано!',
-      copyBtn: 'Скопировать',
-      copyErrorLog: 'Ошибка копирования промпта:',
-      modalEditTitle: 'Редактировать промпт',
-      modalNewTitle: 'Новый промпт',
-      labelTitle: 'Название *',
-      placeholderTitle: 'Например: Автономный рефакторинг',
-      labelTags: 'Теги (через запятую)',
-      placeholderTags: 'Автономность, Планирование, Код',
-      labelDescription: 'Краткое описание',
-      placeholderDescription: 'Для чего предназначен этот шаблон',
-      labelContent: 'Текст промпта *',
-      placeholderContent: 'Введите текст инструкций или промпта...',
-      cancelBtn: 'Отмена',
-      saveBtn: 'Сохранить',
-      searchPromptPlaceholder: 'Поиск промпта...',
-      allPromptsTabLink: 'Все промпты во вкладке →'
-    },
+    "pinnedProjects": "Закреплённые проекты",
+    "pinProject": "Закрепить проект",
+    "unpinProject": "Открепить проект",
+    "myPrompts": "Мои промпты",
+    "promptsLoading": "Раздел промптов загружается...",
+    "untitledPrompt": "Без названия",
+    "newPromptDefaultTitle": "Новый промпт",
+    "deletePromptConfirm": "Удалить промпт «{title}»?",
+    "resetPromptsConfirm": "Сбросить список промптов к стандартным шаблонам? Пользовательские изменения будут заменены.",
+    "promptTitleRequired": "Введите название промпта",
+    "promptContentRequired": "Введите текст промпта",
+    "filterAll": "Все",
+    "resetBtnTitle": "Сбросить к исходным шаблонам",
+    "resetBtn": "Сброс",
+    "addPromptBtn": "Добавить промпт",
+    "noPromptsFound": "Промпты не найдены",
+    "noPromptsHint": "Попробуйте изменить поисковый запрос или добавьте новый промпт.",
+    "createFirstPromptBtn": "Создать первый промпт",
+    "editTooltip": "Редактировать",
+    "deleteTooltip": "Удалить",
+    "copiedBtn": "Скопировано!",
+    "copyBtn": "Скопировать",
+    "copyErrorLog": "Ошибка копирования промпта:",
+    "modalEditTitle": "Редактировать промпт",
+    "modalNewTitle": "Новый промпт",
+    "labelTitle": "Название *",
+    "placeholderTitle": "Например: Автономный рефакторинг",
+    "labelTags": "Теги (через запятую)",
+    "placeholderTags": "Автономность, Планирование, Код",
+    "labelDescription": "Краткое описание",
+    "placeholderDescription": "Для чего предназначен этот шаблон",
+    "labelContent": "Текст промпта *",
+    "placeholderContent": "Введите текст инструкций или промпта...",
+    "cancelBtn": "Отмена",
+    "saveBtn": "Сохранить",
+    "searchPromptPlaceholder": "Поиск промпта...",
+    "allPromptsTabLink": "Все промпты во вкладке →",
+    "exportChatTitle": "Экспорт в Markdown",
+    "exportCopyMd": "Копировать как Markdown",
+    "exportDownloadMd": "Скачать файл .md",
+    "exportCopied": "Скопировано!",
+    "exportEmpty": "В чате пока нет сообщений",
+    "exportIncludeTime": "Включать время сообщений",
+    "exportRoleUser": "Пользователь",
+    "exportRoleAgent": "Агент"
+},
     formatQuestions(n) {
       return n + ' ' + plural(n, 'вопрос', 'вопроса', 'вопросов');
     },

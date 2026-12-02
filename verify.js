@@ -74,9 +74,10 @@ const MAIN_JS_HOOKS_MULTILANG = [
   { name: 'Мои промпты (маршрут /customizations/prompts)', needle: '/customizations/prompts' },
   { name: 'Мои промпты (кнопка сайдбара)', needle: 'prompts-sidebar-button' },
   { name: 'Мои промпты (вкладка tab:"prompts")', needle: 'tab:"prompts"' },
+  { name: 'Экспорт чата (__ruRenderExportChatButton)', needle: '__ruRenderExportChatButton' },
 ];
 
-const REQUIRED_RUNTIME_APIS = [
+const REQUIRED_RUNTIME_APIS_LEGACY = [
   '__ruPinnedProjects',
   '__ruPrompts',
   '__ruRenderPromptsPage',
@@ -84,6 +85,11 @@ const REQUIRED_RUNTIME_APIS = [
   '__ruTranslateMenu',
   '__ruGetProjectInfo',
   '__ruRegisterProjects',
+];
+
+const REQUIRED_RUNTIME_APIS = [
+  ...REQUIRED_RUNTIME_APIS_LEGACY,
+  '__ruRenderExportChatButton',
 ];
 
 function isMultilangVersion(ver) {
@@ -307,7 +313,7 @@ function checkWebBundle(ver, errors) {
     const sandbox = createSandbox();
     try {
       vm.runInNewContext(i18n, sandbox);
-      for (const api of REQUIRED_RUNTIME_APIS) {
+      for (const api of REQUIRED_RUNTIME_APIS_LEGACY) {
         if (!sandbox.window[api]) errors.push(`После запуска ${ver}/i18n-ru.js не определено window.${api}`);
       }
     } catch (err) {
@@ -361,6 +367,32 @@ function checkWebBundle(ver, errors) {
       }
       if (!sandbox.window.__ruFormatQuestions(3) || !sandbox.window.__ruFormatEmptyList('files')) {
         errors.push(`Форматтеры ${code} вернули пустую строку`);
+      }
+      if (typeof sandbox.window.__agyTranslateString === 'function') {
+        const probe1 = sandbox.window.__agyTranslateString('You have used some of your weekly limit, it will fully refresh in 2 hours.');
+        const probe2 = sandbox.window.__agyTranslateString('Explored files');
+        const probe3 = sandbox.window.__agyTranslateString('Error ID: 1234abcd');
+        if (!probe1 || !probe2 || !probe3) {
+          errors.push(`Правила RULES в langs/${code}/web.js не сработали на тестовых строках`);
+        }
+      }
+      const langObj = sandbox.window.__AGY_LANG;
+      const dictKeys = Object.keys(langObj?.dict || {});
+      const sameAsEn = dictKeys.filter((k) => langObj.dict[k] === k && /[A-Za-z]/.test(k));
+      if (sameAsEn.length > 120) {
+        errors.push(`В langs/${code}/web.js не переведено ${sameAsEn.length} из ${dictKeys.length} ключей DICT`);
+      }
+      if (!langObj?.ui?.exportChatTitle || !langObj?.ui?.exportCopyMd || !langObj?.ui?.exportDownloadMd) {
+        errors.push(`В langs/${code}/web.js отсутствуют UI-строки экспорта в Markdown`);
+      }
+      if (!['ru', 'uk', 'be'].includes(code)) {
+        const webNoComments = webSrc.replace(/\/\/.*$/gm, '').replace(/\/\*[\s\S]*?\*\//g, '');
+        if (/[а-яА-ЯёЁіІўЎєЄїЇґҐ]/.test(webNoComments)) {
+          errors.push(`В не-славянском пакете langs/${code}/web.js обнаружена кириллица`);
+        }
+      }
+      if (/\$\s+[1-9]\b/.test(webSrc) || /美元/.test(webSrc)) {
+        errors.push(`В langs/${code}/web.js обнаружен повреждённый плейсхолдер ($ 1 / 美元)`);
       }
     } catch (err) {
       errors.push(`Ошибка выполнения langs/${code}/web.js в vm: ${err.message}`);

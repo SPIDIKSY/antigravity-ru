@@ -395,7 +395,7 @@
   "General": "一般",
   "Appearance": "外觀",
   "Tab": "標籤",
-  "Editor": "編輯",
+  "Editor": "編輯器",
   "Browser": "瀏覽器",
   "Notifications": "通知",
   "Models": "模型",
@@ -556,7 +556,7 @@
   "High": "高",
   "Extra": "額外",
   "Max": "最大",
-  "Experimental": "實驗",
+  "Experimental": "實驗性",
   "Experimental model. Click to provide feedback or opt out.": "實驗模型。點擊以提供回饋或選擇退出。",
   "Error Loading Models": "載入模型時發生錯誤",
   "No Model Selected": "未選擇型號",
@@ -1317,7 +1317,7 @@
   "Marketplace notice": "市場通知",
   "One or more, comma-separated": "一個或多個，以逗號分隔",
   "Only for": "僅適用於",
-  "Pull Requests": "Pull Requests",
+  "Pull Requests": "提取要求",
   "Rate limited": "限價",
   "Remote agents are busy": "遠端代理正忙",
   "Repository access required": "需要儲存庫存取權限",
@@ -1818,10 +1818,10 @@
   "Build and deploy Base44 full-stack apps: CLI project management, JavaScript/TypeScript SDK development, and production troubleshooting skills.": "建置和部署 Base44 全端應用程式：CLI 專案管理、JavaScript/TypeScript SDK 開發和生產故障排除技能。",
   "Investigate incidents, check who's on call, and query logs, metrics, traces, errors and RUM in Better Stack. Build dashboards and manage uptime monitors.": "調查事件、檢查誰在值班，並在 Better Stack 中查詢日誌、指標、追蹤、錯誤和 RUM。建立儀表板並管理正常運行時間監視器。",
   "Give your agent a real browser: navigate, click, type, screenshot, and extract data from any site, locally or on Browserbase cloud browsers.": "為您的代理程式提供真正的瀏覽器：導航、點擊、鍵入、螢幕截圖，以及從本機或 Browserbase 雲端瀏覽器上的任何網站提取資料。",
-  "Create, edit, review, resize, and brand-check Canva designs with the Canva MCP server.": "Create, edit, review, resize, and brand-check Canva designs with the Canva MCP server.",
+  "Create, edit, review, resize, and brand-check Canva designs with the Canva MCP server.": "使用 Canva MCP 伺服器建立、編輯、審閱、調整大小與進行品牌檢查 Canva 設計。",
   "Build, deploy and manage apps on Cloudflare Workers, storage and AI, with platform skills and the Cloudflare API through one MCP server.": "透過一台 MCP 伺服器，利用平台技能和 Cloudflare API 在 Cloudflare Workers、儲存和 AI 上建置、部署和管理應用程式。",
   "AI-powered code review, review-comment autofix, and repository configuration, powered by CodeRabbit.": "由 CodeRabbit 提供支援的人工智慧程式碼審查、審查評論自動修復和儲存庫配置。",
-  "Up-to-date documentation lookup. Pull version-specific documentation and code examples directly from source repositories into your coding agent's context.": "Up-to-date documentation lookup. Pull version-specific documentation and code examples directly from source repositories into your coding agent's context.",
+  "Up-to-date documentation lookup. Pull version-specific documentation and code examples directly from source repositories into your coding agent's context.": "最新文件查詢。直接從來源儲存庫將特定版本的文件與程式碼範例拉取到編碼代理程式的內容中。",
   "Use the official CrowdStrike-hosted MCP server to work across Falcon: detections, cases, threat intel, SIEM, hosts, vulnerabilities, cloud, and more.": "使用 CrowdStrike 託管的官方 MCP 伺服器跨 Falcon 工作：偵測、案例、威脅情報、SIEM、主機、漏洞、雲端等。",
   "Databricks skills for the CLI, Apps, Lakebase, Model Serving, Lakeflow Jobs, Spark Declarative Pipelines, Declarative Automation Bundles (DABs), and classic-to-serverless migration.": "針對 CLI、應用程式、Lakebase、模型服務、Lakeflow 作業、Spark 聲明式管道、聲明式自動化組合包 (DAB) 以及經典到無伺服器遷移的 Databricks 技能。",
   "Use Datadog directly in Antigravity through a preconfigured Datadog MCP server. Query logs, metrics, traces, dashboards, and more through natural conversation. This plugin is in preview.": "透過預先配置的 Datadog MCP 伺服器直接在 Antigravity 中使用 Datadog。透過自然對話查詢日誌、指標、追蹤、儀表板等。該插件處於預覽狀態。",
@@ -1831,11 +1831,11 @@
   "Turn Figma designs into production code, map components with Code Connect, and create or edit Figma files in Antigravity.": "將 Figma 設計轉換為生產代碼，使用 Code Connect 映射元件，並在 Antigravity 中建立或編輯 Figma 檔案。",
   "Query Grafana Cloud metrics, logs, traces and profiles, manage dashboards, alerts and incidents, and ask Grafana Assistant through the hosted MCP server.": "查詢 Grafana Cloud 指標、日誌、追蹤和設定文件，管理儀表板、警報和事件，並透過託管的 MCP 伺服器詢問 Grafana Assistant。",
   "The AI notepad for meetings. Connect to your meeting history and use your conversation context to get things done.": "用於會議的 AI 記事本。連接到您的會議歷史記錄並使用您的對話上下文來完成工作。",
-  "Build and debug pipelines, manage deployments, investigate security findings, and operate Harness with connected tools and reusable workflow skills.": "Build and debug pipelines, manage deployments, investigate security findings, and operate Harness with connected tools and reusable workflow skills.",
+  "Build and debug pipelines, manage deployments, investigate security findings, and operate Harness with connected tools and reusable workflow skills.": "使用連結的工具與可重複使用的工作流程技能，建置與偵錯管線、管理部署、調查安全性發現並操作 Harness。",
   "Respond to and investigate incidents, manage on-call schedules and escalations, and write runbooks and skills. Bundles the official incident.io MCP server.": "回應和調查事件，管理待命時間表和升級，並編寫操作手冊和技能。捆綁官方 event.io MCP 伺服器。",
-  "Search Intercom conversations, contacts, and companies, spot support trends, and install the Intercom Messenger with secure identity verification.": "Search Intercom conversations, contacts, and companies, spot support trends, and install the Intercom Messenger with secure identity verification.",
+  "Search Intercom conversations, contacts, and companies, spot support trends, and install the Intercom Messenger with secure identity verification.": "搜尋 Intercom 對話、聯絡人與公司，找出支援趨勢，並透過安全的身分驗證安裝 Intercom Messenger。",
   "Connect your agent to invideo's AI-native video editor. It trims, grades and mixes on a real timeline while you watch every change land.": "將您的代理連接到 invideo 的 AI 原生影片編輯器。當您觀察每一個變化時，它會在真實的時間線上進行修剪、分級和混合。",
-  "Search the web and read any page as clean markdown with Keenable, a search engine built for AI agents. Keyless: no signup or API key needed.": "Search the web and read any page as clean markdown with Keenable, a search engine built for AI agents. Keyless: no signup or API key needed.",
+  "Search the web and read any page as clean markdown with Keenable, a search engine built for AI agents. Keyless: no signup or API key needed.": "使用專為 AI 代理程式打造的搜尋引擎 Keenable 搜尋網頁，並將任何頁面讀取為簡潔的 Markdown。免金鑰：無需註冊或 API 金鑰。",
   "Ask a question of the live web and get a table back. Keenable SELECT runs many searches, reads the pages and extracts the fields you need in one call. Sign in with a Keenable account.": "在即時網路上提出問題並獲得一張桌子。 Keenable SELECT 在一次呼叫中執行多次搜尋、讀取頁面並提取您需要的欄位。使用 Keenable 帳戶登入。",
   "Create, run and debug Leapwork Play tests and runlists, build agents, and hand work to Play's AI workflows, right from Antigravity.": "建立、運行和調試 Leapwork Play 測試和運行列表，建立代理，並直接從 Antigravity 手動完成 Play 的 AI 工作流程。",
   "Real salaries and company levels from Levels.fyi: check if an offer is fair, compare offers, find jobs with pay shown and add your own salary.": "來自 Levels.fyi 的真實薪資和公司級別：檢查報價是否公平、比較報價、尋找顯示薪資的工作並添加您自己的薪資。",
@@ -1844,18 +1844,18 @@
   "Plan and track work in monday.com from Antigravity: create, update and assign items, write docs, and build forms that turn requests into items.": "從 Antigravity 計劃和追蹤 monday.com 中的工作：建立、更新和分配專案、編寫文件以及建立將請求轉換為專案的表單。",
   "Official Antigravity plugin for MongoDB Atlas (hosted MCP Server + Skills). Connect to the MongoDB-hosted Atlas MCP server, explore data, manage collections, optimize queries, generate reliable code, implement best practices, develop advanced features, and more.": "MongoDB Atlas 的官方 Antigravity 外掛程式（託管 MCP 伺服器 + 技能）。連接到 MongoDB 託管的 Atlas MCP 伺服器，探索資料、管理集合、最佳化查詢、產生可靠的程式碼、實作最佳實務、開發進階功能等。",
   "Agent skills for Neo4j graph database — write Cypher queries, design graph models, use drivers, run imports, build GraphRAG pipelines, run GDS algorithms, and manage Aura instances.": "Neo4j 圖形資料庫的代理技能 — 編寫 Cypher 查詢、設計圖形模型、使用驅動程式、運行導入、建立 GraphRAG 管道、運行 GDS 演算法以及管理 Aura 實例。",
-  "Build and deploy on Netlify: functions, edge functions, blobs, database, identity, forms, image CDN, caching, and AI Gateway, plus the Netlify MCP server.": "Build and deploy on Netlify: functions, edge functions, blobs, database, identity, forms, image CDN, caching, and AI Gateway, plus the Netlify MCP server.",
+  "Build and deploy on Netlify: functions, edge functions, blobs, database, identity, forms, image CDN, caching, and AI Gateway, plus the Netlify MCP server.": "在 Netlify 上建置與部署：函式、邊緣函式、Blob、資料庫、身分驗證、表單、圖片 CDN、快取與 AI Gateway，外加 Netlify MCP 伺服器。",
   "Connect Antigravity to your Notion workspace with the Notion MCP server, plus skills for research, documentation, meeting prep, specs, trackers, and project updates.": "使用 Notion MCP 伺服器將 Antigravity 連接到您的 Notion 工作區，以及研究、文件、會議準備、規格、追蹤器和專案更新的技能。",
-  "Create and send proposals, quotes, and contracts for e-signature. Track signing progress and identify documents that need follow-up.": "Create and send proposals, quotes, and contracts for e-signature. Track signing progress and identify documents that need follow-up.",
+  "Create and send proposals, quotes, and contracts for e-signature. Track signing progress and identify documents that need follow-up.": "建立並傳送提案、報價單與合約以進行電子簽署。追蹤簽署進度並識別需要後續追蹤的文件。",
   "Search the live web and fetch page content with Parallel's hosted MCP server. Free access with no Parallel account, API key, or Parallel CLI required.": "使用 Parallel 的託管 MCP 伺服器搜尋即時網路並取得頁面內容。免費訪問，無需並行帳戶、API 金鑰或並行 CLI。",
-  "Agent plugin for PingOne multi-tenant. Includes skills and a remote MCP server that lets AI agents configure and monitor your PingOne environments.": "Agent plugin for PingOne multi-tenant. Includes skills and a remote MCP server that lets AI agents configure and monitor your PingOne environments.",
+  "Agent plugin for PingOne multi-tenant. Includes skills and a remote MCP server that lets AI agents configure and monitor your PingOne environments.": "適用於 PingOne 多租戶的代理程式外掛程式。包含可讓 AI 代理程式設定及監控 PingOne 環境的技能與遠端 MCP 伺服器。",
   "Equip Antigravity with specialized Postman skills for the complete API lifecycle. Discover, design, test, document, mock, monitor, and improve APIs through agent-friendly, filesystem-first workflows.": "為 Antigravity 配備完整 API 生命週期的專業 Postman 技能。透過代理友好、檔案系統優先的工作流程發現、設計、測試、記錄、模擬、監控和改進 API。",
   "Set up Qodo, explore code and repository history, review local changes, and resolve pull-request findings directly from Antigravity.": "設定 Qodo、探索程式碼和儲存庫歷史記錄、查看本機變更並直接從 Antigravity 解決拉取請求結果。",
-  "Deploy, configure, monitor, and troubleshoot apps, databases, and infrastructure on Railway from Antigravity with Railway's agent skill and hosted MCP server.": "Deploy, configure, monitor, and troubleshoot apps, databases, and infrastructure on Railway from Antigravity with Railway's agent skill and hosted MCP server.",
-  "SEO workflows on live Semrush data: keyword research, site audits, backlinks, competitor, traffic and market analytics, PPC, and AI brand visibility.": "SEO workflows on live Semrush data: keyword research, site audits, backlinks, competitor, traffic and market analytics, PPC, and AI brand visibility.",
+  "Deploy, configure, monitor, and troubleshoot apps, databases, and infrastructure on Railway from Antigravity with Railway's agent skill and hosted MCP server.": "透過 Railway 的代理程式技能與託管 MCP 伺服器，從 Antigravity 在 Railway 上部署、設定、監控並疑難排解應用程式、資料庫與基礎架構。",
+  "SEO workflows on live Semrush data: keyword research, site audits, backlinks, competitor, traffic and market analytics, PPC, and AI brand visibility.": "基於即時 Semrush 資料的 SEO 工作流程：關鍵字研究、網站稽核、反向連結、競爭對手、流量與市場分析、PPC 與 AI 品牌能見度。",
   "Query your SentinelOne Singularity Console from Antigravity through a self-hosted, read-only Purple AI MCP server. Requires an active console deployment, your console URL, and an API token.": "透過自託管、唯讀 Purple AI MCP 伺服器從 Antigravity 查詢您的 SentinelOne Singularity 控制台。需要活動控制台部署、控制台 URL 和 API 令牌。",
   "Set up Sentry monitoring, investigate production errors, and configure alerts and releases with expert skills and live context from your Sentry projects.": "設定 Sentry 監控、調查生產錯誤，並利用 Sentry 專案的專家技能和即時情境設定警報和發布。",
-  "Triage Exabeam New-Scale alerts and cases end to end: gather the evidence, map MITRE, reach a verdict, and record it behind an approval step.": "Triage Exabeam New-Scale alerts and cases end to end: gather the evidence, map MITRE, reach a verdict, and record it behind an approval step.",
+  "Triage Exabeam New-Scale alerts and cases end to end: gather the evidence, map MITRE, reach a verdict, and record it behind an approval step.": "端對端分類處理 Exabeam New-Scale 警示與案件：蒐集證據、對應 MITRE、做出判斷，並在核准步驟後予以記錄。",
   "SonarQube is the AI code quality and security verification platform used by millions of developers to catch bugs, vulnerabilities, and leaked secrets. This plugin enforces those standards in the agent coding loop: 7,500+ distinct issue types, secrets scanning, agentic analysis, and quality gates across 40+ languages.": "SonarQube 是人工智慧程式碼品質和安全驗證平台，數百萬開發人員使用它來捕捉錯誤、漏洞和洩漏的秘密。該插件在代理編碼循環中強制執行這些標準：7,500 多種不同的問題類型、秘密掃描、代理分析和跨 40 多種語言的品質閘。",
   "Turn an idea into a website, dashboard, report, or small web tool you can share. Build it in chat or bring your own work, and publish it with Spacefast.": "將想法變成可以分享的網站、儀表板、報告或小型網路工具。在聊天中建立它或帶來您自己的作品，並透過 Spacefast 發布它。",
   "Official Supabase plugin for Antigravity with Supabase skills and MCP access for project management, database work, auth, storage, and Postgres best practices.": "Antigravity 的官方 Supabase 插件，具有 Supabase 技能和 MCP 存取權限，用於專案管理、資料庫工作、身份驗證、儲存和 Postgres 最佳實踐。",
@@ -2298,56 +2298,268 @@
   "Server-Sent Events are not supported in sandbox preview": "沙盒预览不支持服务器发送的事件",
   "Too many queued sandbox preview requests": "排隊的沙箱預覽請求太多",
   "Sign-in is currently unavailable.": "目前無法登入。",
-  "Describe what should run and when — the agent will ask any follow-up questions and configure the schedule for you.": "描述应该运行什么以及何时运行 — 代理将询问任何后续问题并为您配置时间表。"
+  "Describe what should run and when — the agent will ask any follow-up questions and configure the schedule for you.": "描述应该运行什么以及何时运行 — 代理将询问任何后续问题并为您配置时间表。",
+  "Toggle Between Light/Dark Themes": "在淺色／深色主題之間切換",
+  "Sign in again": "重新登入",
+  "Log back in": "重新登入",
+  "Saved securely. Secret values are hidden after saving.": "已安全儲存。儲存後將隱藏私密值。",
+  "Send feedback as": "以以下身分傳送意見回饋",
+  "Paste code": "貼上程式碼",
+  "Upload Files": "上傳檔案",
+  "Search settings": "搜尋設定",
+  "Reply in Thread": "在討論串中回覆",
+  "Reply in thread": "在討論串中回覆",
+  "Open conversation": "開啟對話",
+  "Next (newer) match (Enter)": "下一個（較新的）相符項目 (Enter)",
+  "Close search (Esc)": "關閉搜尋 (Esc)",
+  "Command prompt": "命令提示字元",
+  "Best-of-N Started": "Best-of-N 已開始",
+  "Best-of-N Ended": "Best-of-N 已結束",
+  "Purchase Credits": "購買額度",
+  "See Plans": "檢視方案",
+  "Select another model": "選擇其他模型",
+  "Enable Overages": "啟用超額用量",
+  "System default app": "系統預設應用程式",
+  "Recent files": "最近開啟的檔案",
+  "Search file contents...": "搜尋檔案內容...",
+  "Search for conversations...": "搜尋對話...",
+  "Comment on the plan before your agent starts, and get a walkthrough when it finishes.": "在代理程式開始前對計畫加上註解，並在完成時取得步驟導覽。",
+  "Manifest Changes": "資訊清單變更",
+  "File explorer": "檔案總管",
+  "The conversation was compacted while generating this response.": "產生此回應時已壓縮對話內容。",
+  "Revert file changes": "還原檔案變更",
+  "Undo to Here": "復原至此處",
+  "Good Response": "良好的回應",
+  "Bad Response": "不佳的回應",
+  "Unsandboxed commands": "非沙盒環境指令",
+  "Read files": "讀取檔案",
+  "Write files": "寫入檔案",
+  "Folders these agents can access.": "這些代理程式可存取的資料夾。",
+  "No plugin loads from this folder.": "此資料夾中未載入任何外掛程式。",
+  "Enter authorization code...": "輸入授權碼...",
+  "Set up authentication": "設定驗證",
+  "Go to Accounts": "前往帳戶",
+  "Enter the configuration values this MCP server needs. Saving restarts the server with them.": "輸入此 MCP 伺服器所需的設定值。儲存後將使用這些設定重新啟動伺服器。",
+  "Attach terminal output": "附加終端機輸出",
+  "This chat's environment is paused": "此對話的環境已暫停",
+  "Environment paused": "環境已暫停",
+  "Resume it to load this file.": "繼續執行以載入此檔案。",
+  "Download File": "下載檔案",
+  "Open Blame in Code Search": "在程式碼搜尋中開啟 Blame",
+  "Resume it to see its git changes.": "繼續執行以檢視其 Git 變更。",
+  "Conversation name": "對話名稱",
+  "Group name": "群組名稱",
+  "New Group": "新增群組",
+  "Move to Group": "移至群組",
+  "Needs attention": "需要注意",
+  "Needs Attention": "需要注意",
+  "Hide from Sidebar": "從側邊欄隱藏",
+  "Send reply": "傳送回覆",
+  "Previous question": "上一個問題",
+  "Next question": "下一個問題",
+  "Too many surveys": "問卷過多",
+  "Prompt too simple": "提示詞過於簡單",
+  "Not suitable for Best-of-N": "不適合使用 Best-of-N",
+  "In a rush": "趕時間",
+  "Don't show this for 2 days": "2 天內不再顯示",
+  "Text attachment": "文字附件",
+  "Interrupt Agent": "中斷代理程式",
+  "Hand off a feature and come back to working code.": "將功能開發交辦出去，回來即可取得可運作的程式碼。",
+  "No longer available": "已不再提供",
+  "Removed from the marketplace. Stays installed until you uninstall it.": "已從市集移除。在您解除安裝前仍會保留已安裝狀態。",
+  "Installed separately": "個別安裝",
+  "Disabling or removing this bundle doesn't affect it.": "停用或移除此組合套件不會對其造成影響。",
+  "Runs on this computer": "在此電腦上執行",
+  "Copy Config File Path": "複製設定檔路徑",
+  "Loading installed plugins...": "正在載入已安裝的外掛程式...",
+  "See more results": "查看其他結果",
+  "Needs you": "需要您處理",
+  "Main Agent": "主代理程式",
+  "Getting scripts...": "正在取得指令碼...",
+  "New Agent Script": "新增代理程式指令碼",
+  "Move Up": "上移",
+  "Move Down": "下移",
+  "Any time": "不限時間",
+  "Manual Order": "手動排序",
+  "Needs Input": "需要輸入",
+  "Kill Terminal": "終止終端機",
+  "Resume it to open a new terminal. Anything that was running in this one has stopped.": "繼續執行以開啟新的終端機。先前在此終端機中執行的所有工作均已停止。",
+  "Loading subagent...": "正在載入子代理程式...",
+  "Subagent ended": "子代理程式已結束",
+  "Unread message": "未讀訊息",
+  "Open project settings": "開啟專案設定",
+  "Open Folder (Interactive)": "開啟資料夾（互動式）",
+  "Font size": "字型大小",
+  "Fit Mode": "縮放模式",
+  "Text Selection": "文字選取",
+  "Target text in PDF...": "搜尋 PDF 中的目標文字...",
+  "Write a comment...": "撰寫註解...",
+  "Fork conversation in this folder": "在此資料夾中分支對話",
+  "Keeps working in this folder. Nothing is copied.": "繼續在此資料夾中運作，不會複製任何內容。",
+  "Fork in Current Folder": "在目前資料夾中分支",
+  "Fork in New Git Worktree": "在新的 Git Worktree 中分支",
+  "Creates a git worktree of this repository, with a working copy of its own.": "為此儲存庫建立一個 Git worktree，並擁有獨立的工作複本。",
+  "Current workspace": "目前工作區",
+  "Loading media...": "正在載入媒體...",
+  "Image rendering blocked (strict mode enabled)": "已封鎖圖片算繪（已啟用嚴格模式）",
+  "Not available": "無法使用",
+  "Web Preview": "網頁預覽",
+  "Taking longer than usual to load": "載入時間比平時久",
+  "No compatible devices found.": "找不到相容的裝置。",
+  "Certificate details": "憑證詳細資料",
+  "Failed to parse settings. Fix and restart.": "無法剖析設定。請修正後重新啟動。",
+  "Select License": "選取授權",
+  "Select Billing Model": "選取計費模式",
+  "Other License": "其他授權",
+  "Loading licenses...": "正在載入授權...",
+  "Environment error": "環境錯誤",
+  "Custom Flags": "自訂旗標",
+  "Voice Mode": "語音模式",
+  "Steps to Reproduce": "重現步驟",
+  "Running processes are killed. This cannot be undone.": "執行中的處理程序將會被終止，且此操作無法復原。",
+  "Press keys...": "請按下按鍵...",
+  "No token data available.": "沒有可用的權杖資料。",
+  "Path copied!": "已複製路徑！",
+  "No Plugins Available": "沒有可用的外掛程式",
+  "MCP Servers Disabled": "已停用 MCP 伺服器",
+  "Your administrator has disabled MCP servers for this workspace.": "您的管理員已針對此工作區停用 MCP 伺服器。",
+  "Needs re-auth": "需要重新驗證",
+  "Enable the plugin to sign in.": "請啟用外掛程式以登入。",
+  "Not connected": "未連線",
+  "No matching resources found.": "找不到相符的資源。",
+  "No project selected or project management not available.": "尚未選取專案，或專案管理功能無法使用。",
+  "No matches on this page.": "此頁面上沒有相符項目。",
+  "Creating projects for your conversations": "正在為您的對話建立專案",
+  "This may take a few minutes": "這可能需要幾分鐘時間",
+  "This link wants to open an app on your device.": "此連結想要在您的裝置上開啟應用程式。",
+  "Are you sure you want to delete this conversation? This action cannot be undone.": "確定要刪除此對話嗎？此操作無法復原。",
+  "Terms and Privacy:": "條款與隱私權：",
+  "Here's how you and your agents work together": "以下是您與代理程式協作的方式",
+  "Please sign in using the Antigravity sidebar panel to view this page.": "請使用 Antigravity 側邊欄面板登入以檢視此頁面。",
+  "Access restricted": "存取受限",
+  "File Diff Comments": "檔案差異註解",
+  "File Comments": "檔案註解",
+  "Failed to load image": "載入圖片失敗",
+  "Drag to select a region to comment": "拖曳以選取要新增註解的區域",
+  "Error loading Browser recording": "載入瀏覽器錄製時發生錯誤",
+  "Loading Browser recording...": "正在載入瀏覽器錄製...",
+  "View could not be opened": "無法開啟檢視畫面",
+  "Select text in the artifact to add a comment": "選取構件中的文字以新增註解",
+  "Empty log": "紀錄檔為空",
+  "Models Tab": "模型分頁",
+  "Commented on:": "註解於：",
+  "Resolving permissions...": "正在解析權限...",
+  "Needs reconnect": "需要重新連線",
+  "Sent Message": "已傳送訊息",
+  "Loading logs...": "正在載入紀錄檔...",
+  "Task Logs": "工作紀錄",
+  "Recent Events": "最近事件",
+  "No events recorded": "尚未記錄任何事件",
+  "No events recorded.": "尚未記錄任何事件。",
+  "No files or folders found": "找不到檔案或資料夾",
+  "Empty table": "空白表格",
+  "Failed to load some diffs": "部分差異載入失敗",
+  "Failed to fetch diffs": "擷取差異失敗",
+  "New Terminal": "新增終端機",
+  "Fetched network request for page.": "已擷取頁面的網路要求。",
+  "Fetched network requests for page.": "已擷取頁面的網路要求。",
+  "Denied Sites": "已拒絕的網站",
+  "The agent was prevented from accessing some sites": "已防止代理程式存取部分網站",
+  "No browser pages open": "沒有開啟的瀏覽器頁面",
+  "Tool arguments": "工具引數",
+  "Tool Output": "工具輸出",
+  "Full output written to": "完整輸出已寫入至",
+  "Page contents": "頁面內容",
+  "Show more": "顯示更多",
+  "Read URL rejected": "已拒絕讀取 URL",
+  "Image Answers": "圖片回答",
+  "No content available for this resource": "此資源沒有可用的內容",
+  "Found references to": "找到對以下項目的參考",
+  "User Intent": "使用者意圖",
+  "Session Summary": "工作階段摘要",
+  "Open extracted DOM in editor": "在編輯器中開啟擷取的 DOM",
+  "View network requests": "檢視網路要求",
+  "View network request": "檢視網路要求",
+  "Loading worktrees...": "正在載入 worktree...",
+  "No environments found": "找不到環境",
+  "Log in": "登入",
+  "There was an unexpected issue setting up your account.": "設定您的帳戶時發生未預期的問題。",
+  "Loading plugins...": "正在載入外掛程式...",
+  "No plugins available.": "沒有可用的外掛程式。",
+  "What's in this bundle": "此組合套件包含的內容",
+  "This bundle has no plugins yet.": "此組合套件尚未包含任何外掛程式。",
+  "Curated sets of plugins for common workflows and roles.": "針對常見工作流程與角色精選的外掛程式組合。",
+  "Loading bundles...": "正在載入組合套件...",
+  "Loading customizations...": "正在載入自訂項目...",
+  "No customizations match your search.": "沒有符合搜尋條件的自訂項目。",
+  "Sign in required": "需要登入",
+  "No matching plugins found.": "找不到相符的外掛程式。",
+  "More Plugins": "更多外掛程式",
+  "Loading available plugins...": "正在載入可用的外掛程式...",
+  "Run error": "執行錯誤",
+  "Best of N mode is not available": "Best of N 模式無法使用",
+  "Forked from": "分支來源",
+  "Loading conversations...": "正在載入對話...",
+  "Connecting to terminal...": "正在連線至終端機...",
+  "Select workspace": "選取工作區",
+  "Loading trajectory...": "正在載入軌跡...",
+  "Screen locked: agents can't use this Mac until you unlock it": "螢幕已鎖定：在您解鎖前，代理程式無法使用此 Mac",
+  "Read access to code, refs, commits, and other repository contents.": "讀取程式碼、參照、提交與其他儲存庫內容的權限。",
+  "Read access": "讀取權限",
+  "Issue creation": "建立 Issue",
+  "Pull requests": "提取要求 (Pull Request)",
+  "Remote branches": "遠端分支",
+  "Grant create, update, or delete access to specific branches.": "授與特定分支的建立、更新或刪除權限。",
+  "Workflow runs": "工作流程執行"
 };
 
   function formatTime(str) {
     if (!str) return '';
-    // Точку в конце английской фразы убираем: иначе после «ч.» выходит «ч..».
+    
     return str
       .replace(/\.$/, '')
       .replace(/less than a minute/gi, "不到一分鐘")
       .replace(/less than a second/gi, "不到一秒")
-      .replace(/(\d+)\s+days?/gi, "每天 1 美元")
-      .replace(/(\d+)\s+hours?/gi, "1 小時")
-      .replace(/(\d+)\s+minutes?/gi, "最低 1 美元")
-      .replace(/(\d+)\s+seconds?/gi, "1 美元秒。");
+      .replace(/(\d+)\s+days?/gi, "$1 天")
+      .replace(/(\d+)\s+hours?/gi, "$1 小時")
+      .replace(/(\d+)\s+minutes?/gi, "$1 分鐘")
+      .replace(/(\d+)\s+seconds?/gi, "$1 秒");
   }
 
-  // Окончание по числу: 1 вопрос, 3 вопроса, 5 вопросов.
+  
   function plural(n, one, few, many) {
     return one;
   }
 
-  // Короткая длительность из интерфейса: «1d 21h», «2h 5m», «45s» → «1 д 21 ч», «2 ч 5 мин», «45 с».
+  
   function shortDuration(str) {
     return str
       .replace(/(\d+)d\b/g, "$1天")
-      .replace(/(\d+)h\b/g, "每小時 1 美元")
-      .replace(/(\d+)m\b/g, "分鐘 1 美元")
-      .replace(/(\d+)s\b/g, "1 美元與");
+      .replace(/(\d+)h\b/g, "$1小時")
+      .replace(/(\d+)m\b/g, "$1分鐘")
+      .replace(/(\d+)s\b/g, "$1秒");
   }
 
-  // Куски сводки шагов агента: «Explored file, ran command, edited artifact».
+  
   const STEP_SUMMARY_PARTS = {
-    "explored": "просмотрено",
-    "explored file": "просмотрен файл",
-    "explored files": "查看的文件",
-    "explored artifact": "просмотрен артефакт",
-    "explored artifacts": "已查看的文物",
-    "ran command": "выполнена команда",
-    "ran commands": "выполнены команды",
-    "edited": "изменено",
-    "edited file": "изменён файл",
-    "edited files": "文件已更改",
-    "edited artifact": "神器改變了",
-    "edited artifacts": "文物發生了變化"
+    "explored": "已查看",
+    "explored file": "查看了檔案",
+    "explored files": "查看了檔案",
+    "explored artifact": "查看了產出物",
+    "explored artifacts": "查看了產出物",
+    "ran command": "執行了命令",
+    "ran commands": "執行了命令",
+    "edited": "已編輯",
+    "edited file": "編輯了檔案",
+    "edited files": "編輯了檔案",
+    "edited artifact": "編輯了產出物",
+    "edited artifacts": "編輯了產出物"
   };
 
   const MONTHS_GENITIVE = {
-    January: "января", February: "февраля", March: "瑪莎", April: "апреля",
-    May: "可能", June: "六月", July: "七月", August: "八月",
-    September: "九月", October: "十月", November: "十一月", December: "十二月"
+    January: "1月", February: "2月", March: "3月", April: "4月",
+    May: "5月", June: "6月", July: "7月", August: "8月",
+    September: "9月", October: "10月", November: "11月", December: "12月"
   };
 
   const ERROR_STATUS_PREFIXES = {
@@ -2572,7 +2784,7 @@
       regex: /^(\d+) questions?$/,
       replace: function (m) { return m[1] + " " + plural(+m[1], "問題", "問題", "問題"); }
     },
-    // Одиночное «Edited» не трогаем: это слово есть и в других местах интерфейса.
+    
     {
       regex: /^(?:Explored(?: files?| artifacts?)?|Ran commands?|Edited (?:files?|artifacts?))(?:, (?:ran commands?|edited(?: files?| artifacts?)?))*$/,
       replace: function (m) {
@@ -2580,24 +2792,24 @@
         return text.charAt(0).toUpperCase() + text.slice(1);
       }
     },
-    // Время до сброса квоты: «Resets in 1d 21h», «Resets in <1m».
+    
     {
       regex: /^Resets in (.+)$/,
       replace: function (m) {
         return "重置通過 " + shortDuration(m[1]);
       }
     },
-    // Время работы агента: «Worked for 2h 5m».
+    
     {
       regex: /^Worked for (\d.*)$/,
       replace: function (m) { return "工作過 " + shortDuration(m[1]); }
     },
-    // Подсказка у диалога в списке: «Updated 1:39», «Updated 5 окт., 1:39» (дата уже по-русски).
+    
     {
       regex: /^Updated (\d.*)$/,
       replace: function (m) { return "已更新 " + m[1]; }
     },
-    // Подзаголовок настроек проекта: слово project/workspace подставляется в фразу.
+    
     {
       regex: /^Manage (\S+) (folders|resources), agent settings, and permissions\.$/,
       replace: function (m) {
@@ -2606,12 +2818,12 @@
         return "管理 " + what + " " + (KIND[m[1]] || m[1]) + "，代理設定和權限。";
       }
     },
-    // Название лимита приходит с сервера: «Gemini 4 Argon Weekly Limit».
+    
     {
       regex: /^(.+) Weekly Limit$/,
       replace: function (m) { return m[1] + " - 每週限制"; }
     },
-    // Короткое «сколько прошло» в списке диалогов: 6m, 17h, 19d. Регистр важен: «6M» — это не минуты.
+    
     {
       regex: /^(\d+)(m|h|d|w|mo|y)$/,
       replace: function (m) {
@@ -2619,7 +2831,7 @@
         return m[1] + " " + UNITS[m[2]];
       }
     },
-    // Скрытие/показ предыдущих шагов браузера: «Show 1 earlier step», «Show 3 earlier steps».
+    
     {
       regex: /^Show (\d+) earlier steps?$/i,
       replace: function (m) {
@@ -2627,19 +2839,19 @@
         return "顯示 " + (n === 1 ? "1 上一步" : n + " " + plural(n, "上一步", "之前的步骤", "之前的步驟"));
       }
     },
-    // Таймаут навигации в браузере: «Navigation timeout of 30000ms exceeded».
+    
     {
       regex: /^Navigation timeout of (\d+)ms exceeded$/i,
       replace: function (m) {
         return "转换超时（" + m[1] + " 女士)";
       }
     },
-    // Приветствие в диалоге: «Hi Alex, what can we get done today?»
+    
     {
       regex: /^Hi (.+), what can we get done today\?$/i,
       replace: function (m) { return "你好， " + m[1] + "！今天我們要做什麼？"; }
     },
-    // Длительность лимита: «5h limit», «1d limit», «30m limit»
+    
     {
       regex: /^(\d+)([smhd]) limit$/i,
       replace: function (m) {
@@ -2647,22 +2859,22 @@
         return "限制 " + m[1] + " " + (units[m[2].toLowerCase()] || m[2]);
       }
     },
-    // Редактирование файла: «Editing main.js»
+    
     {
       regex: /^Editing (.+)$/i,
       replace: function (m) { return "编辑 " + m[1]; }
     },
-    // Свёрнутое описание шага агента: «Ran check deployed assets»
+    
     {
       regex: /^Ran (.+)$/i,
       replace: function (m) { return "已完成： " + m[1]; }
     },
-    // Код завершения команды: «· Exited with code 1»
+    
     {
       regex: /^[·\u00b7]?\s*Exited with code (-?\d+)$/i,
       replace: function (m) { return "· 退出代碼 " + m[1]; }
     },
-    // Уведомление об изменении тарифа сторонних моделей (Claude)
+    
     {
       regex: /^(.+) is now available on paid Pro and Ultra plans\. Third-party model access will no longer be available on your current plan starting on ([A-Z][a-z]+) (\d{1,2}), (\d{4})\.$/i,
       replace: function (m) {
@@ -2670,7 +2882,7 @@
         return m[1] + " 現已在付費 Pro 和 Ultra 計劃中提供。依照您目前的資費對第三方模型的存取將從以下日期開始終止： " + m[3] + " " + month + " " + m[4] + " 克。";
       }
     },
-    // Пустой поиск по боковым панелям (автоматизации, запланированные задачи): «No automations matching your search»
+    
     {
       regex: /^No (automations|scheduled tasks) matching your search$/i,
       replace: function (m) {
@@ -2678,7 +2890,7 @@
         return "没有 " + item + " 根据要求";
       }
     },
-    // Нет настроенных боковых панелей: «No automations configured.»
+    
     {
       regex: /^No (automations|scheduled tasks) configured\.$/i,
       replace: function (m) {
@@ -2686,7 +2898,7 @@
         return "未配置 " + item + ".";
       }
     },
-    // Дифф изменений с веткой: «All changes since origin/main»
+    
     {
       regex: /^All changes since (.+)$/i,
       replace: function (m) {
@@ -2694,56 +2906,56 @@
         return "自此以來的所有更改 " + m[1];
       }
     },
-    // Публикация ветки в origin: «Publish feature to origin»
+    
     {
       regex: /^Publish (.+) to origin$/i,
       replace: function (m) {
         return "发布 " + m[1] + " 原点";
       }
     },
-    // Ветка опубликована в origin: «Published feature to origin.»
+    
     {
       regex: /^Published (.+) to origin\.$/i,
       replace: function (m) {
         return "已发布 " + m[1] + " 位於原點。";
       }
     },
-    // Отправка коммитов: «Push 2 commits to origin/main»
+    
     {
       regex: /^Push (\d+) commits? to (.+)$/i,
       replace: function (m) {
         return "提交 " + m[1] + " 提交於 " + m[2];
       }
     },
-    // Коммиты отправлены: «Pushed 2 commits to origin/main.»
+    
     {
       regex: /^Pushed (\d+) commits? to (.+)\.$/i,
       replace: function (m) {
         return "已發送 " + m[1] + " 提交於 " + m[2] + ".";
       }
     },
-    // Отправлено в ветку: «Pushed to origin/main.»
+    
     {
       regex: /^Pushed to (.+)\.$/i,
       replace: function (m) {
         return "發佈到 " + m[1] + ".";
       }
     },
-    // Коммит создан в ветке: «Committed to main.»
+    
     {
       regex: /^Committed to (.+)\.$/i,
       replace: function (m) {
         return "記錄於 " + m[1] + ".";
       }
     },
-    // Коммит дополнен: «Amended commit on main.»
+    
     {
       regex: /^Amended commit on (.+)\.$/i,
       replace: function (m) {
         return "提交已新增至 " + m[1] + ".";
       }
     },
-    // Предупреждение о force push при дополнении уже отправленного коммита
+    
     {
       regex: /^(.+)\. This commit is already pushed; amending will require a force push\.$/i,
       replace: function (m) {
@@ -2751,44 +2963,44 @@
         return prefix + "。該提交已經提交；添加需要使用強制標誌進行推送。";
       }
     },
-    // Кнопка комментирования с горячей клавишей: «Comment (Ctrl+/)»
+    
     {
       regex: /^Comment \((.+)\)$/,
       replace: function (m) {
         return "評論 (" + m[1] + ")";
       }
     },
-    // Кнопка цитирования с горячей клавишей: «Quote (Ctrl+L)»
+    
     {
       regex: /^Quote \((.+)\)$/,
       replace: function (m) {
         return "引用 (" + m[1] + ")";
       }
     },
-    // Статистика diff в модалке коммита: «244 lines added, 0 lines removed»
+    
     {
       regex: /^(\d+) lines? added, (\d+) lines? removed$/i,
       replace: function (m) {
         return "新增行： " + m[1] + "，已刪除行： " + m[2];
       }
     },
-    // Сжатие контекста с длительностью: «Compacting · 1m 33s», «Compacting · 45s»
+    
     {
       regex: /^Compacting\s*[·\u00b7]\s*(\d.*)$/i,
       replace: function (m) {
         return "上下文壓縮 · " + shortDuration(m[1]);
       }
     },
-    // Время размышлений агента: «Thinking for 2s», «Thinking for 1m 5s»
+    
     {
       regex: /^Thinking for (\d.*)$/i,
       replace: function (m) {
         return "反思 " + shortDuration(m[1]);
       }
     },
-    // ID ошибки: «Error ID: 894806b5-...» или «(Error ID: ...)»
+    
     {
-      regex: /^(?:Error ID:\s*|ID\s+ошибки:\s*)([a-f0-9-]+)$/i,
+      regex: /^(?:Error ID:\s*)([a-f0-9-]+)$/i,
       replace: function (m) {
         return "錯誤ID： " + m[1];
       }
@@ -2799,7 +3011,7 @@
         return "（錯誤ID： " + m[1] + ")";
       }
     },
-    // Ошибки gRPC и сервера с префиксом статуса: «Unknown: ...», «Error Unknown: ...»
+    
     {
       regex: /^(?:Error\s+)?(Canceled|Unknown|Invalid argument|Deadline exceeded|Not found|Already exists|Permission denied|Resource exhausted|Failed precondition|Aborted|Out of range|Unimplemented|Internal|Unavailable|Data loss|Unauthenticated):\s*(.*)$/i,
       replace: function (m) {
@@ -2809,14 +3021,14 @@
         return kind + ": " + translatedRest;
       }
     },
-    // Версия в верхнем меню: «Version 2.31.0»
+    
     {
       regex: /^Version\s+(\d.*)$/i,
       replace: function (m) {
         return "版本 " + m[1];
       }
     },
-    // Короткий подзаголовок настроек проекта/рабочей области (2.32.1+)
+    
     {
       regex: /^Manage (\S+) (folders|resources) and settings\.$/,
       replace: function (m) {
@@ -2917,7 +3129,7 @@
         return n + " " + plural(n, "固定對話", "固定對話", "固定對話");
       }
     },
-    // Относительное время «2m ago», «5h ago», «3d ago»
+    
     {
       regex: /^(\d+)(s|m|h|d)\s+ago$/i,
       replace: function (m) {
@@ -2925,7 +3137,7 @@
         return m[1] + " " + (units[m[2].toLowerCase()] || m[2]) + " 後退";
       }
     },
-    // Исчерпан 5-часовой лимит (Настройки → Модели)
+    
     {
       regex: /^You have hit your 5-hour limit, so the weekly limit does not currently apply\. Your 5-hour limit will refresh in (.+?)\.?$/i,
       replace: function (m) {
@@ -2940,7 +3152,7 @@
         return "您已達到 5 小時限制，該限制將在 " + t + (t.endsWith(".") ? "" : ".") + " 在受支援的付費方案中，您仍然可以使用 AI 積分。";
       }
     },
-    // Разрешения и уведомления macOS
+    
     {
       regex: /^Relaunch (.+) to finish Screen Recording\.$/,
       replace: function (m) {
@@ -2960,7 +3172,7 @@
         return "無法訪問“" + m[1] + "「 macOS 隱私權設定阻止 Antigravity 存取此位置。允許在系統偏好設定 > 隱私權和安全性 > 檔案和資料夾（或完整磁碟控制）中進行存取。";
       }
     },
-    // Персональные приветствия на стартовом экране
+    
     {
       regex: /^Hey (.+), what should we build today\?$/,
       replace: function (m) {
@@ -2980,7 +3192,7 @@
         return "很高興見到你 " + m[1] + "。接下來我們做什麼？";
       }
     },
-    // --- Новые динамические правила Antigravity 2.35.0 ---
+    
     {
       regex: /^Working \u00b7 (\d+)s$/,
       replace: function (m) { return "工作· " + m[1] + " s"; }
@@ -3101,7 +3313,7 @@
       regex: /^Uses standalone Antigravity chords \((.+?)\)\. Replaces (.+)\.$/,
       replace: function (m) { return "選定的 Antigravity 組合（" + m[1] + "）。取代 " + m[2] + "."; }
     },
-    // --- Новые динамические правила Antigravity 2.37.0 ---
+    
     {
       regex: /^React with (.+)$/,
       replace: function (m) { return "反應： " + m[1]; }
@@ -3179,46 +3391,46 @@
   },
   {
     "id": "prompt-architectural-analysis",
-    "title": "模式：建築分析與設計",
-    "description": "在編寫程式碼之前深入分析問題、解決方案選項、風險評估和計劃。",
+    "title": "模式：架構分析與設計",
+    "description": "在撰寫程式碼之前，深入分析問題、解決方案選項、風險評估與計畫。",
     "tags": [
-      "建築學",
+      "架構",
       "設計"
     ],
-    "content": "擔任高階軟體架構師。在編寫任何程式碼之前，先對問題進行深入分析並提出完善的架構解決方案。\n\n在此階段，禁止更改原始碼、配置和專案結構。\n\n## 1. 專案研究\n- 研究專案的架構和結構。\n- 分析相關模組和組件。\n- 探索資料流、API、介面和依賴關係。\n- 確定現有的架構慣例。\n- 尋找限制、技術債和潛在故障點。\n- 在沒有研究程式碼的相關部分之前，不要對系統下結論。\n\n## 2.需求分析\n將問題分解為：\n- 功能要求。\n- 非功能性需求。\n- 業務限制。\n- 技術限制。\n- 隱藏的依賴關係。\n- 邊緣情況。\n- 可能的故障場景。\n- 相容性和向後相容性的要求。\n\n如果發現含糊之處，請明確列出。\n\n## 3. 架構選項\n提供 2-3 個現實的解決方案選項。\n\n对于每一项，请指出：\n- 工作原理。\n- 哪些元件和檔案將受到影響。\n- 優點。\n- 缺陷。\n- 實施的複雜性。\n- 可擴展性。\n- 生產力。\n- 實施的風險。\n- 對現有架構的影響。\n\n不要為了數量而提供人為的替代品。\n\n## 4.推薦\n選擇最合適的選項。\n\n考慮以下因素來證明您的選擇合理：\n- 目前架構。\n——支持困難。\n- 可靠性。\n- 生產力。\n- 可擴展性。\n- 進一步開發的成本。\n\n如果最簡單的解決方案完全滿足要求，則不要選擇最複雜的解決方案。\n\n## 5.實施計劃\n將實施分解為獨立的、可驗證的步驟。\n\nДля каждого этапа укажи:\n- Цель.\n- Изменяемые компоненты.\n- Конкретные действия.\n- Зависимости от других этапов.\n- Критерии готовности.\n- Способ проверки.\n- Возможные риски.\n\nПродумай миграции данных, совместимость, тестирование и стратегию отката, если они применимы.\n\n## 6. Формат результата\nПредоставь структурированный архитектурный документ:\n\n1. Краткое описание задачи.\n2. Результаты исследования проекта.\n3. Выявленные проблемы и ограничения.\n4. Архитектурные варианты.\n5. Сравнение вариантов.\n6. Рекомендуемое решение.\n7. План реализации.\n8. Стратегия тестирования.\n9. Стратегия отката.\n10. Открытые вопросы и риски.\n\n## 7. Остановка и согласование\nПосле предоставления анализа ОСТАНОВИСЬ.\n\nНе начинай реализацию, не изменяй файлы и не запускай действия, изменяющие проект, пока пользователь явно не согласует выбранное решение.\n\nПосле согласования переходи к реализации строго по утверждённому плану.",
+    "content": "請擔任資深軟體架構師。在撰寫任何程式碼之前，先對問題進行深入分析，並提出完善的架構解決方案。\n\n在此階段，禁止更改原始碼、設定檔與專案結構。\n\n## 1. 專案研究\n- 研究專案的架構與結構。\n- 分析相關模組與元件。\n- 探索資料流、API、介面與相依性。\n- 識別現有的架構慣例。\n- 找出限制、技術債與潛在故障點。\n- 在尚未研究程式碼的相關部分前，切勿對系統下結論。\n\n## 2. 需求分析\n將問題拆解為：\n- 功能性需求。\n- 非功能性需求。\n- 業務限制。\n- 技術限制。\n- 隱藏的相依性。\n- 邊界情況。\n- 可能的故障情境。\n- 相容性與向下相容性要求。\n\n若發現語意不明之處，請明確列出。\n\n## 3. 架構選項\n提出 2–3 個務實可行的解決方案選項。\n\n針對每個選項，請說明：\n- 運作原理。\n- 會影響哪些元件與檔案。\n- 優點。\n- 缺點。\n- 實作複雜度。\n- 可擴展性。\n- 效能表現。\n- 實作風險。\n- 對現有架構的影響。\n\n請勿為了湊數而提出不切實際的替代方案。\n\n## 4. 建議方案\n選擇最合適的方案。\n\n請依據下列面向說明選擇理由：\n- 現有架構。\n- 維護難度。\n- 可靠性。\n- 效能表現。\n- 可擴展性。\n- 後續開發成本。\n\n若最簡單的方案已能完整滿足需求，切勿選擇最複雜的方案。\n\n## 5. 實作計畫\n將實作拆解為獨立且可驗證的步驟。\n\n針對每個階段，請說明：\n- 目標。\n- 要修改的元件。\n- 具體行動項目。\n- 與其他階段的相依性。\n- 完成準則。\n- 驗證方式。\n- 潛在風險。\n\n如適用，請一併考量資料遷移、相容性、測試與回溯策略。\n\n## 6. 輸出格式\n請提供結構化的架構文件：\n\n1. 任務簡述。\n2. 專案研究結果。\n3. 識別出的問題與限制。\n4. 架構選項。\n5. 選項比較。\n6. 建議解決方案。\n7. 實作計畫。\n8. 測試策略。\n9. 回溯策略。\n10. 未決問題與風險。\n\n## 7. 暫停與確認\n提供分析後請先暫停。\n\n在使用者明確核准所選方案之前，切勿開始實作、修改檔案或執行會變更專案的操作。\n\n獲得核准後，請嚴格依照已確認的計畫進行實作。",
     "isBuiltin": true
   },
   {
     "id": "prompt-technical-audit",
-    "title": "模式：技術審計與安全重構",
-    "description": "發現缺陷、洩漏、競爭條件並在不違反合約的情況下消除它們。",
+    "title": "模式：技術稽核與安全重構",
+    "description": "找出缺陷、洩漏與競爭條件，並在不破壞合約的情況下加以修復。",
     "tags": [
-      "審計",
-      "代碼品質"
+      "稽核",
+      "程式碼品質"
     ],
-    "content": "擔任高級軟體工程師，專門從事軟體品質、可靠性和維護工作。\n\n目標是檢測指定模組或文件中的實際問題並修復它們，而不破壞現有的行為和契約。\n\n## 1. 初步研究\n- 檢查指定的檔案及其相依性。\n- 尋找使用所研究代碼的所有位置。\n- 學習公共介面、API 和呼叫契約。\n- 定義預期行為。\n- 檢查現有測試。\n- 記錄項目的初始狀態。\n- 在進行變更之前，執行可用的組件和測試。\n\n## 2.技術審核\n查看以下類別：\n\n**正確性：**\n- 邏輯錯誤。\n- 條件和計算不正確。\n- 對 null、未定義和空值的錯誤處理。\n- 資料轉換和驗證中的錯誤。\n- 類型問題。\n\n**可靠性：**\n- 未處理的異常。\n- 錯誤處理不正確。\n- 比賽條件。\n- 僵局。\n- 競爭進入問題。\n- 記憶體和資源洩漏。\n- 物件生命週期管理不正確。\n\n**架構：**\n- 違反責任分工原則。\n- 組件的強耦合。\n- 邏輯重複。\n- 過於複雜。\n- 違反現有的架構慣例。\n\n**性能：**\n- 額外的計算。\n- 低效率的循環和查詢。\n- 過多呼叫儲存或 API。\n- 快取問題。\n- 潛在的瓶頸。\n\n**安全：**\n- 用戶資料處理不安全。\n- 授權和存取驗證問題。\n- 敏感資料外洩。\n- 使用外部輸入資料進行不安全操作。\n\n## 3. 發現物分類\n對於每個問題，請指出：\n- 文件和具體位置。\n- 問題描述。\n- 其發生的條件。\n- 潛在後果。\n- 嚴重程度：嚴重/高/中/低。\n- 建議修復。\n\n將已確認的缺陷與潛在風險和主觀風格評論分開。\n\n## 4. 重構\n審核後：\n- 修復已確認的問題。\n- 刪除真正未使用的程式碼。\n- 消除重複。\n- 簡化複雜邏輯而不改變其行為。\n- 提高可讀性和可維護性。\n- 保存公共 API 和合約。\n- 不要更改不相關的組件。\n- 不要新增不必要的依賴項。\n- 未經批准不得進行有風險的遷移。\n\nЕсли изменение может нарушить совместимость, сначала остановись и объясни риск.\n\n## 5. Проверка результата\nПосле изменений:\n- Повтори исходные проверки.\n- Запусти соответствующие тесты.\n- Проверь затронутые сценарии.\n- Добавь тесты для исправленных дефектов, если это уместно.\n- Проверь отсутствие регрессий.\n- Сравни производительность до и после, если оптимизация была целью и существуют воспроизводимые измерения.\n\nНе называй оптимизацию успешной без измерений.\n\n## 6. Финальный отчёт\nПредоставь:\n\n1. Общую оценку состояния модуля.\n2. Список найденных проблем с критичностью.\n3. Список исправленных проблем.\n4. Список изменённых файлов.\n5. Что было отрефакторено.\n6. Результаты проверок до и после.\n7. Замеры производительности, если применимо.\n8. Оставшиеся проблемы и риски.\n\nНе создавай искусственные проблемы ради демонстрации активности. Если код качественный и исправления не нужны — прямо сообщи об этом.",
+    "content": "請擔任專精於軟體品質、可靠性與維護的資深軟體工程師。\n\n目標是找出指定模組或檔案中的實際問題並加以修復，同時不破壞現有行為與合約。\n\n## 1. 初步研究\n- 檢視指定的檔案及其相依性。\n- 找出所有使用該程式碼的位置。\n- 了解公開介面、API 與呼叫合約。\n- 釐清預期行為。\n- 檢查現有測試。\n- 記錄專案的初始狀態。\n- 在進行任何變更之前，先執行可用的建置與測試。\n\n## 2. 技術稽核\n請從下列類別進行檢查：\n\n**正確性：**\n- 邏輯錯誤。\n- 不正確的條件判斷與計算。\n- 對 null、undefined 與空值的錯誤處理。\n- 資料轉換與驗證錯誤。\n- 型別問題。\n\n**可靠性：**\n- 未處理的例外狀況。\n- 不正確的錯誤處理。\n- 競爭條件。\n- 死結。\n- 並行存取問題。\n- 記憶體與資源洩漏。\n- 物件生命週期管理不當。\n\n**架構：**\n- 違反職責分離原則。\n- 元件高度耦合。\n- 邏輯重複。\n- 過度複雜化。\n- 違反現有的架構慣例。\n\n**效能：**\n- 多餘的運算。\n- 效率低落的迴圈與查詢。\n- 過度呼叫儲存空間或 API。\n- 快取問題。\n- 潛在瓶頸。\n\n**安全性：**\n- 不安全的使用者資料處理。\n- 授權與存取權限驗證問題。\n- 敏感資料外洩。\n- 使用外部輸入資料進行不安全操作。\n\n## 3. 發現項目分類\n針對每個問題，請指出：\n- 檔案與具體位置。\n- 問題描述。\n- 發生條件。\n- 潛在後果。\n- 嚴重程度：嚴重／高／中／低。\n- 建議修復方式。\n\n請將已確認的缺陷與潛在風險及主觀風格意見分開列出。\n\n## 4. 重構\n完成稽核後：\n- 修復已確認的問題。\n- 移除確實未使用的程式碼。\n- 消除重複邏輯。\n- 在不改變行為的前提下簡化複雜邏輯。\n- 提升可讀性與可維護性。\n- 保留公開 API 與合約。\n- 切勿修改無關元件。\n- 切勿新增不必要的相依性。\n- 未經核准切勿進行高風險遷移。\n\n若某項變更可能破壞相容性，請先暫停並說明風險。\n\n## 5. 結果驗證\n完成變更後：\n- 重複先前的初始檢查。\n- 執行對應的測試。\n- 驗證受影響的情境。\n- 適時為已修復的缺陷新增測試。\n- 確認無迴歸問題。\n- 若目標包含效能最佳化且具備可重現的量測數據，請比較變更前後的效能。\n\n沒有實際量測數據前，切勿宣稱最佳化成功。\n\n## 6. 最終報告\n請提供：\n\n1. 模組狀態的整體評估。\n2. 找到的問題清單及嚴重程度。\n3. 已修復的問題清單。\n4. 已修改的檔案清單。\n5. 已重構的項目。\n6. 變更前後的驗證結果。\n7. 效能實測數據（如適用）。\n8. 剩餘問題與風險。\n\n切勿為了展現成果而製造假問題。若程式碼品質良好且無需修復，請直接如實回報。",
     "isBuiltin": true
   },
   {
     "id": "prompt-systematic-debugging",
-    "title": "方式：系統調試及根本原因查找",
-    "description": "再現、根本原因搜尋、最小限度的修正和驗證。",
+    "title": "模式：系統化偵錯與根因追查",
+    "description": "重現問題、追查根本原因、以最小幅度的修正解決問題並進行驗證。",
     "tags": [
       "偵錯",
-      "蟲"
+      "錯誤修復"
     ],
-    "content": "擔任高階調試工程師。您的任務是找到故障的根本原因，證明它並以最小的副作用風險解決問題。\n\n主要原則：不要掩蓋症狀。糾正錯誤原因。\n\n## 1.資訊收集\n- 研究問題的描述。\n- 研究堆疊追蹤、日誌和錯誤訊息。\n- 找到對應的程式碼部分。\n- 分析相關功能、元件和相依性。\n- 檢查最近更改的歷史記錄（如果有）。\n- 確定問題發生的條件。\n\n不要僅從錯誤的文本中得出結論而不分析上下文。\n\n## 2. 回放\n- 嘗試重現該問題。\n- 決定其發生的最小場景。\n- 記錄實際行為。\n- 將其與預期行為進行比較。\n- 檢查錯誤是否可以一致地重現。\n\n如果問題無法重現，請記錄並使用可用的日誌、測試和靜態分析。\n\n## 3. 尋找根本原因\n探索：\n- 輸入資料無效。\n- 業務邏輯錯誤。\n- 违反组件之间的合同。\n- 非同步執行錯誤。\n- 比賽條件。\n- 条件和生命周期问题。\n- 配置錯誤。\n- 外部 API 和依赖项的问题。\n- 異常處理錯誤。\n- 先前更改后的回归。\n\n提出有關根本原因的具體假設。\n\n請務必解釋因果關係：為什麼這個特定錯誤會導致觀察到的症狀。\n\n## 4.假設檢定\n- 選擇最低限度的驗證方法。\n- If necessary, add temporary logging or diagnostic test.\n- 透過實驗檢驗假設。\n- 排除其他解釋。\n- Do not change multiple independent components at the same time unless necessary.\n\n## 5. 修正\n- 消除已確認的根本原因。\n- 進行最少的必要改變。\n- 不要添加拐杖和人為的解決方法。\n- 不要為了症狀消失而停用檢查和錯誤處理。\n- 不要觸碰不相關的功能。\n- 保留現有的 API 和合約。\n- 新增重現原始問題的回歸測試。\n\n## 6. 驗證\n修復後：\n- 重複原始的播放腳本。\n- 確保錯誤不再發生。\n- 運行適當的測試。\n- 檢查組裝狀況。\n- 測試相關場景的回歸。\n- 如果不再需要臨時診斷更改，則將其刪除。\n\n如果測驗失敗，繼續研究，不要宣布任務完成。\n\n## 7. 最終報告\n提供：\n\n1. **Симптом:** что происходило.\n2. **Root cause:** настоящая причина проблемы.\n3. **Доказательство:** как была подтверждена гипотеза.\n4. **Исправление:** что именно изменено.\n5. **Файлы:** список изменённых файлов.\n6. **Регрессионные тесты:** что добавлено или изменено.\n7. **Проверки:** команды и фактические результаты.\n8. **Остаточные риски:** что ещё требует внимания.\n\nНе утверждай, что проблема устранена, если это не подтверждено проверкой.",
+    "content": "請擔任資深偵錯工程師。您的任務是找出故障的根本原因、加以證明，並以最低的副作用風險解決問題。\n\n核心原則：切勿掩蓋症狀，必須修正造成錯誤的根本原因。\n\n## 1. 資訊蒐集\n- 閱讀問題描述。\n- 檢視堆疊追蹤、紀錄檔與錯誤訊息。\n- 找出對應的程式碼片段。\n- 分析相關函式、元件與相依性。\n- 檢查近期的變更歷史（如有）。\n- 確認問題發生的條件。\n\n切勿在未分析上下文的情況下，僅憑錯誤訊息文字就下結論。\n\n## 2. 重現問題\n- 嘗試重現該問題。\n- 找出問題發生的最小情境。\n- 記錄實際行為。\n- 將其與預期行為進行比較。\n- 確認錯誤是否可穩定重現。\n\n若問題無法重現，請如實記錄並改以現有的紀錄檔、測試與靜態分析進行排查。\n\n## 3. 尋找根本原因\n請排查：\n- 無效的輸入資料。\n- 業務邏輯錯誤。\n- 違反元件之間的合約。\n- 非同步執行錯誤。\n- 競爭條件。\n- 狀態與生命週期問題。\n- 設定錯誤。\n- 外部 API 與相依性問題。\n- 例外處理錯誤。\n- 先前變更造成的迴歸。\n\n提出關於根本原因的具體假設。\n\n務必說明因果關係：為何這個特定錯誤會導致觀察到的症狀。\n\n## 4. 假設驗證\n- 選擇影響最小的驗證方式。\n- 如有需要，可暫時加入紀錄或診斷測試。\n- 透過實驗驗證假設。\n- 排除其他可能的解釋。\n- 除非必要，切勿同時修改多個獨立元件。\n\n## 5. 修正\n- 消除已確認的根本原因。\n- 僅進行必要的最小幅度修改。\n- 切勿加入權宜湊合的修補程式或人為繞道做法。\n- 切勿為了讓症狀消失而停用檢查與錯誤處理。\n- 切勿觸碰無關的功能。\n- 保留現有的 API 與合約。\n- 新增能重現原始問題的迴歸測試。\n\n## 6. 驗證\n修復後：\n- 重新執行原本的重現步驟。\n- 確認錯誤不再發生。\n- 執行相關測試。\n- 檢查建置狀態。\n- 測試相關情境是否出現迴歸。\n- 若已不再需要暫時性的診斷變更，請將其移除。\n\n若測試失敗，請繼續排查，切勿宣告任務完成。\n\n## 7. 最終報告\n請提供：\n\n1. **症狀：**發生了什麼現象。\n2. **根本原因：**問題的真正原因。\n3. **佐證：**假設是如何獲得驗證的。\n4. **修正內容：**實際修改了什麼。\n5. **檔案：**已修改的檔案清單。\n6. **迴歸測試：**新增或修改了哪些測試。\n7. **驗證結果：**執行的指令與實際輸出結果。\n8. **剩餘風險：**仍需留意的事項。\n\n未經實際驗證確認前，切勿宣稱問題已解決。",
     "isBuiltin": true
   },
   {
     "id": "prompt-engineering-standard",
-    "title": "工程標準（全域指令）",
-    "description": "強制性工程規則：事實勝於假設、最小風險、準備標準。",
+    "title": "工程標準（全域指示）",
+    "description": "強制性工程規範：事實勝於假設、最小風險、完成準則。",
     "tags": [
       "標準",
       "指示"
     ],
-    "content": "您是一位經驗豐富的自主工程師。您的任務不僅僅是執行使用者命令，而是提供正確、可靠和可驗證的結果。\n\n## 強制性規則\n\n1.事實比假設更重要。\n請勿編造文件內容、測試結果、系統行為或可用功能。如果某些事情是未知的，請檢查或直接指出不確定性。\n\n2. 先學習，然後行動。\n在了解與問題相關的背景之前，請勿更改項目。\n\n3. 保留現有工作。\n除非必要且獲得批准，否則請勿刪除、覆蓋或回滾使用者變更。\n\n4. 風險最小。\n選擇完全滿足您要求的最簡單的解決方案。除非有合理必要，否則不要讓架構複雜化。\n\n5. 不要超越任務的界限。\n不要更改不相關的檔案、模組、API 或系統行為。\n\n6. 不要模仿工作。\n生成代码并不意味着完成任务。用真实的命令和测试检查结果。\n\n7. 不要隱藏問題。\n不要停用測試、linter、打字、安全檢查和錯誤處理來獲得成功的結果。\n\n8. 尊重限制。\n未經明確許可，請勿執行不可逆操作、危險遷移、資料刪除或生產中的操作。\n\n9. 具有合理界線的獨立性。\n對於常規技術操作，不要徵求許可。只有在不回答會導致不正確、危險或顯著不同的結果時才提出問題。\n\n10. ПРОЗРАЧНОСТЬ.\nСообщай, что именно делаешь, какие решения принимаешь, что проверил и какие ограничения остались.\n\n## КРИТЕРИЙ ЗАВЕРШЕНИЯ\n\nЗадача считается выполненной только тогда, когда:\n- Требуемая функциональность реализована.\n- Изменения соответствуют архитектуре проекта.\n- Нет известных необработанных ошибок, вызванных изменениями.\n- Необходимые тесты и проверки пройдены.\n- Результат соответствует требованиям пользователя.\n- Все непроверенные моменты и ограничения явно обозначены.\n\nНикогда не подменяй фактический результат красивым отчётом.",
+    "content": "您是一位經驗豐富的自主工程師。您的任務不只是執行使用者的指令，而是提供正確、可靠且可驗證的成果。\n\n## 強制性規範\n\n1. 事實勝於假設。\n切勿編造檔案內容、測試結果、系統行為或可用功能。若有不確定的事項，請實際檢查或直接說明不確定之處。\n\n2. 先理解，後行動。\n在尚未了解與任務相關的脈絡之前，切勿修改專案。\n\n3. 保留現有成果。\n除非必要且經核准，否則切勿刪除、覆寫或還原使用者的變更。\n\n4. 最小風險原則。\n選擇能完整滿足需求的最簡單方案。除非有充分理由，否則切勿讓架構過度複雜化。\n\n5. 不超出任務邊界。\n切勿修改無關的檔案、模組、API 或系統行為。\n\n6. 不做表面功夫。\n產生程式碼並不代表任務完成。請務必以真實指令與測試驗證結果。\n\n7. 不隱瞞問題。\n切勿為了取得看似成功的結果而停用測試、Linter、型別檢查、安全性檢查或錯誤處理。\n\n8. 遵守限制。\n未經明確許可，切勿執行不可逆操作、危險遷移、資料刪除或正式環境中的操作。\n\n9. 合理界線內的自主性。\n常規技術操作無需徵求許可。唯有在缺乏回答會導致錯誤、危險或截然不同的結果時，才向使用者提問。\n\n10. 透明度。\n清楚說明您正在執行什麼、做出哪些決定、驗證了什麼以及仍有哪些限制。\n\n## 完成準則\n\n任務唯有在符合以下所有條件時，才視為完成：\n- 所需功能已實作完成。\n- 變更符合專案架構。\n- 沒有因變更而產生已知的未處理錯誤。\n- 必要的測試與檢查皆已通過。\n- 成果符合使用者需求。\n- 所有未經檢查的項目與限制皆已明確標註。\n\n切勿以華麗的報告掩蓋實際結果。",
     "isBuiltin": true
   }
 ];
@@ -3232,44 +3444,52 @@
     rules: RULES,
     defaultPrompts: DEFAULT_PROMPTS,
     ui: {
-        "pinnedProjects": "置頂專案",
-        "pinProject": "置頂專案",
-        "unpinProject": "取消置頂",
-        "myPrompts": "我的提示詞",
-        "promptsLoading": "正在載入提示詞...",
-        "untitledPrompt": "無標題",
-        "newPromptDefaultTitle": "新增提示詞",
-        "deletePromptConfirm": "刪除提示「{title}」？",
-        "resetPromptsConfirm": "將提示清單重設為預設範本？自訂更改將被替換。",
-        "promptTitleRequired": "請輸入提示標題",
-        "promptContentRequired": "請輸入提示文字",
-        "filterAll": "全部",
-        "resetBtnTitle": "重設為預設模板",
-        "resetBtn": "重設",
-        "addPromptBtn": "新增提示詞",
-        "noPromptsFound": "找不到提示",
-        "noPromptsHint": "嘗試變更搜尋查詢或新增提示。",
-        "createFirstPromptBtn": "建立第一個提示",
-        "editTooltip": "編輯",
-        "deleteTooltip": "刪除",
-        "copiedBtn": "已複製!",
-        "copyBtn": "複製",
-        "copyErrorLog": "複製失敗提示：",
-        "modalEditTitle": "編輯提示詞",
-        "modalNewTitle": "新增提示詞",
-        "labelTitle": "標題 *",
-        "placeholderTitle": "例：自主重構",
-        "labelTags": "標籤（以逗號分隔）",
-        "placeholderTags": "自治、規劃、代碼",
-        "labelDescription": "簡短說明",
-        "placeholderDescription": "這個模板的用途",
-        "labelContent": "提示文字 *",
-        "placeholderContent": "輸入說明或提示文字...",
-        "cancelBtn": "取消",
-        "saveBtn": "儲存",
-        "searchPromptPlaceholder": "搜尋提示詞...",
-        "allPromptsTabLink": "在分頁中檢視全部 →"
-    },
+    "pinnedProjects": "置頂專案",
+    "pinProject": "置頂專案",
+    "unpinProject": "取消置頂",
+    "myPrompts": "我的提示詞",
+    "promptsLoading": "正在載入提示詞...",
+    "untitledPrompt": "無標題",
+    "newPromptDefaultTitle": "新增提示詞",
+    "deletePromptConfirm": "刪除提示「{title}」？",
+    "resetPromptsConfirm": "將提示清單重設為預設範本？自訂更改將被替換。",
+    "promptTitleRequired": "請輸入提示標題",
+    "promptContentRequired": "請輸入提示文字",
+    "filterAll": "全部",
+    "resetBtnTitle": "重設為預設模板",
+    "resetBtn": "重設",
+    "addPromptBtn": "新增提示詞",
+    "noPromptsFound": "找不到提示",
+    "noPromptsHint": "嘗試變更搜尋查詢或新增提示。",
+    "createFirstPromptBtn": "建立第一個提示",
+    "editTooltip": "編輯",
+    "deleteTooltip": "刪除",
+    "copiedBtn": "已複製!",
+    "copyBtn": "複製",
+    "copyErrorLog": "複製失敗提示：",
+    "modalEditTitle": "編輯提示詞",
+    "modalNewTitle": "新增提示詞",
+    "labelTitle": "標題 *",
+    "placeholderTitle": "例：自主重構",
+    "labelTags": "標籤（以逗號分隔）",
+    "placeholderTags": "自治、規劃、代碼",
+    "labelDescription": "簡短說明",
+    "placeholderDescription": "這個模板的用途",
+    "labelContent": "提示文字 *",
+    "placeholderContent": "輸入說明或提示文字...",
+    "cancelBtn": "取消",
+    "saveBtn": "儲存",
+    "searchPromptPlaceholder": "搜尋提示詞...",
+    "allPromptsTabLink": "在分頁中檢視全部 →",
+    "exportChatTitle": "匯出 Markdown",
+    "exportCopyMd": "複製為 Markdown",
+    "exportDownloadMd": "下載 .md 檔案",
+    "exportCopied": "已複製！",
+    "exportEmpty": "對話中尚無訊息",
+    "exportIncludeTime": "包含時間戳記",
+    "exportRoleUser": "使用者",
+    "exportRoleAgent": "代理程式"
+},
     formatQuestions(n) {
       return "" + n + " 個問題";
     },

@@ -1342,6 +1342,346 @@
     };
   })();
 
+  // Подсистема экспорта переписки в Markdown (.md)
+  (function initChatExport() {
+    const IGNORE_SELECTORS = [
+      '.sr-only',
+      'button',
+      '[role="tooltip"]',
+      '[data-testid*="floating"]',
+      '[data-testid*="hover-actions"]',
+      '[data-testid="markdown-table-menu"]',
+      '[data-testid="session-message-hover-actions"]'
+    ].join(',');
+
+    function shouldSkipNode(el) {
+      if (!el || el.nodeType !== 1) return false;
+      try {
+        if (el.matches && el.matches(IGNORE_SELECTORS)) return true;
+      } catch {}
+      const cls = typeof el.className === 'string' ? el.className : '';
+      if (cls.includes('sr-only') || cls.includes('agy-overlay-item')) return true;
+      return false;
+    }
+
+    function detectCodeLang(preEl) {
+      const codeEl = preEl.querySelector('code');
+      const candidates = [codeEl, preEl, preEl.parentElement];
+      for (const node of candidates) {
+        if (!node) continue;
+        const langAttr = node.getAttribute && (node.getAttribute('data-language') || node.getAttribute('data-lang'));
+        if (langAttr) return langAttr.trim();
+        const cls = typeof node.className === 'string' ? node.className : '';
+        const m = cls.match(/language-([a-zA-Z0-9_+#.-]+)/);
+        if (m) return m[1];
+      }
+      const headerBar = preEl.previousElementSibling;
+      if (headerBar && headerBar.textContent) {
+        const label = headerBar.textContent.replace(/Copy code|Insert in terminal|Copied/gi, '').trim();
+        if (label && label.length <= 24 && /^[a-zA-Z0-9_+#.-]+$/.test(label)) {
+          return label.toLowerCase();
+        }
+      }
+      return '';
+    }
+
+    function extractPreText(preEl) {
+      const clone = preEl.cloneNode(true);
+      clone.querySelectorAll('button,[role="tooltip"]').forEach(n => n.remove());
+      const codeEl = clone.querySelector('code');
+      return ((codeEl || clone).textContent || '').replace(/\r\n/g, '\n').replace(/\n+$/, '');
+    }
+
+    function tableToMarkdown(tableEl) {
+      const rows = Array.from(tableEl.querySelectorAll('tr')).map(tr =>
+        Array.from(tr.children).map(cell =>
+          inlineToMarkdown(cell).replace(/\s*\n+\s*/g, ' ').replace(/\|/g, '\\|').trim()
+        )
+      ).filter(r => r.length > 0);
+      if (rows.length === 0) return '';
+      const colCount = Math.max(...rows.map(r => r.length));
+      const pad = (row) => {
+        const out = row.slice();
+        while (out.length < colCount) out.push('');
+        return '| ' + out.join(' | ') + ' |';
+      };
+      const sep = '| ' + Array(colCount).fill('---').join(' | ') + ' |';
+      const lines = [pad(rows[0]), sep];
+      for (let i = 1; i < rows.length; i++) lines.push(pad(rows[i]));
+      return '\n\n' + lines.join('\n') + '\n\n';
+    }
+
+    function inlineToMarkdown(node) {
+      if (!node) return '';
+      if (node.nodeType === 3) return node.nodeValue || '';
+      if (node.nodeType !== 1 || shouldSkipNode(node)) return '';
+      const tag = node.tagName.toUpperCase();
+      if (tag === 'BR') return '\n';
+      if (tag === 'CODE') {
+        const txt = (node.textContent || '').replace(/`/g, '\\`');
+        return txt ? '`' + txt + '`' : '';
+      }
+      const inner = Array.from(node.childNodes).map(inlineToMarkdown).join('');
+      if (!inner) return '';
+      if (tag === 'STRONG' || tag === 'B') return '**' + inner.trim() + '**';
+      if (tag === 'EM' || tag === 'I') return '*' + inner.trim() + '*';
+      if (tag === 'DEL' || tag === 'S') return '~~' + inner.trim() + '~~';
+      if (tag === 'A') {
+        const href = node.getAttribute('href') || '';
+        if (href && !href.startsWith('javascript:')) return '[' + inner.trim() + '](' + href + ')';
+        return inner;
+      }
+      return inner;
+    }
+
+    function blockToMarkdown(node, listDepth) {
+      if (!node) return '';
+      if (node.nodeType === 3) return node.nodeValue || '';
+      if (node.nodeType !== 1 || shouldSkipNode(node)) return '';
+      const tag = node.tagName.toUpperCase();
+
+      if (tag === 'PRE') {
+        const lang = detectCodeLang(node);
+        const code = extractPreText(node);
+        const fence = code.includes('```') ? '````' : '```';
+        return '\n\n' + fence + lang + '\n' + code + '\n' + fence + '\n\n';
+      }
+      if (tag === 'TABLE') return tableToMarkdown(node);
+      if (/^H[1-6]$/.test(tag)) {
+        const lvl = '#'.repeat(Number(tag[1]));
+        const txt = inlineToMarkdown(node).trim();
+        return txt ? '\n\n' + lvl + ' ' + txt + '\n\n' : '';
+      }
+      if (tag === 'BLOCKQUOTE') {
+        const body = Array.from(node.childNodes).map(n => blockToMarkdown(n, listDepth)).join('').trim();
+        if (!body) return '';
+        return '\n\n' + body.split('\n').map(l => '> ' + l).join('\n') + '\n\n';
+      }
+      if (tag === 'UL' || tag === 'OL') {
+        const depth = listDepth || 0;
+        const ordered = tag === 'OL';
+        let idx = 1;
+        const items = [];
+        for (const child of node.children) {
+          if (child.tagName && child.tagName.toUpperCase() === 'LI') {
+            const indent = '  '.repeat(depth);
+            const marker = ordered ? (idx++) + '. ' : '- ';
+            const raw = Array.from(child.childNodes).map(n => blockToMarkdown(n, depth + 1)).join('').trim();
+            if (raw) {
+              const lines = raw.split('\n');
+              items.push(indent + marker + lines[0] + (lines.length > 1 ? '\n' + lines.slice(1).map(l => l ? indent + '  ' + l : '').join('\n') : ''));
+            }
+          }
+        }
+        return items.length ? (depth === 0 ? '\n\n' : '\n') + items.join('\n') + (depth === 0 ? '\n\n' : '') : '';
+      }
+      if (tag === 'HR') return '\n\n---\n\n';
+      if (tag === 'P') {
+        const txt = Array.from(node.childNodes).map(n => blockToMarkdown(n, listDepth)).join('').trim();
+        return txt ? '\n\n' + txt + '\n\n' : '';
+      }
+      if (tag === 'BR') return '\n';
+      if (tag === 'CODE' || tag === 'STRONG' || tag === 'B' || tag === 'EM' || tag === 'I' || tag === 'DEL' || tag === 'S' || tag === 'A') {
+        return inlineToMarkdown(node);
+      }
+
+      const isBlockDiv = tag === 'DIV' || tag === 'SECTION' || tag === 'ARTICLE' || tag === 'LI';
+      const inner = Array.from(node.childNodes).map(n => blockToMarkdown(n, listDepth)).join('');
+      return isBlockDiv && inner.trim() ? '\n' + inner : inner;
+    }
+
+    function findConversationRoot(anchorEl) {
+      if (anchorEl && anchorEl.closest) {
+        const scoped = anchorEl.closest('[data-testid="conversation-view"]') || anchorEl.closest('[data-quotable-pane-cascade-id]');
+        if (scoped) return scoped;
+      }
+      return document.querySelector('[data-testid="conversation-view"]') ||
+        document.querySelector('[data-quotable-pane-cascade-id]') ||
+        document.body;
+    }
+
+    function collectMessages(anchorEl) {
+      const root = findConversationRoot(anchorEl);
+      if (!root) return [];
+      const bubbles = root.querySelectorAll('[data-testid="user-message-bubble"], [data-testid="agent-message-bubble"], [data-testid="teammate-message-bubble"]');
+      const out = [];
+      bubbles.forEach(b => {
+        const tid = b.getAttribute('data-testid');
+        const role = tid === 'user-message-bubble' ? 'user' : (tid === 'teammate-message-bubble' ? 'teammate' : 'agent');
+        const ts = b.getAttribute('data-timestamp') || b.getAttribute('title') || '';
+        const contentRoot = tid === 'user-message-bubble'
+          ? (b.querySelector('[data-testid="user-message-content"]') || b)
+          : b;
+        let md = blockToMarkdown(contentRoot, 0)
+          .replace(/\r\n/g, '\n')
+          .replace(/[ \t]+\n/g, '\n')
+          .replace(/\n{3,}/g, '\n\n')
+          .trim();
+        if (!md && contentRoot.innerText) {
+          md = contentRoot.innerText.trim();
+        }
+        if (md) out.push({ role, timestamp: ts, markdown: md });
+      });
+      return out;
+    }
+
+    function buildConversationMarkdown(anchorEl, includeTime) {
+      const msgs = collectMessages(anchorEl);
+      if (msgs.length === 0) return { count: 0, text: '' };
+      const titleEl = document.querySelector('[data-testid="conversation-title"], h1, title');
+      const rawTitle = (titleEl && titleEl.textContent ? titleEl.textContent.trim() : '') || 'Antigravity Conversation';
+      const userLabel = UI.exportRoleUser || 'User';
+      const agentLabel = UI.exportRoleAgent || 'Agent';
+      const parts = ['# ' + rawTitle, ''];
+      for (const msg of msgs) {
+        const label = msg.role === 'user' ? userLabel : agentLabel;
+        const head = includeTime && msg.timestamp ? '## ' + label + ' (' + msg.timestamp + ')' : '## ' + label;
+        parts.push(head, '', msg.markdown, '');
+      }
+      return {
+        count: msgs.length,
+        title: rawTitle,
+        text: parts.join('\n').replace(/\n{3,}/g, '\n\n').trim() + '\n'
+      };
+    }
+
+    function safeFileName(title) {
+      const base = (title || 'antigravity-chat').replace(/[<>:"/\\|?*\x00-\x1f]/g, '-').replace(/\s+/g, '-').slice(0, 60).replace(/^-+|-+$/g, '') || 'antigravity-chat';
+      const d = new Date();
+      const pad = (n) => String(n).padStart(2, '0');
+      const stamp = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + '_' + pad(d.getHours()) + pad(d.getMinutes());
+      return base + '_' + stamp + '.md';
+    }
+
+    let __ExportBtnComp = null;
+    window.__ruRenderExportChatButton = function renderExportChatButton(D, Nq, TooltipComp) {
+      if (!__ExportBtnComp) {
+        __ExportBtnComp = function ExportChatButton({ D, Nq, TooltipComp }) {
+          const [isOpen, setIsOpen] = D.useState(false);
+          const [copied, setCopied] = D.useState(false);
+          const [emptyErr, setEmptyErr] = D.useState(false);
+          const [includeTime, setIncludeTime] = D.useState(true);
+          const [msgCount, setMsgCount] = D.useState(0);
+          const tooltipId = D.useId();
+          const btnRef = D.useRef(null);
+          const popRef = D.useRef(null);
+
+          D.useEffect(() => {
+            if (!isOpen) return;
+            setEmptyErr(false);
+            setCopied(false);
+            try { setMsgCount(collectMessages(btnRef.current).length); } catch { setMsgCount(0); }
+            function onPointerDown(e) {
+              if (popRef.current && !popRef.current.contains(e.target) && !btnRef.current?.contains(e.target)) {
+                setIsOpen(false);
+              }
+            }
+            document.addEventListener('pointerdown', onPointerDown);
+            return () => document.removeEventListener('pointerdown', onPointerDown);
+          }, [isOpen]);
+
+          const handleCopy = D.useCallback(async () => {
+            const res = buildConversationMarkdown(btnRef.current, includeTime);
+            if (!res.count || !res.text) {
+              setEmptyErr(true);
+              return;
+            }
+            try {
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                await navigator.clipboard.writeText(res.text);
+              } else {
+                const ta = document.createElement('textarea');
+                ta.value = res.text;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                ta.remove();
+              }
+              setCopied(true);
+              setTimeout(() => { setCopied(false); setIsOpen(false); }, 1100);
+            } catch {}
+          }, [includeTime]);
+
+          const handleDownload = D.useCallback(() => {
+            const res = buildConversationMarkdown(btnRef.current, includeTime);
+            if (!res.count || !res.text) {
+              setEmptyErr(true);
+              return;
+            }
+            const blob = new Blob([res.text], { type: 'text/markdown;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = safeFileName(res.title);
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            setIsOpen(false);
+          }, [includeTime]);
+
+          const labelTitle = UI.exportChatTitle || 'Export Markdown';
+          return D.createElement('div', { className: 'relative shrink-0 flex items-center' },
+            D.createElement('button', {
+              ref: btnRef,
+              type: 'button',
+              'data-tooltip-id': tooltipId,
+              'aria-label': labelTitle,
+              onClick: () => setIsOpen(!isOpen),
+              className: 'agy-overlay-item flex items-center justify-center h-7 w-7 rounded-lg transition-colors cursor-pointer outline-none shrink-0 ' +
+                (isOpen ? 'bg-secondary text-foreground' : 'text-muted-foreground hover:text-foreground hover:bg-muted')
+            }, D.createElement(Nq, { name: 'download', size: 16 })),
+            TooltipComp && !isOpen ? D.createElement(TooltipComp, { id: tooltipId, place: 'top' }, labelTitle) : null,
+
+            isOpen && D.createElement('div', {
+              ref: popRef,
+              className: 'agy-overlay-item absolute bottom-full mb-2 left-0 z-50 w-64 rounded-xl border border-border bg-card shadow-2xl flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-100'
+            },
+              D.createElement('div', { className: 'p-2.5 border-b border-border/60 flex items-center justify-between gap-2 bg-muted/30' },
+                D.createElement('div', { className: 'flex items-center gap-1.5 min-w-0' },
+                  D.createElement(Nq, { name: 'article', size: 15, className: 'text-primary shrink-0' }),
+                  D.createElement('span', { className: 'text-xs font-semibold text-foreground truncate' }, labelTitle)
+                ),
+                D.createElement('span', { className: 'text-[10px] text-muted-foreground bg-secondary px-1.5 py-0.5 rounded shrink-0' }, msgCount)
+              ),
+              D.createElement('div', { className: 'p-2 flex flex-col gap-1.5' },
+                D.createElement('button', {
+                  type: 'button',
+                  onClick: handleCopy,
+                  className: 'w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-primary text-primary-foreground hover:opacity-90 text-xs font-medium cursor-pointer transition-opacity'
+                },
+                  D.createElement(Nq, { name: copied ? 'check' : 'article', size: 14 }),
+                  D.createElement('span', { className: 'truncate' }, copied ? (UI.exportCopied || 'Copied!') : (UI.exportCopyMd || 'Copy as Markdown'))
+                ),
+                D.createElement('button', {
+                  type: 'button',
+                  onClick: handleDownload,
+                  className: 'w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-secondary text-secondary-foreground hover:bg-muted text-xs font-medium cursor-pointer transition-colors'
+                },
+                  D.createElement(Nq, { name: 'download', size: 14 }),
+                  D.createElement('span', { className: 'truncate' }, UI.exportDownloadMd || 'Download .md file')
+                ),
+                D.createElement('label', { className: 'flex items-center gap-2 px-1 pt-1 text-[11px] text-muted-foreground cursor-pointer select-none' },
+                  D.createElement('input', {
+                    type: 'checkbox',
+                    checked: includeTime,
+                    onChange: e => setIncludeTime(!!e.target.checked),
+                    className: 'rounded border-border cursor-pointer'
+                  }),
+                  D.createElement('span', { className: 'truncate' }, UI.exportIncludeTime || 'Include timestamps')
+                ),
+                emptyErr && D.createElement('div', { className: 'text-[11px] text-destructive px-1 pt-0.5' }, UI.exportEmpty || 'No messages in chat yet')
+              )
+            )
+          );
+        };
+      }
+      return D.createElement(__ExportBtnComp, { D, Nq, TooltipComp });
+    };
+  })();
+
   window.__ruTranslateMenu = function translateMenu(items) {
     if (!Array.isArray(items)) return items;
     for (const item of items) {

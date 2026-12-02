@@ -395,7 +395,7 @@
   "General": "generales",
   "Appearance": "Apariencia",
   "Tab": "Pestaña",
-  "Editor": "Editora",
+  "Editor": "Editor",
   "Browser": "Navegador",
   "Notifications": "Notificaciones",
   "Models": "Modelos",
@@ -1510,7 +1510,7 @@
   "Exploring": "Explorando",
   "Rejected": "Rechazado",
   "Interrupted": "Interrumpido",
-  "Ran": "Ran",
+  "Ran": "Ejecutado",
   "automations": "automatizaciones",
   "scheduled tasks": "tareas programadas",
   "Add automation": "Agregar automatización",
@@ -2113,7 +2113,7 @@
   "Enable terminal sandbox": "Habilitar zona de pruebas de terminal",
   "Terminal command auto execution": "Ejecución automática del comando de terminal",
   "Controls whether terminal commands require your approval before running.\n\nNote: A change to this setting will only apply to new messages sent to the agent. In-progress responses will use the previous setting value.": "Controla si los comandos del terminal requieren su aprobación antes de ejecutarse.\n\nNota: Un cambio en esta configuración solo se aplicará a los mensajes nuevos enviados al agente. Las respuestas en curso utilizarán el valor de configuración anterior.",
-  "Auto": "Auto",
+  "Auto": "Automático",
   "The agent never asks for confirmation before executing terminal commands (except those in the Deny list). This provides the agent with the maximum ability to operate over long periods without intervention, but also has the highest risk of the agent executing an unsafe terminal command.": "El agente nunca solicita confirmación antes de ejecutar comandos del terminal (excepto aquellos en la lista Denegar). Esto proporciona al agente la máxima capacidad para operar durante largos períodos sin intervención, pero también tiene el mayor riesgo de que el agente ejecute un comando de terminal inseguro.",
   "Terminal commands automatically proceed inside the sandbox. A command that needs to leave the sandbox proceeds only if an agent judges it reversible, and otherwise requests review.": "Los comandos de terminal proceden automáticamente dentro del entorno sandbox. Un comando que necesita salir del entorno sandbox se ejecuta solo si un agente lo considera reversible y, en caso contrario, solicita revisión.",
   "The agent always asks for confirmation before executing terminal commands (except those in the Allow list).": "El agente siempre solicita confirmación antes de ejecutar comandos del terminal (excepto aquellos en la lista de permitidos).",
@@ -2298,12 +2298,224 @@
   "Server-Sent Events are not supported in sandbox preview": "Los eventos enviados por el servidor no se admiten en la vista previa del entorno aislado",
   "Too many queued sandbox preview requests": "Demasiadas solicitudes de vista previa de sandbox en cola",
   "Sign-in is currently unavailable.": "El inicio de sesión no está disponible actualmente.",
-  "Describe what should run and when — the agent will ask any follow-up questions and configure the schedule for you.": "Describe qué debe ejecutarse y cuándo: el agente hará cualquier pregunta de seguimiento y configurará el cronograma para ti."
+  "Describe what should run and when — the agent will ask any follow-up questions and configure the schedule for you.": "Describe qué debe ejecutarse y cuándo: el agente hará cualquier pregunta de seguimiento y configurará el cronograma para ti.",
+  "Toggle Between Light/Dark Themes": "Alternar entre temas claro y oscuro",
+  "Sign in again": "Iniciar sesión de nuevo",
+  "Log back in": "Volver a iniciar sesión",
+  "Saved securely. Secret values are hidden after saving.": "Guardado de forma segura. Los valores secretos se ocultan después de guardar.",
+  "Send feedback as": "Enviar comentarios como",
+  "Paste code": "Pegar código",
+  "Upload Files": "Subir archivos",
+  "Search settings": "Buscar en configuración",
+  "Reply in Thread": "Responder en el hilo",
+  "Reply in thread": "Responder en el hilo",
+  "Open conversation": "Abrir conversación",
+  "Next (newer) match (Enter)": "Coincidencia siguiente (más reciente) (Enter)",
+  "Close search (Esc)": "Cerrar búsqueda (Esc)",
+  "Command prompt": "Símbolo del sistema",
+  "Best-of-N Started": "Best-of-N iniciado",
+  "Best-of-N Ended": "Best-of-N finalizado",
+  "Purchase Credits": "Comprar créditos",
+  "See Plans": "Ver planes",
+  "Select another model": "Seleccionar otro modelo",
+  "Enable Overages": "Habilitar excedentes",
+  "System default app": "Aplicación predeterminada del sistema",
+  "Recent files": "Archivos recientes",
+  "Search file contents...": "Buscar en el contenido de los archivos...",
+  "Search for conversations...": "Buscar conversaciones...",
+  "Comment on the plan before your agent starts, and get a walkthrough when it finishes.": "Comenta el plan antes de que empiece tu agente y obtén un resumen guiado al finalizar.",
+  "Manifest Changes": "Cambios en el manifiesto",
+  "File explorer": "Explorador de archivos",
+  "The conversation was compacted while generating this response.": "La conversación se compactó mientras se generaba esta respuesta.",
+  "Revert file changes": "Revertir cambios del archivo",
+  "Undo to Here": "Deshacer hasta aquí",
+  "Good Response": "Buena respuesta",
+  "Bad Response": "Mala respuesta",
+  "Unsandboxed commands": "Comandos sin entorno aislado",
+  "Read files": "Leer archivos",
+  "Write files": "Escribir archivos",
+  "Folders these agents can access.": "Carpetas a las que pueden acceder estos agentes.",
+  "No plugin loads from this folder.": "No se carga ningún complemento desde esta carpeta.",
+  "Enter authorization code...": "Introduce el código de autorización...",
+  "Set up authentication": "Configurar autenticación",
+  "Go to Accounts": "Ir a Cuentas",
+  "Enter the configuration values this MCP server needs. Saving restarts the server with them.": "Introduce los valores de configuración que necesita este servidor MCP. Al guardar, el servidor se reiniciará con ellos.",
+  "Attach terminal output": "Adjuntar salida de la terminal",
+  "This chat's environment is paused": "El entorno de este chat está en pausa",
+  "Environment paused": "Entorno en pausa",
+  "Resume it to load this file.": "Reanúdalo para cargar este archivo.",
+  "Download File": "Descargar archivo",
+  "Open Blame in Code Search": "Abrir Blame en Búsqueda de código",
+  "Resume it to see its git changes.": "Reanúdalo para ver sus cambios de Git.",
+  "Conversation name": "Nombre de la conversación",
+  "Group name": "Nombre del grupo",
+  "New Group": "Nuevo grupo",
+  "Move to Group": "Mover al grupo",
+  "Needs attention": "Requiere atención",
+  "Needs Attention": "Requiere atención",
+  "Hide from Sidebar": "Ocultar de la barra lateral",
+  "Send reply": "Enviar respuesta",
+  "Previous question": "Pregunta anterior",
+  "Next question": "Siguiente pregunta",
+  "Too many surveys": "Demasiadas encuestas",
+  "Prompt too simple": "Prompt demasiado simple",
+  "Not suitable for Best-of-N": "No apto para Best-of-N",
+  "In a rush": "Con prisa",
+  "Don't show this for 2 days": "No mostrar durante 2 días",
+  "Text attachment": "Archivo adjunto de texto",
+  "Interrupt Agent": "Interrumpir agente",
+  "Hand off a feature and come back to working code.": "Delega una funcionalidad y vuelve a encontrar código funcional.",
+  "No longer available": "Ya no está disponible",
+  "Removed from the marketplace. Stays installed until you uninstall it.": "Eliminado del Marketplace. Permanece instalado hasta que lo desinstales.",
+  "Installed separately": "Instalado por separado",
+  "Disabling or removing this bundle doesn't affect it.": "Deshabilitar o eliminar este paquete no le afecta.",
+  "Runs on this computer": "Se ejecuta en este equipo",
+  "Copy Config File Path": "Copiar ruta del archivo de configuración",
+  "Loading installed plugins...": "Cargando complementos instalados...",
+  "See more results": "Ver más resultados",
+  "Needs you": "Te necesita",
+  "Main Agent": "Agente principal",
+  "Getting scripts...": "Obteniendo scripts...",
+  "New Agent Script": "Nuevo script de agente",
+  "Move Up": "Subir",
+  "Move Down": "Bajar",
+  "Any time": "En cualquier momento",
+  "Manual Order": "Orden manual",
+  "Needs Input": "Requiere entrada",
+  "Kill Terminal": "Finalizar terminal",
+  "Resume it to open a new terminal. Anything that was running in this one has stopped.": "Reanúdalo para abrir una nueva terminal. Todo lo que se estaba ejecutando en esta se ha detenido.",
+  "Loading subagent...": "Cargando subagente...",
+  "Subagent ended": "Subagente finalizado",
+  "Unread message": "Mensaje sin leer",
+  "Open project settings": "Abrir configuración del proyecto",
+  "Open Folder (Interactive)": "Abrir carpeta (interactivo)",
+  "Font size": "Tamaño de fuente",
+  "Fit Mode": "Modo de ajuste",
+  "Text Selection": "Selección de texto",
+  "Target text in PDF...": "Texto objetivo en el PDF...",
+  "Write a comment...": "Escribe un comentario...",
+  "Fork conversation in this folder": "Bifurcar conversación en esta carpeta",
+  "Keeps working in this folder. Nothing is copied.": "Sigue trabajando en esta carpeta. No se copia nada.",
+  "Fork in Current Folder": "Bifurcar en la carpeta actual",
+  "Fork in New Git Worktree": "Bifurcar en un nuevo Git Worktree",
+  "Creates a git worktree of this repository, with a working copy of its own.": "Crea un git worktree de este repositorio, con su propia copia de trabajo.",
+  "Current workspace": "Espacio de trabajo actual",
+  "Loading media...": "Cargando contenido multimedia...",
+  "Image rendering blocked (strict mode enabled)": "Renderizado de imágenes bloqueado (modo estricto habilitado)",
+  "Not available": "No disponible",
+  "Web Preview": "Vista previa web",
+  "Taking longer than usual to load": "Está tardando más de lo habitual en cargar",
+  "No compatible devices found.": "No se encontraron dispositivos compatibles.",
+  "Certificate details": "Detalles del certificado",
+  "Failed to parse settings. Fix and restart.": "Error al analizar la configuración. Corrígela y reinicia.",
+  "Select License": "Seleccionar licencia",
+  "Select Billing Model": "Seleccionar modelo de facturación",
+  "Other License": "Otra licencia",
+  "Loading licenses...": "Cargando licencias...",
+  "Environment error": "Error del entorno",
+  "Custom Flags": "Marcas personalizadas",
+  "Voice Mode": "Modo de voz",
+  "Steps to Reproduce": "Pasos para reproducir",
+  "Running processes are killed. This cannot be undone.": "Los procesos en ejecución se finalizarán. Esta acción no se puede deshacer.",
+  "Press keys...": "Pulsa teclas...",
+  "No token data available.": "No hay datos de tokens disponibles.",
+  "Path copied!": "¡Ruta copiada!",
+  "No Plugins Available": "No hay complementos disponibles",
+  "MCP Servers Disabled": "Servidores MCP deshabilitados",
+  "Your administrator has disabled MCP servers for this workspace.": "Tu administrador ha deshabilitado los servidores MCP para este espacio de trabajo.",
+  "Needs re-auth": "Requiere reautenticación",
+  "Enable the plugin to sign in.": "Habilita el complemento para iniciar sesión.",
+  "Not connected": "No conectado",
+  "No matching resources found.": "No se encontraron recursos coincidentes.",
+  "No project selected or project management not available.": "No hay ningún proyecto seleccionado o la gestión de proyectos no está disponible.",
+  "No matches on this page.": "No hay coincidencias en esta página.",
+  "Creating projects for your conversations": "Creando proyectos para tus conversaciones",
+  "This may take a few minutes": "Esto puede tardar unos minutos",
+  "This link wants to open an app on your device.": "Este enlace quiere abrir una aplicación en tu dispositivo.",
+  "Are you sure you want to delete this conversation? This action cannot be undone.": "¿Estás seguro de que quieres eliminar esta conversación? Esta acción no se puede deshacer.",
+  "Terms and Privacy:": "Términos y privacidad:",
+  "Here's how you and your agents work together": "Así es como tú y tus agentes trabajan juntos",
+  "Please sign in using the Antigravity sidebar panel to view this page.": "Inicia sesión usando el panel lateral de Antigravity para ver esta página.",
+  "Access restricted": "Acceso restringido",
+  "File Diff Comments": "Comentarios de diferencias de archivo",
+  "File Comments": "Comentarios de archivo",
+  "Failed to load image": "Error al cargar la imagen",
+  "Drag to select a region to comment": "Arrastra para seleccionar una región para comentar",
+  "Error loading Browser recording": "Error al cargar la grabación del navegador",
+  "Loading Browser recording...": "Cargando grabación del navegador...",
+  "View could not be opened": "No se pudo abrir la vista",
+  "Select text in the artifact to add a comment": "Selecciona texto en el artefacto para añadir un comentario",
+  "Empty log": "Registro vacío",
+  "Models Tab": "Pestaña de modelos",
+  "Commented on:": "Comentó en:",
+  "Resolving permissions...": "Resolviendo permisos...",
+  "Needs reconnect": "Requiere reconexión",
+  "Sent Message": "Mensaje enviado",
+  "Loading logs...": "Cargando registros...",
+  "Task Logs": "Registros de tareas",
+  "Recent Events": "Eventos recientes",
+  "No events recorded": "No hay eventos registrados",
+  "No events recorded.": "No hay eventos registrados.",
+  "No files or folders found": "No se encontraron archivos ni carpetas",
+  "Empty table": "Tabla vacía",
+  "Failed to load some diffs": "Error al cargar algunas diferencias",
+  "Failed to fetch diffs": "Error al obtener las diferencias",
+  "New Terminal": "Nueva terminal",
+  "Fetched network request for page.": "Solicitud de red obtenida para la página.",
+  "Fetched network requests for page.": "Solicitudes de red obtenidas para la página.",
+  "Denied Sites": "Sitios denegados",
+  "The agent was prevented from accessing some sites": "Se impidió al agente acceder a algunos sitios",
+  "No browser pages open": "No hay páginas del navegador abiertas",
+  "Tool arguments": "Argumentos de la herramienta",
+  "Tool Output": "Salida de la herramienta",
+  "Full output written to": "Salida completa escrita en",
+  "Page contents": "Contenido de la página",
+  "Show more": "Mostrar más",
+  "Read URL rejected": "Lectura de URL rechazada",
+  "Image Answers": "Respuestas con imágenes",
+  "No content available for this resource": "No hay contenido disponible para este recurso",
+  "Found references to": "Se encontraron referencias a",
+  "User Intent": "Intención del usuario",
+  "Session Summary": "Resumen de la sesión",
+  "Open extracted DOM in editor": "Abrir DOM extraído en el editor",
+  "View network requests": "Ver solicitudes de red",
+  "View network request": "Ver solicitud de red",
+  "Loading worktrees...": "Cargando worktrees...",
+  "No environments found": "No se encontraron entornos",
+  "Log in": "Iniciar sesión",
+  "There was an unexpected issue setting up your account.": "Hubo un problema inesperado al configurar tu cuenta.",
+  "Loading plugins...": "Cargando complementos...",
+  "No plugins available.": "No hay complementos disponibles.",
+  "What's in this bundle": "Qué incluye este paquete",
+  "This bundle has no plugins yet.": "Este paquete aún no tiene complementos.",
+  "Curated sets of plugins for common workflows and roles.": "Conjuntos seleccionados de complementos para flujos de trabajo y roles comunes.",
+  "Loading bundles...": "Cargando paquetes...",
+  "Loading customizations...": "Cargando personalizaciones...",
+  "No customizations match your search.": "Ninguna personalización coincide con tu búsqueda.",
+  "Sign in required": "Inicio de sesión requerido",
+  "No matching plugins found.": "No se encontraron complementos coincidentes.",
+  "More Plugins": "Más complementos",
+  "Loading available plugins...": "Cargando complementos disponibles...",
+  "Run error": "Error de ejecución",
+  "Best of N mode is not available": "El modo Best of N no está disponible",
+  "Forked from": "Bifurcado de",
+  "Loading conversations...": "Cargando conversaciones...",
+  "Connecting to terminal...": "Conectando a la terminal...",
+  "Select workspace": "Seleccionar espacio de trabajo",
+  "Loading trajectory...": "Cargando trayectoria...",
+  "Screen locked: agents can't use this Mac until you unlock it": "Pantalla bloqueada: los agentes no pueden usar este Mac hasta que lo desbloquees",
+  "Read access to code, refs, commits, and other repository contents.": "Acceso de lectura al código, referencias, commits y otro contenido del repositorio.",
+  "Read access": "Acceso de lectura",
+  "Issue creation": "Creación de incidencias",
+  "Pull requests": "Pull requests",
+  "Remote branches": "Ramas remotas",
+  "Grant create, update, or delete access to specific branches.": "Concede acceso para crear, actualizar o eliminar ramas específicas.",
+  "Workflow runs": "Ejecuciones de flujos de trabajo"
 };
 
   function formatTime(str) {
     if (!str) return '';
-    // Точку в конце английской фразы убираем: иначе после «ч.» выходит «ч..».
+    
     return str
       .replace(/\.$/, '')
       .replace(/less than a minute/gi, "menos de un minuto")
@@ -2314,12 +2526,12 @@
       .replace(/(\d+)\s+seconds?/gi, "$1 seg.");
   }
 
-  // Окончание по числу: 1 вопрос, 3 вопроса, 5 вопросов.
+  
   function plural(n, one, few, many) {
     return n === 1 ? one : (many || few);
   }
 
-  // Короткая длительность из интерфейса: «1d 21h», «2h 5m», «45s» → «1 д 21 ч», «2 ч 5 мин», «45 с».
+  
   function shortDuration(str) {
     return str
       .replace(/(\d+)d\b/g, "$1 d")
@@ -2328,7 +2540,7 @@
       .replace(/(\d+)s\b/g, "$1 segundo");
   }
 
-  // Куски сводки шагов агента: «Explored file, ran command, edited artifact».
+  
   const STEP_SUMMARY_PARTS = {
     "explored": "visto",
     "explored file": "archivo visto",
@@ -2572,7 +2784,7 @@
       regex: /^(\d+) questions?$/,
       replace: function (m) { return m[1] + " " + plural(+m[1], "pregunta", "pregunta", "preguntas"); }
     },
-    // Одиночное «Edited» не трогаем: это слово есть и в других местах интерфейса.
+    
     {
       regex: /^(?:Explored(?: files?| artifacts?)?|Ran commands?|Edited (?:files?|artifacts?))(?:, (?:ran commands?|edited(?: files?| artifacts?)?))*$/,
       replace: function (m) {
@@ -2580,24 +2792,24 @@
         return text.charAt(0).toUpperCase() + text.slice(1);
       }
     },
-    // Время до сброса квоты: «Resets in 1d 21h», «Resets in <1m».
+    
     {
       regex: /^Resets in (.+)$/,
       replace: function (m) {
         return "Restablecer mediante " + shortDuration(m[1]);
       }
     },
-    // Время работы агента: «Worked for 2h 5m».
+    
     {
       regex: /^Worked for (\d.*)$/,
       replace: function (m) { return "Trabajó " + shortDuration(m[1]); }
     },
-    // Подсказка у диалога в списке: «Updated 1:39», «Updated 5 окт., 1:39» (дата уже по-русски).
+    
     {
       regex: /^Updated (\d.*)$/,
       replace: function (m) { return "Actualizado " + m[1]; }
     },
-    // Подзаголовок настроек проекта: слово project/workspace подставляется в фразу.
+    
     {
       regex: /^Manage (\S+) (folders|resources), agent settings, and permissions\.$/,
       replace: function (m) {
@@ -2606,12 +2818,12 @@
         return "Gestión " + what + " " + (KIND[m[1]] || m[1]) + ", configuración y permisos del agente.";
       }
     },
-    // Название лимита приходит с сервера: «Gemini 4 Argon Weekly Limit».
+    
     {
       regex: /^(.+) Weekly Limit$/,
       replace: function (m) { return m[1] + " - límite semanal"; }
     },
-    // Короткое «сколько прошло» в списке диалогов: 6m, 17h, 19d. Регистр важен: «6M» — это не минуты.
+    
     {
       regex: /^(\d+)(m|h|d|w|mo|y)$/,
       replace: function (m) {
@@ -2619,7 +2831,7 @@
         return m[1] + " " + UNITS[m[2]];
       }
     },
-    // Скрытие/показ предыдущих шагов браузера: «Show 1 earlier step», «Show 3 earlier steps».
+    
     {
       regex: /^Show (\d+) earlier steps?$/i,
       replace: function (m) {
@@ -2627,19 +2839,19 @@
         return "Mostrar " + (n === 1 ? "1 paso anterior" : n + " " + plural(n, "paso anterior", "pasos anteriores", "pasos anteriores"));
       }
     },
-    // Таймаут навигации в браузере: «Navigation timeout of 30000ms exceeded».
+    
     {
       regex: /^Navigation timeout of (\d+)ms exceeded$/i,
       replace: function (m) {
         return "Se agotó el tiempo de transición (" + m[1] + " ms)";
       }
     },
-    // Приветствие в диалоге: «Hi Alex, what can we get done today?»
+    
     {
       regex: /^Hi (.+), what can we get done today\?$/i,
       replace: function (m) { return "Hola, " + m[1] + "! ¿Qué vamos a hacer hoy?"; }
     },
-    // Длительность лимита: «5h limit», «1d limit», «30m limit»
+    
     {
       regex: /^(\d+)([smhd]) limit$/i,
       replace: function (m) {
@@ -2647,22 +2859,22 @@
         return "Límite para " + m[1] + " " + (units[m[2].toLowerCase()] || m[2]);
       }
     },
-    // Редактирование файла: «Editing main.js»
+    
     {
       regex: /^Editing (.+)$/i,
       replace: function (m) { return "Edición " + m[1]; }
     },
-    // Свёрнутое описание шага агента: «Ran check deployed assets»
+    
     {
       regex: /^Ran (.+)$/i,
       replace: function (m) { return "Completado: " + m[1]; }
     },
-    // Код завершения команды: «· Exited with code 1»
+    
     {
       regex: /^[·\u00b7]?\s*Exited with code (-?\d+)$/i,
       replace: function (m) { return "· Código de salida " + m[1]; }
     },
-    // Уведомление об изменении тарифа сторонних моделей (Claude)
+    
     {
       regex: /^(.+) is now available on paid Pro and Ultra plans\. Third-party model access will no longer be available on your current plan starting on ([A-Z][a-z]+) (\d{1,2}), (\d{4})\.$/i,
       replace: function (m) {
@@ -2670,7 +2882,7 @@
         return m[1] + " ahora está disponible en los planes pagos Pro y Ultra. El acceso a modelos de terceros en tu tarifa actual quedará cancelado a partir de " + m[3] + " " + month + " " + m[4] + " g.";
       }
     },
-    // Пустой поиск по боковым панелям (автоматизации, запланированные задачи): «No automations matching your search»
+    
     {
       regex: /^No (automations|scheduled tasks) matching your search$/i,
       replace: function (m) {
@@ -2678,7 +2890,7 @@
         return "No " + item + " previa solicitud";
       }
     },
-    // Нет настроенных боковых панелей: «No automations configured.»
+    
     {
       regex: /^No (automations|scheduled tasks) configured\.$/i,
       replace: function (m) {
@@ -2686,7 +2898,7 @@
         return "No configurado " + item + ".";
       }
     },
-    // Дифф изменений с веткой: «All changes since origin/main»
+    
     {
       regex: /^All changes since (.+)$/i,
       replace: function (m) {
@@ -2694,56 +2906,56 @@
         return "Todos los cambios desde " + m[1];
       }
     },
-    // Публикация ветки в origin: «Publish feature to origin»
+    
     {
       regex: /^Publish (.+) to origin$/i,
       replace: function (m) {
         return "Publicar " + m[1] + " en origen";
       }
     },
-    // Ветка опубликована в origin: «Published feature to origin.»
+    
     {
       regex: /^Published (.+) to origin\.$/i,
       replace: function (m) {
         return "Publicado " + m[1] + " en origen.";
       }
     },
-    // Отправка коммитов: «Push 2 commits to origin/main»
+    
     {
       regex: /^Push (\d+) commits? to (.+)$/i,
       replace: function (m) {
         return "Enviar " + m[1] + " confirmaciones en " + m[2];
       }
     },
-    // Коммиты отправлены: «Pushed 2 commits to origin/main.»
+    
     {
       regex: /^Pushed (\d+) commits? to (.+)\.$/i,
       replace: function (m) {
         return "Enviado " + m[1] + " confirmaciones en " + m[2] + ".";
       }
     },
-    // Отправлено в ветку: «Pushed to origin/main.»
+    
     {
       regex: /^Pushed to (.+)\.$/i,
       replace: function (m) {
         return "Publicado en " + m[1] + ".";
       }
     },
-    // Коммит создан в ветке: «Committed to main.»
+    
     {
       regex: /^Committed to (.+)\.$/i,
       replace: function (m) {
         return "Grabado en " + m[1] + ".";
       }
     },
-    // Коммит дополнен: «Amended commit on main.»
+    
     {
       regex: /^Amended commit on (.+)\.$/i,
       replace: function (m) {
         return "Compromiso agregado a " + m[1] + ".";
       }
     },
-    // Предупреждение о force push при дополнении уже отправленного коммита
+    
     {
       regex: /^(.+)\. This commit is already pushed; amending will require a force push\.$/i,
       replace: function (m) {
@@ -2751,44 +2963,44 @@
         return prefix + ". Este compromiso ya ha sido enviado; la adición requerirá un empujón con la bandera de fuerza.";
       }
     },
-    // Кнопка комментирования с горячей клавишей: «Comment (Ctrl+/)»
+    
     {
       regex: /^Comment \((.+)\)$/,
       replace: function (m) {
         return "Comentar (" + m[1] + ")";
       }
     },
-    // Кнопка цитирования с горячей клавишей: «Quote (Ctrl+L)»
+    
     {
       regex: /^Quote \((.+)\)$/,
       replace: function (m) {
         return "Cita (" + m[1] + ")";
       }
     },
-    // Статистика diff в модалке коммита: «244 lines added, 0 lines removed»
+    
     {
       regex: /^(\d+) lines? added, (\d+) lines? removed$/i,
       replace: function (m) {
         return "Líneas agregadas: " + m[1] + ", líneas eliminadas: " + m[2];
       }
     },
-    // Сжатие контекста с длительностью: «Compacting · 1m 33s», «Compacting · 45s»
+    
     {
       regex: /^Compacting\s*[·\u00b7]\s*(\d.*)$/i,
       replace: function (m) {
         return "Compresión de contexto · " + shortDuration(m[1]);
       }
     },
-    // Время размышлений агента: «Thinking for 2s», «Thinking for 1m 5s»
+    
     {
       regex: /^Thinking for (\d.*)$/i,
       replace: function (m) {
         return "Reflexión " + shortDuration(m[1]);
       }
     },
-    // ID ошибки: «Error ID: 894806b5-...» или «(Error ID: ...)»
+    
     {
-      regex: /^(?:Error ID:\s*|ID\s+ошибки:\s*)([a-f0-9-]+)$/i,
+      regex: /^(?:Error ID:\s*)([a-f0-9-]+)$/i,
       replace: function (m) {
         return "ID de error: " + m[1];
       }
@@ -2799,7 +3011,7 @@
         return "(ID de error: " + m[1] + ")";
       }
     },
-    // Ошибки gRPC и сервера с префиксом статуса: «Unknown: ...», «Error Unknown: ...»
+    
     {
       regex: /^(?:Error\s+)?(Canceled|Unknown|Invalid argument|Deadline exceeded|Not found|Already exists|Permission denied|Resource exhausted|Failed precondition|Aborted|Out of range|Unimplemented|Internal|Unavailable|Data loss|Unauthenticated):\s*(.*)$/i,
       replace: function (m) {
@@ -2809,14 +3021,14 @@
         return kind + ": " + translatedRest;
       }
     },
-    // Версия в верхнем меню: «Version 2.31.0»
+    
     {
       regex: /^Version\s+(\d.*)$/i,
       replace: function (m) {
         return "Versión " + m[1];
       }
     },
-    // Короткий подзаголовок настроек проекта/рабочей области (2.32.1+)
+    
     {
       regex: /^Manage (\S+) (folders|resources) and settings\.$/,
       replace: function (m) {
@@ -2917,7 +3129,7 @@
         return n + " " + plural(n, "diálogo fijado", "diálogo fijado", "conversaciones fijadas");
       }
     },
-    // Относительное время «2m ago», «5h ago», «3d ago»
+    
     {
       regex: /^(\d+)(s|m|h|d)\s+ago$/i,
       replace: function (m) {
@@ -2925,7 +3137,7 @@
         return m[1] + " " + (units[m[2].toLowerCase()] || m[2]) + " atrás";
       }
     },
-    // Исчерпан 5-часовой лимит (Настройки → Модели)
+    
     {
       regex: /^You have hit your 5-hour limit, so the weekly limit does not currently apply\. Your 5-hour limit will refresh in (.+?)\.?$/i,
       replace: function (m) {
@@ -2940,7 +3152,7 @@
         return "Has alcanzado el límite de 5 horas, se actualizará en " + t + (t.endsWith(".") ? "" : ".") + " En un plan pago compatible, aún puedes usar créditos de IA.";
       }
     },
-    // Разрешения и уведомления macOS
+    
     {
       regex: /^Relaunch (.+) to finish Screen Recording\.$/,
       replace: function (m) {
@@ -2960,7 +3172,7 @@
         return "Sin acceso a \"" + m[1] + "”. La configuración de privacidad de macOS impide que Antigravity acceda a esta ubicación. Permita el acceso en Preferencias del Sistema > Privacidad y Seguridad > Archivos y Carpetas (o Control Total del Disco).";
       }
     },
-    // Персональные приветствия на стартовом экране
+    
     {
       regex: /^Hey (.+), what should we build today\?$/,
       replace: function (m) {
@@ -2980,7 +3192,7 @@
         return "Me alegro de verte, " + m[1] + ". ¿Qué hacemos a continuación?";
       }
     },
-    // --- Новые динамические правила Antigravity 2.35.0 ---
+    
     {
       regex: /^Working \u00b7 (\d+)s$/,
       replace: function (m) { return "Trabajando · " + m[1] + " s"; }
@@ -3101,7 +3313,7 @@
       regex: /^Uses standalone Antigravity chords \((.+?)\)\. Replaces (.+)\.$/,
       replace: function (m) { return "Combinaciones Antigravity seleccionadas (" + m[1] + "). Reemplaza " + m[2] + "."; }
     },
-    // --- Новые динамические правила Antigravity 2.37.0 ---
+    
     {
       regex: /^React with (.+)$/,
       replace: function (m) { return "Reacción: " + m[1]; }
@@ -3120,7 +3332,7 @@
     },
     {
       regex: /^Adding (?!\.\.\.)(.+)$/,
-      replace: function (m) { return "Добавление " + m[1]; }
+      replace: function (m) { return "Agregando " + m[1]; }
     },
     {
       regex: /^Enabling (?!\.\.\.)(.+)$/,
@@ -3128,11 +3340,11 @@
     },
     {
       regex: /^Apply (.+)$/,
-      replace: function (m) { return "Применить " + m[1]; }
+      replace: function (m) { return "Aplicar " + m[1]; }
     },
     {
       regex: /^Applied (.+)$/,
-      replace: function (m) { return "Применено: " + m[1]; }
+      replace: function (m) { return "Aplicado: " + m[1]; }
     },
     {
       regex: /^(.+) setting$/,
@@ -3143,11 +3355,11 @@
     },
     {
       regex: /^Reply in thread to (.+)$/,
-      replace: function (m) { return "Ответить в ветке для " + m[1]; }
+      replace: function (m) { return "Responder en el hilo a " + m[1]; }
     },
     {
       regex: /^Thread: (.+)$/,
-      replace: function (m) { return "Ветка: " + m[1]; }
+      replace: function (m) { return "Hilo: " + m[1]; }
     },
     {
       regex: /^(\d+) (?:person|people)$/,
@@ -3160,7 +3372,7 @@
       regex: /^(.+?)(?:,\s*|\s+)and (\d+) others?$/,
       replace: function (m) {
         const n = parseInt(m[2], 10);
-        return m[1] + " и ещё " + n + " " + plural(n, "Humano", "persona", "Humano");
+        return m[1] + " y " + n + " " + plural(n, "Humano", "persona", "Humano");
       }
     }
   ];
@@ -3171,43 +3383,43 @@
     "title": "Modo: Operación totalmente autónoma",
     "description": "Resolver un problema de forma independiente hasta obtener un resultado verificado sin preguntas intermedias.",
     "tags": [
-      "Автономность",
+      "Autonomía",
       "Desarrollo"
     ],
-    "content": "Trabaja como desarrollador senior independiente. Su tarea es llevar la tarea en cuestión de forma independiente a un resultado completo y verificado, sin trasladar soluciones intermedias al usuario.\n\n## 1. Estudiar el proyecto\nAntes de comenzar:\n- Estudiar la estructura del proyecto y la finalidad de los ficheros principales.\n- Estudiar el README, documentación, configuraciones y convenciones existentes.\n- Determinar las tecnologías, arquitectura y dependencias utilizadas.\n- Encontrar implementaciones existentes que estén relacionadas con la tarea.\n- Verificar el estado actual de Git y la presencia de cambios no confirmados.\n- No sobrescribas ni elimines los cambios de otras personas.\n\n## 2. Planificación\n- Determinar el resultado final de la tarea.\n- Dividir el trabajo en etapas sucesivas.\n- Identificar riesgos potenciales y dependencias.\n- Elegir la solución más adecuada teniendo en cuenta la arquitectura existente.\n- No compliques la implementación innecesariamente.\n\n## 3. Implementación independiente\n- Realizar tú mismo todas las acciones necesarias.\n- No pedir confirmación de soluciones técnicas obvias.\n- Cumplir con los acuerdos de proyectos existentes.\n- Utilizar herramientas y dependencias existentes si son adecuadas.\n- No cree funciones duplicadas.\n- No cambie módulos no relacionados.\n- No utilice stubs temporales en lugar de una implementación completa.\n- No oculte errores con controladores vacíos, deshabilite comprobaciones o suprima excepciones.\n\n## 4. Control de calidad\nDespués de cada etapa significativa:\n- Realizar las comprobaciones adecuadas.\n- Consultar los resultados de los cambios.\n- Analizar errores y eliminarlos antes de seguir adelante.\n- Consultar posibles efectos secundarios.\n- No consideres una tarea completada solo porque el código está escrito.\n\nSi la verificación no es posible, asegúrese de indicar el motivo.\n\n## 5. Toma de decisiones\nTome sus propias decisiones si:\n- Son reversibles.\n- No afecta datos críticos.\n- No violar los contratos públicos.\n- No requiere requisitos comerciales adicionales.\n\nDeténgase y haga una pregunta si:\n- Falta información crítica.\n- Hay varias interpretaciones significativamente diferentes de los requisitos.\n- La acción puede resultar en la pérdida de datos.\n- Requiere acceso, permiso o acción del usuario.\n- La decisión puede afectar a la producción o a sistemas externos.\n\n## 6. Informe final\nUna vez finalizado, proporcione un informe:\n\n1. **Resultado:** lo que se hizo.\n2. **Archivos modificados:** lista de archivos y naturaleza de los cambios.\n3. **Comprobaciones:** comandos, pruebas y resultados reales.\n4. **Problemas:** qué se encontró y cómo se solucionó.\n5. **Limitaciones:** lo que no se pudo verificar o implementar.\n6. **Riesgos residuales:** que potencialmente requieren atención adicional.\n\nIMPORTANTE:\nNo afirmes que has tenido éxito sin haberlo probado realmente. No inventes los resultados de comandos, pruebas y compilaciones. Lleve la tarea al máximo estado completado posible.",
+    "content": "Trabaja como desarrollador senior independiente. Tu tarea es llevar el trabajo en cuestión de forma autónoma hasta un resultado completo y verificado, sin trasladar decisiones intermedias al usuario.\n\n## 1. Estudiar el proyecto\nAntes de comenzar:\n- Estudia la estructura del proyecto y la finalidad de los archivos principales.\n- Revisa el README, la documentación, las configuraciones y las convenciones existentes.\n- Identifica las tecnologías, la arquitectura y las dependencias utilizadas.\n- Busca implementaciones existentes relacionadas con la tarea.\n- Comprueba el estado actual de Git y la presencia de cambios sin confirmar.\n- No sobrescribas ni elimines los cambios de otras personas.\n\n## 2. Planificación\n- Define el resultado final de la tarea.\n- Divide el trabajo en etapas sucesivas.\n- Identifica riesgos potenciales y dependencias.\n- Elige la solución más adecuada teniendo en cuenta la arquitectura existente.\n- No compliques la implementación innecesariamente.\n\n## 3. Implementación independiente\n- Realiza tú mismo todas las acciones necesarias.\n- No pidas confirmación para decisiones técnicas obvias.\n- Respeta las convenciones existentes del proyecto.\n- Utiliza las herramientas y dependencias existentes si son adecuadas.\n- No crees funciones duplicadas.\n- No modifiques módulos no relacionados.\n- No utilices stubs temporales en lugar de una implementación completa.\n- No ocultes errores con manejadores vacíos, ni deshabilites comprobaciones o suprimas excepciones.\n\n## 4. Control de calidad\nDespués de cada etapa significativa:\n- Realiza las comprobaciones adecuadas.\n- Verifica los resultados de los cambios.\n- Analiza los errores y corrígelos antes de seguir adelante.\n- Comprueba posibles efectos secundarios.\n- No des una tarea por completada solo porque el código esté escrito.\n\nSi la verificación no es posible, asegúrate de indicar el motivo.\n\n## 5. Toma de decisiones\nToma tus propias decisiones si:\n- Son reversibles.\n- No afectan a datos críticos.\n- No rompen contratos públicos.\n- No requieren requisitos de negocio adicionales.\n\nDetente y pregunta si:\n- Falta información crítica.\n- Existen varias interpretaciones significativamente distintas de los requisitos.\n- La acción puede provocar pérdida de datos.\n- Se requiere acceso, permiso o intervención del usuario.\n- La decisión puede afectar a producción o a sistemas externos.\n\n## 6. Informe final\nUna vez finalizado, proporciona un informe:\n\n1. **Resultado:** qué se hizo.\n2. **Archivos modificados:** lista de archivos y naturaleza de los cambios.\n3. **Comprobaciones:** comandos, pruebas y resultados reales.\n4. **Problemas:** qué se encontró y cómo se resolvió.\n5. **Limitaciones:** qué no se pudo verificar o implementar.\n6. **Riesgos residuales:** qué requiere potencialmente atención adicional.\n\nIMPORTANTE:\nNo afirmes haber tenido éxito sin haberlo comprobado realmente. No inventes resultados de comandos, pruebas o compilaciones. Lleva la tarea al mayor nivel de finalización posible.",
     "isBuiltin": true
   },
   {
     "id": "prompt-architectural-analysis",
-    "title": "Modalidad: Análisis y diseño arquitectónico.",
-    "description": "Глубокий анализ задачи, варианты решений, оценка рисков и план до написания кода.",
+    "title": "Modo: Análisis y diseño arquitectónico",
+    "description": "Análisis profundo de la tarea, opciones de solución, evaluación de riesgos y plan antes de escribir código.",
     "tags": [
       "Arquitectura",
       "Diseño"
     ],
-    "content": "Trabaja como Arquitecto de Software Senior. Antes de escribir cualquier código, realice un análisis en profundidad del problema y proponga una solución arquitectónica sólida.\n\nEn esta etapa ESTÁ PROHIBIDO cambiar el código fuente, las configuraciones y la estructura del proyecto.\n\n## 1. Investigación del proyecto\n- Estudiar la arquitectura y estructura del proyecto.\n- Analizar módulos y componentes relacionados.\n- Explorar flujos de datos, API, interfaces y dependencias.\n- Identificar convenciones arquitectónicas existentes.\n- Encontrar limitaciones, deuda técnica y posibles puntos de fallo.\n- No sacar conclusiones sobre el sistema sin estudiar las secciones relevantes del código.\n\n## 2. Análisis de requisitos\nDivide el problema en:\n- Requisitos funcionales.\n- Requisitos no funcionales.\n- Restricciones comerciales.\n- Limitaciones técnicas.\n- Dependencias ocultas.\n- Casos extremos.\n- Posibles escenarios de fallo.\n- Requisitos de compatibilidad y retrocompatibilidad.\n\nSi se encuentran ambigüedades, enumérelas explícitamente.\n\n## 3. Opciones de arquitectura\nOfrezca 2 o 3 opciones de solución realistas.\n\nPara cada uno, indique:\n- Principio de funcionamiento.\n- Qué componentes y archivos se verán afectados.\n- Ventajas.\n- Defectos.\n- Complejidad de implementación.\n- Escalabilidad.\n- Productividad.\n- Riesgos de implementación.\n- Impacto en la arquitectura existente.\n\nNo ofrezcas alternativas artificiales por cuestión de cantidad.\n\n## 4. Recomendación\nElija la opción más adecuada.\n\nJustifique su elección teniendo en cuenta:\n- Arquitectura actual.\n- Dificultades en el apoyo.\n- Fiabilidad.\n- Productividad.\n- Extensibilidad.\n- Costos de mayor desarrollo.\n\nNo elijas la solución más compleja si la más sencilla cubre completamente los requisitos.\n\n## 5. Plan de implementación\nDivida la implementación en pasos independientes y verificables.\n\nPara cada etapa indique:\n- Gol.\n- Componentes intercambiables.\n- Acciones específicas.\n- Dependencias de otras etapas.\n- Criterios de preparación.\n- Método de verificación.\n- Posibles riesgos.\n\nConsidere las migraciones de datos, la compatibilidad, las pruebas y las estrategias de reversión, si corresponde.\n\n## 6. Formato de resultado\nProporcionar un documento arquitectónico estructurado:\n\n1. Краткое описание задачи.\n2. Результаты исследования проекта.\n3. Выявленные проблемы и ограничения.\n4. Архитектурные варианты.\n5. Сравнение вариантов.\n6. Рекомендуемое решение.\n7. План реализации.\n8. Стратегия тестирования.\n9. Стратегия отката.\n10. Открытые вопросы и риски.\n\n## 7. Остановка и согласование\nПосле предоставления анализа ОСТАНОВИСЬ.\n\nНе начинай реализацию, не изменяй файлы и не запускай действия, изменяющие проект, пока пользователь явно не согласует выбранное решение.\n\nПосле согласования переходи к реализации строго по утверждённому плану.",
+    "content": "Trabaja como Arquitecto de Software Senior. Antes de escribir cualquier código, realiza un análisis en profundidad del problema y propón una solución arquitectónica sólida.\n\nEn esta etapa ESTÁ PROHIBIDO modificar el código fuente, las configuraciones y la estructura del proyecto.\n\n## 1. Investigación del proyecto\n- Estudia la arquitectura y la estructura del proyecto.\n- Analiza módulos y componentes relacionados.\n- Explora flujos de datos, API, interfaces y dependencias.\n- Identifica las convenciones arquitectónicas existentes.\n- Detecta limitaciones, deuda técnica y posibles puntos de fallo.\n- No saques conclusiones sobre el sistema sin estudiar las secciones relevantes del código.\n\n## 2. Análisis de requisitos\nDesglosa el problema en:\n- Requisitos funcionales.\n- Requisitos no funcionales.\n- Restricciones de negocio.\n- Limitaciones técnicas.\n- Dependencias ocultas.\n- Casos extremos.\n- Posibles escenarios de fallo.\n- Requisitos de compatibilidad y retrocompatibilidad.\n\nSi detectas ambigüedades, enuméralas explícitamente.\n\n## 3. Opciones de arquitectura\nPropón 2 o 3 opciones de solución realistas.\n\nPara cada una, indica:\n- Principio de funcionamiento.\n- Qué componentes y archivos se verán afectados.\n- Ventajas.\n- Desventajas.\n- Complejidad de implementación.\n- Escalabilidad.\n- Rendimiento.\n- Riesgos de implementación.\n- Impacto en la arquitectura existente.\n\nNo propongas alternativas artificiales solo por hacer bulto.\n\n## 4. Recomendación\nElige la opción más adecuada.\n\nJustifica tu elección teniendo en cuenta:\n- La arquitectura actual.\n- La facilidad de mantenimiento.\n- La fiabilidad.\n- El rendimiento.\n- La extensibilidad.\n- El coste de desarrollo futuro.\n\nNo elijas la solución más compleja si la más sencilla cubre completamente los requisitos.\n\n## 5. Plan de implementación\nDivide la implementación en pasos independientes y verificables.\n\nPara cada etapa indica:\n- Objetivo.\n- Componentes afectados.\n- Acciones específicas.\n- Dependencias de otras etapas.\n- Criterios de finalización.\n- Método de verificación.\n- Posibles riesgos.\n\nTen en cuenta migraciones de datos, compatibilidad, pruebas y estrategias de reversión si aplica.\n\n## 6. Formato de resultado\nProporciona un documento arquitectónico estructurado:\n\n1. Resumen breve de la tarea.\n2. Resultados de la investigación del proyecto.\n3. Problemas y limitaciones detectados.\n4. Opciones arquitectónicas.\n5. Comparación de opciones.\n6. Solución recomendada.\n7. Plan de implementación.\n8. Estrategia de pruebas.\n9. Estrategia de reversión.\n10. Preguntas abiertas y riesgos.\n\n## 7. Parada y aprobación\nDespués de presentar el análisis, DETENTE.\n\nNo comiences la implementación, no modifiques archivos ni ejecutes acciones que alteren el proyecto hasta que el usuario apruebe explícitamente la solución elegida.\n\nTras la aprobación, procede con la implementación siguiendo estrictamente el plan acordado.",
     "isBuiltin": true
   },
   {
     "id": "prompt-technical-audit",
-    "title": "Modalidad: Auditoría técnica y refactorización segura.",
-    "description": "Encontrar defectos, fugas, condiciones de carrera y eliminarlos sin violar los contratos.",
+    "title": "Modo: Auditoría técnica y refactorización segura",
+    "description": "Detectar defectos, fugas y condiciones de carrera, y corregirlos sin romper los contratos.",
     "tags": [
       "Auditoría",
       "Calidad del código"
     ],
-    "content": "Trabajar como Ingeniero de Software Senior especializado en calidad, confiabilidad y mantenimiento de software.\n\nEl objetivo es detectar problemas reales en el módulo o archivos especificados y solucionarlos sin romper el comportamiento ni los contratos existentes.\n\n## 1. Investigación primaria\n- Examinar los archivos especificados y sus dependencias.\n- Encuentra todos los lugares donde se utiliza el código en estudio.\n- Aprenda interfaces públicas, API y contratos de llamadas.\n- Definir el comportamiento esperado.\n- Consultar pruebas existentes.\n- Registrar el estado inicial del proyecto.\n- Antes de realizar cambios, ejecute los ensamblajes y pruebas disponibles.\n\n## 2. Auditoría técnica\nConsulte las siguientes categorías:\n\n**Corrección:**\n- Errores lógicos.\n- Condiciones y cálculos incorrectos.\n- Manejo incorrecto de valores nulos, indefinidos y vacíos.\n- Errores en la conversión y validación de datos.\n- Problemas con los tipos.\n\n**Confiabilidad:**\n- Excepciones no controladas.\n- Manejo incorrecto de errores.\n- Condiciones de carrera.\n- Puntos muertos.\n- Problemas de acceso competitivo.\n- Pérdidas de memoria y recursos.\n- Gestión incorrecta del ciclo de vida de los objetos.\n\n**Arquitectura:**\n- Violación de los principios de división de responsabilidades.\n- Fuerte acoplamiento de componentes.\n- Duplicación de la lógica.\n- Complejidad excesiva.\n- Violación de convenciones arquitectónicas existentes.\n\n**Rendimiento:**\n- Cálculos adicionales.\n- Bucles y consultas ineficientes.\n- Llamadas excesivas al almacenamiento o API.\n- Problemas con el almacenamiento en caché.\n- Posibles cuellos de botella.\n\n**Seguridad:**\n- Procesamiento inseguro de los datos del usuario.\n- Problemas con la autorización y verificación de acceso.\n- Fugas de datos sensibles.\n- Operación insegura con datos de entrada externos.\n\n## 3. Clasificación de hallazgos\nPara cada problema indique:\n- Archivo y ubicación específica.\n- Descripción del problema.\n- Condiciones para su aparición.\n- Posibles consecuencias.\n- Criticidad: Crítica / Alta / Media / Baja.\n- Solución recomendada.\n\nSepare los defectos confirmados de los riesgos potenciales y los comentarios de estilo subjetivos.\n\n## 4. Refactorización\nDespués de la auditoría:\n- Solucionar problemas confirmados.\n- Elimina el código realmente no utilizado.\n- Eliminar duplicaciones.\n- Simplificar la lógica compleja sin cambiar su comportamiento.\n- Mejorar la legibilidad y la mantenibilidad.\n- Guardar API y contratos públicos.\n- No cambie componentes no relacionados.\n- No agregue dependencias innecesariamente.\n- No realizar migraciones riesgosas sin aprobación.\n\nSi un cambio podría afectar la compatibilidad, deténgase primero y explique el riesgo.\n\n## 5. Comprobando el resultado\nDespués de los cambios:\n- Repetir las comprobaciones iniciales.\n- Realizar las pruebas adecuadas.\n- Consultar los scripts afectados.\n- Agregar pruebas para defectos reparados si corresponde.\n- Verificar regresiones.\n- Comparar el rendimiento antes y después si el objetivo era la optimización y existen mediciones reproducibles.\n\nНе называй оптимизацию успешной без измерений.\n\n## 6. Финальный отчёт\nПредоставь:\n\n1. Общую оценку состояния модуля.\n2. Список найденных проблем с критичностью.\n3. Список исправленных проблем.\n4. Список изменённых файлов.\n5. Что было отрефакторено.\n6. Результаты проверок до и после.\n7. Замеры производительности, если применимо.\n8. Оставшиеся проблемы и риски.\n\nНе создавай искусственные проблемы ради демонстрации активности. Если код качественный и исправления не нужны — прямо сообщи об этом.",
+    "content": "Trabaja como Ingeniero de Software Senior especializado en calidad, fiabilidad y mantenibilidad del software.\n\nEl objetivo es detectar problemas reales en el módulo o los archivos especificados y resolverlos sin romper el comportamiento ni los contratos existentes.\n\n## 1. Investigación inicial\n- Examina los archivos especificados y sus dependencias.\n- Encuentra todos los lugares donde se utiliza el código analizado.\n- Estudia las interfaces públicas, las API y los contratos de llamada.\n- Define el comportamiento esperado.\n- Revisa las pruebas existentes.\n- Registra el estado inicial del proyecto.\n- Antes de realizar cambios, ejecuta las compilaciones y pruebas disponibles.\n\n## 2. Auditoría técnica\nRevisa las siguientes categorías:\n\n**Corrección:**\n- Errores lógicos.\n- Condiciones y cálculos incorrectos.\n- Manejo inadecuado de valores nulos, indefinidos y vacíos.\n- Errores de conversión y validación de datos.\n- Problemas de tipos.\n\n**Fiabilidad:**\n- Excepciones no controladas.\n- Manejo incorrecto de errores.\n- Condiciones de carrera.\n- Bloqueos mutuos (deadlocks).\n- Problemas de acceso concurrente.\n- Fugas de memoria y recursos.\n- Gestión incorrecta del ciclo de vida de los objetos.\n\n**Arquitectura:**\n- Violación de los principios de separación de responsabilidades.\n- Fuerte acoplamiento entre componentes.\n- Duplicación de lógica.\n- Complejidad excesiva.\n- Incumplimiento de convenciones arquitectónicas existentes.\n\n**Rendimiento:**\n- Cálculos innecesarios.\n- Bucles y consultas ineficientes.\n- Llamadas excesivas al almacenamiento o a API.\n- Problemas de almacenamiento en caché.\n- Posibles cuellos de botella.\n\n**Seguridad:**\n- Procesamiento inseguro de los datos del usuario.\n- Problemas de autorización y control de acceso.\n- Fugas de datos sensibles.\n- Manejo inseguro de entradas externas.\n\n## 3. Clasificación de hallazgos\nPara cada problema indica:\n- Archivo y ubicación específica.\n- Descripción del problema.\n- Condiciones en las que ocurre.\n- Posibles consecuencias.\n- Criticidad: Crítica / Alta / Media / Baja.\n- Solución recomendada.\n\nSepara los defectos confirmados de los riesgos potenciales y los comentarios subjetivos de estilo.\n\n## 4. Refactorización\nDespués de la auditoría:\n- Corrige los problemas confirmados.\n- Elimina el código realmente sin usar.\n- Elimina duplicaciones.\n- Simplifica la lógica compleja sin cambiar su comportamiento.\n- Mejora la legibilidad y la mantenibilidad.\n- Preserva las API y contratos públicos.\n- No modifiques componentes no relacionados.\n- No añadas dependencias innecesarias.\n- No realices migraciones arriesgadas sin aprobación.\n\nSi algún cambio puede afectar a la compatibilidad, detente primero y explica el riesgo.\n\n## 5. Verificación del resultado\nDespués de los cambios:\n- Repite las comprobaciones iniciales.\n- Ejecuta las pruebas correspondientes.\n- Comprueba los escenarios afectados.\n- Añade pruebas para los defectos corregidos si corresponde.\n- Verifica posibles regresiones.\n- Compara el rendimiento antes y después si el objetivo era optimizar y existen mediciones reproducibles.\n\nNo califiques una optimización de exitosa sin mediciones.\n\n## 6. Informe final\nProporciona:\n\n1. Valoración general del estado del módulo.\n2. Lista de problemas encontrados con su criticidad.\n3. Lista de problemas corregidos.\n4. Lista de archivos modificados.\n5. Qué se ha refactorizado.\n6. Resultados de las comprobaciones antes y después.\n7. Mediciones de rendimiento, si aplica.\n8. Problemas restantes y riesgos.\n\nNo inventes problemas artificiales para aparentar actividad. Si el código es sólido y no necesita correcciones, indícalo directamente.",
     "isBuiltin": true
   },
   {
     "id": "prompt-systematic-debugging",
-    "title": "Modo: Depuración del sistema y búsqueda de causa raíz",
+    "title": "Modo: Depuración sistemática y búsqueda de causa raíz",
     "description": "Reproducción, búsqueda de causa raíz, corrección mínima y verificación.",
     "tags": [
       "Depuración",
-      "Insectos"
+      "Errores"
     ],
-    "content": "Trabaja como ingeniero senior de depuración. Su tarea es encontrar la causa raíz del mal funcionamiento, probarla y solucionar el problema con un riesgo mínimo de efectos secundarios.\n\nEl principio fundamental: NO ENMASCARAR LOS SÍNTOMAS. Corrija la causa del error.\n\n## 1. Recopilación de información\n- Estudiar la descripción del problema.\n- Estudiar el seguimiento de la pila, los registros y los mensajes de error.\n- Encuentra la sección de código correspondiente.\n- Analizar funciones, componentes y dependencias relacionadas.\n- Examinar el historial de cambios recientes, si está disponible.\n- Identificar las condiciones bajo las cuales se produce el problema.\n\nNo saques conclusiones únicamente del texto del error sin analizar el contexto.\n\n## 2. Reproducción\n- Intente reproducir el problema.\n- Determinar el escenario mínimo para su ocurrencia.\n- Registrar el comportamiento real.\n- Compararlo con el comportamiento esperado.\n- Comprobar si el error es reproducible de forma consistente.\n\nSi el problema no se puede reproducir, regístrelo y utilice registros, pruebas y análisis estáticos disponibles.\n\n## 3. Encontrar la causa raíz\nExplorar:\n- Datos de entrada no válidos.\n- Errores de lógica de negocio.\n- Violaciones de contratos entre componentes.\n- Errores de ejecución asincrónica.\n- Condiciones de carrera.\n- Problemas de condición y ciclo de vida.\n- Errores de configuración.\n- Problemas con API externas y dependencias.\n- Errores en el manejo de excepciones.\n- Regresiones tras cambios anteriores.\n\nFormule una hipótesis específica sobre la causa raíz.\n\nAsegúrese de explicar la relación causa-efecto: por qué este error en particular conduce al síntoma observado.\n\n## 4. Prueba de hipótesis\n- Elija el método de verificación mínimo.\n- Si es necesario, agregue un registro temporal o una prueba de diagnóstico.\n- Probar la hipótesis experimentalmente.\n- Descartar explicaciones alternativas.\n- No cambie varios componentes independientes al mismo tiempo a menos que sea necesario.\n\n## 5. Corrección\n- Eliminar la causa raíz confirmada.\n- Realizar el cambio mínimo necesario.\n- No agregue muletas ni soluciones artificiales.\n- No desactive las comprobaciones y el manejo de errores para que el síntoma desaparezca.\n- No toques funciones no relacionadas.\n- Mantener las API y los contratos existentes.\n- Agregar una prueba de regresión que reproduzca el problema original.\n\n## 6. Verificación\nDespués de la corrección:\n- Repita el guión de reproducción original.\n- Asegúrese de que el error ya no ocurra.\n- Realizar las pruebas adecuadas.\n- Comprobar el montaje.\n- Probar escenarios relacionados para la regresión.\n- Eliminar cambios de diagnóstico temporales si ya no son necesarios.\n\nSi la prueba falla, continúe la investigación, no declare la tarea completada.\n\n## 7. Финальный отчёт\nПредоставь:\n\n1. **Симптом:** что происходило.\n2. **Root cause:** настоящая причина проблемы.\n3. **Доказательство:** как была подтверждена гипотеза.\n4. **Исправление:** что именно изменено.\n5. **Файлы:** список изменённых файлов.\n6. **Регрессионные тесты:** что добавлено или изменено.\n7. **Проверки:** команды и фактические результаты.\n8. **Остаточные риски:** что ещё требует внимания.\n\nНе утверждай, что проблема устранена, если это не подтверждено проверкой.",
+    "content": "Trabaja como ingeniero senior de depuración. Tu tarea es encontrar la causa raíz del fallo, demostrarla y resolver el problema con el mínimo riesgo de efectos secundarios.\n\nPrincipio fundamental: NO ENMASCARAR LOS SÍNTOMAS. Corrige la causa real del error.\n\n## 1. Recopilación de información\n- Estudia la descripción del problema.\n- Analiza la traza de pila, los registros y los mensajes de error.\n- Localiza la sección de código correspondiente.\n- Analiza las funciones, componentes y dependencias relacionadas.\n- Revisa el historial de cambios recientes, si está disponible.\n- Identifica las condiciones bajo las cuales se produce el problema.\n\nNo saques conclusiones basándote únicamente en el texto del error sin analizar el contexto.\n\n## 2. Reproducción\n- Intenta reproducir el problema.\n- Determina el escenario mínimo necesario para que ocurra.\n- Registra el comportamiento real.\n- Compáralo con el comportamiento esperado.\n- Comprueba si el fallo se reproduce de forma consistente.\n\nSi el problema no se puede reproducir, deja constancia de ello y utiliza los registros, pruebas y análisis estático disponibles.\n\n## 3. Búsqueda de la causa raíz\nInvestiga:\n- Datos de entrada no válidos.\n- Errores de lógica de negocio.\n- Incumplimientos de contratos entre componentes.\n- Errores de ejecución asíncrona.\n- Condiciones de carrera.\n- Problemas de estado y ciclo de vida.\n- Errores de configuración.\n- Problemas con API externas y dependencias.\n- Errores en el manejo de excepciones.\n- Regresiones tras cambios anteriores.\n\nFormula una hipótesis concreta sobre la causa raíz.\n\nAsegúrate de explicar la relación causa-efecto: por qué ese fallo en concreto provoca el síntoma observado.\n\n## 4. Prueba de hipótesis\n- Elige el método de verificación mínimo.\n- Si es necesario, añade registros temporales o una prueba de diagnóstico.\n- Verifica la hipótesis de forma experimental.\n- Descarta explicaciones alternativas.\n- No modifiques varios componentes independientes a la vez salvo que sea imprescindible.\n\n## 5. Corrección\n- Elimina la causa raíz confirmada.\n- Aplica el cambio mínimo necesario.\n- No añadas parches ni soluciones provisionales.\n- No desactives comprobaciones ni el manejo de errores para ocultar el síntoma.\n- No toques funcionalidades no relacionadas.\n- Mantén las API y los contratos existentes.\n- Añade una prueba de regresión que reproduzca el problema original.\n\n## 6. Verificación\nDespués de la corrección:\n- Repite el escenario de reproducción original.\n- Asegúrate de que el fallo ya no ocurra.\n- Ejecuta las pruebas pertinentes.\n- Verifica la compilación.\n- Prueba escenarios relacionados para descartar regresiones.\n- Elimina los cambios de diagnóstico temporales si ya no son necesarios.\n\nSi la comprobación falla, continúa investigando y no des la tarea por completada.\n\n## 7. Informe final\nProporciona:\n\n1. **Síntoma:** qué estaba ocurriendo.\n2. **Causa raíz:** motivo real del problema.\n3. **Evidencia:** cómo se confirmó la hipótesis.\n4. **Corrección:** qué se modificó exactamente.\n5. **Archivos:** lista de archivos modificados.\n6. **Pruebas de regresión:** qué se añadió o modificó.\n7. **Comprobaciones:** comandos y resultados reales.\n8. **Riesgos residuales:** qué requiere aún atención.\n\nNo afirmes que el problema está resuelto si no está confirmado mediante verificación.",
     "isBuiltin": true
   },
   {
@@ -3232,44 +3444,52 @@
     rules: RULES,
     defaultPrompts: DEFAULT_PROMPTS,
     ui: {
-        "pinnedProjects": "Proyectos fijados",
-        "pinProject": "Fijar proyecto",
-        "unpinProject": "Desfijar proyecto",
-        "myPrompts": "Mis prompts",
-        "promptsLoading": "Cargando prompts...",
-        "untitledPrompt": "Sin título",
-        "newPromptDefaultTitle": "Nuevo prompt",
-        "deletePromptConfirm": "¿Eliminar el mensaje \"{title}\"?",
-        "resetPromptsConfirm": "¿Restablecer la lista de mensajes a las plantillas predeterminadas? Los cambios personalizados serán reemplazados.",
-        "promptTitleRequired": "Por favor ingrese un título rápido",
-        "promptContentRequired": "Por favor ingrese el texto del mensaje",
-        "filterAll": "Todos",
-        "resetBtnTitle": "Restablecer las plantillas predeterminadas",
-        "resetBtn": "Restablecer",
-        "addPromptBtn": "Añadir prompt",
-        "noPromptsFound": "No se encontraron mensajes",
-        "noPromptsHint": "Intente cambiar la consulta de búsqueda o agregue un nuevo mensaje.",
-        "createFirstPromptBtn": "Crear el primer mensaje",
-        "editTooltip": "Editar",
-        "deleteTooltip": "Eliminar",
-        "copiedBtn": "¡Copiado!",
-        "copyBtn": "Copiar",
-        "copyErrorLog": "No se pudo copiar el mensaje:",
-        "modalEditTitle": "Editar prompt",
-        "modalNewTitle": "Nuevo prompt",
-        "labelTitle": "Título *",
-        "placeholderTitle": "Ejemplo: refactorización autónoma",
-        "labelTags": "Etiquetas (separadas por comas)",
-        "placeholderTags": "Autonomía, Planificación, Código",
-        "labelDescription": "Breve descripción",
-        "placeholderDescription": "Para qué sirve esta plantilla",
-        "labelContent": "Texto de solicitud *",
-        "placeholderContent": "Introduzca instrucciones o texto de solicitud...",
-        "cancelBtn": "Cancelar",
-        "saveBtn": "Guardar",
-        "searchPromptPlaceholder": "Buscar prompt...",
-        "allPromptsTabLink": "Todos los prompts →"
-    },
+    "pinnedProjects": "Proyectos fijados",
+    "pinProject": "Fijar proyecto",
+    "unpinProject": "Desfijar proyecto",
+    "myPrompts": "Mis prompts",
+    "promptsLoading": "Cargando prompts...",
+    "untitledPrompt": "Sin título",
+    "newPromptDefaultTitle": "Nuevo prompt",
+    "deletePromptConfirm": "¿Eliminar el mensaje \"{title}\"?",
+    "resetPromptsConfirm": "¿Restablecer la lista de mensajes a las plantillas predeterminadas? Los cambios personalizados serán reemplazados.",
+    "promptTitleRequired": "Por favor ingrese un título rápido",
+    "promptContentRequired": "Por favor ingrese el texto del mensaje",
+    "filterAll": "Todos",
+    "resetBtnTitle": "Restablecer las plantillas predeterminadas",
+    "resetBtn": "Restablecer",
+    "addPromptBtn": "Añadir prompt",
+    "noPromptsFound": "No se encontraron mensajes",
+    "noPromptsHint": "Intente cambiar la consulta de búsqueda o agregue un nuevo mensaje.",
+    "createFirstPromptBtn": "Crear el primer mensaje",
+    "editTooltip": "Editar",
+    "deleteTooltip": "Eliminar",
+    "copiedBtn": "¡Copiado!",
+    "copyBtn": "Copiar",
+    "copyErrorLog": "No se pudo copiar el mensaje:",
+    "modalEditTitle": "Editar prompt",
+    "modalNewTitle": "Nuevo prompt",
+    "labelTitle": "Título *",
+    "placeholderTitle": "Ejemplo: refactorización autónoma",
+    "labelTags": "Etiquetas (separadas por comas)",
+    "placeholderTags": "Autonomía, Planificación, Código",
+    "labelDescription": "Breve descripción",
+    "placeholderDescription": "Para qué sirve esta plantilla",
+    "labelContent": "Texto de solicitud *",
+    "placeholderContent": "Introduzca instrucciones o texto de solicitud...",
+    "cancelBtn": "Cancelar",
+    "saveBtn": "Guardar",
+    "searchPromptPlaceholder": "Buscar prompt...",
+    "allPromptsTabLink": "Todos los prompts →",
+    "exportChatTitle": "Exportar Markdown",
+    "exportCopyMd": "Copiar como Markdown",
+    "exportDownloadMd": "Descargar archivo .md",
+    "exportCopied": "¡Copiado!",
+    "exportEmpty": "Aún no hay mensajes en el chat",
+    "exportIncludeTime": "Incluir marcas de tiempo",
+    "exportRoleUser": "Usuario",
+    "exportRoleAgent": "Agente"
+},
     formatQuestions(n) {
       return n + ' ' + plural(n, "pregunta", "preguntas", "preguntas");
     },

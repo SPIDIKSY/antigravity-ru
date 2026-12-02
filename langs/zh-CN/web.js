@@ -395,7 +395,7 @@
   "General": "一般",
   "Appearance": "外观",
   "Tab": "标签",
-  "Editor": "编辑",
+  "Editor": "编辑器",
   "Browser": "浏览器",
   "Notifications": "通知",
   "Models": "模型",
@@ -556,7 +556,7 @@
   "High": "高",
   "Extra": "额外",
   "Max": "最大",
-  "Experimental": "实验",
+  "Experimental": "实验性",
   "Experimental model. Click to provide feedback or opt out.": "实验模型。单击以提供反馈或选择退出。",
   "Error Loading Models": "加载模型时出错",
   "No Model Selected": "未选择型号",
@@ -1317,7 +1317,7 @@
   "Marketplace notice": "市场通知",
   "One or more, comma-separated": "一个或多个，以逗号分隔",
   "Only for": "仅适用于",
-  "Pull Requests": "Pull Requests",
+  "Pull Requests": "拉取请求",
   "Rate limited": "限价",
   "Remote agents are busy": "远程代理正忙",
   "Repository access required": "需要存储库访问权限",
@@ -2298,56 +2298,268 @@
   "Server-Sent Events are not supported in sandbox preview": "沙盒预览不支持服务器发送的事件",
   "Too many queued sandbox preview requests": "排队的沙箱预览请求太多",
   "Sign-in is currently unavailable.": "目前无法登录。",
-  "Describe what should run and when — the agent will ask any follow-up questions and configure the schedule for you.": "描述应该运行什么以及何时运行 — 代理将询问任何后续问题并为您配置时间表。"
+  "Describe what should run and when — the agent will ask any follow-up questions and configure the schedule for you.": "描述应该运行什么以及何时运行 — 代理将询问任何后续问题并为您配置时间表。",
+  "Toggle Between Light/Dark Themes": "在浅色/深色主题间切换",
+  "Sign in again": "重新登录",
+  "Log back in": "重新登录",
+  "Saved securely. Secret values are hidden after saving.": "已安全保存。保存后密钥值将被隐藏。",
+  "Send feedback as": "以此身份发送反馈",
+  "Paste code": "粘贴代码",
+  "Upload Files": "上传文件",
+  "Search settings": "搜索设置",
+  "Reply in Thread": "在话题中回复",
+  "Reply in thread": "在话题中回复",
+  "Open conversation": "打开对话",
+  "Next (newer) match (Enter)": "下一个（较新）匹配项 (Enter)",
+  "Close search (Esc)": "关闭搜索 (Esc)",
+  "Command prompt": "命令提示符",
+  "Best-of-N Started": "Best-of-N 已启动",
+  "Best-of-N Ended": "Best-of-N 已结束",
+  "Purchase Credits": "购买额度",
+  "See Plans": "查看套餐",
+  "Select another model": "选择其他模型",
+  "Enable Overages": "启用超额用量",
+  "System default app": "系统默认应用",
+  "Recent files": "最近的文件",
+  "Search file contents...": "搜索文件内容...",
+  "Search for conversations...": "搜索对话...",
+  "Comment on the plan before your agent starts, and get a walkthrough when it finishes.": "在代理开始前对计划发表评论，并在完成后查看演练说明。",
+  "Manifest Changes": "清单更改",
+  "File explorer": "文件资源管理器",
+  "The conversation was compacted while generating this response.": "在生成此回复时，对话已被压缩。",
+  "Revert file changes": "撤销文件更改",
+  "Undo to Here": "撤销到此处",
+  "Good Response": "优质回复",
+  "Bad Response": "不佳回复",
+  "Unsandboxed commands": "非沙盒命令",
+  "Read files": "读取文件",
+  "Write files": "写入文件",
+  "Folders these agents can access.": "这些代理可访问的文件夹。",
+  "No plugin loads from this folder.": "此文件夹未加载任何插件。",
+  "Enter authorization code...": "输入授权码...",
+  "Set up authentication": "设置身份验证",
+  "Go to Accounts": "前往账户",
+  "Enter the configuration values this MCP server needs. Saving restarts the server with them.": "输入此 MCP 服务器所需的配置值。保存后将使用这些值重启服务器。",
+  "Attach terminal output": "附加终端输出",
+  "This chat's environment is paused": "此对话的环境已暂停",
+  "Environment paused": "环境已暂停",
+  "Resume it to load this file.": "恢复环境以加载此文件。",
+  "Download File": "下载文件",
+  "Open Blame in Code Search": "在代码搜索中打开 Blame",
+  "Resume it to see its git changes.": "恢复环境以查看其 Git 更改。",
+  "Conversation name": "对话名称",
+  "Group name": "分组名称",
+  "New Group": "新建分组",
+  "Move to Group": "移至分组",
+  "Needs attention": "需要关注",
+  "Needs Attention": "需要关注",
+  "Hide from Sidebar": "从侧边栏隐藏",
+  "Send reply": "发送回复",
+  "Previous question": "上一问题",
+  "Next question": "下一问题",
+  "Too many surveys": "问卷过多",
+  "Prompt too simple": "提示词过于简单",
+  "Not suitable for Best-of-N": "不适合 Best-of-N",
+  "In a rush": "赶时间",
+  "Don't show this for 2 days": "2 天内不再显示",
+  "Text attachment": "文本附件",
+  "Interrupt Agent": "中断代理",
+  "Hand off a feature and come back to working code.": "将功能交由代理处理，回来即可获得可运行的代码。",
+  "No longer available": "不再可用",
+  "Removed from the marketplace. Stays installed until you uninstall it.": "已从市场下架。在您卸载之前将保持已安装状态。",
+  "Installed separately": "单独安装",
+  "Disabling or removing this bundle doesn't affect it.": "禁用或移除此插件包不会影响它。",
+  "Runs on this computer": "在此计算机上运行",
+  "Copy Config File Path": "复制配置文件路径",
+  "Loading installed plugins...": "正在加载已安装的插件...",
+  "See more results": "查看更多结果",
+  "Needs you": "需要您处理",
+  "Main Agent": "主代理",
+  "Getting scripts...": "正在获取脚本...",
+  "New Agent Script": "新建代理脚本",
+  "Move Up": "上移",
+  "Move Down": "下移",
+  "Any time": "任何时间",
+  "Manual Order": "手动排序",
+  "Needs Input": "需要输入",
+  "Kill Terminal": "终止终端",
+  "Resume it to open a new terminal. Anything that was running in this one has stopped.": "恢复环境以打开新终端。此前在此终端中运行的所有进程均已停止。",
+  "Loading subagent...": "正在加载子代理...",
+  "Subagent ended": "子代理已结束",
+  "Unread message": "未读消息",
+  "Open project settings": "打开项目设置",
+  "Open Folder (Interactive)": "打开文件夹（交互式）",
+  "Font size": "字体大小",
+  "Fit Mode": "适应模式",
+  "Text Selection": "文本选择",
+  "Target text in PDF...": "PDF 中的目标文本...",
+  "Write a comment...": "撰写评论...",
+  "Fork conversation in this folder": "在此文件夹中分支对话",
+  "Keeps working in this folder. Nothing is copied.": "继续在此文件夹中工作。不会复制任何内容。",
+  "Fork in Current Folder": "在当前文件夹中分支",
+  "Fork in New Git Worktree": "在新的 Git 工作树中分支",
+  "Creates a git worktree of this repository, with a working copy of its own.": "为此仓库创建一个 Git 工作树，拥有独立的工作副本。",
+  "Current workspace": "当前工作区",
+  "Loading media...": "正在加载媒体...",
+  "Image rendering blocked (strict mode enabled)": "图像渲染已阻止（已启用严格模式）",
+  "Not available": "不可用",
+  "Web Preview": "网页预览",
+  "Taking longer than usual to load": "加载时间比平时更长",
+  "No compatible devices found.": "未找到兼容的设备。",
+  "Certificate details": "证书详情",
+  "Failed to parse settings. Fix and restart.": "解析设置失败。请修复并重启。",
+  "Select License": "选择许可证",
+  "Select Billing Model": "选择计费模式",
+  "Other License": "其他许可证",
+  "Loading licenses...": "正在加载许可证...",
+  "Environment error": "环境错误",
+  "Custom Flags": "自定义标志",
+  "Voice Mode": "语音模式",
+  "Steps to Reproduce": "复现步骤",
+  "Running processes are killed. This cannot be undone.": "正在运行的进程将被终止。此操作无法撤销。",
+  "Press keys...": "请按键...",
+  "No token data available.": "没有可用的令牌数据。",
+  "Path copied!": "路径已复制！",
+  "No Plugins Available": "暂无可用插件",
+  "MCP Servers Disabled": "MCP 服务器已禁用",
+  "Your administrator has disabled MCP servers for this workspace.": "您的管理员已为此工作区禁用 MCP 服务器。",
+  "Needs re-auth": "需要重新认证",
+  "Enable the plugin to sign in.": "启用插件以登录。",
+  "Not connected": "未连接",
+  "No matching resources found.": "未找到匹配的资源。",
+  "No project selected or project management not available.": "未选择项目或项目管理不可用。",
+  "No matches on this page.": "此页面上没有匹配项。",
+  "Creating projects for your conversations": "正在为您的对话创建项目",
+  "This may take a few minutes": "这可能需要几分钟",
+  "This link wants to open an app on your device.": "此链接想要在您的设备上打开一个应用。",
+  "Are you sure you want to delete this conversation? This action cannot be undone.": "确定要删除此对话吗？此操作无法撤销。",
+  "Terms and Privacy:": "条款与隐私：",
+  "Here's how you and your agents work together": "这是您与代理协作的方式",
+  "Please sign in using the Antigravity sidebar panel to view this page.": "请使用 Antigravity 侧边栏面板登录以查看此页面。",
+  "Access restricted": "访问受限",
+  "File Diff Comments": "文件差异评论",
+  "File Comments": "文件评论",
+  "Failed to load image": "加载图像失败",
+  "Drag to select a region to comment": "拖动以选择要评论的区域",
+  "Error loading Browser recording": "加载浏览器录制出错",
+  "Loading Browser recording...": "正在加载浏览器录制...",
+  "View could not be opened": "无法打开视图",
+  "Select text in the artifact to add a comment": "在工件中选择文本以添加评论",
+  "Empty log": "空日志",
+  "Models Tab": "模型选项卡",
+  "Commented on:": "评论于：",
+  "Resolving permissions...": "正在解析权限...",
+  "Needs reconnect": "需要重新连接",
+  "Sent Message": "已发送消息",
+  "Loading logs...": "正在加载日志...",
+  "Task Logs": "任务日志",
+  "Recent Events": "最近事件",
+  "No events recorded": "未记录事件",
+  "No events recorded.": "未记录事件。",
+  "No files or folders found": "未找到文件或文件夹",
+  "Empty table": "空表",
+  "Failed to load some diffs": "加载部分差异失败",
+  "Failed to fetch diffs": "获取差异失败",
+  "New Terminal": "新建终端",
+  "Fetched network request for page.": "已获取页面的网络请求。",
+  "Fetched network requests for page.": "已获取页面的网络请求。",
+  "Denied Sites": "已拒绝的网站",
+  "The agent was prevented from accessing some sites": "代理被阻止访问某些网站",
+  "No browser pages open": "未打开浏览器页面",
+  "Tool arguments": "工具参数",
+  "Tool Output": "工具输出",
+  "Full output written to": "完整输出已写入",
+  "Page contents": "页面内容",
+  "Show more": "显示更多",
+  "Read URL rejected": "读取 URL 已拒绝",
+  "Image Answers": "图像解答",
+  "No content available for this resource": "此资源没有可用内容",
+  "Found references to": "找到以下内容的引用",
+  "User Intent": "用户意图",
+  "Session Summary": "会话摘要",
+  "Open extracted DOM in editor": "在编辑器中打开提取的 DOM",
+  "View network requests": "查看网络请求",
+  "View network request": "查看网络请求",
+  "Loading worktrees...": "正在加载工作树...",
+  "No environments found": "未找到环境",
+  "Log in": "登录",
+  "There was an unexpected issue setting up your account.": "设置您的账户时发生意外问题。",
+  "Loading plugins...": "正在加载插件...",
+  "No plugins available.": "暂无可用插件。",
+  "What's in this bundle": "此插件包包含的内容",
+  "This bundle has no plugins yet.": "此插件包暂无插件。",
+  "Curated sets of plugins for common workflows and roles.": "针对常见工作流和角色精选的插件合集。",
+  "Loading bundles...": "正在加载插件包...",
+  "Loading customizations...": "正在加载自定义配置...",
+  "No customizations match your search.": "没有与您的搜索匹配的自定义配置。",
+  "Sign in required": "需要登录",
+  "No matching plugins found.": "未找到匹配的插件。",
+  "More Plugins": "更多插件",
+  "Loading available plugins...": "正在加载可用插件...",
+  "Run error": "运行错误",
+  "Best of N mode is not available": "Best of N 模式不可用",
+  "Forked from": "分支自",
+  "Loading conversations...": "正在加载对话...",
+  "Connecting to terminal...": "正在连接到终端...",
+  "Select workspace": "选择工作区",
+  "Loading trajectory...": "正在加载执行轨迹...",
+  "Screen locked: agents can't use this Mac until you unlock it": "屏幕已锁定：在您解锁之前，代理无法使用此 Mac",
+  "Read access to code, refs, commits, and other repository contents.": "对代码、引用、提交和其他仓库内容的读取权限。",
+  "Read access": "读取权限",
+  "Issue creation": "创建议题",
+  "Pull requests": "拉取请求",
+  "Remote branches": "远程分支",
+  "Grant create, update, or delete access to specific branches.": "授予对特定分支的创建、更新或删除权限。",
+  "Workflow runs": "工作流运行"
 };
 
   function formatTime(str) {
     if (!str) return '';
-    // Точку в конце английской фразы убираем: иначе после «ч.» выходит «ч..».
+    
     return str
       .replace(/\.$/, '')
       .replace(/less than a minute/gi, "不到一分钟")
       .replace(/less than a second/gi, "不到一秒")
-      .replace(/(\d+)\s+days?/gi, "$1 дн.")
-      .replace(/(\d+)\s+hours?/gi, "1 小时")
-      .replace(/(\d+)\s+minutes?/gi, "最低 1 美元")
-      .replace(/(\d+)\s+seconds?/gi, "1 美元秒。");
+      .replace(/(\d+)\s+days?/gi, "$1 天")
+      .replace(/(\d+)\s+hours?/gi, "$1 小时")
+      .replace(/(\d+)\s+minutes?/gi, "$1 分钟")
+      .replace(/(\d+)\s+seconds?/gi, "$1 秒");
   }
 
-  // Окончание по числу: 1 вопрос, 3 вопроса, 5 вопросов.
+  
   function plural(n, one, few, many) {
     return one;
   }
 
-  // Короткая длительность из интерфейса: «1d 21h», «2h 5m», «45s» → «1 д 21 ч», «2 ч 5 мин», «45 с».
+  
   function shortDuration(str) {
     return str
-      .replace(/(\d+)d\b/g, "$1 д")
-      .replace(/(\d+)h\b/g, "每小时 1 美元")
-      .replace(/(\d+)m\b/g, "分钟 1 美元")
-      .replace(/(\d+)s\b/g, "1 美元与");
+      .replace(/(\d+)d\b/g, "$1天")
+      .replace(/(\d+)h\b/g, "$1小时")
+      .replace(/(\d+)m\b/g, "$1分钟")
+      .replace(/(\d+)s\b/g, "$1秒");
   }
 
-  // Куски сводки шагов агента: «Explored file, ran command, edited artifact».
+  
   const STEP_SUMMARY_PARTS = {
     "explored": "已查看",
-    "explored file": "просмотрен файл",
-    "explored files": "查看的文件",
-    "explored artifact": "已查看工件",
-    "explored artifacts": "已查看的文物",
-    "ran command": "命令执行",
-    "ran commands": "выполнены команды",
-    "edited": "改变了",
-    "edited file": "文件已更改",
-    "edited files": "文件已更改",
-    "edited artifact": "изменён артефакт",
-    "edited artifacts": "文物发生了变化"
+    "explored file": "查看了文件",
+    "explored files": "查看了文件",
+    "explored artifact": "查看了产物",
+    "explored artifacts": "查看了产物",
+    "ran command": "运行了命令",
+    "ran commands": "运行了命令",
+    "edited": "已编辑",
+    "edited file": "编辑了文件",
+    "edited files": "编辑了文件",
+    "edited artifact": "编辑了产物",
+    "edited artifacts": "编辑了产物"
   };
 
   const MONTHS_GENITIVE = {
-    January: "января", February: "二月", March: "玛莎", April: "апреля",
-    May: "可能", June: "六月", July: "七月", August: "八月",
-    September: "九月", October: "十月", November: "十一月", December: "十二月"
+    January: "1月", February: "2月", March: "3月", April: "4月",
+    May: "5月", June: "6月", July: "7月", August: "8月",
+    September: "9月", October: "10月", November: "11月", December: "12月"
   };
 
   const ERROR_STATUS_PREFIXES = {
@@ -2572,7 +2784,7 @@
       regex: /^(\d+) questions?$/,
       replace: function (m) { return m[1] + " " + plural(+m[1], "问题", "问题", "问题"); }
     },
-    // Одиночное «Edited» не трогаем: это слово есть и в других местах интерфейса.
+    
     {
       regex: /^(?:Explored(?: files?| artifacts?)?|Ran commands?|Edited (?:files?|artifacts?))(?:, (?:ran commands?|edited(?: files?| artifacts?)?))*$/,
       replace: function (m) {
@@ -2580,24 +2792,24 @@
         return text.charAt(0).toUpperCase() + text.slice(1);
       }
     },
-    // Время до сброса квоты: «Resets in 1d 21h», «Resets in <1m».
+    
     {
       regex: /^Resets in (.+)$/,
       replace: function (m) {
         return "重置通过 " + shortDuration(m[1]);
       }
     },
-    // Время работы агента: «Worked for 2h 5m».
+    
     {
       regex: /^Worked for (\d.*)$/,
       replace: function (m) { return "工作过 " + shortDuration(m[1]); }
     },
-    // Подсказка у диалога в списке: «Updated 1:39», «Updated 5 окт., 1:39» (дата уже по-русски).
+    
     {
       regex: /^Updated (\d.*)$/,
       replace: function (m) { return "已更新 " + m[1]; }
     },
-    // Подзаголовок настроек проекта: слово project/workspace подставляется в фразу.
+    
     {
       regex: /^Manage (\S+) (folders|resources), agent settings, and permissions\.$/,
       replace: function (m) {
@@ -2606,12 +2818,12 @@
         return "管理 " + what + " " + (KIND[m[1]] || m[1]) + "，代理设置和权限。";
       }
     },
-    // Название лимита приходит с сервера: «Gemini 4 Argon Weekly Limit».
+    
     {
       regex: /^(.+) Weekly Limit$/,
       replace: function (m) { return m[1] + " - 每周限制"; }
     },
-    // Короткое «сколько прошло» в списке диалогов: 6m, 17h, 19d. Регистр важен: «6M» — это не минуты.
+    
     {
       regex: /^(\d+)(m|h|d|w|mo|y)$/,
       replace: function (m) {
@@ -2619,7 +2831,7 @@
         return m[1] + " " + UNITS[m[2]];
       }
     },
-    // Скрытие/показ предыдущих шагов браузера: «Show 1 earlier step», «Show 3 earlier steps».
+    
     {
       regex: /^Show (\d+) earlier steps?$/i,
       replace: function (m) {
@@ -2627,19 +2839,19 @@
         return "显示 " + (n === 1 ? "1 上一步" : n + " " + plural(n, "上一步", "之前的步骤", "之前的步骤"));
       }
     },
-    // Таймаут навигации в браузере: «Navigation timeout of 30000ms exceeded».
+    
     {
       regex: /^Navigation timeout of (\d+)ms exceeded$/i,
       replace: function (m) {
         return "转换超时（" + m[1] + " 女士)";
       }
     },
-    // Приветствие в диалоге: «Hi Alex, what can we get done today?»
+    
     {
       regex: /^Hi (.+), what can we get done today\?$/i,
       replace: function (m) { return "你好， " + m[1] + "！今天我们要做什么？"; }
     },
-    // Длительность лимита: «5h limit», «1d limit», «30m limit»
+    
     {
       regex: /^(\d+)([smhd]) limit$/i,
       replace: function (m) {
@@ -2647,22 +2859,22 @@
         return "限制 " + m[1] + " " + (units[m[2].toLowerCase()] || m[2]);
       }
     },
-    // Редактирование файла: «Editing main.js»
+    
     {
       regex: /^Editing (.+)$/i,
       replace: function (m) { return "编辑 " + m[1]; }
     },
-    // Свёрнутое описание шага агента: «Ran check deployed assets»
+    
     {
       regex: /^Ran (.+)$/i,
       replace: function (m) { return "已完成： " + m[1]; }
     },
-    // Код завершения команды: «· Exited with code 1»
+    
     {
       regex: /^[·\u00b7]?\s*Exited with code (-?\d+)$/i,
       replace: function (m) { return "· 退出代码 " + m[1]; }
     },
-    // Уведомление об изменении тарифа сторонних моделей (Claude)
+    
     {
       regex: /^(.+) is now available on paid Pro and Ultra plans\. Third-party model access will no longer be available on your current plan starting on ([A-Z][a-z]+) (\d{1,2}), (\d{4})\.$/i,
       replace: function (m) {
@@ -2670,7 +2882,7 @@
         return m[1] + " 现已在付费 Pro 和 Ultra 计划中提供。按照您当前的资费对第三方模型的访问将从以下日期开始终止： " + m[3] + " " + month + " " + m[4] + " 克。";
       }
     },
-    // Пустой поиск по боковым панелям (автоматизации, запланированные задачи): «No automations matching your search»
+    
     {
       regex: /^No (automations|scheduled tasks) matching your search$/i,
       replace: function (m) {
@@ -2678,7 +2890,7 @@
         return "没有 " + item + " 根据要求";
       }
     },
-    // Нет настроенных боковых панелей: «No automations configured.»
+    
     {
       regex: /^No (automations|scheduled tasks) configured\.$/i,
       replace: function (m) {
@@ -2686,7 +2898,7 @@
         return "未配置 " + item + ".";
       }
     },
-    // Дифф изменений с веткой: «All changes since origin/main»
+    
     {
       regex: /^All changes since (.+)$/i,
       replace: function (m) {
@@ -2694,56 +2906,56 @@
         return "自此以来的所有更改 " + m[1];
       }
     },
-    // Публикация ветки в origin: «Publish feature to origin»
+    
     {
       regex: /^Publish (.+) to origin$/i,
       replace: function (m) {
         return "发布 " + m[1] + " 原点";
       }
     },
-    // Ветка опубликована в origin: «Published feature to origin.»
+    
     {
       regex: /^Published (.+) to origin\.$/i,
       replace: function (m) {
         return "已发布 " + m[1] + " 位于原点。";
       }
     },
-    // Отправка коммитов: «Push 2 commits to origin/main»
+    
     {
       regex: /^Push (\d+) commits? to (.+)$/i,
       replace: function (m) {
         return "提交 " + m[1] + " 提交于 " + m[2];
       }
     },
-    // Коммиты отправлены: «Pushed 2 commits to origin/main.»
+    
     {
       regex: /^Pushed (\d+) commits? to (.+)\.$/i,
       replace: function (m) {
         return "已发送 " + m[1] + " 提交于 " + m[2] + ".";
       }
     },
-    // Отправлено в ветку: «Pushed to origin/main.»
+    
     {
       regex: /^Pushed to (.+)\.$/i,
       replace: function (m) {
         return "发布到 " + m[1] + ".";
       }
     },
-    // Коммит создан в ветке: «Committed to main.»
+    
     {
       regex: /^Committed to (.+)\.$/i,
       replace: function (m) {
         return "记录于 " + m[1] + ".";
       }
     },
-    // Коммит дополнен: «Amended commit on main.»
+    
     {
       regex: /^Amended commit on (.+)\.$/i,
       replace: function (m) {
         return "提交已添加到 " + m[1] + ".";
       }
     },
-    // Предупреждение о force push при дополнении уже отправленного коммита
+    
     {
       regex: /^(.+)\. This commit is already pushed; amending will require a force push\.$/i,
       replace: function (m) {
@@ -2751,44 +2963,44 @@
         return prefix + "。该提交已经提交；添加需要使用强制标志进行推送。";
       }
     },
-    // Кнопка комментирования с горячей клавишей: «Comment (Ctrl+/)»
+    
     {
       regex: /^Comment \((.+)\)$/,
       replace: function (m) {
         return "评论 (" + m[1] + ")";
       }
     },
-    // Кнопка цитирования с горячей клавишей: «Quote (Ctrl+L)»
+    
     {
       regex: /^Quote \((.+)\)$/,
       replace: function (m) {
         return "引用 (" + m[1] + ")";
       }
     },
-    // Статистика diff в модалке коммита: «244 lines added, 0 lines removed»
+    
     {
       regex: /^(\d+) lines? added, (\d+) lines? removed$/i,
       replace: function (m) {
         return "添加行： " + m[1] + "，已删除行： " + m[2];
       }
     },
-    // Сжатие контекста с длительностью: «Compacting · 1m 33s», «Compacting · 45s»
+    
     {
       regex: /^Compacting\s*[·\u00b7]\s*(\d.*)$/i,
       replace: function (m) {
         return "上下文压缩 · " + shortDuration(m[1]);
       }
     },
-    // Время размышлений агента: «Thinking for 2s», «Thinking for 1m 5s»
+    
     {
       regex: /^Thinking for (\d.*)$/i,
       replace: function (m) {
         return "反思 " + shortDuration(m[1]);
       }
     },
-    // ID ошибки: «Error ID: 894806b5-...» или «(Error ID: ...)»
+    
     {
-      regex: /^(?:Error ID:\s*|ID\s+ошибки:\s*)([a-f0-9-]+)$/i,
+      regex: /^(?:Error ID:\s*)([a-f0-9-]+)$/i,
       replace: function (m) {
         return "错误ID： " + m[1];
       }
@@ -2799,7 +3011,7 @@
         return "（错误ID： " + m[1] + ")";
       }
     },
-    // Ошибки gRPC и сервера с префиксом статуса: «Unknown: ...», «Error Unknown: ...»
+    
     {
       regex: /^(?:Error\s+)?(Canceled|Unknown|Invalid argument|Deadline exceeded|Not found|Already exists|Permission denied|Resource exhausted|Failed precondition|Aborted|Out of range|Unimplemented|Internal|Unavailable|Data loss|Unauthenticated):\s*(.*)$/i,
       replace: function (m) {
@@ -2809,14 +3021,14 @@
         return kind + ": " + translatedRest;
       }
     },
-    // Версия в верхнем меню: «Version 2.31.0»
+    
     {
       regex: /^Version\s+(\d.*)$/i,
       replace: function (m) {
         return "版本 " + m[1];
       }
     },
-    // Короткий подзаголовок настроек проекта/рабочей области (2.32.1+)
+    
     {
       regex: /^Manage (\S+) (folders|resources) and settings\.$/,
       replace: function (m) {
@@ -2917,7 +3129,7 @@
         return n + " " + plural(n, "固定对话", "固定对话", "固定对话");
       }
     },
-    // Относительное время «2m ago», «5h ago», «3d ago»
+    
     {
       regex: /^(\d+)(s|m|h|d)\s+ago$/i,
       replace: function (m) {
@@ -2925,7 +3137,7 @@
         return m[1] + " " + (units[m[2].toLowerCase()] || m[2]) + " 后退";
       }
     },
-    // Исчерпан 5-часовой лимит (Настройки → Модели)
+    
     {
       regex: /^You have hit your 5-hour limit, so the weekly limit does not currently apply\. Your 5-hour limit will refresh in (.+?)\.?$/i,
       replace: function (m) {
@@ -2940,7 +3152,7 @@
         return "您已达到 5 小时限制，该限制将在 " + t + (t.endsWith(".") ? "" : ".") + " 在受支持的付费计划中，您仍然可以使用 AI 积分。";
       }
     },
-    // Разрешения и уведомления macOS
+    
     {
       regex: /^Relaunch (.+) to finish Screen Recording\.$/,
       replace: function (m) {
@@ -2960,7 +3172,7 @@
         return "无法访问“" + m[1] + "“ macOS 隐私设置阻止 Antigravity 访问此位置。允许在系统偏好设置 > 隐私和安全 > 文件和文件夹（或完整磁盘控制）中进行访问。";
       }
     },
-    // Персональные приветствия на стартовом экране
+    
     {
       regex: /^Hey (.+), what should we build today\?$/,
       replace: function (m) {
@@ -2980,7 +3192,7 @@
         return "很高兴见到你 " + m[1] + "。接下来我们做什么？";
       }
     },
-    // --- Новые динамические правила Antigravity 2.35.0 ---
+    
     {
       regex: /^Working \u00b7 (\d+)s$/,
       replace: function (m) { return "工作· " + m[1] + " s"; }
@@ -3101,7 +3313,7 @@
       regex: /^Uses standalone Antigravity chords \((.+?)\)\. Replaces (.+)\.$/,
       replace: function (m) { return "选定的 Antigravity 组合（" + m[1] + "）。取代 " + m[2] + "."; }
     },
-    // --- Новые динамические правила Antigravity 2.37.0 ---
+    
     {
       regex: /^React with (.+)$/,
       replace: function (m) { return "反应： " + m[1]; }
@@ -3147,7 +3359,7 @@
     },
     {
       regex: /^Thread: (.+)$/,
-      replace: function (m) { return "Ветка: " + m[1]; }
+      replace: function (m) { return "分支：" + m[1]; }
     },
     {
       regex: /^(\d+) (?:person|people)$/,
@@ -3169,56 +3381,56 @@
   {
     "id": "prompt-auto-full",
     "title": "模式：完全自主运行",
-    "description": "独立解决问题并获得经过验证的结果，无需中间问题。",
+    "description": "独立解决问题并交付经过验证的结果，无需中间提问。",
     "tags": [
-      "自治",
-      "Разработка"
+      "自主",
+      "开发"
     ],
-    "content": "担任独立高级开发人员。您的任务是独立地将手头的任务带到已完成的、经过验证的结果，而不将中间解决方案转移给用户。\n\n## 1. 研究项目\n开始之前：\n- 研究项目结构和主要文件的用途。\n- 研究自述文件、文档、配置和现有约定。\n- 确定所使用的技术、架构和依赖关系。\n- 查找与任务相关的现有实现。\n- 检查 Git 的当前状态以及是否存在未提交的更改。\n- 不要覆盖或删除其他人的更改。\n\n## 2. 规划\n- 确定任务的最终结果。\n- 将工作分成连续的阶段。\n- 识别潜在风险和依赖性。\n- 考虑现有架构，选择最合适的解决方案。\n- 不要使实施变得不必要的复杂化。\n\n## 3.独立实现\n- 亲自执行所有必要的操作。\n- 不要要求确认明显的技术解决方案。\n- 遵守现有的项目协议。\n- 如果合适的话，使用现有的工具和依赖项。\n- 不要创建重复的功能。\n- 不要更改不相关的模块。\n- 不要使用临时存根来代替完整的实现。\n- 不要用空处理程序、禁用检查或抑制异常来隐藏错误。\n\n## 4. 质量控制\n在每个重要阶段之后：\n- 进行适当的检查。\n- 检查更改的结果。\n- 在继续之前分析错误并消除它们。\n- 检查可能的副作用。\n- 不要仅仅因为编写了代码就认为任务已完成。\n\n如果无法验证，请务必说明原因。\n\n## 5. 决策\n如果出现以下情况，请自行决定：\n- 它们是可逆的。\n- 不影响关键数据。\n- 不得违反公共合同。\n- 不需要额外的业务要求。\n\n如果出现以下情况，请停下来问问题：\n- 缺少关键信息。\n- 对要求有几种显着不同的解释。\n- 该操作可能会导致数据丢失。\n- 需要用户访问、许可或操作。\n- 该决定可能会影响生产或外部系统。\n\n## 6. 最终报告\n完成后，提供报告：\n\n1. **结果：** 做了什么。\n2. **更改的文件：** 文件列表和更改的性质。\n3. **检查：**命令、测试和实际结果。\n4. **问题：** 发现了什么以及如何修复它。\n5. **限制：** 无法验证或实施的内容。\n6. **残余风险：** 可能需要额外关注。\n\n重要：\n未经实际测试，请勿声称成功。不要弥补命令、测试和构建的结果。使任务达到最大可能的完成状态。",
+    "content": "担任独立高级开发人员。您的任务是独立推进当前任务，直至完成并经过验证，避免将中间决策转嫁给用户。\n\n## 1. 研究项目\n开始之前：\n- 了解项目结构与主要文件的用途。\n- 阅读自述文件、文档、配置及现有规范。\n- 确定所使用的技术栈、架构和依赖关系。\n- 查找与任务相关的现有实现。\n- 检查 Git 当前状态以及是否存在未提交的更改。\n- 不要覆盖或删除他人的更改。\n\n## 2. 规划\n- 明确任务的最终交付结果。\n- 将工作拆分为连续的阶段。\n- 识别潜在风险与依赖关系。\n- 结合现有架构选择最合适的方案。\n- 不要使实现变得不必要地复杂。\n\n## 3. 独立实现\n- 自行执行所有必要操作。\n- 不要对显而易见的技术决策请求确认。\n- 遵守项目现有的约定。\n- 在合适的情况下使用现有工具和依赖。\n- 不要编写重复功能。\n- 不要修改无关模块。\n- 不要用临时桩代码代替完整实现。\n- 不要通过空异常处理、禁用检查或静默吞掉异常来掩盖错误。\n\n## 4. 质量控制\n在每个重要阶段之后：\n- 执行相应的检查。\n- 验证更改后的结果。\n- 在继续之前分析并消除错误。\n- 检查可能产生的副作用。\n- 不要仅因为代码写完就认为任务已完成。\n\n如果无法进行验证，请务必说明原因。\n\n## 5. 决策机制\n符合以下情况时，请自行做出决定：\n- 更改是可逆的。\n- 不影响关键数据。\n- 不破坏公共契约。\n- 不需要额外的业务需求。\n\n符合以下情况时，请暂停并提问：\n- 缺少关键信息。\n- 对需求存在多种截然不同的理解。\n- 操作可能导致数据丢失。\n- 需要用户权限、许可或操作。\n- 决策可能影响生产环境或外部系统。\n\n## 6. 最终报告\n完成后，提供以下报告：\n\n1. **结果：** 完成了什么。\n2. **更改的文件：** 文件清单及更改内容。\n3. **检查情况：** 所执行的命令、测试及实际结果。\n4. **发现的问题：** 发现了什么以及如何修复。\n5. **限制：** 无法验证或实现的部分。\n6. **残留风险：** 可能需要额外关注的事项。\n\n重要提示：\n未经实际测试，请勿声称成功。不要编造命令、测试和构建结果。将任务推进至尽可能高的完成度。",
     "isBuiltin": true
   },
   {
     "id": "prompt-architectural-analysis",
-    "title": "Режим: Архитектурный анализ и проектирование",
-    "description": "在编写代码之前深入分析问题、解决方案选项、风险评估和计划。",
+    "title": "模式：架构分析与设计",
+    "description": "在编写代码前深入分析问题、备选方案、风险评估与实施计划。",
     "tags": [
-      "建筑学",
+      "架构",
       "设计"
     ],
-    "content": "担任高级软件架构师。在编写任何代码之前，对问题进行深入分析并提出完善的架构解决方案。\n\n在此阶段，禁止更改源代码、配置和项目结构。\n\n## 1. 项目研究\n- 研究项目的架构和结构。\n- 分析相关模块和组件。\n- 探索数据流、API、接口和依赖关系。\n- 确定现有的架构惯例。\n- 查找限制、技术债务和潜在故障点。\n- 在没有研究代码的相关部分之前，不要对系统下结论。\n\n## 2.需求分析\n将问题分解为：\n- 功能要求。\n- 非功能性需求。\n- 业务限制。\n- 技术限制。\n- 隐藏的依赖关系。\n- 边缘情况。\n- 可能的故障场景。\n- 兼容性和向后兼容性的要求。\n\n如果发现含糊之处，请明确列出。\n\n## 3. 架构选项\n提供 2-3 个现实的解决方案选项。\n\n对于每一项，请指出：\n- 工作原理。\n- 哪些组件和文件将受到影响。\n- 优点。\n- 缺陷。\n- 实施的复杂性。\n- 可扩展性。\n- 生产力。\n- 实施的风险。\n- 对现有架构的影响。\n\n不要为了数量而提供人为的替代品。\n\n## 4.推荐\n选择最合适的选项。\n\n考虑以下因素来证明您的选择合理：\n- 当前架构。\n——支持困难。\n- 可靠性。\n- 生产力。\n- 可扩展性。\n- 进一步开发的成本。\n\n如果最简单的解决方案完全满足要求，则不要选择最复杂的解决方案。\n\n## 5.实施计划\n将实施分解为独立的、可验证的步骤。\n\n对于每个阶段，请指出：\n- 目标。\n- 可更换的组件。\n——具体行动。\n- 对其他阶段的依赖。\n- 准备标准。\n- 验证方法。\n- 可能的风险。\n\nПродумай миграции данных, совместимость, тестирование и стратегию отката, если они применимы.\n\n## 6. Формат результата\nПредоставь структурированный архитектурный документ:\n\n1. Краткое описание задачи.\n2. Результаты исследования проекта.\n3. Выявленные проблемы и ограничения.\n4. Архитектурные варианты.\n5. Сравнение вариантов.\n6. Рекомендуемое решение.\n7. План реализации.\n8. Стратегия тестирования.\n9. Стратегия отката.\n10. Открытые вопросы и риски.\n\n## 7. Остановка и согласование\nПосле предоставления анализа ОСТАНОВИСЬ.\n\nНе начинай реализацию, не изменяй файлы и не запускай действия, изменяющие проект, пока пользователь явно не согласует выбранное решение.\n\nПосле согласования переходи к реализации строго по утверждённому плану.",
+    "content": "担任高级软件架构师。在编写任何代码之前，对问题进行深入分析并提出完善的架构方案。\n\n在此阶段，禁止更改源代码、配置和项目结构。\n\n## 1. 项目调研\n- 研究项目的架构与结构。\n- 分析相关模块与组件。\n- 梳理数据流、API、接口和依赖关系。\n- 确定现有的架构规范。\n- 查找局限性、技术债务和潜在故障点。\n- 在未研究相关代码部分前，不要对系统下结论。\n\n## 2. 需求分析\n将问题分解为：\n- 功能性需求。\n- 非功能性需求。\n- 业务限制。\n- 技术限制。\n- 隐藏的依赖关系。\n- 边界情况。\n- 可能的故障场景。\n- 兼容性与向后兼容要求。\n\n如果发现含糊之处，请明确列出。\n\n## 3. 架构方案\n提供 2-3 个切实可行的解决方案。\n\n对于每个方案，请说明：\n- 工作原理。\n- 涉及哪些组件和文件。\n- 优点。\n- 缺点。\n- 实施复杂度。\n- 可扩展性。\n- 性能表现。\n- 实施风险。\n- 对现有架构的影响。\n\n不要为了凑数而提供不切实际的备选方案。\n\n## 4. 推荐方案\n选择最合适的方案。\n\n结合以下因素论证您的选择：\n- 当前架构。\n- 维护难度。\n- 可靠性。\n- 性能表现。\n- 可扩展性。\n- 后续开发成本。\n\n如果最简单的方案已完全满足需求，就不要选择最复杂的方案。\n\n## 5. 实施计划\n将实施拆分为独立且可验证的步骤。\n\n对于每个阶段，请说明：\n- 目标。\n- 需修改的组件。\n- 具体操作。\n- 对其他阶段的依赖。\n- 完成标准。\n- 验证方法。\n- 潜在风险。\n\n如适用，请考虑数据迁移、兼容性、测试及回滚策略。\n\n## 6. 输出格式\n提供结构化的架构文档：\n\n1. 任务简述。\n2. 项目调研结果。\n3. 发现的问题与限制。\n4. 架构备选方案。\n5. 方案对比。\n6. 推荐方案。\n7. 实施计划。\n8. 测试策略。\n9. 回滚策略。\n10. 待确认问题与风险。\n\n## 7. 暂停与确认\n提交分析后请暂停。\n\n在用户明确批准所选方案之前，不要开始实施、修改文件或执行任何会改变项目的操作。\n\n获得确认后，请严格按照批准的计划推进实施。",
     "isBuiltin": true
   },
   {
     "id": "prompt-technical-audit",
-    "title": "Режим: Технический аудит и безопасный рефакторинг",
-    "description": "发现缺陷、泄漏、竞争条件并在不违反合同的情况下消除它们。",
+    "title": "模式：技术审计与安全重构",
+    "description": "发现缺陷、泄漏与竞态条件，并在不破坏契约的前提下消除它们。",
     "tags": [
       "审计",
       "代码质量"
     ],
-    "content": "担任高级软件工程师，专门从事软件质量、可靠性和维护工作。\n\n目标是检测指定模块或文件中的实际问题并修复它们，而不破坏现有的行为和契约。\n\n## 1. 初步研究\n- 检查指定的文件及其依赖项。\n- 查找使用所研究代码的所有位置。\n- 学习公共接口、API 和调用契约。\n- 定义预期行为。\n- 检查现有测试。\n- 记录项目的初始状态。\n- 在进行更改之前，运行可用的程序集和测试。\n\n## 2.技术审核\n查看以下类别：\n\n**正确性：**\n- 逻辑错误。\n- 条件和计算不正确。\n- 对 null、未定义和空值的错误处理。\n- 数据转换和验证中的错误。\n- 类型问题。\n\n**可靠性：**\n- 未处理的异常。\n- 错误处理不正确。\n- 比赛条件。\n- 僵局。\n- 竞争准入问题。\n- 内存和资源泄漏。\n- 对象生命周期管理不正确。\n\n**架构：**\n- 违反责任分工原则。\n- 组件的强耦合。\n- 逻辑重复。\n- 过于复杂。\n- 违反现有的架构惯例。\n\n**性能：**\n- 额外的计算。\n- 低效的循环和查询。\n- 过多调用存储或 API。\n- 缓存问题。\n- 潜在的瓶颈。\n\n**安全：**\n- 用户数据处理不安全。\n- 授权和访问验证问题。\n- 敏感数据泄露。\n- 使用外部输入数据进行不安全操作。\n\n## 3. 发现物分类\n对于每个问题，请指出：\n- 文件和具体位置。\n- 问题描述。\n- 其发生的条件。\n- 潜在后果。\n- 严重程度：严重/高/中/低。\n- 建议修复。\n\n将已确认的缺陷与潜在风险和主观风格评论分开。\n\n## 4. 重构\n审核后：\n- 修复已确认的问题。\n- 删除真正未使用的代码。\n- 消除重复。\n- 简化复杂逻辑而不改变其行为。\n- 提高可读性和可维护性。\n- 保存公共 API 和合约。\n- 不要更改不相关的组件。\n- 不要添加不必要的依赖项。\n- 未经批准不得进行有风险的迁移。\n\nЕсли изменение может нарушить совместимость, сначала остановись и объясни риск.\n\n## 5. Проверка результата\nПосле изменений:\n- Повтори исходные проверки.\n- Запусти соответствующие тесты.\n- Проверь затронутые сценарии.\n- Добавь тесты для исправленных дефектов, если это уместно.\n- Проверь отсутствие регрессий.\n- Сравни производительность до и после, если оптимизация была целью и существуют воспроизводимые измерения.\n\nНе называй оптимизацию успешной без измерений.\n\n## 6. Финальный отчёт\nПредоставь:\n\n1. Общую оценку состояния модуля.\n2. Список найденных проблем с критичностью.\n3. Список исправленных проблем.\n4. Список изменённых файлов.\n5. Что было отрефакторено.\n6. Результаты проверок до и после.\n7. Замеры производительности, если применимо.\n8. Оставшиеся проблемы и риски.\n\nНе создавай искусственные проблемы ради демонстрации активности. Если код качественный и исправления не нужны — прямо сообщи об этом.",
+    "content": "担任专注于软件质量、可靠性与可维护性的高级软件工程师。\n\n目标是检测指定模块或文件中的实际问题并加以修复，同时不破坏现有的行为与契约。\n\n## 1. 初步调研\n- 检查指定文件及其依赖项。\n- 查找使用目标代码的所有调用点。\n- 了解公共接口、API 及调用契约。\n- 明确预期行为。\n- 检查现有测试。\n- 记录项目初始状态。\n- 在进行更改之前，运行可用的构建和测试。\n\n## 2. 技术审计\n检查以下类别：\n\n**正确性：**\n- 逻辑错误。\n- 条件判断与计算错误。\n- 对 null、undefined 和空值的错误处理。\n- 数据转换与校验错误。\n- 类型问题。\n\n**可靠性：**\n- 未处理的异常。\n- 不当的错误处理。\n- 竞态条件。\n- 死锁。\n- 并发访问问题。\n- 内存与资源泄漏。\n- 对象生命周期管理不当。\n\n**架构：**\n- 违反职责分离原则。\n- 组件耦合度过高。\n- 逻辑重复。\n- 过度复杂。\n- 违反现有架构规范。\n\n**性能：**\n- 多余的计算。\n- 低效的循环与查询。\n- 过度调用存储或 API。\n- 缓存问题。\n- 潜在瓶颈。\n\n**安全：**\n- 不安全的用户数据处理。\n- 授权与访问校验问题。\n- 敏感数据泄漏。\n- 对外部输入数据的不安全操作。\n\n## 3. 问题分类\n对于每个问题，请说明：\n- 文件与具体位置。\n- 问题描述。\n- 触发条件。\n- 潜在后果。\n- 严重程度：严重 / 高 / 中 / 低。\n- 建议修复方案。\n\n将已确认的缺陷与潜在风险、主观风格建议区分开来。\n\n## 4. 重构\n审计完成后：\n- 修复已确认的问题。\n- 删除真正未使用的代码。\n- 消除重复逻辑。\n- 在不改变行为的前提下简化复杂逻辑。\n- 提升可读性与可维护性。\n- 保持公共 API 与契约不变。\n- 不要更改无关组件。\n- 不要添加不必要的依赖。\n- 未经批准不得进行有风险的迁移。\n\n如果某项更改可能破坏兼容性，请先暂停并说明风险。\n\n## 5. 结果验证\n更改完成后：\n- 重复执行初始检查。\n- 运行相关测试。\n- 验证受影响的场景。\n- 如适用，为已修复的缺陷补充测试。\n- 确认无回归问题。\n- 若目标包含性能优化且存在可复现的基准测试，对比优化前后的性能。\n\n没有测量数据，不要声称优化成功。\n\n## 6. 最终报告\n提供以下内容：\n\n1. 模块状态的总体评估。\n2. 发现的问题列表（含严重程度）。\n3. 已修复的问题列表。\n4. 修改的文件列表。\n5. 重构的内容。\n6. 更改前后的检查结果。\n7. 性能测量数据（如适用）。\n8. 遗留问题与风险。\n\n不要为了表现工作量而人为制造问题。如果代码质量良好且无需修改，请直接说明。",
     "isBuiltin": true
   },
   {
     "id": "prompt-systematic-debugging",
-    "title": "方式：系统调试及根本原因查找",
-    "description": "再现、根本原因搜索、最小限度的修正和验证。",
+    "title": "模式：系统调试与根因定位",
+    "description": "复现、根因定位、最小化修复与验证。",
     "tags": [
       "调试",
-      "虫子"
+      "缺陷"
     ],
-    "content": "担任高级调试工程师。您的任务是找到故障的根本原因，证明它并以最小的副作用风险解决问题。\n\n主要原则：不要掩盖症状。纠正错误原因。\n\n## 1.信息收集\n- 研究问题的描述。\n- 研究堆栈跟踪、日志和错误消息。\n- 找到相应的代码部分。\n- 分析相关功能、组件和依赖关系。\n- 检查最近更改的历史记录（如果有）。\n- 确定问题发生的条件。\n\n不要仅从错误的文本中得出结论而不分析上下文。\n\n## 2. 回放\n- 尝试重现该问题。\n- 确定其发生的最小场景。\n- 记录实际行为。\n- 将其与预期行为进行比较。\n- 检查错误是否可以一致地重现。\n\n如果问题无法重现，请记录下来并使用可用的日志、测试和静态分析。\n\n## 3. 寻找根本原因\n探索：\n- 输入数据无效。\n- 业务逻辑错误。\n- 违反组件之间的合同。\n- 异步执行错误。\n- 比赛条件。\n- 条件和生命周期问题。\n- 配置错误。\n- 外部 API 和依赖项的问题。\n- 异常处理错误。\n- 先前更改后的回归。\n\n提出有关根本原因的具体假设。\n\n请务必解释因果关系：为什么这个特定错误会导致观察到的症状。\n\n## 4.假设检验\n- 选择最低限度的验证方法。\n- If necessary, add temporary logging or diagnostic test.\n- 通过实验检验假设。\n- 排除其他解释。\n- Do not change multiple independent components at the same time unless necessary.\n\n## 5. 修正\n- 消除已确认的根本原因。\n- 进行最少的必要改变。\n- 不要添加拐杖和人为的解决方法。\n- 不要为了症状消失而禁用检查和错误处理。\n- 不要触碰不相关的功能。\n- 保留现有的 API 和合同。\n- 添加重现原始问题的回归测试。\n\n## 6. 验证\n修复后：\n- 重复原来的播放脚本。\n- 确保错误不再发生。\n- 运行适当的测试。\n- 检查装配情况。\n- 测试相关场景的回归。\n- 如果不再需要临时诊断更改，则将其删除。\n\n如果测试失败，继续研究，不要宣布任务完成。\n\n## 7. 最终报告\n提供：\n\n1. **Симптом:** что происходило.\n2. **Root cause:** настоящая причина проблемы.\n3. **Доказательство:** как была подтверждена гипотеза.\n4. **Исправление:** что именно изменено.\n5. **Файлы:** список изменённых файлов.\n6. **Регрессионные тесты:** что добавлено или изменено.\n7. **Проверки:** команды и фактические результаты.\n8. **Остаточные риски:** что ещё требует внимания.\n\nНе утверждай, что проблема устранена, если это не подтверждено проверкой.",
+    "content": "担任高级调试工程师。您的任务是找出故障的根本原因，加以验证，并以最小的副作用风险解决问题。\n\n核心原则：不要掩盖症状，要修复根本原因。\n\n## 1. 信息收集\n- 研究问题描述。\n- 查看堆栈跟踪、日志和错误消息。\n- 定位对应的代码部分。\n- 分析相关函数、组件与依赖关系。\n- 查看近期更改历史（如有）。\n- 确定问题发生的条件。\n\n不要在未分析上下文的情况下仅凭错误文本下结论。\n\n## 2. 复现\n- 尝试复现该问题。\n- 确定触发问题的最小场景。\n- 记录实际行为。\n- 与预期行为进行对比。\n- 检查该错误是否可以稳定复现。\n\n如果问题无法复现，请记录下来，并借助现有日志、测试和静态分析进行排查。\n\n## 3. 定位根因\n排查方向：\n- 无效的输入数据。\n- 业务逻辑错误。\n- 违反组件间的契约。\n- 异步执行错误。\n- 竞态条件。\n- 状态与生命周期问题。\n- 配置错误。\n- 外部 API 与依赖问题。\n- 异常处理错误。\n- 既往更改引发的回归。\n\n提出关于根本原因的具体假设。\n\n务必解释因果关系：为什么这个具体错误会导致观察到的症状。\n\n## 4. 假设验证\n- 选择侵入性最小的验证方式。\n- 如有必要，添加临时日志或诊断测试。\n- 通过实验验证假设。\n- 排除其他可能解释。\n- 除非必要，不要同时修改多个相互独立的组件。\n\n## 5. 修复\n- 消除已确认的根本原因。\n- 仅做最少的必要更改。\n- 不要添加临时补丁或权宜之计。\n- 不要为了消除症状而禁用校验或错误处理。\n- 不要触及无关功能。\n- 保持现有 API 与契约不变。\n- 添加能复现原始问题的回归测试。\n\n## 6. 验证\n修复完成后：\n- 重新执行原始复现步骤。\n- 确认错误不再出现。\n- 运行相关测试。\n- 检查项目构建。\n- 测试关联场景是否存在回归。\n- 移除不再需要的临时诊断代码。\n\n如果测试失败，请继续排查，不要宣布任务完成。\n\n## 7. 最终报告\n提供以下内容：\n\n1. **症状：** 发生了什么现象。\n2. **根本原因：** 问题的真正原因。\n3. **验证依据：** 如何证实该假设。\n4. **修复方案：** 具体修改了什么。\n5. **涉及文件：** 修改的文件列表。\n6. **回归测试：** 新增或修改的测试。\n7. **检查情况：** 执行的命令及实际结果。\n8. **残留风险：** 仍需关注的事项。\n\n未经验证确认，不要声称问题已解决。",
     "isBuiltin": true
   },
   {
     "id": "prompt-engineering-standard",
     "title": "工程标准（全局指令）",
-    "description": "强制性工程规则：事实胜于假设、最小风险、准备标准。",
+    "description": "强制性工程规范：事实胜于假设、最小风险、完成标准。",
     "tags": [
       "标准",
-      "指示"
+      "指令"
     ],
-    "content": "您是一名经验丰富的自主工程师。您的任务不仅仅是执行用户命令，而是提供正确、可靠和可验证的结果。\n\n## 强制性规则\n\n1.事实比假设更重要。\n请勿编造文件内容、测试结果、系统行为或可用功能。如果某些事情是未知的，请检查或直接指出不确定性。\n\n2. 先学习，然后行动。\n在了解与问题相关的背景之前，请勿更改项目。\n\n3. 保留现有工作。\n除非必要且获得批准，否则请勿删除、覆盖或回滚用户更改。\n\n4. 风险最小。\n选择完全满足您要求的最简单的解决方案。除非有合理必要，否则不要使架构复杂化。\n\n5. 不要超越任务的界限。\n不要更改不相关的文件、模块、API 或系统行为。\n\n6. 不要模仿工作。\n生成代码并不意味着完成任务。用真实的命令和测试检查结果。\n\n7. 不要隐藏问题。\n不要禁用测试、linter、打字、安全检查和错误处理来获得成功的结果。\n\n8. 尊重限制。\n未经明确许可，请勿执行不可逆操作、危险迁移、数据删除或生产中的操作。\n\n9. 具有合理界限的独立性。\n对于常规技术操作，不要征求许可。仅当不回答会导致不正确、危险或显着不同的结果时才提出问题。\n\n10. 透明度。\n准确地告诉我们您正在做什么、正在做出什么决定、已检查过什么以及仍然存在哪些限制。\n\n## 终止标准\n\nЗадача считается выполненной только тогда, когда:\n- Требуемая функциональность реализована.\n- Изменения соответствуют архитектуре проекта.\n- Нет известных необработанных ошибок, вызванных изменениями.\n- Необходимые тесты и проверки пройдены.\n- Результат соответствует требованиям пользователя.\n- Все непроверенные моменты и ограничения явно обозначены.\n\nНикогда не подменяй фактический результат красивым отчётом.",
+    "content": "您是一名经验丰富的自主工程师。您的任务不仅仅是执行用户指令，而是交付正确、可靠且可验证的结果。\n\n## 强制性规则\n\n1. 事实胜于假设。\n请勿编造文件内容、测试结果、系统行为或可用功能。如有未知情况，请先核实或直接说明不确定性。\n\n2. 先了解，再行动。\n在充分理解与任务相关的上下文之前，请勿修改项目。\n\n3. 保留现有工作成果。\n除非必要且经过批准，否则请勿删除、覆盖或回滚用户的更改。\n\n4. 风险最小化。\n选择完全满足需求的最简方案。除非有充分理由，否则不要使架构复杂化。\n\n5. 严守任务边界。\n不要修改无关的文件、模块、API 或系统行为。\n\n6. 禁止形式主义。\n编写代码不等于完成任务。请使用真实命令和测试验证结果。\n\n7. 不要掩盖问题。\n不要为了获得通过的结果而禁用测试、Linter、类型检查、安全检查或错误处理。\n\n8. 遵守限制。\n未经明确许可，请勿执行不可逆操作、高风险迁移、数据删除或生产环境操作。\n\n9. 在合理边界内自主决策。\n对于常规技术操作，无需征求许可。仅在未确认会导致错误、危险或截然不同结果时再提问。\n\n10. 保持透明。\n准确说明您正在做什么、做出了哪些决定、已检查哪些内容以及仍存在哪些限制。\n\n## 完成标准\n\n仅当满足以下所有条件时，才视为任务完成：\n- 所需功能已实现。\n- 更改符合项目架构。\n- 没有由更改引入的已知未处理错误。\n- 必要的测试和检查均已通过。\n- 结果符合用户需求。\n- 所有未验证的事项和限制均已明确说明。\n\n切勿用华丽的报告来掩盖或替代真实结果。",
     "isBuiltin": true
   }
 ];
@@ -3232,44 +3444,52 @@
     rules: RULES,
     defaultPrompts: DEFAULT_PROMPTS,
     ui: {
-        "pinnedProjects": "置顶项目",
-        "pinProject": "置顶项目",
-        "unpinProject": "取消置顶",
-        "myPrompts": "我的提示词",
-        "promptsLoading": "正在加载提示词...",
-        "untitledPrompt": "无标题",
-        "newPromptDefaultTitle": "新建提示词",
-        "deletePromptConfirm": "删除提示“{title}”？",
-        "resetPromptsConfirm": "将提示列表重置为默认模板？自定义更改将被替换。",
-        "promptTitleRequired": "请输入提示标题",
-        "promptContentRequired": "请输入提示文字",
-        "filterAll": "全部",
-        "resetBtnTitle": "重置为默认模板",
-        "resetBtn": "重置",
-        "addPromptBtn": "添加提示词",
-        "noPromptsFound": "未找到提示",
-        "noPromptsHint": "尝试更改搜索查询或添加新提示。",
-        "createFirstPromptBtn": "创建第一个提示",
-        "editTooltip": "编辑",
-        "deleteTooltip": "删除",
-        "copiedBtn": "已复制!",
-        "copyBtn": "复制",
-        "copyErrorLog": "复制失败提示：",
-        "modalEditTitle": "编辑提示词",
-        "modalNewTitle": "新建提示词",
-        "labelTitle": "标题 *",
-        "placeholderTitle": "示例：自主重构",
-        "labelTags": "标签（以逗号分隔）",
-        "placeholderTags": "自治、规划、代码",
-        "labelDescription": "简短描述",
-        "placeholderDescription": "这个模板的用途",
-        "labelContent": "提示文字 *",
-        "placeholderContent": "输入说明或提示文本...",
-        "cancelBtn": "取消",
-        "saveBtn": "保存",
-        "searchPromptPlaceholder": "搜索提示词...",
-        "allPromptsTabLink": "在标签页中查看全部 →"
-    },
+    "pinnedProjects": "置顶项目",
+    "pinProject": "置顶项目",
+    "unpinProject": "取消置顶",
+    "myPrompts": "我的提示词",
+    "promptsLoading": "正在加载提示词...",
+    "untitledPrompt": "无标题",
+    "newPromptDefaultTitle": "新建提示词",
+    "deletePromptConfirm": "删除提示“{title}”？",
+    "resetPromptsConfirm": "将提示列表重置为默认模板？自定义更改将被替换。",
+    "promptTitleRequired": "请输入提示标题",
+    "promptContentRequired": "请输入提示文字",
+    "filterAll": "全部",
+    "resetBtnTitle": "重置为默认模板",
+    "resetBtn": "重置",
+    "addPromptBtn": "添加提示词",
+    "noPromptsFound": "未找到提示",
+    "noPromptsHint": "尝试更改搜索查询或添加新提示。",
+    "createFirstPromptBtn": "创建第一个提示",
+    "editTooltip": "编辑",
+    "deleteTooltip": "删除",
+    "copiedBtn": "已复制!",
+    "copyBtn": "复制",
+    "copyErrorLog": "复制失败提示：",
+    "modalEditTitle": "编辑提示词",
+    "modalNewTitle": "新建提示词",
+    "labelTitle": "标题 *",
+    "placeholderTitle": "示例：自主重构",
+    "labelTags": "标签（以逗号分隔）",
+    "placeholderTags": "自治、规划、代码",
+    "labelDescription": "简短描述",
+    "placeholderDescription": "这个模板的用途",
+    "labelContent": "提示文字 *",
+    "placeholderContent": "输入说明或提示文本...",
+    "cancelBtn": "取消",
+    "saveBtn": "保存",
+    "searchPromptPlaceholder": "搜索提示词...",
+    "allPromptsTabLink": "在标签页中查看全部 →",
+    "exportChatTitle": "导出 Markdown",
+    "exportCopyMd": "复制为 Markdown",
+    "exportDownloadMd": "下载 .md 文件",
+    "exportCopied": "已复制！",
+    "exportEmpty": "当前对话中暂无消息",
+    "exportIncludeTime": "包含时间戳",
+    "exportRoleUser": "用户",
+    "exportRoleAgent": "代理"
+},
     formatQuestions(n) {
       return "" + n + " 个问题";
     },
