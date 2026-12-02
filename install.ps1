@@ -359,10 +359,68 @@ function Start-AntigravityApp {
     $exe = Join-Path $AppDir "Antigravity.exe"
     if (-not (Test-Path $exe)) { return }
     Write-Host $msg.RelaunchingApp -ForegroundColor Cyan
+    $launched = $false
     try {
-        (New-Object -ComObject Shell.Application).ShellExecute($exe, "", $AppDir, "open", 1)
-    } catch {
-        try { Start-Process -FilePath "$env:SystemRoot\explorer.exe" -ArgumentList "`"$exe`"" | Out-Null } catch {}
+        $wscript = Join-Path $env:SystemRoot "System32\wscript.exe"
+        if (Test-Path $wscript) {
+            if (-not ("AgyDetachedStarter" -as [type])) {
+                Add-Type -TypeDefinition @"
+using System;
+using System.Runtime.InteropServices;
+public class AgyDetachedStarter {
+    [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+    public struct STARTUPINFO {
+        public int cb;
+        public string lpReserved, lpDesktop, lpTitle;
+        public int dwX, dwY, dwXSize, dwYSize, dwXCountChars, dwYCountChars, dwFillAttribute, dwFlags;
+        public short wShowWindow, cbReserved2;
+        public IntPtr lpReserved2, hStdInput, hStdOutput, hStdError;
+    }
+    [StructLayout(LayoutKind.Sequential)]
+    public struct PROCESS_INFORMATION { public IntPtr hProcess, hThread; public int dwProcessId, dwThreadId; }
+    [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
+    public static extern bool CreateProcessW(string a, string b, IntPtr c, IntPtr d, bool e, uint f, IntPtr g, string h, ref STARTUPINFO i, out PROCESS_INFORMATION j);
+    [DllImport("kernel32.dll")]
+    public static extern bool CloseHandle(IntPtr h);
+    public static bool Start(string cmdLine, string workDir) {
+        STARTUPINFO si = new STARTUPINFO();
+        si.cb = Marshal.SizeOf(si);
+        si.dwFlags = 1;
+        si.wShowWindow = 1;
+        PROCESS_INFORMATION pi;
+        uint flags = 0x00000008 | 0x00000200; // DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP
+        bool ok = CreateProcessW(null, cmdLine, IntPtr.Zero, IntPtr.Zero, false, flags | 0x01000000, IntPtr.Zero, workDir, ref si, out pi);
+        if (!ok) ok = CreateProcessW(null, cmdLine, IntPtr.Zero, IntPtr.Zero, false, flags, IntPtr.Zero, workDir, ref si, out pi);
+        if (!ok) return false;
+        CloseHandle(pi.hThread);
+        CloseHandle(pi.hProcess);
+        return true;
+    }
+}
+"@
+            }
+            $vbsPath = Join-Path $env:TEMP ("agy-relaunch-" + [Guid]::NewGuid().ToString("N") + ".vbs")
+            $safeExe = $exe.Replace('"', '""')
+            $safeDir = $AppDir.Replace('"', '""')
+            $vbsBody = @(
+                'Set sh = CreateObject("WScript.Shell")',
+                ('sh.CurrentDirectory = "' + $safeDir + '"'),
+                ('sh.Run """' + $safeExe + '""", 1, False'),
+                'On Error Resume Next',
+                'CreateObject("Scripting.FileSystemObject").DeleteFile WScript.ScriptFullName, True'
+            ) -join "`r`n"
+            [IO.File]::WriteAllText($vbsPath, $vbsBody, [Text.Encoding]::Default)
+            $launched = [AgyDetachedStarter]::Start("`"$wscript`" `"$vbsPath`"", $AppDir)
+        }
+    } catch {}
+    if (-not $launched) {
+        try {
+            Start-Process -FilePath "$env:SystemRoot\explorer.exe" -ArgumentList "`"$exe`"" | Out-Null
+            $launched = $true
+        } catch {}
+    }
+    if (-not $launched) {
+        try { (New-Object -ComObject Shell.Application).ShellExecute($exe, "", $AppDir, "open", 1) } catch {}
     }
 }
 
