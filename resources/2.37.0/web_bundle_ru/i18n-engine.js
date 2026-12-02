@@ -945,6 +945,7 @@
       }, []);
 
       return D.createElement('div', { className: 'flex flex-col gap-6 w-full animate-in fade-in duration-200' },
+        D.createElement(LocalizationSettingsCard, { D, Nq }),
         // Верхняя панель: теги фильтрации и кнопки управления
         D.createElement('div', { className: 'flex flex-wrap items-center justify-between gap-3 border-b border-border/60 pb-4' },
           D.createElement('div', { className: 'flex flex-wrap items-center gap-1.5' },
@@ -1080,6 +1081,168 @@
       }
       return D.createElement(__PromptsPageComp, { D, Nq, searchQuery, SI });
     };
+
+    function LocalizationSettingsCard({ D, Nq }) {
+      const api = typeof window !== 'undefined' ? window.antigravityI18n : null;
+      const [state, setState] = D.useState(null);
+      const [selectedLang, setSelectedLang] = D.useState(LANG.code || 'ru');
+      const [autoUpdate, setAutoUpdate] = D.useState(true);
+      const [statusText, setStatusText] = D.useState('');
+      const [updateAvail, setUpdateAvail] = D.useState(false);
+      const [errorText, setErrorText] = D.useState('');
+      const [busy, setBusy] = D.useState(false);
+
+      D.useEffect(() => {
+        if (!api || typeof api.getState !== 'function') return;
+        let cancelled = false;
+        api.getState().then((st) => {
+          if (cancelled || !st) return;
+          setState(st);
+          if (st.lang) setSelectedLang(st.lang);
+          setAutoUpdate(st.autoUpdate !== false);
+        }).catch(() => {});
+        return () => { cancelled = true; };
+      }, [api]);
+
+      if (!api) return null;
+
+      const mgr = (state && state.coreManager) || {};
+      const m = (k, fb) => mgr[k] || fb;
+
+      const handleAutoUpdateChange = async (e) => {
+        const next = !!e.target.checked;
+        setAutoUpdate(next);
+        setErrorText('');
+        try {
+          const res = await api.setAutoUpdate(next);
+          if (res && res.ok) {
+            setStatusText(next ? m('autoUpdateOn', 'Auto-update check enabled.') : m('autoUpdateOff', 'Auto-update check disabled.'));
+          }
+        } catch (err) {
+          setErrorText((err && err.message) || String(err));
+        }
+      };
+
+      const handleCheckUpdates = async () => {
+        if (busy) return;
+        setBusy(true);
+        setErrorText('');
+        try {
+          const res = await api.checkUpdates();
+          if (res && res.ok) {
+            setStatusText(res.text || m('statusUpToDate', 'Language pack is up to date.'));
+            setUpdateAvail(!!res.update);
+          } else {
+            setErrorText((res && res.error) || m('statusOffline', 'Could not check updates on GitHub.'));
+          }
+        } finally {
+          setBusy(false);
+        }
+      };
+
+      const handleApplyLang = async () => {
+        if (busy) return;
+        setBusy(true);
+        setErrorText('');
+        setStatusText(m('updating', 'Downloading and validating...'));
+        try {
+          const res = await api.applyLang(selectedLang);
+          if (res && !res.ok) {
+            setErrorText(res.error || 'Error');
+            setStatusText('');
+          }
+        } catch (err) {
+          setErrorText((err && err.message) || String(err));
+          setStatusText('');
+        } finally {
+          setBusy(false);
+        }
+      };
+
+      const handleRestore = async () => {
+        if (busy) return;
+        if (typeof window.confirm === 'function' && !window.confirm(m('confirmRestore', 'Restore original English UI and restart Antigravity?'))) return;
+        setBusy(true);
+        setErrorText('');
+        try {
+          const res = await api.restore();
+          if (res && !res.ok) setErrorText(res.error || 'Error');
+        } finally {
+          setBusy(false);
+        }
+      };
+
+      const langs = (state && Array.isArray(state.langs) && state.langs.length > 0)
+        ? state.langs
+        : [{ code: LANG.code || 'ru', name: LANG.nativeName || LANG.name || 'Russian' }];
+
+      return D.createElement('div', {
+        className: 'rounded-xl border border-border bg-card p-4 flex flex-col gap-3 shadow-xs',
+        'data-testid': 'localization-settings-card'
+      },
+        D.createElement('div', { className: 'flex flex-wrap items-center justify-between gap-2' },
+          D.createElement('div', { className: 'flex items-center gap-2 min-w-0' },
+            D.createElement(Nq, { name: 'language', size: 18, className: 'text-primary shrink-0' }),
+            D.createElement('div', { className: 'flex flex-col min-w-0' },
+              D.createElement('span', { className: 'text-sm font-semibold text-foreground truncate' }, m('title', 'Antigravity Localizer')),
+              D.createElement('span', { className: 'text-xs text-muted-foreground truncate' }, m('subtitle', 'Language & Update Manager'))
+            )
+          ),
+          state ? D.createElement('span', { className: 'text-[11px] font-mono px-2 py-0.5 rounded-md bg-secondary text-secondary-foreground' },
+            'v' + (state.version || '2.37.0') + ' (rev ' + (state.revision || 1) + ') · ' + (state.lang || 'ru')
+          ) : null
+        ),
+
+        D.createElement('div', { className: 'flex flex-wrap items-center gap-2' },
+          D.createElement('select', {
+            value: selectedLang,
+            disabled: busy,
+            onChange: e => setSelectedLang(e.target.value),
+            className: 'px-3 py-1.5 rounded-lg bg-muted/60 border border-border text-xs text-foreground outline-none focus:border-primary min-w-[190px]'
+          }, langs.map(l => D.createElement('option', { key: l.code, value: l.code }, l.name + ' (' + l.code + ')'))),
+
+          D.createElement('button', {
+            type: 'button',
+            disabled: busy,
+            onClick: handleApplyLang,
+            className: 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-primary text-primary-foreground hover:bg-primary/90 transition-colors cursor-pointer disabled:opacity-50'
+          },
+            D.createElement(Nq, { name: 'check', size: 14 }),
+            updateAvail ? m('btnUpdate', 'Update Now') : m('btnApplyLang', 'Apply Language & Restart')
+          ),
+
+          D.createElement('button', {
+            type: 'button',
+            disabled: busy,
+            onClick: handleCheckUpdates,
+            className: 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-secondary text-secondary-foreground hover:bg-muted transition-colors cursor-pointer border border-border/40 disabled:opacity-50'
+          },
+            D.createElement(Nq, { name: 'restart_alt', size: 14 }),
+            m('btnCheck', 'Check for Updates')
+          ),
+
+          state && state.canRestore ? D.createElement('button', {
+            type: 'button',
+            disabled: busy,
+            onClick: handleRestore,
+            className: 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-destructive hover:bg-destructive/10 transition-colors cursor-pointer border border-border/40 disabled:opacity-50'
+          }, m('btnRestore', 'Restore English')) : null
+        ),
+
+        D.createElement('label', { className: 'inline-flex items-center gap-2 text-xs text-muted-foreground cursor-pointer select-none w-fit' },
+          D.createElement('input', {
+            type: 'checkbox',
+            checked: autoUpdate,
+            onChange: handleAutoUpdateChange,
+            className: 'rounded border-border cursor-pointer'
+          }),
+          D.createElement('span', null, m('autoUpdateLabel', 'Check for translation updates automatically on startup'))
+        ),
+
+        statusText ? D.createElement('div', { className: 'text-xs px-3 py-2 rounded-lg bg-primary/10 border border-primary/25 text-foreground' }, statusText) : null,
+        errorText ? D.createElement('div', { className: 'text-xs px-3 py-2 rounded-lg bg-destructive/10 border border-destructive/25 text-destructive' }, errorText) : null
+      );
+    }
 
     // Компонент формы модального окна
     function PromptEditModal({ D, Nq, initialData, onClose, onSave }) {

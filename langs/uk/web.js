@@ -3491,7 +3491,8 @@
     "exportEmpty": "У чаті ще немає повідомлень",
     "exportIncludeTime": "Додавати мітки часу",
     "exportRoleUser": "Користувач",
-    "exportRoleAgent": "Агент"
+    "exportRoleAgent": "Агент",
+    "localizationTab": "Локалізація"
 },
     formatQuestions(n) {
       return n + ' ' + plural(n, "питання", "питання", "питань");

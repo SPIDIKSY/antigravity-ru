@@ -3488,7 +3488,8 @@
     "exportEmpty": "当前对话中暂无消息",
     "exportIncludeTime": "包含时间戳",
     "exportRoleUser": "用户",
-    "exportRoleAgent": "代理"
+    "exportRoleAgent": "代理",
+    "localizationTab": "本地化"
 },
     formatQuestions(n) {
       return "" + n + " 个问题";

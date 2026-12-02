@@ -3486,7 +3486,8 @@
     "exportEmpty": "Aucun message dans le chat pour le moment",
     "exportIncludeTime": "Inclure l'horodatage des messages",
     "exportRoleUser": "Utilisateur",
-    "exportRoleAgent": "Agent"
+    "exportRoleAgent": "Agent",
+    "localizationTab": "Localisation"
 },
     formatQuestions(n) {
       return n + " " + plural(n, "question", "questions", "questions");

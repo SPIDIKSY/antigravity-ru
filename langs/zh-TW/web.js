@@ -3488,7 +3488,8 @@
     "exportEmpty": "對話中尚無訊息",
     "exportIncludeTime": "包含時間戳記",
     "exportRoleUser": "使用者",
-    "exportRoleAgent": "代理程式"
+    "exportRoleAgent": "代理程式",
+    "localizationTab": "在地化"
 },
     formatQuestions(n) {
       return "" + n + " 個問題";

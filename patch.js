@@ -97,6 +97,7 @@ const I18N_MANAGER_SOURCE = `"use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.openManagerWindow = openManagerWindow;
 exports.scheduleUpdateCheck = scheduleUpdateCheck;
+exports.registerIpcHandlers = registerIpcHandlers;
 
 const fs = require("fs");
 const path = require("path");
@@ -127,6 +128,7 @@ const LANG_LIST = [
 
 let managerWin = null;
 let checkScheduled = false;
+let ipcRegistered = false;
 let lastRemoteInfo = null;
 
 function readMeta() {
@@ -445,6 +447,79 @@ function scheduleUpdateCheck() {
     } catch {}
   }, 4500);
 }
+
+function registerIpcHandlers() {
+  if (ipcRegistered) return;
+  ipcRegistered = true;
+  const ipc = electron_1.ipcMain;
+  if (!ipc || typeof ipc.handle !== "function") return;
+
+  ipc.handle("i18n:get-state", () => {
+    const meta = readMeta();
+    const appVer = (electron_1.app.getVersion && electron_1.app.getVersion()) || meta.version || "2.37.0";
+    return {
+      lang: meta.lang || "ru",
+      version: meta.version || appVer,
+      revision: meta.revision || 1,
+      autoUpdate: meta.autoUpdate !== false,
+      appVersion: appVer,
+      langs: LANG_LIST,
+      canRestore: process.platform !== "darwin" && hasBackup(),
+      coreManager: i18nCore.getSection("manager")
+    };
+  });
+
+  ipc.handle("i18n:set-auto-update", (_event, enabled) => {
+    const metaPath = path.join(i18nCore.resolveBundleDir(), "meta.json");
+    const meta = readMeta();
+    meta.autoUpdate = !!enabled;
+    atomicWrite(metaPath, JSON.stringify(meta, null, 2));
+    return { ok: true, autoUpdate: meta.autoUpdate };
+  });
+
+  ipc.handle("i18n:check-updates", async () => {
+    try {
+      const st = await fetchStatusText();
+      return { ok: true, text: st.text, update: !!st.update };
+    } catch {
+      return { ok: false, error: i18nCore.t("manager", "statusOffline", "Could not check updates on GitHub.") };
+    }
+  });
+
+  ipc.handle("i18n:apply-lang", async (_event, targetLang) => {
+    try {
+      const meta = readMeta();
+      const chosen = LANG_LIST.some((l) => l.code === targetLang) ? targetLang : meta.lang;
+      if (!lastRemoteInfo) {
+        try { lastRemoteInfo = JSON.parse(await fetchText(RAW_BASE + "/versions.json")); } catch {}
+      }
+      await applyLanguageOrUpdate(chosen, lastRemoteInfo);
+      return { ok: true };
+    } catch (e) {
+      const msg = (e && e.code === "EACCES") || (e && e.code === "EPERM")
+        ? i18nCore.t("manager", "errNoWrite", "No write permission to app folder.")
+        : (e && e.message) || String(e);
+      return { ok: false, error: msg };
+    }
+  });
+
+  ipc.handle("i18n:restore", () => {
+    try {
+      restoreOriginalEnglish();
+      return { ok: true };
+    } catch (e) {
+      const msg = (e && e.code === "EACCES") || (e && e.code === "EPERM")
+        ? i18nCore.t("manager", "errNoWrite", "No write permission to app folder.")
+        : (e && e.message) || String(e);
+      return { ok: false, error: msg };
+    }
+  });
+
+  ipc.handle("i18n:open-manager", () => {
+    openManagerWindow();
+    return { ok: true };
+  });
+}
 `;
 
 function ensureRequire(code, relImport) {
@@ -583,10 +658,37 @@ function patchExtractedAsar(extractedDir) {
     main = main.replace("detail: 'There may be agents or background tasks running.'", "detail: __i18nCore.t('main', 'confirmQuitDetail', 'There may be agents or background tasks running.')");
     main = main.replace(
       '(0, menu_1.setupApplicationMenu)(url);',
-      '(0, menu_1.setupApplicationMenu)(url);\n        try { require("./i18nManager").scheduleUpdateCheck(); } catch {}'
+      '(0, menu_1.setupApplicationMenu)(url);\n        try { require("./i18nManager").registerIpcHandlers(); require("./i18nManager").scheduleUpdateCheck(); } catch {}'
     );
+    if (main.includes('scheduleUpdateCheck();') && !main.includes('registerIpcHandlers();')) {
+      main = main.replace(
+        'require("./i18nManager").scheduleUpdateCheck();',
+        'require("./i18nManager").registerIpcHandlers(); require("./i18nManager").scheduleUpdateCheck();'
+      );
+    }
     fs.writeFileSync(mainPath, main, 'utf8');
     console.log('[+] dist/main.js успешно пропатчен');
+  }
+
+  // 4b. preload.js: проброс API локализации в renderer (window.antigravityI18n)
+  const preloadPath = path.join(extractedDir, 'dist/preload.js');
+  if (fs.existsSync(preloadPath)) {
+    let pl = fs.readFileSync(preloadPath, 'utf8');
+    const plAnchor = "electron_1.contextBridge.exposeInMainWorld('extensions', extensionsAPI);";
+    if (pl.includes(plAnchor) && !pl.includes('antigravityI18n')) {
+      const bridgeCode = `${plAnchor}
+electron_1.contextBridge.exposeInMainWorld('antigravityI18n', {
+    getState: () => electron_1.ipcRenderer.invoke('i18n:get-state'),
+    setAutoUpdate: (enabled) => electron_1.ipcRenderer.invoke('i18n:set-auto-update', !!enabled),
+    checkUpdates: () => electron_1.ipcRenderer.invoke('i18n:check-updates'),
+    applyLang: (lang) => electron_1.ipcRenderer.invoke('i18n:apply-lang', lang),
+    restore: () => electron_1.ipcRenderer.invoke('i18n:restore'),
+    openManager: () => electron_1.ipcRenderer.invoke('i18n:open-manager'),
+});`;
+      pl = pl.replace(plAnchor, bridgeCode);
+      fs.writeFileSync(preloadPath, pl, 'utf8');
+      console.log('[+] dist/preload.js успешно пропатчен');
+    }
   }
 
   // 5. updater.js: отключение фонового автообновления и перевод меню/диалогов

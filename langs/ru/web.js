@@ -3491,7 +3491,8 @@ const RULES = [
     "exportEmpty": "В чате пока нет сообщений",
     "exportIncludeTime": "Включать время сообщений",
     "exportRoleUser": "Пользователь",
-    "exportRoleAgent": "Агент"
+    "exportRoleAgent": "Агент",
+    "localizationTab": "Локализация"
 },
     formatQuestions(n) {
       return n + ' ' + plural(n, 'вопрос', 'вопроса', 'вопросов');

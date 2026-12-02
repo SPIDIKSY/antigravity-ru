@@ -3489,7 +3489,8 @@
     "exportEmpty": "У чаце пакуль няма паведамленняў",
     "exportIncludeTime": "Уключаць час",
     "exportRoleUser": "Карыстальнік",
-    "exportRoleAgent": "Агент"
+    "exportRoleAgent": "Агент",
+    "localizationTab": "Лакалізацыя"
 },
     formatQuestions(n) {
       return n + ' ' + plural(n, "пытанне", "пытанні", "пытанняў");

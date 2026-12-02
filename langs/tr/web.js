@@ -3486,7 +3486,8 @@
     "exportEmpty": "Sohbette henüz mesaj yok",
     "exportIncludeTime": "Mesaj saatlerini dahil et",
     "exportRoleUser": "Kullanıcı",
-    "exportRoleAgent": "Ajan"
+    "exportRoleAgent": "Ajan",
+    "localizationTab": "Yerelleştirme"
 },
     formatQuestions(n) {
       return n + " soru";

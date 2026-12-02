@@ -3486,7 +3486,8 @@
     "exportEmpty": "Noch keine Nachrichten im Chat",
     "exportIncludeTime": "Nachrichtenzeitstempel einschließen",
     "exportRoleUser": "Benutzer",
-    "exportRoleAgent": "Agent"
+    "exportRoleAgent": "Agent",
+    "localizationTab": "Lokalisierung"
 },
     formatQuestions(n) {
       return n + " " + plural(n, "Frage", "Fragen", "Fragen");

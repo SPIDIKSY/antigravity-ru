@@ -29,6 +29,8 @@ const ASAR_CHECKS_LEGACY = [
 const ASAR_CHECKS_MULTILANG = [
   { file: 'dist/i18nCore.js', marker: 'core.json' },
   { file: 'dist/i18nManager.js', marker: 'openManagerWindow' },
+  { file: 'dist/i18nManager.js', marker: 'registerIpcHandlers' },
+  { file: 'dist/preload.js', marker: 'antigravityI18n' },
   { file: 'dist/languageServer.js', marker: '--web_bundle_path=' },
   { file: 'dist/languageServer.js', marker: 'web_bundle_ru' },
   { file: 'dist/menu.js', marker: 'translateMenuItems' },
@@ -74,6 +76,7 @@ const MAIN_JS_HOOKS_MULTILANG = [
   { name: 'Мои промпты (маршрут /customizations/prompts)', needle: '/customizations/prompts' },
   { name: 'Мои промпты (кнопка сайдбара)', needle: 'prompts-sidebar-button' },
   { name: 'Мои промпты (вкладка tab:"prompts")', needle: 'tab:"prompts"' },
+  { name: 'Вкладка Локализация (localizationTab)', needle: 'localizationTab' },
   { name: 'Экспорт чата (__ruRenderExportChatButton)', needle: '__ruRenderExportChatButton' },
   { name: 'Экспорт чата (__ruRegisterMarkdownExporter)', needle: '__ruRegisterMarkdownExporter' },
   { name: 'Экспорт сессии в сайдбаре (__ruRenderSidebarExportButton)', needle: '__ruRenderSidebarExportButton' },
@@ -389,8 +392,8 @@ function checkWebBundle(ver, errors) {
       if (sameAsEn.length > 120) {
         errors.push(`В langs/${code}/web.js не переведено ${sameAsEn.length} из ${dictKeys.length} ключей DICT`);
       }
-      if (!langObj?.ui?.exportChatTitle || !langObj?.ui?.exportCopyMd || !langObj?.ui?.exportDownloadMd) {
-        errors.push(`В langs/${code}/web.js отсутствуют UI-строки экспорта в Markdown`);
+      if (!langObj?.ui?.exportChatTitle || !langObj?.ui?.exportCopyMd || !langObj?.ui?.exportDownloadMd || !langObj?.ui?.localizationTab) {
+        errors.push(`В langs/${code}/web.js отсутствуют UI-строки экспорта в Markdown или вкладки Локализация`);
       }
       if (!['ru', 'uk', 'be'].includes(code)) {
         const webNoComments = webSrc.replace(/\/\/.*$/gm, '').replace(/\/\*[\s\S]*?\*\//g, '');

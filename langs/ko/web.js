@@ -3486,7 +3486,8 @@
     "exportEmpty": "채팅에 아직 메시지가 없습니다",
     "exportIncludeTime": "메시지 시간 포함",
     "exportRoleUser": "사용자",
-    "exportRoleAgent": "에이전트"
+    "exportRoleAgent": "에이전트",
+    "localizationTab": "현지화"
 },
     formatQuestions(n) {
       return "질문 " + n + "개";

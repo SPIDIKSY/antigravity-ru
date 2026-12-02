@@ -3486,7 +3486,8 @@
     "exportEmpty": "チャットにはまだメッセージがありません",
     "exportIncludeTime": "メッセージのタイムスタンプを含める",
     "exportRoleUser": "ユーザー",
-    "exportRoleAgent": "エージェント"
+    "exportRoleAgent": "エージェント",
+    "localizationTab": "ローカライズ"
 },
     formatQuestions(n) {
       return n + " 件の質問";

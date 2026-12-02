@@ -3489,7 +3489,8 @@
     "exportEmpty": "Na czacie nie ma jeszcze wiadomości",
     "exportIncludeTime": "Dołącz czas wiadomości",
     "exportRoleUser": "Użytkownik",
-    "exportRoleAgent": "Agent"
+    "exportRoleAgent": "Agent",
+    "localizationTab": "Lokalizacja"
 },
     formatQuestions(n) {
       return n + " " + plural(n, "pytanie", "pytania", "pyta\u0144");
