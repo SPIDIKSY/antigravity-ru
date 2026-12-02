@@ -8,6 +8,8 @@
 
 **Localización completa de Google Antigravity 2 en 12 idiomas para Windows, macOS (Intel y Apple Silicon) y Linux (x64 y arm64) con un solo comando.**
 
+*Instale una sola vez — las traducciones se actualizan solas dentro del IDE, los idiomas cambian en 1 clic y las actualizaciones del IDE se detectan automáticamente.*
+
 [English](../README.md) · [Русский](README_RU.md) · [简体中文](README_ZH_CN.md) · [繁體中文](README_ZH_TW.md) · [Українська](README_UK.md) · **Español** · [Português](README_PT_BR.md) · [Deutsch](README_DE.md) · [Français](README_FR.md) · [日本語](README_JA.md) · [한국어](README_KO.md) · [Türkçe](README_TR.md) · [Polski](README_PL.md)
 
 <br>
@@ -185,9 +187,13 @@ curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/instal
 curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install-linux.sh | bash -s -- --uninstall
 ```
 
-### Después de actualizar Antigravity
+### Cómo funcionan las actualizaciones automáticas y la recuperación
 
-Las actualizaciones automáticas en segundo plano se desactivan mientras la localización está activa. Si actualiza Antigravity manualmente, el asistente lo detectará al iniciar o puede volver a ejecutar el comando de instalación rápida.
+No necesita reinstalar la localización cada vez que salen nuevas traducciones o una versión del IDE:
+
+- **Actualizaciones automáticas de traducción y cambio de idioma (dentro del IDE):** tras iniciar Antigravity, un módulo integrado consulta GitHub (`versions.json`). Si hay diccionarios nuevos, aparece una ventana de actualización dentro del IDE. También puede abrirla en `Ayuda → Localización y actualizaciones…` (Windows/Linux) para cambiar entre 12 idiomas o restaurar el inglés en 1 clic.
+- **Protección ante actualizaciones de Antigravity:** las actualizaciones silenciosas en segundo plano están desactivadas. Si actualiza Antigravity manualmente (sobrescribiendo `app.asar`), el lanzador externo ligero lo detecta al iniciar y ofrece actualizar en 1 clic, modo de compatibilidad o abrir en inglés.
+- **Validación segura y copia de seguridad:** cada archivo descargado se verifica sintácticamente antes de escribirse en disco y su copia original `app.asar` siempre se conserva.
 
 <details>
 <summary><b>Instalación manual desde Git y estructura del parche</b></summary>

@@ -8,6 +8,8 @@
 
 **Windows、macOS（Intel・Apple Silicon）、Linux（x64・arm64）向け Google Antigravity 2 を1コマンドで12言語に完全ローカライズ。**
 
+*一度インストールすれば完了 — IDE内で翻訳が自動更新され、12言語の切り替えも1クリック、IDEのアップデートも自動検出します。*
+
 [English](../README.md) · [Русский](README_RU.md) · [简体中文](README_ZH_CN.md) · [繁體中文](README_ZH_TW.md) · [Українська](README_UK.md) · [Español](README_ES.md) · [Português](README_PT_BR.md) · [Deutsch](README_DE.md) · [Français](README_FR.md) · **日本語** · [한국어](README_KO.md) · [Türkçe](README_TR.md) · [Polski](README_PL.md)
 
 <br>
@@ -185,9 +187,13 @@ curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/instal
 curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install-linux.sh | bash -s -- --uninstall
 ```
 
-### Antigravity のアップデート後
+### 自動更新と復旧の仕組み
 
-ローカライズ有効時はバックグラウンド自動更新が無効化されます。Antigravity を手動更新した場合は、起動時にヘルパーが検出するか、クイックインストールコマンドを再実行してください。
+翻訳の更新や Antigravity 本体のアップデートのたびに、毎回コマンドから再インストールする必要はありません：
+
+- **翻訳辞書の自動更新と言語切り替え（IDE内）：** Antigravity 起動時に内蔵モジュールが GitHub（`versions.json`）を確認します。新しい翻訳があれば IDE 内に更新ウィンドウが表示され、`ヘルプ → ローカライズと更新…`（Windows/Linux）からいつでも12言語の切り替えや英語への復元ができます。
+- **Antigravity 本体の更新保護：** ローカライズ有効時はバックグラウンド自動更新が無効になります。手動アップデートで `app.asar` が上書きされた場合でも、ユーザーフォルダの軽量起動ヘルパーが起動時に検出し、1クリック更新・互換モード引き継ぎ・英語版起動を提案します。
+- **安全な構文検証とバックアップ：** ダウンロードしたファイルは置き換え前に構文チェックされ、元の `app.asar` バックアップは常に保持されます。
 
 <details>
 <summary><b>Git からの手動インストールとパッチ構成</b></summary>

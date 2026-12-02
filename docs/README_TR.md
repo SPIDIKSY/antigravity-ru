@@ -8,6 +8,8 @@
 
 **Windows, macOS (Intel ve Apple Silicon) ve Linux (x64 ve arm64) için Google Antigravity 2'nin tek komutla 12 dile tam yerelleştirilmesi.**
 
+*Tek sefer kurun — çeviriler IDE içinde otomatik güncellenir, diller tek tıkla değişir ve IDE güncellemeleri otomatik algılanır.*
+
 [English](../README.md) · [Русский](README_RU.md) · [简体中文](README_ZH_CN.md) · [繁體中文](README_ZH_TW.md) · [Українська](README_UK.md) · [Español](README_ES.md) · [Português](README_PT_BR.md) · [Deutsch](README_DE.md) · [Français](README_FR.md) · [日本語](README_JA.md) · [한국어](README_KO.md) · **Türkçe** · [Polski](README_PL.md)
 
 <br>
@@ -185,9 +187,13 @@ curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/instal
 curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install-linux.sh | bash -s -- --uninstall
 ```
 
-### Antigravity Güncellemelerinden Sonra
+### Otomatik Güncelleme ve Kurtarma Nasıl Çalışır
 
-Yerelleştirme etkinken arka plan otomatik güncellemeleri devre dışı bırakılır. Antigravity'yi elle güncellerseniz başlatma yardımcısı bunu başlangıçta algılar veya hızlı kurulum komutunu yeniden çalıştırabilirsiniz.
+Çeviriler güncellendiğinde veya yeni Antigravity sürümü çıktığında her seferinde yeniden kurulum yapmanız gerekmez:
+
+- **Otomatik çeviri güncellemeleri ve dil değiştirme (IDE içinde):** Antigravity açıldığında yerleşik modül GitHub'ı (`versions.json`) kontrol eder. Yeni çeviriler varsa IDE içinde güncelleme penceresi açılır; ayrıca `Yardım → Yerelleştirme ve Güncellemeler…` (Windows/Linux) üzerinden 12 dil arasında geçiş yapabilir veya tek tıkla İngilizceye dönebilirsiniz.
+- **Antigravity güncellemelerine karşı koruma:** Yerelleştirme etkinken arka plan sessiz güncellemeleri devre dışı bırakılır. Antigravity'yi elle güncellerseniz (`app.asar` üzerine yazılırsa), kullanıcı klasöründeki hafif başlatıcı yardımcısı başlangıçta bunu algılar ve tek tıkla güncelleme, uyumluluk modu veya İngilizce başlatma sunar.
+- **Güvenli doğrulama ve yedek:** İndirilen tüm dosyalar diske yazılmadan önce sözdizimi denetiminden geçer ve orijinal `app.asar` yedeğiniz her zaman korunur.
 
 <details>
 <summary><b>Elle Git Kurulumu ve Yama Yapısı</b></summary>

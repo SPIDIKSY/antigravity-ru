@@ -8,6 +8,8 @@
 
 **Localização completa do Google Antigravity 2 em 12 idiomas para Windows, macOS (Intel e Apple Silicon) e Linux (x64 e arm64) em um único comando.**
 
+*Instale uma única vez — as traduções atualizam sozinhas na IDE, os idiomas mudam em 1 clique e atualizações da IDE são detectadas automaticamente.*
+
 [English](../README.md) · [Русский](README_RU.md) · [简体中文](README_ZH_CN.md) · [繁體中文](README_ZH_TW.md) · [Українська](README_UK.md) · [Español](README_ES.md) · **Português** · [Deutsch](README_DE.md) · [Français](README_FR.md) · [日本語](README_JA.md) · [한국어](README_KO.md) · [Türkçe](README_TR.md) · [Polski](README_PL.md)
 
 <br>
@@ -185,9 +187,13 @@ curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/instal
 curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install-linux.sh | bash -s -- --uninstall
 ```
 
-### Após atualizar o Antigravity
+### Como funcionam as atualizações automáticas e a recuperação
 
-As atualizações automáticas em segundo plano ficam desativadas enquanto a localização está ativa. Se você atualizar o Antigravity manualmente, o assistente detectará na inicialização ou você pode executar novamente o comando de instalação rápida.
+Você não precisa reinstalar a localização toda vez que saem novas traduções ou uma nova versão da IDE:
+
+- **Atualizações automáticas de tradução e troca de idioma (na IDE):** ao iniciar o Antigravity, um módulo integrado verifica o GitHub (`versions.json`). Se houver novos dicionários, uma janela de atualização aparece na própria IDE. Você também pode abri-la via `Ajuda → Localização e atualizações…` (Windows/Linux) para alternar entre 12 idiomas ou voltar ao inglês em 1 clique.
+- **Proteção contra atualizações do Antigravity:** atualizações silenciosas em segundo plano ficam desativadas. Se você atualizar manualmente (sobrescrevendo `app.asar`), o auxiliar externo no perfil do usuário detecta na inicialização e oferece atualização em 1 clique, modo de compatibilidade ou abertura em inglês.
+- **Validação segura e backup:** todo arquivo baixado tem a sintaxe validada antes da substituição em disco, e o backup original do `app.asar` é sempre preservado.
 
 <details>
 <summary><b>Instalação manual via Git e estrutura do patch</b></summary>

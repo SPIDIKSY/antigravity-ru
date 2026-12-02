@@ -8,6 +8,8 @@
 
 **Pełna lokalizacja Google Antigravity 2 na 12 języków dla Windows, macOS (Intel i Apple Silicon) oraz Linux (x64 i arm64) jednym poleceniem.**
 
+*Zainstaluj raz — tłumaczenia aktualizują się same w IDE, języki przełączasz jednym kliknięciem, a aktualizacje IDE są wykrywane automatycznie.*
+
 [English](../README.md) · [Русский](README_RU.md) · [简体中文](README_ZH_CN.md) · [繁體中文](README_ZH_TW.md) · [Українська](README_UK.md) · [Español](README_ES.md) · [Português](README_PT_BR.md) · [Deutsch](README_DE.md) · [Français](README_FR.md) · [日本語](README_JA.md) · [한국어](README_KO.md) · [Türkçe](README_TR.md) · **Polski**
 
 <br>
@@ -185,9 +187,13 @@ curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/instal
 curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install-linux.sh | bash -s -- --uninstall
 ```
 
-### Po aktualizacji Antigravity
+### Jak działają automatyczne aktualizacje i odzyskiwanie
 
-Automatyczne aktualizacje w tle są wyłączone, gdy lokalizacja jest aktywna. Jeśli zaktualizujesz Antigravity ręcznie, asystent wykryje to przy starcie lub możesz ponownie uruchomić polecenie szybkiej instalacji.
+Nie musisz instalować lokalizacji od nowa przy każdej aktualizacji tłumaczeń lub nowej wersji Antigravity:
+
+- **Automatyczne aktualizacje tłumaczeń i zmiana języka (w IDE):** po uruchomieniu Antigravity wbudowany moduł sprawdza GitHub (`versions.json`). Gdy pojawią się poprawki, w IDE wyskoczy okno aktualizacji. Możesz je też otworzyć w `Pomoc → Lokalizacja i aktualizacje…` (Windows/Linux), aby przełączać między 12 językami lub wrócić do angielskiego jednym kliknięciem.
+- **Ochrona przy aktualizacji Antigravity:** ciche aktualizacje w tle są wyłączone. Jeśli zaktualizujesz Antigravity ręcznie (nadpisując `app.asar`), lekki zewnętrzny asystent w profilu użytkownika wykryje to przy starcie i zaproponuje aktualizację jednym kliknięciem, tryb zgodności lub uruchomienie po angielsku.
+- **Bezpieczna walidacja i kopia zapasowa:** każdy pobrany plik jest sprawdzany pod kątem składni przed zapisem na dysku, a kopia oryginalnego `app.asar` jest zawsze zachowana.
 
 <details>
 <summary><b>Ręczna instalacja z Git i struktura poprawki</b></summary>

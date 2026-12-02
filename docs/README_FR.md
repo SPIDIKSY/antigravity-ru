@@ -8,6 +8,8 @@
 
 **Localisation complète de Google Antigravity 2 en 12 langues pour Windows, macOS (Intel et Apple Silicon) et Linux (x64 et arm64) en une seule commande.**
 
+*Installez une seule fois — les traductions se mettent à jour dans l'IDE, les langues changent en 1 clic et les mises à jour de l'IDE sont détectées automatiquement.*
+
 [English](../README.md) · [Русский](README_RU.md) · [简体中文](README_ZH_CN.md) · [繁體中文](README_ZH_TW.md) · [Українська](README_UK.md) · [Español](README_ES.md) · [Português](README_PT_BR.md) · [Deutsch](README_DE.md) · **Français** · [日本語](README_JA.md) · [한국어](README_KO.md) · [Türkçe](README_TR.md) · [Polski](README_PL.md)
 
 <br>
@@ -185,9 +187,13 @@ curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/instal
 curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install-linux.sh | bash -s -- --uninstall
 ```
 
-### Après une mise à jour d'Antigravity
+### Fonctionnement des mises à jour automatiques et de la récupération
 
-Les mises à jour automatiques en arrière-plan sont désactivées tant que la localisation est active. Si vous mettez à jour Antigravity manuellement, l'assistant le détectera au démarrage ou vous pourrez relancer la commande d'installation rapide.
+Inutile de réinstaller manuellement à chaque mise à jour de traduction ou d'Antigravity :
+
+- **Mises à jour automatiques des traductions et changement de langue (dans l'IDE) :** au démarrage d'Antigravity, un module intégré vérifie GitHub (`versions.json`). Si de nouveaux dictionnaires sont disponibles, une fenêtre s'affiche dans l'IDE. Accessible aussi via `Aide → Localisation et mises à jour…` (Windows/Linux) pour passer entre les 12 langues ou restaurer l'anglais en 1 clic.
+- **Protection lors des mises à jour d'Antigravity :** les mises à jour silencieuses en arrière-plan sont désactivées. Si vous mettez à jour Antigravity manuellement (`app.asar` remplacé), l'assistant externe léger dans votre profil utilisateur le détecte au démarrage et propose la mise à jour en 1 clic, le mode compatibilité ou le lancement en anglais.
+- **Validation sûre et sauvegarde :** chaque fichier téléchargé est vérifié avant remplacement et la sauvegarde d'origine de `app.asar` est toujours conservée.
 
 <details>
 <summary><b>Installation manuelle via Git et structure du patch</b></summary>

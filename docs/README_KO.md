@@ -8,6 +8,8 @@
 
 **단 한 줄의 명령으로 Windows, macOS(Intel & Apple Silicon), Linux(x64 & arm64)용 Google Antigravity 2를 12개 언어로 완벽 현지화합니다.**
 
+*한 번만 설치하세요 — IDE 내부에서 번역이 자동 업데이트되고, 1클릭으로 언어를 전환하며, IDE 업데이트도 자동 감지합니다.*
+
 [English](../README.md) · [Русский](README_RU.md) · [简体中文](README_ZH_CN.md) · [繁體中文](README_ZH_TW.md) · [Українська](README_UK.md) · [Español](README_ES.md) · [Português](README_PT_BR.md) · [Deutsch](README_DE.md) · [Français](README_FR.md) · [日本語](README_JA.md) · **한국어** · [Türkçe](README_TR.md) · [Polski](README_PL.md)
 
 <br>
@@ -185,9 +187,13 @@ curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/instal
 curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install-linux.sh | bash -s -- --uninstall
 ```
 
-### Antigravity 업데이트 후
+### 자동 업데이트 및 복구 작동 방식
 
-현지화가 적용된 동안 백그라운드 자동 업데이트가 비활성화됩니다. Antigravity를 수동으로 업데이트한 경우 시작 시 도우미가 이를 감지하거나 빠른 설치 명령을 다시 실행할 수 있습니다.
+번역이 개선되거나 Antigravity 새 버전이 나올 때마다 매번 다시 설치할 필요가 없습니다:
+
+- **자동 번역 업데이트 및 언어 전환(IDE 내부):** Antigravity 실행 시 내장 모듈이 GitHub(`versions.json`)를 확인합니다. 새 번역이 있으면 IDE 내부에 업데이트 창이 뜨며, `도움말 → 현지화 및 업데이트…`(Windows/Linux)에서 언제든 12개 언어로 전환하거나 영어로 복원할 수 있습니다.
+- **Antigravity IDE 업데이트 보호:** 현지화가 활성화된 동안 백그라운드 자동 업데이트가 차단됩니다. 수동 업데이트로 `app.asar`가 덮어씌워지면 사용자 프로필에 설치된 경량 도우미가 시작 시 감지하여 원클릭 업데이트, 호환 유지 또는 영어 실행을 제안합니다.
+- **안전한 검증 및 백업:** 다운로드된 파일은 디스크 교체 전 문법 검사를 거치며, 원본 `app.asar` 백업은 항상 보존됩니다.
 
 <details>
 <summary><b>Git 수동 설치 및 패치 구조</b></summary>

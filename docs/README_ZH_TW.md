@@ -8,6 +8,8 @@
 
 **一行指令為 Windows、macOS（Intel 與 Apple Silicon）及 Linux（x64 與 arm64）上的 Google Antigravity 2 提供 12 種語言完整在地化。**
 
+*一次安裝即可 — 翻譯會在 IDE 內自動更新，12 種語言一鍵切換，IDE 更新也會自動偵測。*
+
 [English](../README.md) · [Русский](README_RU.md) · [简体中文](README_ZH_CN.md) · **繁體中文** · [Українська](README_UK.md) · [Español](README_ES.md) · [Português](README_PT_BR.md) · [Deutsch](README_DE.md) · [Français](README_FR.md) · [日本語](README_JA.md) · [한국어](README_KO.md) · [Türkçe](README_TR.md) · [Polski](README_PL.md)
 
 <br>
@@ -185,9 +187,13 @@ curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/instal
 curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install-linux.sh | bash -s -- --uninstall
 ```
 
-### Antigravity 更新後
+### 自動更新與復原的運作方式
 
-啟用在地化時會停用背景自動更新。若您手動更新 Antigravity，啟動小幫手會在啟動時自動偵測，或可重新執行快速安裝指令。
+當翻譯更新或 Antigravity 推出新版本時，不需要每次重新執行安裝指令：
+
+- **自動更新翻譯與切換語言（IDE 內部）：** Antigravity 啟動後，內建模組會檢查 GitHub（`versions.json`）。若有新版翻譯或修正，IDE 內會顯示更新視窗；亦可隨時透過 `說明 → 在地化與更新…`（Windows/Linux）一鍵切換 12 種語言或還原英文原版。
+- **Antigravity 主程式更新防護：** 在地化啟用時會停用背景靜默更新。若您手動更新 Antigravity 覆寫了 `app.asar`，位於使用者資料夾的輕量啟動小幫手會在啟動時偵測到，並提供一鍵更新、相容模式沿用或開啟英文原版（翻譯正常時小幫手會在毫秒內結束並直接啟動 Antigravity）。
+- **安全驗證與備份：** 所有下載檔案寫入前都會通過語法驗證，原版 `app.asar` 備份永遠完整保留。
 
 <details>
 <summary><b>手動 Git 安裝與修補結構</b></summary>
