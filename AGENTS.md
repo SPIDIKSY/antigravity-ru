@@ -10,29 +10,33 @@
 
 ## 2. Патчи ядра (`resources\<версия>\app.asar`)
 
-Опираться на актуальный `patch.js` в корне репозитория (все 7 модулей):
+Опираться на актуальный `patch.js` в корне репозитория (универсальные патчи, читающие строки из `web_bundle_ru/core.json`):
 
+0. `dist/i18nCore.js` — загрузчик переводов из `web_bundle_ru/core.json` (с откатом на английский).
 1. `dist/languageServer.js` — подключение `web_bundle_ru`.
-2. `dist/menu.js` — системное меню, включая `ROLE_TRANSLATIONS` и пункты macOS (`Find`, `Transformations`, `Substitutions`, `Emoji & Symbols` и др.).
+2. `dist/menu.js` — системное меню, включая `roles` и пункты macOS (`Find`, `Transformations`, `Substitutions`, `Emoji & Symbols` и др.).
 3. `dist/tray.js` — счётчик агентов в трее.
-4. `dist/main.js` — диалоги выхода и `label: 'Новое окно'` (Dock macOS).
+4. `dist/main.js` — диалоги выхода и `label: newWindow` (Dock macOS).
 5. `dist/updater.js` — отключение фоновых обновлений (`if (!isManual) return;`) и перевод `MenuUpdateStep` / диалога `No updates available`.
 6. `dist/loadingOverlay.js` — текст на экране загрузки.
 7. `dist/ideInstall/wizardHtml.js` — мастер первоначальной настройки.
 
 После сборки проверять все пропатченные файлы через `node --check`.
 
-## 3. Патчи веб-бандла (`resources\<версия>\web_bundle_ru\`)
+## 3. Патчи веб-бандла (`resources\<версия>\web_bundle_ru\`) и языки (`langs\<код>\`)
 
-- **`i18n-ru.js`**: брать за основу словарь `DICT`, `RULES` и JS-хуки из предыдущей актуальной версии (проверяя новые ключи настроек/диалогов в `main.js`). Проверить, что иконки в интерфейсе «Мои промпты» реально присутствуют в карте иконок `main.js` (например, `restart_alt` вместо отсутствующих в новых бандлах имён вроде `settings_backup_restore`).
-- **`index.html`**: `lang="ru"`, `<script src="/i18n-ru.js"></script>` перед `<script src="/main.js"></script>`, CSS-правило для `span.capitalize[id^="dropdown-value-"]` и стили цветных упоминаний (`bdi[data-scope-kind=...]`, `span[data-scope-kind=...]`, `[data-context-item=...]`).
+- **Языковые пакеты (`langs/<код>/`)** для `2.37.0+` (`ru`, `zh-CN`, `zh-TW`, `uk`, `es`, `pt-BR`, `de`, `fr`, `ja`, `ko`, `tr`, `pl`):
+  - `core.json` — переводы 6 модулей Electron.
+  - `web.js` — `DICT`, `RULES`, UI-строки, встроенные шаблоны промптов и форматтеры (`formatQuestions`, `formatEmptySearch`, `formatEmptyList`, `formatCommitModal`).
+- **`i18n-engine.js`**: универсальный движок без зашитых строк конкретного языка (DOM-хуки, `MutationObserver`, «Закреплённые проекты», «Мои промпты», `__ruTranslateMenu`). Проверить, что используемые иконки (`restart_alt` и др.) присутствуют в карте иконок `main.js`.
+- **`index.html`**: `lang="ru"`, `<script src="/lang.js"></script>` и `<script src="/i18n-engine.js"></script>` перед `<script src="/main.js"></script>`, CSS-правило для `span.capitalize[id^="dropdown-value-"]` и стили цветных упоминаний.
 - **`main.js`**:
   - перевод нативного контекстного меню (`__ruTranslateMenu`);
-  - атрибуты цветных упоминаний (`data-scope-kind` / `data-scope-name` на тегах `<bdi>` в редакторе и блоках сообщений, `data-context-item` на пунктах «Добавить контекст»);
-  - русское склонение вопросов (`вопрос` / `вопроса` / `вопросов`) и пустых состояний сайдкаров (`Нет … по запросу`, `Пока нет …`);
-  - закреплённые проекты (`__ruPinnedProjects`, раздел `Закреплённые проекты` без дублирования заголовка и с сохранением совместимости с режимами группировки);
-  - менеджер промптов (`__ruRenderPromptsPage`, `__ruRenderPromptQuickButton` с передачей компонента подсказки-тултипа, `__ruInsertIntoActiveEditor`, вкладка/маршрут/кнопка в сайдбаре `/customizations/prompts`).
-- Проверить `main.js` и `i18n-ru.js` через `node --check`.
+  - атрибуты цветных упоминаний (`data-scope-kind` / `data-scope-name`, `data-context-item`);
+  - вызовы `__ruFormatQuestions`, `__ruFormatEmptySearch`, `__ruFormatEmptyList`, `__ruT` без зашитых русских строк;
+  - закреплённые проекты (`__ruPinnedProjects`, `__ruRegisterProjects`, `__ruE3cPin`);
+  - менеджер промптов (`__ruRenderPromptsPage`, `__ruRenderPromptQuickButton`, `__ruInsertIntoActiveEditor`, `/customizations/prompts`).
+- Проверить `main.js`, `i18n-engine.js` и все `langs/<код>/web.js` через `node --check` и `node verify.js <версия>`.
 
 ## 4. Скрипты установки и документация
 
@@ -55,7 +59,7 @@ node verify.js <версия>
 Установщики `install.ps1`, `install.sh` и `install-linux.sh` сначала качают компактный архив нужной версии из **GitHub Releases** (~7–8 МБ), и только при его отсутствии откатываются на полный архив репозитория (`main.zip`, 230+ МБ).
 
 1. Закоммитить и запушить изменения в `main` (`git push origin main`). **Сами архивы `antigravity-ru-*.zip` в `main` не коммитить** (они в `.gitignore` и хранятся только в GitHub Releases).
-2. Собрать ZIP-архив `antigravity-ru-<версия>.zip` со структурой каталогов строго `resources/<версия>/app.asar` и `resources/<версия>/web_bundle_ru/...` с прямыми слэшами `/` в именах записей ZIP (для совместимости `Expand-Archive` на Windows и `unzip` на macOS).
+2. Собрать ZIP-архив `antigravity-ru-<версия>.zip` со структурой каталогов строго `resources/<версия>/app.asar` и `resources/<версия>/web_bundle_ru/...` (без `langs/` — для `2.37.0+` в релизный архив кладётся только движок, а файлы выбранного языка `langs/<код>/{core.json,web.js}` скачиваются установщиками и менеджером отдельно из ветки `main`) с прямыми слэшами `/` и Unix-правами `0o100644` в именах записей ZIP (для совместимости `Expand-Archive` на Windows и `unzip` на macOS/Linux).
 3. Опубликовать релиз `v<версия>` с прикреплённым архивом и пометкой `--latest`:
    ```bash
    gh release create v<версия> antigravity-ru-<версия>.zip --target main --title "Antigravity <версия> — Русская локализация (RU)" --latest

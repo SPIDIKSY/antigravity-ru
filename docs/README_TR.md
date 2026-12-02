@@ -1,0 +1,242 @@
+<div align="center">
+
+<img src="../screenshots/banner.jpg" alt="Antigravity RU — Open Source Localizer" width="100%">
+
+<br><br>
+
+# 🌍 Antigravity 2 Yerelleştirici
+
+**Windows, macOS (Intel ve Apple Silicon) ve Linux (x64 ve arm64) için Google Antigravity 2'nin tek komutla 12 dile tam yerelleştirilmesi.**
+
+[English](../README.md) · [Русский](README_RU.md) · [简体中文](README_ZH_CN.md) · [繁體中文](README_ZH_TW.md) · [Українська](README_UK.md) · [Español](README_ES.md) · [Português](README_PT_BR.md) · [Deutsch](README_DE.md) · [Français](README_FR.md) · [日本語](README_JA.md) · [한국어](README_KO.md) · **Türkçe** · [Polski](README_PL.md)
+
+<br>
+
+[![Antigravity](https://img.shields.io/badge/Antigravity-2.37.0-6366f1?style=for-the-badge&logo=google&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
+[![Languages](https://img.shields.io/badge/Languages-12%20(Auto--Detect)-10b981?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru)
+[![Platform](https://img.shields.io/badge/Windows%20%7C%20macOS%20%7C%20Linux-0078D6?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
+[![License](https://img.shields.io/badge/MIT-License-f59e0b?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru/blob/main/LICENSE)
+
+[![Telegram](https://img.shields.io/badge/Telegram-Support%20%26%20Bugs-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/spididyanty)
+[![Tribute Telegram](https://img.shields.io/badge/Tribute-Telegram-229ED9?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/tribute/app?startapp=dVri)
+[![Tribute Web](https://img.shields.io/badge/Tribute-Browser-10b981?style=for-the-badge&logo=heart&logoColor=white)](https://web.tribute.tg/d/Vri)
+[![Donate](https://img.shields.io/badge/Support-daLink-8b5cf6?style=for-the-badge&logo=heart&logoColor=white)](https://dalink.to/spidiksy)
+
+</div>
+
+---
+
+<details>
+<summary><b>Desteklenen Sürümler, Diller ve Uyumluluk Modu</b></summary>
+<br>
+
+Desteklenen sürümler: `2.37.0`, `2.36.0`, `2.35.0`, `2.34.0`, `2.33.0`, `2.32.1`, `2.31.2`, `2.31.0`, `2.29.1`, `2.29.0`, `2.28.0`, `2.26.0`, `2.25.0`.
+
+`2.37.0` sürümünden itibaren otomatik sistem dili algılama ve etkileşimli menü (veya `--lang <kod>` / `-Lang <kod>`) ile **12 dil** (`ru`, `zh-CN`, `zh-TW`, `uk`, `es`, `pt-BR`, `de`, `fr`, `ja`, `ko`, `tr`, `pl`) desteklenir. Yalnızca motor ve seçilen dil indirilir. `2.37.0` altı sürümler yalnızca `ru` destekler.
+
+Antigravity sürümünüz yukarıdakilerden yeniyse en güncel paketi (`2.37.0`, yeni öğelerin kısmi çevirisi olabilir) kurmak için `-Force` / `--force` ile çalıştırın:
+
+- **Windows (PowerShell):**
+  ```powershell
+  & ([scriptblock]::Create((irm https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.ps1))) -Force
+  ```
+- **macOS (Intel & Apple Silicon, Terminal):**
+  ```bash
+  curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.sh | bash -s -- --force
+  ```
+- **Linux (`x64` & `arm64`, Terminal):**
+  ```bash
+  curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install-linux.sh | bash -s -- --force
+  ```
+
+</details>
+
+<details>
+<summary><b>Yerleşik Ek Özellikler (Çeviri Dışında)</b></summary>
+<br>
+
+- **Uygulama İçi Dil ve Güncelleme Yöneticisi** — `Yardım → Yerelleştirme ve Güncellemeler…` (Windows/Linux) üzerinden 12 dil arasında geçiş yapın, GitHub güncellemelerini kontrol edin veya tek tıkla orijinal İngilizceye dönün.
+- **Güncelleme Kurtarma Yardımcısı** — uygulama klasörü dışında hafif başlatıcı yardımcısı: başlangıçta IDE güncellemesinin yerelleştirmeyi silip silmediğini kontrol eder; tek tıkla güncelleme, uyumluluk aktarımı veya İngilizce başlatma sunar.
+- **Sabitlenen Projeler** — önemli klasörleri `⋮` veya sağ tık ile ayrı bir «Sabitlenen Projeler» bölümüne sabitleyin (`2.32.1+`).
+- **Renkli Bahsetmeler** — sohbette ve «Bağlam Ekle» menüsünde renk kodlu `@` ve `/` bağlam etiketleri (`2.28.0+`).
+- **İstemlerim** — Özelleştirmeler bölümünde yerleşik istem yöneticisi ve sohbet giriş çubuğunda hızlı ekleme düğmesi (`2.33.0+`).
+
+</details>
+
+<details>
+<summary><b>Hata veya Çevrilmemiş Metin mi Buldunuz?</b></summary>
+<br>
+
+**[GitHub'da Issue açın](https://github.com/SPIDIKSY/antigravity-ru/issues/new/choose)** veya Telegram sohbetimize ekran görüntüsü gönderin: **[t.me/spididyanty](https://t.me/spididyanty)**.
+
+</details>
+
+---
+
+## Hızlı Kurulum
+
+<details>
+<summary><b>Windows (PowerShell)</b></summary>
+<br>
+
+```powershell
+irm https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.ps1 | iex
+```
+
+Etkileşimli menü kurulumu onaylamanızı, 12 dil arasında geçiş yapmanızı veya orijinal dosyaları geri yüklemenizi sağlar. Dili doğrudan belirtmek için: `-Lang tr`.
+
+</details>
+
+<details>
+<summary><b>macOS (Intel <code>x86_64</code> & Apple Silicon <code>arm64</code>, Terminal)</b></summary>
+<br>
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.sh | bash
+```
+
+Kurulum sırasında macOS, Terminal'in diğer uygulamaları denetlemesi için izin isteyebilir — izin verin. macOS uygulama değişikliğini engellerse **Sistem Ayarları → Gizlilik ve Güvenlik → Uygulama Yönetimi** bölümünden Terminal'i etkinleştirin.
+
+Kurulum aracı `sudo` için Mac yönetici parolanızı isteyebilir (yazılan karakterler gizlenir).
+
+</details>
+
+<details>
+<summary><b>Linux (<code>x64</code> & <code>arm64</code>, Terminal)</b></summary>
+<br>
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install-linux.sh | bash
+```
+
+[antigravity.google/download](https://antigravity.google/download) adresindeki resmi `.tar.gz` arşivini kullanır. Farklı bir klasöre çıkardıysanız yolu açıkça belirtin: `... | bash -s -- --app-dir /yol/Antigravity-x64` (salt okunur Snap/Flatpak paketleri desteklenmez).
+
+</details>
+
+<details>
+<summary><b>Antigravity Yapay Zeka Ajanı ile Kurulum (Otomatik Kurulum İstemi)</b></summary>
+<br>
+
+Ajanın yerelleştirmeyi otomatik kurması için bu istemi Antigravity ajan sohbetine yapıştırın:
+
+```text
+Install the Antigravity 2 localization from https://github.com/SPIDIKSY/antigravity-ru for my OS and system language:
+- On Windows, run: & ([scriptblock]::Create((irm https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.ps1))) -Install -NoKill
+- On macOS, run: curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.sh | bash -s -- --install --no-kill
+- On Linux, run: curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install-linux.sh | bash -s -- --install --no-kill
+Report the output and let me know when I can restart Antigravity.
+```
+
+</details>
+
+<br>
+
+Kurulum aracı yama öncesi orijinal dosyaları otomatik yedekler. Projelerinize, sohbetlerinize, API anahtarlarınıza ve Google hesabınıza kesinlikle dokunulmaz.
+
+---
+
+## Ekran Görüntüleri
+
+<div align="center">
+
+### Ana Pencere
+<img src="../screenshots/main-window.png" alt="Main Window" width="90%">
+
+<br><br>
+
+### Ayarlar
+<img src="../screenshots/settings-general.png" alt="Settings" width="90%">
+
+<br><br>
+
+### Özelleştirmeler ve Pazar Yeri
+<img src="../screenshots/customizations.png" alt="Customizations & Marketplace" width="90%">
+
+</div>
+
+---
+
+## Neler Yerelleştirildi
+
+| Alan | Ayrıntılar |
+| :--- | :--- |
+| **Ayarlar** | Genel, Uygulama, Görünüm, Modeller, Proje Ayarları, Tarayıcı. |
+| **Sohbet ve Ajan** | Sohbet menüsü, inceleme, ajan soruları, adım özetleri, süreler, ajan planları. |
+| **Eklentiler ve Komutlar** | Pazar yeri, eklenti açıklamaları, filtreler, eğik çizgi komutları, proje menüsü, bağlam etiketleri. |
+| **Güvenlik ve Git** | İzin önayarları, erişim denetimi, MCP, token kullanımı, Git dalları ve değişiklikler. |
+| **Sistem Menüleri** | Uygulama menü çubuğu, tepsi / Dock, yükleme ekranı, çıkış pencereleri ve arka plan otomatik güncelleme koruması. |
+
+---
+
+## Kaldırma ve Güncellemeler
+
+### Orijinal İngilizceye Dön
+
+**Windows (PowerShell):**
+```powershell
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.ps1))) -Uninstall
+```
+
+**macOS (Intel & Apple Silicon, Terminal):**
+```bash
+curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.sh | bash -s -- --uninstall
+```
+
+**Linux (`x64` & `arm64`, Terminal):**
+```bash
+curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install-linux.sh | bash -s -- --uninstall
+```
+
+### Antigravity Güncellemelerinden Sonra
+
+Yerelleştirme etkinken arka plan otomatik güncellemeleri devre dışı bırakılır. Antigravity'yi elle güncellerseniz başlatma yardımcısı bunu başlangıçta algılar veya hızlı kurulum komutunu yeniden çalıştırabilirsiniz.
+
+<details>
+<summary><b>Elle Git Kurulumu ve Yama Yapısı</b></summary>
+<br>
+
+```bash
+git clone https://github.com/SPIDIKSY/antigravity-ru.git
+cd antigravity-ru
+
+# Windows (PowerShell)
+powershell -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create((Get-Content install.ps1 -Raw -Encoding UTF8))) -Install -Lang ru"
+powershell -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create((Get-Content install.ps1 -Raw -Encoding UTF8))) -Uninstall"
+
+# macOS
+./install.sh --install --lang ru
+./install.sh --uninstall
+
+# Linux
+./install-linux.sh --install --lang ru
+./install-linux.sh --uninstall
+```
+
+Çekirdek yama modülleri `patch.js` içinde (`dist/i18nCore.js`, `dist/i18nManager.js`, `dist/languageServer.js`, `dist/menu.js`, `dist/tray.js`, `dist/main.js`, `dist/updater.js`, `dist/loadingOverlay.js`, `dist/ideInstall/wizardHtml.js`), web motoru `resources/<ver>/web_bundle_ru/` ve dil paketleri `langs/<code>/` dizinindedir.
+
+</details>
+
+<details>
+<summary><b>Sıkça Sorulan Sorular (SSS)</b></summary>
+<br>
+
+- **Projelerimi, sohbetlerimi veya hesabımı kaybeder miyim?** Hayır — kullanıcı verileri, geçmiş ve oturumlar korunur.
+- **Bölgesel kısıtlamaları aşar mı?** Hayır, yalnızca kullanıcı arayüzünü yerelleştirir.
+
+</details>
+
+---
+
+## Projeyi Destekle
+
+<div align="center">
+
+[**daLink ile Destekle**](https://dalink.to/spidiksy) · [**Tribute (Telegram)**](https://t.me/tribute/app?startapp=dVri) · [**Tribute (Browser)**](https://web.tribute.tg/d/Vri)
+
+<br>
+
+<a href="https://dalink.to/spidiksy">
+  <img src="../screenshots/donate-qr.png" alt="Support on daLink QR Code" width="220">
+</a>
+
+</div>

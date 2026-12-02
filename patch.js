@@ -1,21 +1,439 @@
 /**
- * Google Antigravity 2.0 — Electron Core Patcher (Open Source)
+ * Google Antigravity 2.0 — Electron Core Patcher (Multi-Language, Open Source)
  * Репозиторий: https://github.com/SPIDIKSY/antigravity-ru
- * 
- * Данный скрипт демонстрирует и применяет прозрачные патчи к распакованному
- * ядру app.asar Google Antigravity 2.0:
- * 
- * 1. languageServer.js  — подключение интерфейсного бандла web_bundle_ru
- * 2. menu.js            — рекурсивный перевод системного меню окна
- * 3. tray.js            — перевод контекстного меню и подсказок трея
- * 4. main.js            — перевод диалогов подтверждения выхода
- * 5. updater.js         — отключение фонового затирания русификации
- * 6. loadingOverlay.js  — перевод экрана предзагрузки («Загрузка Antigravity...»)
- * 7. wizardHtml.js      — перевод мастера первоначальной настройки
+ *
+ * Применяет языко-независимые патчи к распакованному ядру app.asar:
+ * - dist/i18nCore.js     — общий загрузчик переводов из web_bundle_ru/core.json
+ * - dist/i18nManager.js  — встроенное окно смены языка, обновлений и отката в 1 клик
+ * - dist/languageServer.js — подключение интерфейсного бандла web_bundle_ru
+ * - dist/menu.js         — перевод системного меню и пункт «Локализация и обновления…»
+ * - dist/tray.js         — перевод контекстного меню и подсказок трея
+ * - dist/main.js         — диалоги выхода, Dock-меню и фоновая проверка обновлений
+ * - dist/updater.js      — отключение фонового автообновления и перевод диалогов
+ * - dist/loadingOverlay.js — перевод экрана предзагрузки
+ * - dist/ideInstall/wizardHtml.js — перевод мастера первоначальной настройки
  */
 
 const fs = require('fs');
 const path = require('path');
+
+const I18N_CORE_SOURCE = `"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.getCore = getCore;
+exports.getSection = getSection;
+exports.t = t;
+exports.escapeHtml = escapeHtml;
+exports.escapeWizardDescription = escapeWizardDescription;
+exports.resolveBundleDir = resolveBundleDir;
+
+const fs = require("fs");
+const path = require("path");
+const electron_1 = require("electron");
+
+let cachedCore = null;
+
+function resolveBundleDir() {
+  if (electron_1.app && electron_1.app.isPackaged) {
+    return path.join(process.resourcesPath, "web_bundle_ru");
+  }
+  return path.join(__dirname, "..", "resources", "web_bundle_ru");
+}
+
+function resolveCorePath() {
+  return path.join(resolveBundleDir(), "core.json");
+}
+
+function getCore() {
+  if (cachedCore) return cachedCore;
+  try {
+    const filePath = resolveCorePath();
+    if (fs.existsSync(filePath)) {
+      cachedCore = JSON.parse(fs.readFileSync(filePath, "utf8"));
+      return cachedCore;
+    }
+  } catch (err) {
+    console.warn("[i18nCore] Failed to load core.json:", err && err.message);
+  }
+  cachedCore = {};
+  return cachedCore;
+}
+
+function getSection(section) {
+  const core = getCore();
+  return (core && typeof core[section] === "object" && core[section]) ? core[section] : {};
+}
+
+function t(section, key, fallback, vars) {
+  const sec = getSection(section);
+  let val = sec[key];
+  if (typeof val !== "string" || !val) {
+    val = fallback;
+  }
+  if (vars && typeof val === "string") {
+    for (const k of Object.keys(vars)) {
+      val = val.split("{" + k + "}").join(String(vars[k]));
+    }
+  }
+  return val;
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function escapeWizardDescription(str) {
+  return escapeHtml(str)
+    .replace(/&lt;b&gt;/gi, "<b>")
+    .replace(/&lt;\\/b&gt;/gi, "</b>");
+}
+`;
+
+const I18N_MANAGER_SOURCE = `"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.openManagerWindow = openManagerWindow;
+exports.scheduleUpdateCheck = scheduleUpdateCheck;
+
+const fs = require("fs");
+const path = require("path");
+const https = require("https");
+const crypto = require("crypto");
+const vm = require("vm");
+const electron_1 = require("electron");
+const i18nCore = require("./i18nCore");
+
+const RAW_BASE = "https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main";
+const ACTION_ORIGIN = "https://agy-i18n.invalid";
+
+const LANG_LIST = [
+  { code: "ru", name: "Русский" },
+  { code: "zh-CN", name: "简体中文" },
+  { code: "zh-TW", name: "繁體中文" },
+  { code: "uk", name: "Українська" },
+  { code: "es", name: "Español" },
+  { code: "pt-BR", name: "Português (Brasil)" },
+  { code: "de", name: "Deutsch" },
+  { code: "fr", name: "Français" },
+  { code: "ja", name: "日本語" },
+  { code: "ko", name: "한국어" },
+  { code: "tr", name: "Türkçe" },
+  { code: "pl", name: "Polski" }
+];
+
+let managerWin = null;
+let checkScheduled = false;
+let lastRemoteInfo = null;
+
+function readMeta() {
+  const metaPath = path.join(i18nCore.resolveBundleDir(), "meta.json");
+  try {
+    if (fs.existsSync(metaPath)) return JSON.parse(fs.readFileSync(metaPath, "utf8"));
+  } catch {}
+  return { version: electron_1.app.getVersion() || "2.37.0", revision: 1, lang: "ru" };
+}
+
+function fetchText(url) {
+  return new Promise((resolve, reject) => {
+    const req = https.get(url, { headers: { "User-Agent": "Antigravity-Localizer" }, timeout: 6000 }, (res) => {
+      if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
+        fetchText(res.headers.location).then(resolve, reject);
+        return;
+      }
+      if (res.statusCode !== 200) {
+        res.resume();
+        reject(new Error("HTTP " + res.statusCode));
+        return;
+      }
+      const chunks = [];
+      res.on("data", (c) => chunks.push(c));
+      res.on("end", () => resolve(Buffer.concat(chunks).toString("utf8")));
+    });
+    req.on("timeout", () => { req.destroy(new Error("Request timeout")); });
+    req.on("error", reject);
+  });
+}
+
+function hasBackup() {
+  const resDir = process.resourcesPath || path.join(__dirname, "..", "resources");
+  return (
+    fs.existsSync(path.join(resDir, "app.asar.original_backup")) ||
+    fs.existsSync(path.join(resDir, ".antigravity_ru_backup", "app.asar"))
+  );
+}
+
+function atomicWrite(targetPath, content) {
+  const tmpPath = targetPath + ".tmp_" + process.pid;
+  fs.writeFileSync(tmpPath, content, "utf8");
+  fs.renameSync(tmpPath, targetPath);
+}
+
+async function applyLanguageOrUpdate(targetLang, remoteInfo) {
+  const bundleDir = i18nCore.resolveBundleDir();
+  const packVer = (remoteInfo && remoteInfo.latestVersion) || readMeta().version || "2.37.0";
+  const rev = (remoteInfo && remoteInfo.latestRevision) || readMeta().revision || 2;
+
+  const [coreText, webText, engineText] = await Promise.all([
+    fetchText(RAW_BASE + "/langs/" + encodeURIComponent(targetLang) + "/core.json"),
+    fetchText(RAW_BASE + "/langs/" + encodeURIComponent(targetLang) + "/web.js"),
+    fetchText(RAW_BASE + "/resources/" + encodeURIComponent(packVer) + "/web_bundle_ru/i18n-engine.js")
+  ]);
+
+  const parsedCore = JSON.parse(coreText);
+  if (!parsedCore || !parsedCore.menu || !parsedCore.menu.items) {
+    throw new Error("Invalid core.json");
+  }
+  new vm.Script(webText);
+  new vm.Script(engineText);
+
+  atomicWrite(path.join(bundleDir, "core.json"), coreText);
+  atomicWrite(path.join(bundleDir, "lang.js"), webText);
+  atomicWrite(path.join(bundleDir, "i18n-engine.js"), engineText);
+  atomicWrite(path.join(bundleDir, "meta.json"), JSON.stringify({ version: packVer, revision: rev, lang: targetLang }, null, 2) + "\\n");
+
+  electron_1.app.relaunch();
+  electron_1.app.exit(0);
+}
+
+function restoreOriginalEnglish() {
+  if (process.platform === "darwin") {
+    throw new Error("On macOS, run: curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.sh | bash -s -- --uninstall");
+  }
+  const resDir = process.resourcesPath || path.join(__dirname, "..", "resources");
+  const bak1 = path.join(resDir, "app.asar.original_backup");
+  const bak2 = path.join(resDir, ".antigravity_ru_backup", "app.asar");
+  const srcBak = fs.existsSync(bak1) ? bak1 : (fs.existsSync(bak2) ? bak2 : null);
+  if (!srcBak) {
+    throw new Error("Backup app.asar not found");
+  }
+  const targetAsar = path.join(resDir, "app.asar");
+  const tmpAsar = targetAsar + ".restore_" + process.pid;
+  fs.copyFileSync(srcBak, tmpAsar);
+  fs.renameSync(tmpAsar, targetAsar);
+  const bundleDir = i18nCore.resolveBundleDir();
+  if (fs.existsSync(bundleDir)) {
+    fs.rmSync(bundleDir, { recursive: true, force: true });
+  }
+  electron_1.app.relaunch();
+  electron_1.app.exit(0);
+}
+
+function buildHtml(token, statusMsg, isUpdateAvailable, errorMsg) {
+  const meta = readMeta();
+  const appVer = (electron_1.app.getVersion && electron_1.app.getVersion()) || meta.version || "2.37.0";
+  const m = (k, fb, vars) => i18nCore.escapeHtml(i18nCore.t("manager", k, fb, vars));
+  const options = LANG_LIST.map((l) => {
+    const sel = l.code === meta.lang ? " selected" : "";
+    return "<option value=\\"" + i18nCore.escapeHtml(l.code) + "\\"" + sel + ">" + i18nCore.escapeHtml(l.name + " (" + l.code + ")") + "</option>";
+  }).join("");
+
+  const canRestore = process.platform !== "darwin" && hasBackup();
+  const mascotSvg = '<svg width="56" height="56" viewBox="0 0 140 150" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="30" y="6" width="22" height="36" rx="11" fill="#8C92D8"/><rect x="88" y="6" width="22" height="36" rx="11" fill="#8C92D8"/><rect x="10" y="30" width="120" height="108" rx="34" fill="#8C92D8"/><rect x="22" y="42" width="96" height="84" rx="24" fill="#191C2B"/><rect x="40" y="66" width="18" height="30" rx="9" fill="#F4F6FF"/><rect x="82" y="66" width="18" height="30" rx="9" fill="#F4F6FF"/></svg>';
+
+  return \`<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<style>
+  :root { color-scheme: dark light; --bg:#161822; --card:#1f2230; --fg:#eef0ff; --muted:#9aa0be; --acc:#8c92d8; --border:#2e3348; --btn:#2a2e42; }
+  @media (prefers-color-scheme: light) {
+    :root { --bg:#f5f6fb; --card:#ffffff; --fg:#181a24; --muted:#5c6278; --acc:#5e66c8; --border:#dde0ee; --btn:#eceef8; }
+  }
+  * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+  body { margin: 0; padding: 20px; background: var(--bg); color: var(--fg); display: flex; flex-direction: column; gap: 14px; }
+  .header { display: flex; align-items: center; gap: 14px; }
+  .title { font-size: 17px; font-weight: 700; margin: 0; }
+  .sub { font-size: 12px; color: var(--muted); margin: 3px 0 0; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+  .row { display: flex; justify-content: space-between; font-size: 13px; gap: 8px; }
+  .lbl { color: var(--muted); }
+  .status { font-size: 13px; padding: 10px 12px; border-radius: 9px; background: rgba(140,146,216,0.14); border: 1px solid rgba(140,146,216,0.35); }
+  .err { font-size: 12px; padding: 8px 10px; border-radius: 8px; background: rgba(235,87,87,0.14); color: #ff7b7b; }
+  select { width: 100%; padding: 9px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--fg); font-size: 13px; }
+  .actions { display: flex; flex-direction: column; gap: 8px; }
+  button { width: 100%; padding: 10px 14px; border-radius: 9px; border: 1px solid var(--border); background: var(--btn); color: var(--fg); font-size: 13px; font-weight: 600; cursor: pointer; }
+  button:hover { opacity: 0.92; }
+  button.primary { background: var(--acc); color: #fff; border-color: transparent; }
+  button.danger { color: #ff7b7b; }
+  .row-btn { display: flex; gap: 8px; }
+</style>
+</head>
+<body>
+  <div class="header">
+    \${mascotSvg}
+    <div>
+      <h1 class="title">\${m("title", "Antigravity Localizer")}</h1>
+      <p class="sub">\${m("subtitle", "Language & Update Manager")}</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="row"><span class="lbl">\${m("appVersion", "Antigravity Version")}</span><b>\${i18nCore.escapeHtml(appVer)}</b></div>
+    <div class="row"><span class="lbl">\${m("packVersion", "Pack Version")}</span><b>v\${i18nCore.escapeHtml(meta.version)} (rev \${i18nCore.escapeHtml(meta.revision || 1)})</b></div>
+    <div class="row"><span class="lbl">\${m("currentLang", "Current Language")}</span><b>\${i18nCore.escapeHtml(meta.lang)}</b></div>
+  </div>
+
+  \${statusMsg ? '<div class="status">' + i18nCore.escapeHtml(statusMsg) + '</div>' : ''}
+  \${errorMsg ? '<div class="err">' + i18nCore.escapeHtml(errorMsg) + '</div>' : ''}
+
+  <div class="card">
+    <select id="langSel">\${options}</select>
+    <button class="primary" onclick="act('apply', document.getElementById('langSel').value)">\${m("btnApplyLang", "Apply Language & Restart")}</button>
+  </div>
+
+  <div class="actions">
+    \${isUpdateAvailable
+      ? '<button class="primary" onclick="act(\\'update\\')">' + m("btnUpdate", "Update Now") + '</button>'
+      : '<button onclick="act(\\'check\\')">' + m("btnCheck", "Check for Updates") + '</button>'}
+    <div class="row-btn">
+      \${canRestore ? '<button class="danger" onclick="if(confirm(' + JSON.stringify(i18nCore.t("manager", "confirmRestore", "Restore original English UI and restart?")) + ')) act(\\'restore\\')">' + m("btnRestore", "Restore English") + '</button>' : ''}
+      <button onclick="act('close')">\${m("btnLater", "Close")}</button>
+    </div>
+  </div>
+
+<script>
+  function act(name, lang) {
+    const btns = document.querySelectorAll('button');
+    if (name === 'apply' || name === 'update' || name === 'check') {
+      btns.forEach(b => b.disabled = true);
+    }
+    const q = lang ? '&lang=' + encodeURIComponent(lang) : '';
+    window.location.href = '\${ACTION_ORIGIN}/' + name + '?token=\${token}' + q;
+  }
+</script>
+</body>
+</html>\`;
+}
+
+async function fetchStatusText() {
+  const meta = readMeta();
+  const info = JSON.parse(await fetchText(RAW_BASE + "/versions.json"));
+  lastRemoteInfo = info;
+  const hasNewRev = Number(info.latestRevision || 0) > Number(meta.revision || 0) || (info.latestVersion && info.latestVersion !== meta.version);
+  if (hasNewRev) {
+    return {
+      update: true,
+      info,
+      text: i18nCore.t("manager", "statusUpdateAvail", "Update available (v{ver}, rev {rev})!", {
+        ver: info.latestVersion || meta.version,
+        rev: info.latestRevision || 1
+      })
+    };
+  }
+  return { update: false, info, text: i18nCore.t("manager", "statusUpToDate", "Language pack is up to date.") };
+}
+
+function openManagerWindow(initialStatus) {
+  if (managerWin && !managerWin.isDestroyed()) {
+    managerWin.focus();
+    return;
+  }
+  const token = crypto.randomBytes(16).toString("hex");
+  managerWin = new electron_1.BrowserWindow({
+    width: 480,
+    height: 540,
+    resizable: false,
+    minimizable: false,
+    maximizable: false,
+    title: i18nCore.t("manager", "title", "Antigravity Localizer"),
+    autoHideMenuBar: true,
+    webPreferences: { nodeIntegration: false, contextIsolation: true }
+  });
+  managerWin.setMenuBarVisibility(false);
+  managerWin.webContents.setWindowOpenHandler(() => ({ action: "deny" }));
+
+  const render = (statusText, isUpd, errText) => {
+    if (!managerWin || managerWin.isDestroyed()) return;
+    const html = buildHtml(token, statusText, isUpd, errText);
+    void managerWin.webContents.loadURL("data:text/html;charset=utf-8," + encodeURIComponent(html));
+  };
+
+  managerWin.webContents.on("will-navigate", async (event, navUrl) => {
+    if (!navUrl.startsWith(ACTION_ORIGIN)) return;
+    event.preventDefault();
+    let parsed;
+    try { parsed = new URL(navUrl); } catch { return; }
+    if (parsed.searchParams.get("token") !== token) return;
+    const action = parsed.pathname.replace(/^\\//, "");
+    const chosenLang = parsed.searchParams.get("lang") || readMeta().lang;
+
+    if (action === "close") {
+      managerWin.close();
+      return;
+    }
+    if (action === "check") {
+      try {
+        const st = await fetchStatusText();
+        render(st.text, st.update, "");
+      } catch {
+        render("", false, i18nCore.t("manager", "statusOffline", "Could not check updates on GitHub."));
+      }
+      return;
+    }
+    if (action === "apply" || action === "update") {
+      try {
+        render(i18nCore.t("manager", "updating", "Downloading and validating..."), false, "");
+        if (!lastRemoteInfo) {
+          try { lastRemoteInfo = JSON.parse(await fetchText(RAW_BASE + "/versions.json")); } catch {}
+        }
+        await applyLanguageOrUpdate(chosenLang, lastRemoteInfo);
+      } catch (e) {
+        const msg = (e && e.code === "EACCES") || (e && e.code === "EPERM")
+          ? i18nCore.t("manager", "errNoWrite", "No write permission to app folder.")
+          : (e && e.message) || String(e);
+        render("", false, msg);
+      }
+      return;
+    }
+    if (action === "restore") {
+      try {
+        restoreOriginalEnglish();
+      } catch (e) {
+        const msg = (e && e.code === "EACCES") || (e && e.code === "EPERM")
+          ? i18nCore.t("manager", "errNoWrite", "No write permission to app folder.")
+          : (e && e.message) || String(e);
+        render("", false, msg);
+      }
+    }
+  });
+
+  managerWin.on("closed", () => { managerWin = null; });
+  render(initialStatus ? initialStatus.text : i18nCore.t("manager", "statusUpToDate", "Language pack is up to date."), !!(initialStatus && initialStatus.update), "");
+
+  if (!initialStatus) {
+    fetchStatusText().then((st) => render(st.text, st.update, "")).catch(() => {});
+  }
+}
+
+function scheduleUpdateCheck() {
+  if (checkScheduled) return;
+  checkScheduled = true;
+  setTimeout(async () => {
+    try {
+      const st = await fetchStatusText();
+      if (st.update) {
+        openManagerWindow(st);
+      }
+    } catch {}
+  }, 4500);
+}
+`;
+
+function ensureRequire(code, relImport) {
+  const stmt = `const __i18nCore = require('${relImport}');`;
+  if (code.includes(stmt)) return code;
+  const anchor = 'const electron_1 = require("electron");';
+  const anchorSingle = "const electron_1 = require('electron');";
+  if (code.includes(anchor)) return code.replace(anchor, `${anchor}\n${stmt}`);
+  if (code.includes(anchorSingle)) return code.replace(anchorSingle, `${anchorSingle}\n${stmt}`);
+  const strict = '"use strict";';
+  if (code.includes(strict)) return code.replace(strict, `${strict}\n${stmt}`);
+  return `${stmt}\n${code}`;
+}
 
 function patchExtractedAsar(extractedDir) {
   if (!fs.existsSync(extractedDir)) {
@@ -23,7 +441,12 @@ function patchExtractedAsar(extractedDir) {
     process.exit(1);
   }
 
-  console.log(`[*] Применение открытых патчей к ядру Antigravity 2.0: ${extractedDir}`);
+  console.log(`[*] Применение универсальных патчей к ядру Antigravity 2.0: ${extractedDir}`);
+
+  // 0. dist/i18nCore.js и dist/i18nManager.js
+  fs.writeFileSync(path.join(extractedDir, 'dist/i18nCore.js'), I18N_CORE_SOURCE, 'utf8');
+  fs.writeFileSync(path.join(extractedDir, 'dist/i18nManager.js'), I18N_MANAGER_SOURCE, 'utf8');
+  console.log('[+] dist/i18nCore.js и dist/i18nManager.js созданы');
 
   // 1. languageServer.js: перенаправление web_bundle на web_bundle_ru
   const lsPath = path.join(extractedDir, 'dist/languageServer.js');
@@ -46,90 +469,42 @@ function patchExtractedAsar(extractedDir) {
     }
   }
 
-  // 2. menu.js: рекурсивный перевод нативного меню Electron
+  // 2. menu.js: рекурсивный перевод нативного меню Electron + пункт «Локализация и обновления…»
   const menuPath = path.join(extractedDir, 'dist/menu.js');
   if (fs.existsSync(menuPath)) {
-    let menu = fs.readFileSync(menuPath, 'utf8');
-    menu = menu.replace("label: 'New Window'", "label: 'Новое окно'");
-    menu = menu.replace("label: 'Docs'", "label: 'Документация'");
-    menu = menu.replace("label: 'Connect to WSL'", "label: 'Подключиться к WSL'");
-    menu = menu.replace("label: 'Reopen Locally'", "label: 'Переоткрыть локально'");
+    let menu = ensureRequire(fs.readFileSync(menuPath, 'utf8'), './i18nCore');
+    menu = menu.replace("label: 'New Window'", "label: __i18nCore.t('menu', 'newWindow', 'New Window')");
+    menu = menu.replace("label: 'Docs'", "label: __i18nCore.t('menu', 'docs', 'Docs')");
+    menu = menu.replace("label: 'Connect to WSL'", "label: __i18nCore.t('menu', 'connectToWsl', 'Connect to WSL')");
+    menu = menu.replace("label: 'Reopen Locally'", "label: __i18nCore.t('menu', 'reopenLocally', 'Reopen Locally')");
     menu = menu.replace(
       'const submenuItem = appMenu.items.find((item) => item.label === submenuLabel);',
-      "const submenuItem = appMenu.items.find((item) => item.label === submenuLabel || (submenuLabel === 'File' && item.label === 'Файл') || (submenuLabel === 'Help' && item.label === 'Справка'));"
+      "const __trMenuLabel = (__i18nCore.getSection('menu').items || {})[submenuLabel];\n    const submenuItem = appMenu.items.find((item) => item.label === submenuLabel || (__trMenuLabel && item.label === __trMenuLabel));"
     );
 
     const menuHook26 = '(0, debugConsole_1.configureDebugConsoleMenu)(menu);';
     const menuHook25 = 'hideDevTools(menu);';
     const activeHook = menu.includes(menuHook26) ? menuHook26 : (menu.includes(menuHook25) ? menuHook25 : null);
 
-    if (activeHook && !menu.includes('MENU_TRANSLATIONS')) {
-      const menuRepl = `${activeHook}
-    const MENU_TRANSLATIONS = {
-        'File': 'Файл',
-        'Edit': 'Правка',
-        'View': 'Вид',
-        'Window': 'Окно',
-        'Help': 'Справка',
-        'Undo': 'Отменить',
-        'Redo': 'Повторить',
-        'Cut': 'Вырезать',
-        'Copy': 'Копировать',
-        'Paste': 'Вставить',
-        'Paste and Match Style': 'Вставить с сохранением стиля',
-        'Select All': 'Выделить всё',
-        'Delete': 'Удалить',
-        'Find': 'Найти',
-        'Speech': 'Речь',
-        'Start Speaking': 'Начать воспроизведение',
-        'Stop Speaking': 'Остановить воспроизведение',
-        'Transformations': 'Преобразования',
-        'Make Upper Case': 'ПРОПИСНЫЕ',
-        'Make Lower Case': 'строчные',
-        'Capitalize': 'С Заглавной',
-        'Substitutions': 'Замены',
-        'Show Substitutions': 'Показать замены',
-        'Smart Copy/Paste': 'Смарт-копирование/вставка',
-        'Smart Quotes': 'Смарт-кавычки',
-        'Smart Dashes': 'Смарт-тире',
-        'Text Replacement': 'Замена текста',
-        'Start Dictation…': 'Начать диктовку…',
-        'Emoji & Symbols': 'Эмодзи и символы',
-        'Reload': 'Перезагрузить',
-        'Force Reload': 'Принудительная перезагрузка',
-        'Toggle Developer Tools': 'Инструменты разработчика',
-        'Toggle Full Screen': 'Полноэкранный режим',
-        'Actual Size': 'Реальный размер',
-        'Reset Zoom': 'Сбросить масштаб',
-        'Zoom In': 'Увеличить',
-        'Zoom Out': 'Уменьшить',
-        'Minimize': 'Свернуть',
-        'Maximize': 'Развернуть',
-        'Unmaximize': 'Восстановить',
-        'Zoom': 'Масштабировать',
-        'Close': 'Закрыть',
-        'Close Window': 'Закрыть окно',
-        'Bring All to Front': 'Все окна — на передний план',
-        'Services': 'Службы',
-        'Hide Others': 'Скрыть остальные',
-        'Show All': 'Показать все',
-        'Quit': 'Выход'
-    };
-    const ROLE_TRANSLATIONS = {
-        'about': \`О программе \${electron_1.app.getName()}\`,
-        'hide': \`Скрыть \${electron_1.app.getName()}\`,
-        'hideothers': 'Скрыть остальные',
-        'unhide': 'Показать все',
-        'quit': \`Завершить \${electron_1.app.getName()}\`,
-        'services': 'Службы',
-        'front': 'Все окна — на передний план'
-    };
+    if (activeHook && !menu.includes('translateMenuItems')) {
+      const menuRepl = `addItemToSubmenu(menu, 'Help', 1, new electron_1.MenuItem({
+        id: 'agy-localization-manager',
+        label: __i18nCore.t('menu', 'localizationManager', 'Localization & Updates…'),
+        click: () => {
+            try { require('./i18nManager').openManagerWindow(); } catch (err) { console.error(err); }
+        },
+    }));
+    ${activeHook}
+    const __menuSec = __i18nCore.getSection('menu');
+    const MENU_TRANSLATIONS = (__menuSec && __menuSec.items) ? __menuSec.items : {};
+    const ROLE_TRANSLATIONS = (__menuSec && __menuSec.roles) ? __menuSec.roles : {};
+    const __appName = electron_1.app.getName();
     function translateMenuItems(items) {
         if (!items) return;
         items.forEach(item => {
             const role = item.role ? item.role.toLowerCase() : '';
             if (role && ROLE_TRANSLATIONS[role]) {
-                item.label = ROLE_TRANSLATIONS[role];
+                item.label = String(ROLE_TRANSLATIONS[role]).split('{appName}').join(__appName);
             } else if (item.label && MENU_TRANSLATIONS[item.label]) {
                 item.label = MENU_TRANSLATIONS[item.label];
             }
@@ -149,32 +524,43 @@ function patchExtractedAsar(extractedDir) {
   // 3. tray.js: системный трей
   const trayPath = path.join(extractedDir, 'dist/tray.js');
   if (fs.existsSync(trayPath)) {
-    let tray = fs.readFileSync(trayPath, 'utf8');
+    let tray = ensureRequire(fs.readFileSync(trayPath, 'utf8'), './i18nCore');
     const trayTarget = "' running'";
-    if (tray.includes(trayTarget) && !tray.includes('Запущено агентов')) {
+    if (tray.includes(trayTarget)) {
       const lineStart = tray.lastIndexOf('(count > 0', tray.indexOf(trayTarget));
       const lineEnd = tray.indexOf("' running'", lineStart) + "' running'".length;
       if (lineStart !== -1 && lineEnd !== -1) {
-        tray = tray.slice(0, lineStart) + "(count > 0 ? `Запущено агентов: ${count}` : 'Нет запущенных агентов')" + tray.slice(lineEnd);
+        const expr = "(count > 0 ? __i18nCore.t('tray', 'runningAgents', count + ' agent' + (count === 1 ? '' : 's') + ' running', { count }) : __i18nCore.t('tray', 'noAgentsRunning', 'No agents running'))";
+        tray = tray.slice(0, lineStart) + expr + tray.slice(lineEnd);
         fs.writeFileSync(trayPath, tray, 'utf8');
         console.log('[+] dist/tray.js успешно пропатчен');
       }
     }
   }
 
-  // 4. main.js: диалоги выхода и Dock-меню macOS
+  // 4. main.js: диалоги выхода, Dock-меню macOS и фоновая проверка обновлений локализации
   const mainPath = path.join(extractedDir, 'dist/main.js');
   if (fs.existsSync(mainPath)) {
-    let main = fs.readFileSync(mainPath, 'utf8');
-    main = main.replace("label: 'New Window'", "label: 'Новое окно'");
-    main = main.replace("label: 'No agents running'", "label: 'Нет запущенных агентов'");
-    main = main.replace("label: `Open ${electron_1.app.getName()}`", "label: `Открыть ${electron_1.app.getName()}`");
-    main = main.replace("label: 'Quit'", "label: 'Выход'");
-    main = main.replace("buttons: ['Cancel', 'Quit']", "buttons: ['Отмена', 'Выход']");
-    main = main.replace("title: 'Confirm Quit'", "title: 'Подтверждение выхода'");
-    main = main.replace("message: 'Are you sure you want to quit?'", "message: 'Вы действительно хотите выйти?'");
-    main = main.replace("detail: 'All running agents will be stopped.'", "detail: 'Все запущенные агенты будут остановлены.'");
-    main = main.replace("detail: 'There may be agents or background tasks running.'", "detail: 'Возможно, есть работающие агенты или фоновые задачи.'");
+    let main = ensureRequire(fs.readFileSync(mainPath, 'utf8'), './i18nCore');
+    main = main.replace("label: 'New Window'", "label: __i18nCore.t('main', 'newWindow', 'New Window')");
+    main = main.replace("label: 'No agents running'", "label: __i18nCore.t('main', 'noAgentsRunning', 'No agents running')");
+    main = main.replace(
+      "label: `Open ${electron_1.app.getName()}`",
+      "label: __i18nCore.t('main', 'openApp', `Open ${electron_1.app.getName()}`, { appName: electron_1.app.getName() })"
+    );
+    main = main.replace("label: 'Quit'", "label: __i18nCore.t('main', 'quit', 'Quit')");
+    main = main.replace(
+      "buttons: ['Cancel', 'Quit']",
+      "buttons: [__i18nCore.t('main', 'cancel', 'Cancel'), __i18nCore.t('main', 'quit', 'Quit')]"
+    );
+    main = main.replace("title: 'Confirm Quit'", "title: __i18nCore.t('main', 'confirmQuitTitle', 'Confirm Quit')");
+    main = main.replace("message: 'Are you sure you want to quit?'", "message: __i18nCore.t('main', 'confirmQuitMessage', 'Are you sure you want to quit?')");
+    main = main.replace("detail: 'All running agents will be stopped.'", "detail: __i18nCore.t('main', 'confirmQuitDetailAll', 'All running agents will be stopped.')");
+    main = main.replace("detail: 'There may be agents or background tasks running.'", "detail: __i18nCore.t('main', 'confirmQuitDetail', 'There may be agents or background tasks running.')");
+    main = main.replace(
+      '(0, menu_1.setupApplicationMenu)(url);',
+      '(0, menu_1.setupApplicationMenu)(url);\n        try { require("./i18nManager").scheduleUpdateCheck(); } catch {}'
+    );
     fs.writeFileSync(mainPath, main, 'utf8');
     console.log('[+] dist/main.js успешно пропатчен');
   }
@@ -182,17 +568,17 @@ function patchExtractedAsar(extractedDir) {
   // 5. updater.js: отключение фонового автообновления и перевод меню/диалогов
   const updaterPath = path.join(extractedDir, 'dist/updater.js');
   if (fs.existsSync(updaterPath)) {
-    let upd = fs.readFileSync(updaterPath, 'utf8');
+    let upd = ensureRequire(fs.readFileSync(updaterPath, 'utf8'), './i18nCore');
     const updFn = 'function checkForUpdates(isManual = false) {';
     if (upd.includes(updFn) && !upd.includes('if (!isManual) return;')) {
       upd = upd.replace(updFn, 'function checkForUpdates(isManual = false) {\n    if (!isManual) return;');
     }
-    upd = upd.replace('MenuUpdateStep["CheckForUpdates"] = "Check for Updates";', 'MenuUpdateStep["CheckForUpdates"] = "Проверить обновления";');
-    upd = upd.replace('MenuUpdateStep["CheckingForUpdates"] = "Checking for Updates...";', 'MenuUpdateStep["CheckingForUpdates"] = "Проверка обновлений...";');
-    upd = upd.replace('MenuUpdateStep["DownloadingUpdate"] = "Downloading Update...";', 'MenuUpdateStep["DownloadingUpdate"] = "Загрузка обновления...";');
-    upd = upd.replace('MenuUpdateStep["RestartToUpdate"] = "Restart to Update";', 'MenuUpdateStep["RestartToUpdate"] = "Перезапустить для обновления";');
-    upd = upd.replace("title: 'Check for Updates',", "title: 'Проверка обновлений',");
-    upd = upd.replace("message: 'No updates available',", "message: 'Обновлений нет',");
+    upd = upd.replace('MenuUpdateStep["CheckForUpdates"] = "Check for Updates";', 'MenuUpdateStep["CheckForUpdates"] = __i18nCore.t("updater", "checkForUpdates", "Check for Updates");');
+    upd = upd.replace('MenuUpdateStep["CheckingForUpdates"] = "Checking for Updates...";', 'MenuUpdateStep["CheckingForUpdates"] = __i18nCore.t("updater", "checkingForUpdates", "Checking for Updates...");');
+    upd = upd.replace('MenuUpdateStep["DownloadingUpdate"] = "Downloading Update...";', 'MenuUpdateStep["DownloadingUpdate"] = __i18nCore.t("updater", "downloadingUpdate", "Downloading Update...");');
+    upd = upd.replace('MenuUpdateStep["RestartToUpdate"] = "Restart to Update";', 'MenuUpdateStep["RestartToUpdate"] = __i18nCore.t("updater", "restartToUpdate", "Restart to Update");');
+    upd = upd.replace("title: 'Check for Updates',", "title: __i18nCore.t('updater', 'dialogTitle', 'Check for Updates'),");
+    upd = upd.replace("message: 'No updates available',", "message: __i18nCore.t('updater', 'noUpdatesMessage', 'No updates available'),");
     fs.writeFileSync(updaterPath, upd, 'utf8');
     console.log('[+] dist/updater.js успешно пропатчен');
   }
@@ -200,18 +586,21 @@ function patchExtractedAsar(extractedDir) {
   // 6. loadingOverlay.js: экран предзагрузки
   const overlayPath = path.join(extractedDir, 'dist/loadingOverlay.js');
   if (fs.existsSync(overlayPath)) {
-    let overlay = fs.readFileSync(overlayPath, 'utf8');
+    let overlay = ensureRequire(fs.readFileSync(overlayPath, 'utf8'), './i18nCore');
     overlay = overlay
-      .replace("minimize: 'Minimize'", "minimize: 'Свернуть'")
-      .replace("maximize: 'Maximize'", "maximize: 'Развернуть'")
-      .replace("close: 'Close'", "close: 'Закрыть'");
+      .replace("minimize: 'Minimize'", "minimize: __i18nCore.escapeHtml(__i18nCore.t('overlay', 'minimize', 'Minimize'))")
+      .replace("maximize: 'Maximize'", "maximize: __i18nCore.escapeHtml(__i18nCore.t('overlay', 'maximize', 'Maximize'))")
+      .replace("close: 'Close'", "close: __i18nCore.escapeHtml(__i18nCore.t('overlay', 'close', 'Close'))");
     if (overlay.includes('Loading Antigravity...')) {
-      overlay = overlay.replace('Loading Antigravity...', 'Загрузка Antigravity...');
-    } else if (!overlay.includes('Загрузка Antigravity...')) {
+      overlay = overlay.replace(
+        'Loading Antigravity...',
+        "${__i18nCore.escapeHtml(__i18nCore.t('overlay', 'loadingText', 'Loading Antigravity...'))}"
+      );
+    } else if (!overlay.includes("t('overlay', 'loadingText'")) {
       const svgIdx = overlay.lastIndexOf('</svg>');
       if (svgIdx !== -1) {
         overlay = overlay.slice(0, svgIdx + 6)
-          + '\n  <div style="margin-top: 16px; font-size: 13px; font-family: system-ui, sans-serif; opacity: 0.7;">Загрузка Antigravity...</div>'
+          + "\n  <div style=\"margin-top: 16px; font-size: 13px; font-family: system-ui, sans-serif; opacity: 0.7;\">${__i18nCore.escapeHtml(__i18nCore.t('overlay', 'loadingText', 'Loading Antigravity...'))}</div>"
           + overlay.slice(svgIdx + 6);
       }
     }
@@ -222,24 +611,24 @@ function patchExtractedAsar(extractedDir) {
   // 7. wizardHtml.js: мастер первоначальной настройки
   const wizPath = path.join(extractedDir, 'dist/ideInstall/wizardHtml.js');
   if (fs.existsSync(wizPath)) {
-    let wiz = fs.readFileSync(wizPath, 'utf8');
-    wiz = wiz.replace('Install Antigravity', 'Установка Antigravity');
-    wiz = wiz.replace('Installing...', 'Установка...');
-    wiz = wiz.replace('Installation complete', 'Установка завершена');
-    wiz = wiz.replace('<title>Welcome to Antigravity</title>', '<title>Добро пожаловать в Antigravity</title>');
-    wiz = wiz.replace('Setting up…', 'Настройка…');
-    wiz = wiz.replace('<h1>Welcome to the new Antigravity!</h1>', '<h1>Добро пожаловать в новый Antigravity!</h1>');
+    let wiz = ensureRequire(fs.readFileSync(wizPath, 'utf8'), '../i18nCore');
+    wiz = wiz.replace('Install Antigravity', "${__i18nCore.escapeHtml(__i18nCore.t('wizard', 'installTitle', 'Install Antigravity'))}");
+    wiz = wiz.replace('Installing...', "${__i18nCore.escapeHtml(__i18nCore.t('wizard', 'installing', 'Installing...'))}");
+    wiz = wiz.replace('Installation complete', "${__i18nCore.escapeHtml(__i18nCore.t('wizard', 'installComplete', 'Installation complete'))}");
+    wiz = wiz.replace('<title>Welcome to Antigravity</title>', "<title>${__i18nCore.escapeHtml(__i18nCore.t('wizard', 'title', 'Welcome to Antigravity'))}</title>");
+    wiz = wiz.replace('Setting up…', "${__i18nCore.escapeHtml(__i18nCore.t('wizard', 'settingUp', 'Setting up…'))}");
+    wiz = wiz.replace('<h1>Welcome to the new Antigravity!</h1>', "<h1>${__i18nCore.escapeHtml(__i18nCore.t('wizard', 'heading', 'Welcome to the new Antigravity!'))}</h1>");
     wiz = wiz.replace(
       "Antigravity has been redesigned to put agents first with new capabilities. If you'd still like a code editor, you can download it as a separate app named <b>Antigravity IDE</b>.",
-      'Antigravity был обновлён с фокусом на возможности агентов. Если вам по-прежнему нужен редактор кода, вы можете скачать его отдельно как <b>Antigravity IDE</b>.'
+      "${__i18nCore.escapeWizardDescription(__i18nCore.t('wizard', 'description', \"Antigravity has been redesigned to put agents first with new capabilities. If you'd still like a code editor, you can download it as a separate app named <b>Antigravity IDE</b>.\"))}"
     );
-    wiz = wiz.replace('<span>Download the Antigravity IDE</span>', '<span>Загрузить Antigravity IDE</span>');
-    wiz = wiz.replace('Explore the new Antigravity', 'Попробовать новый Antigravity');
+    wiz = wiz.replace('<span>Download the Antigravity IDE</span>', "<span>${__i18nCore.escapeHtml(__i18nCore.t('wizard', 'downloadIde', 'Download the Antigravity IDE'))}</span>");
+    wiz = wiz.replace('Explore the new Antigravity', "${__i18nCore.escapeHtml(__i18nCore.t('wizard', 'explore', 'Explore the new Antigravity'))}");
     fs.writeFileSync(wizPath, wiz, 'utf8');
     console.log('[+] dist/ideInstall/wizardHtml.js успешно пропатчен');
   }
 
-  console.log('[✓] Все патчи для Google Antigravity 2.0 успешно применены!');
+  console.log('[✓] Все универсальные патчи успешно применены!');
 }
 
 if (require.main === module) {

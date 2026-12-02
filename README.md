@@ -1,37 +1,50 @@
 <div align="center">
 
-# 🇷🇺 Русификатор Antigravity 2
+<img src="screenshots/banner.jpg" alt="Antigravity RU — Open Source Localizer" width="100%">
 
-**Полный перевод Antigravity 2 для Windows, macOS (Intel и Apple Silicon) и Linux (x64 и arm64) в одну команду.**
+<br><br>
+
+# 🌍 Antigravity 2 Localizer
+
+**Full localization of Google Antigravity 2 into 12 languages for Windows, macOS (Intel & Apple Silicon), and Linux (x64 & arm64) in one command.**
+
+**English** · [Русский](docs/README_RU.md) · [简体中文](docs/README_ZH_CN.md) · [繁體中文](docs/README_ZH_TW.md) · [Українська](docs/README_UK.md) · [Español](docs/README_ES.md) · [Português](docs/README_PT_BR.md) · [Deutsch](docs/README_DE.md) · [Français](docs/README_FR.md) · [日本語](docs/README_JA.md) · [한국어](docs/README_KO.md) · [Türkçe](docs/README_TR.md) · [Polski](docs/README_PL.md)
+
+<br>
 
 [![Antigravity](https://img.shields.io/badge/Antigravity-2.37.0-6366f1?style=for-the-badge&logo=google&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
+[![Languages](https://img.shields.io/badge/Languages-12%20(Auto--Detect)-10b981?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru)
 [![Platform](https://img.shields.io/badge/Windows%20%7C%20macOS%20%7C%20Linux-0078D6?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
 [![License](https://img.shields.io/badge/MIT-License-f59e0b?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru/blob/main/LICENSE)
 
-[![Telegram](https://img.shields.io/badge/Telegram--чат-Вопросы%20и%20баги-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/spididyanty)
-[![Donate](https://img.shields.io/badge/Поддержать-daLink-8b5cf6?style=for-the-badge&logo=heart&logoColor=white)](https://dalink.to/spidiksy)
+[![Telegram](https://img.shields.io/badge/Telegram-Support%20%26%20Bugs-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/spididyanty)
+[![Tribute Telegram](https://img.shields.io/badge/Tribute-Telegram-229ED9?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/tribute/app?startapp=dVri)
+[![Tribute Web](https://img.shields.io/badge/Tribute-Browser-10b981?style=for-the-badge&logo=heart&logoColor=white)](https://web.tribute.tg/d/Vri)
+[![Donate](https://img.shields.io/badge/Support-daLink-8b5cf6?style=for-the-badge&logo=heart&logoColor=white)](https://dalink.to/spidiksy)
 
 </div>
 
 ---
 
 <details>
-<summary><b>Поддерживаемые версии и принудительная установка</b></summary>
+<summary><b>Supported Versions, Languages & Compatibility Mode</b></summary>
 <br>
 
-Поддерживаются версии: `2.37.0`, `2.36.0`, `2.35.0`, `2.34.0`, `2.33.0`, `2.32.1`, `2.31.2`, `2.31.0`, `2.29.1`, `2.29.0`, `2.28.0`, `2.26.0`, `2.25.0`.
+Supported versions: `2.37.0`, `2.36.0`, `2.35.0`, `2.34.0`, `2.33.0`, `2.32.1`, `2.31.2`, `2.31.0`, `2.29.1`, `2.29.0`, `2.28.0`, `2.26.0`, `2.25.0`.
 
-Установщик сам определяет установленную версию. Если её нет в списке, откройте консоль, скопируйте подходящую команду ниже целиком, вставьте и нажмите Enter. Будет установлен самый новый набор (2.37.0); при несовпадении версий приложение может работать неправильно:
+Starting from `2.37.0`, **12 languages** are supported (`ru`, `zh-CN`, `zh-TW`, `uk`, `es`, `pt-BR`, `de`, `fr`, `ja`, `ko`, `tr`, `pl`) with automatic OS language detection and an interactive menu (plus `--lang <code>` / `-Lang <code>`). Only the engine and the selected language are downloaded. Versions below `2.37.0` support `ru` only.
+
+If your Antigravity version is newer than the latest listed above, run with `-Force` / `--force` to install the latest pack (`2.37.0`, partial translation of new elements possible):
 
 - **Windows (PowerShell):**
   ```powershell
   & ([scriptblock]::Create((irm https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.ps1))) -Force
   ```
-- **macOS (Intel и Apple Silicon, Терминал):**
+- **macOS (Intel & Apple Silicon, Terminal):**
   ```bash
   curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.sh | bash -s -- --force
   ```
-- **Linux (x64 и arm64, терминал):**
+- **Linux (`x64` & `arm64`, Terminal):**
   ```bash
   curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install-linux.sh | bash -s -- --force
   ```
@@ -39,26 +52,28 @@
 </details>
 
 <details>
-<summary><b>Дополнительные функции (сверх перевода)</b></summary>
+<summary><b>Built-in Extras (Beyond Translation)</b></summary>
 <br>
 
-- **Закрепление проектов** — вынос нужных папок в отдельный блок «Закреплённые проекты» через меню `⋮` или ПКМ (с `2.32.1`).
-- **Цветные упоминания** — подсветка тегов `@` и `/` в чате и меню «Добавить контекст» по типу (с `2.28.0`).
-- **Мои промпты** — встроенный менеджер промптов во вкладке «Дополнения» и быстрая вставка из панели чата (с `2.33.0`).
+- **In-App Language & Update Manager** — switch between 12 languages, check GitHub for updates, or restore original English in 1 click from `Help → Localization & Updates…` (Windows/Linux).
+- **Update Recovery Helper** — lightweight launcher helper outside the app folder: checks on startup if an IDE update wiped localization and offers 1-click update, compatibility carryover, or launching English.
+- **Pinned Projects** — pin important folders into a separate "Pinned Projects" section via `⋮` or right-click (`2.32.1+`).
+- **Colored Mentions** — color-coded `@` and `/` context chips in chat and the "Add Context" menu (`2.28.0+`).
+- **My Prompts** — built-in prompt manager in Customizations and quick-insert button in the chat input bar (`2.33.0+`).
 
 </details>
 
 <details>
-<summary><b>Нашли ошибку или непереведённую строку?</b></summary>
+<summary><b>Found a Bug or Untranslated String?</b></summary>
 <br>
 
-Присылайте скриншот или текст в Telegram-чат **[t.me/spididyanty](https://t.me/spididyanty)**.
+Open an **[Issue on GitHub](https://github.com/SPIDIKSY/antigravity-ru/issues/new/choose)** or send a screenshot to our Telegram chat **[t.me/spididyanty](https://t.me/spididyanty)**.
 
 </details>
 
 ---
 
-## Быстрая установка
+## Quick Install
 
 <details>
 <summary><b>Windows (PowerShell)</b></summary>
@@ -68,98 +83,116 @@
 irm https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.ps1 | iex
 ```
 
+The interactive menu lets you confirm installation, switch between all 12 languages, or restore the original files. To specify a language directly: `-Lang zh-CN`.
+
 </details>
 
 <details>
-<summary><b>macOS (Intel <code>x86_64</code> и Apple Silicon <code>arm64</code>, Терминал)</b></summary>
+<summary><b>macOS (Intel <code>x86_64</code> & Apple Silicon <code>arm64</code>, Terminal)</b></summary>
 <br>
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.sh | bash
 ```
 
-При установке macOS может запросить у Terminal разрешение управлять другими приложениями — разрешите доступ. Если macOS заблокирует изменение приложения, откройте «Настройки системы → Конфиденциальность и безопасность → Управление приложениями» и разрешите Terminal.
+During installation, macOS may ask Terminal for permission to control other apps — allow access. If macOS blocks app modification, open **System Settings → Privacy & Security → App Management** and enable Terminal.
 
-Установщик может запросить пароль учётной записи Mac с правами администратора для `sudo` (при вводе символы не отображаются).
+The installer may ask for your Mac admin password for `sudo` (typed characters are hidden).
 
 </details>
 
 <details>
-<summary><b>Linux (<code>x64</code> и <code>arm64</code>, терминал)</b></summary>
+<summary><b>Linux (<code>x64</code> & <code>arm64</code>, Terminal)</b></summary>
 <br>
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install-linux.sh | bash
 ```
 
-Для Linux используется официальный архив `.tar.gz` со страницы [antigravity.google/download](https://antigravity.google/download). Если Antigravity распакован в нестандартную папку, передайте путь явно: `... | bash -s -- --app-dir /путь/к/Antigravity-x64` (пакеты Snap/Flatpak только для чтения не поддерживаются).
+Uses the official `.tar.gz` archive from [antigravity.google/download](https://antigravity.google/download). If extracted to a custom folder, pass the path explicitly: `... | bash -s -- --app-dir /path/to/Antigravity-x64` (read-only Snap/Flatpak packages are not supported).
+
+</details>
+
+<details>
+<summary><b>Install via Antigravity AI Agent (Self-Install Prompt)</b></summary>
+<br>
+
+Paste this prompt into an Antigravity agent chat to let the agent install localization automatically:
+
+```text
+Install the Antigravity 2 localization from https://github.com/SPIDIKSY/antigravity-ru for my OS and system language:
+- On Windows, run: & ([scriptblock]::Create((irm https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.ps1))) -Install -NoKill
+- On macOS, run: curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.sh | bash -s -- --install --no-kill
+- On Linux, run: curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install-linux.sh | bash -s -- --install --no-kill
+Report the output and let me know when I can restart Antigravity.
+```
 
 </details>
 
 <br>
 
-Установщик автоматически создаст резервную копию оригинальных файлов и применит перевод, после чего перезапустите Antigravity. Проекты, чаты, ключи API и аккаунт Google не затрагиваются.
+The installer automatically backs up the original files before patching. Your projects, chats, API keys, and Google account are never touched.
 
 ---
 
-## Скриншоты
+## Screenshots
 
 <div align="center">
 
-### Главное окно
-<img src="screenshots/main-window.png" alt="Главное окно" width="90%">
+### Main Window
+<img src="screenshots/main-window.png" alt="Main Window" width="90%">
 
 <br><br>
 
-### Настройки
-<img src="screenshots/settings-general.png" alt="Общие настройки" width="90%">
+### Settings
+<img src="screenshots/settings-general.png" alt="Settings" width="90%">
 
 <br><br>
 
-### Дополнения и Маркетплейс
-<img src="screenshots/customizations.png" alt="Дополнения и Маркетплейс" width="90%">
+### Customizations & Marketplace
+<img src="screenshots/customizations.png" alt="Customizations & Marketplace" width="90%">
 
 </div>
 
 ---
 
-## Что переведено
+## What Is Localized
 
-| Раздел | Детали |
+| Area | Details |
 | :--- | :--- |
-| **Настройки** | Общие, Приложение, Внешний вид, Модели, Настройки проекта, Браузер. |
-| **Диалог и агент** | Меню диалога, обзор, вопросы агента, сводка шагов, время работы, план агента. |
-| **Дополнения и команды** | Маркетплейс, описания плагинов, фильтры, слэш-команды, меню проекта и контекст. |
-| **Безопасность и Git** | Профили поведения, права доступа, MCP, расход токенов, ветки и изменения Git. |
-| **Системные меню** | Верхнее меню окна, трей / Dock, экран запуска, диалоги выхода и отключение фонового автообновления. |
+| **Settings** | General, App, Appearance, Models, Project Settings, Browser. |
+| **Chat & Agent** | Conversation menu, review, agent questions, step summaries, timings, agent plans. |
+| **Extensions & Commands** | Marketplace, plugin descriptions, filters, slash commands, project menu, context chips. |
+| **Security & Git** | Permission presets, access controls, MCP, token usage, Git branches and changes. |
+| **System Menus** | Application menu bar, tray / Dock, splash loading screen, quit dialogs, and background auto-update protection. |
 
 ---
 
-## Откат и обновление
+## Uninstall & Updates
 
-### Вернуть английский язык
+### Restore Original English
 
 **Windows (PowerShell):**
 ```powershell
 & ([scriptblock]::Create((irm https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.ps1))) -Uninstall
 ```
 
-**macOS (Intel и Apple Silicon, Терминал):**
+**macOS (Intel & Apple Silicon, Terminal):**
 ```bash
 curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.sh | bash -s -- --uninstall
 ```
 
-**Linux (x64 и arm64, терминал):**
+**Linux (`x64` & `arm64`, Terminal):**
 ```bash
 curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install-linux.sh | bash -s -- --uninstall
 ```
 
-### После обновления Antigravity
+### After Antigravity Updates
 
-Фоновое автообновление при установленном русификаторе отключено. После ручного обновления приложения просто повторно запустите команду быстрой установки.
+Background auto-updates are disabled while localization is active. If you update Antigravity manually, the launcher helper will detect it on startup or you can re-run the quick install command.
 
 <details>
-<summary><b>Ручная установка через Git и структура патчей</b></summary>
+<summary><b>Manual Git Installation & Patch Structure</b></summary>
 <br>
 
 ```bash
@@ -167,48 +200,43 @@ git clone https://github.com/SPIDIKSY/antigravity-ru.git
 cd antigravity-ru
 
 # Windows (PowerShell)
-powershell -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create((Get-Content install.ps1 -Raw -Encoding UTF8))) -Install"
-powershell -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create((Get-Content install.ps1 -Raw -Encoding UTF8))) -Install -NoKill"
+powershell -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create((Get-Content install.ps1 -Raw -Encoding UTF8))) -Install -Lang ru"
 powershell -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create((Get-Content install.ps1 -Raw -Encoding UTF8))) -Uninstall"
 
-# macOS (Intel и Apple Silicon, Терминал)
-./install.sh                    # интерактивное меню
-./install.sh --install          # установка
-./install.sh --install --no-kill # без закрытия Antigravity
-./install.sh --uninstall        # откат
+# macOS
+./install.sh --install --lang ru
+./install.sh --uninstall
 
-# Linux (x64 и arm64, терминал)
-./install-linux.sh                    # интерактивное меню
-./install-linux.sh --install          # установка
-./install-linux.sh --install --no-kill # без закрытия Antigravity
-./install-linux.sh --uninstall        # откат
+# Linux
+./install-linux.sh --install --lang ru
+./install-linux.sh --uninstall
 ```
 
-Список изменяемых файлов ядра отражён в `patch.js`: `dist/languageServer.js`, `dist/menu.js`, `dist/tray.js`, `dist/main.js`, `dist/updater.js`, `dist/loadingOverlay.js`, `dist/ideInstall/wizardHtml.js`, а также `web_bundle_ru` (`i18n-ru.js`, `index.html`, `main.js`).
+Core patch modules are in `patch.js` (`dist/i18nCore.js`, `dist/i18nManager.js`, `dist/languageServer.js`, `dist/menu.js`, `dist/tray.js`, `dist/main.js`, `dist/updater.js`, `dist/loadingOverlay.js`, `dist/ideInstall/wizardHtml.js`), web engine in `resources/<ver>/web_bundle_ru/`, and language packs in `langs/<code>/`.
 
 </details>
 
 <details>
-<summary><b>Частые вопросы (FAQ)</b></summary>
+<summary><b>FAQ</b></summary>
 <br>
 
-- **Слетят ли проекты, чаты или аккаунт?** Нет, пользовательские данные, история и сессии не затрагиваются.
-- **Помогает ли русификатор обойти региональные ограничения?** Нет, это только перевод интерфейса.
+- **Will I lose projects, chats, or my account?** No — user data, history, and sessions are untouched.
+- **Does this bypass regional restrictions?** No, it only localizes the user interface.
 
 </details>
 
 ---
 
-## Поддержать проект
+## Support the Project
 
 <div align="center">
 
-[**Перейти к поддержке на daLink**](https://dalink.to/spidiksy)
+[**Support on daLink**](https://dalink.to/spidiksy) · [**Tribute (Telegram)**](https://t.me/tribute/app?startapp=dVri) · [**Tribute (Browser)**](https://web.tribute.tg/d/Vri)
 
 <br>
 
 <a href="https://dalink.to/spidiksy">
-  <img src="screenshots/donate-qr.png" alt="QR-код для поддержки проекта на daLink" width="220">
+  <img src="screenshots/donate-qr.png" alt="Support on daLink QR Code" width="220">
 </a>
 
 </div>

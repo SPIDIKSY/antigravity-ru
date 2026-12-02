@@ -13,7 +13,9 @@ const { execFileSync } = require('child_process');
 
 const ROOT = __dirname;
 
-const ASAR_CHECKS = [
+const EXPECTED_LANGS = ['ru', 'zh-CN', 'zh-TW', 'uk', 'es', 'pt-BR', 'de', 'fr', 'ja', 'ko', 'tr', 'pl'];
+
+const ASAR_CHECKS_LEGACY = [
   { file: 'dist/languageServer.js', marker: '--web_bundle_path=' },
   { file: 'dist/languageServer.js', marker: 'web_bundle_ru' },
   { file: 'dist/menu.js', marker: 'Новое окно' },
@@ -24,7 +26,20 @@ const ASAR_CHECKS = [
   { file: 'dist/ideInstall/wizardHtml.js', marker: 'Добро пожаловать в Antigravity' },
 ];
 
-const MAIN_JS_HOOKS = [
+const ASAR_CHECKS_MULTILANG = [
+  { file: 'dist/i18nCore.js', marker: 'core.json' },
+  { file: 'dist/i18nManager.js', marker: 'openManagerWindow' },
+  { file: 'dist/languageServer.js', marker: '--web_bundle_path=' },
+  { file: 'dist/languageServer.js', marker: 'web_bundle_ru' },
+  { file: 'dist/menu.js', marker: 'translateMenuItems' },
+  { file: 'dist/tray.js', marker: 'runningAgents' },
+  { file: 'dist/main.js', marker: 'confirmQuitTitle' },
+  { file: 'dist/updater.js', marker: 'if (!isManual) return;' },
+  { file: 'dist/loadingOverlay.js', marker: 'loadingText' },
+  { file: 'dist/ideInstall/wizardHtml.js', marker: 'escapeWizardDescription' },
+];
+
+const MAIN_JS_HOOKS_LEGACY = [
   { name: 'Контекстное меню (__ruTranslateMenu)', needle: '__ruTranslateMenu' },
   { name: 'Цветные упоминания (data-context-item)', needle: 'data-context-item' },
   { name: 'Склонения вопросов (вопросов)', needle: 'вопросов' },
@@ -33,6 +48,24 @@ const MAIN_JS_HOOKS = [
   { name: 'Закреплённые проекты (__ruPinnedProjects)', needle: '__ruPinnedProjects' },
   { name: 'Закреплённые проекты (заголовок)', needle: 'Закреплённые проекты' },
   { name: 'Закреплённые проекты (Открепить проект)', needle: 'Открепить проект' },
+  { name: 'Закреплённые проекты (__ruRegisterProjects)', needle: '__ruRegisterProjects' },
+  { name: 'Закреплённые проекты (__ruE3cPin)', needle: '__ruE3cPin' },
+  { name: 'Мои промпты (__ruRenderPromptsPage)', needle: '__ruRenderPromptsPage' },
+  { name: 'Мои промпты (__ruRenderPromptQuickButton)', needle: '__ruRenderPromptQuickButton' },
+  { name: 'Мои промпты (__ruInsertIntoActiveEditor)', needle: '__ruInsertIntoActiveEditor' },
+  { name: 'Мои промпты (маршрут /customizations/prompts)', needle: '/customizations/prompts' },
+  { name: 'Мои промпты (кнопка сайдбара)', needle: 'prompts-sidebar-button' },
+  { name: 'Мои промпты (вкладка tab:"prompts")', needle: 'tab:"prompts"' },
+];
+
+const MAIN_JS_HOOKS_MULTILANG = [
+  { name: 'Контекстное меню (__ruTranslateMenu)', needle: '__ruTranslateMenu' },
+  { name: 'Цветные упоминания (data-context-item)', needle: 'data-context-item' },
+  { name: 'Хелпер UI (__ruT)', needle: '__ruT' },
+  { name: 'Форматтер вопросов (__ruFormatQuestions)', needle: '__ruFormatQuestions' },
+  { name: 'Пустые состояния поиска (__ruFormatEmptySearch)', needle: '__ruFormatEmptySearch' },
+  { name: 'Пустые состояния списков (__ruFormatEmptyList)', needle: '__ruFormatEmptyList' },
+  { name: 'Закреплённые проекты (__ruPinnedProjects)', needle: '__ruPinnedProjects' },
   { name: 'Закреплённые проекты (__ruRegisterProjects)', needle: '__ruRegisterProjects' },
   { name: 'Закреплённые проекты (__ruE3cPin)', needle: '__ruE3cPin' },
   { name: 'Мои промпты (__ruRenderPromptsPage)', needle: '__ruRenderPromptsPage' },
@@ -52,6 +85,11 @@ const REQUIRED_RUNTIME_APIS = [
   '__ruGetProjectInfo',
   '__ruRegisterProjects',
 ];
+
+function isMultilangVersion(ver) {
+  const [maj, min] = ver.split('.').map(Number);
+  return maj > 2 || (maj === 2 && min >= 37);
+}
 
 function nodeSyntaxCheck(filePath, errors) {
   try {
@@ -96,8 +134,10 @@ function checkAsar(ver, errors) {
     errors.push(`Отсутствует resources/${ver}/app.asar`);
     return;
   }
+  const multilang = isMultilangVersion(ver);
+  const checks = multilang ? ASAR_CHECKS_MULTILANG : ASAR_CHECKS_LEGACY;
   const cache = new Map();
-  for (const { file, marker } of ASAR_CHECKS) {
+  for (const { file, marker } of checks) {
     if (!cache.has(file)) cache.set(file, readAsarFile(asarPath, file));
     const content = cache.get(file);
     if (!content) {
@@ -107,98 +147,29 @@ function checkAsar(ver, errors) {
     if (!content.includes(marker)) {
       errors.push(`В resources/${ver}/app.asar (${file}) отсутствует патч: ${marker}`);
     }
+    const cyrCheck = file === 'dist/i18nManager.js' ? content.replace(/Русский|Українська/g, '') : content;
+    if (multilang && /[а-яА-ЯёЁ]/.test(cyrCheck)) {
+      errors.push(`В универсальном resources/${ver}/app.asar (${file}) осталась кириллица`);
+    }
   }
-  const overlay = cache.get('dist/loadingOverlay.js');
-  if (overlay && overlay.includes('Загрузка Antigravity...')) {
-    if (overlay.indexOf('Загрузка Antigravity...') < overlay.lastIndexOf('</svg>')) {
-      errors.push(`В ${ver} dist/loadingOverlay.js надпись загрузки вставлена ДО последнего </svg>`);
+  if (!multilang) {
+    const overlay = cache.get('dist/loadingOverlay.js');
+    if (overlay && overlay.includes('Загрузка Antigravity...')) {
+      if (overlay.indexOf('Загрузка Antigravity...') < overlay.lastIndexOf('</svg>')) {
+        errors.push(`В ${ver} dist/loadingOverlay.js надпись загрузки вставлена ДО последнего </svg>`);
+      }
+    }
+  } else {
+    const overlay = cache.get('dist/loadingOverlay.js');
+    if (overlay && overlay.includes("t('overlay', 'loadingText'")) {
+      if (overlay.indexOf("t('overlay', 'loadingText'") < overlay.lastIndexOf('</svg>')) {
+        errors.push(`В ${ver} dist/loadingOverlay.js надпись загрузки вставлена ДО последнего </svg>`);
+      }
     }
   }
 }
 
-function checkWebBundle(ver, errors) {
-  const bundleDir = path.join(ROOT, 'resources', ver, 'web_bundle_ru');
-  const htmlPath = path.join(bundleDir, 'index.html');
-  const i18nPath = path.join(bundleDir, 'i18n-ru.js');
-  const mainPath = path.join(bundleDir, 'main.js');
-
-  for (const p of [htmlPath, i18nPath, mainPath]) {
-    if (!fs.existsSync(p)) {
-      errors.push(`Отсутствует файл ${path.relative(ROOT, p)}`);
-      return;
-    }
-  }
-
-  nodeSyntaxCheck(i18nPath, errors);
-  nodeSyntaxCheck(mainPath, errors);
-
-  const html = fs.readFileSync(htmlPath, 'utf8');
-  if (!html.includes('lang="ru"')) errors.push(`В ${ver}/index.html не выставлен lang="ru"`);
-  const i18nIdx = html.indexOf('/i18n-ru.js');
-  const mainIdx = html.indexOf('/main.js');
-  if (i18nIdx === -1 || mainIdx === -1 || i18nIdx > mainIdx) {
-    errors.push(`В ${ver}/index.html скрипт /i18n-ru.js должен подключаться перед /main.js`);
-  }
-  if (!html.includes('data-scope-kind')) errors.push(`В ${ver}/index.html отсутствуют стили цветных упоминаний`);
-
-  const main = fs.readFileSync(mainPath, 'utf8');
-  for (const { name, needle } of MAIN_JS_HOOKS) {
-    if (!main.includes(needle)) {
-      errors.push(`В ${ver}/main.js отсутствует хук: ${name}`);
-    }
-  }
-  const scopeMatches = (main.match(/data-scope-kind/g) || []).length;
-  if (scopeMatches < 3) {
-    errors.push(`В ${ver}/main.js найдено только ${scopeMatches} вхождений data-scope-kind (ожидается >= 3)`);
-  }
-
-  const i18n = fs.readFileSync(i18nPath, 'utf8');
-  // Проверка иконок по реальному белому списку в main.js
-  const iconAnchor = main.indexOf('home_repair_service');
-  if (iconAnchor !== -1) {
-    const q1 = main.lastIndexOf('"', iconAnchor);
-    const q2 = main.indexOf('"', iconAnchor);
-    const allowlist = new Set(main.slice(q1 + 1, q2).split(/\s+/));
-    const usedIcons = new Set(['keep', 'bookmark']);
-    for (const m of i18n.matchAll(/name:\s*(?:['"]([a-z0-9_]+)['"]|[^,}]+['"]([a-z0-9_]+)['"]\s*:\s*['"]([a-z0-9_]+)['"])/g)) {
-      if (m[1]) usedIcons.add(m[1]);
-      if (m[2]) usedIcons.add(m[2]);
-      if (m[3]) usedIcons.add(m[3]);
-    }
-    const missingIcons = [...usedIcons].filter((ic) => !allowlist.has(ic));
-    if (missingIcons.length > 0) {
-      errors.push(`В ${ver}/main.js отсутствуют иконки из i18n-ru.js: ${missingIcons.join(', ')}`);
-    }
-  }
-
-  // Проверка дубликатов DICT и RULES
-  const rulesPos = i18n.indexOf('const RULES = [');
-  if (rulesPos !== -1) {
-    const dictPart = i18n.slice(0, rulesPos);
-    const seenKeys = new Set();
-    const dupKeys = [];
-    for (const m of dictPart.matchAll(/^[ \t]*"((?:[^"\\]|\\.)+)"\s*:/gm)) {
-      if (seenKeys.has(m[1])) dupKeys.push(m[1]);
-      else seenKeys.add(m[1]);
-    }
-    if (dupKeys.length > 0) {
-      errors.push(`В ${ver}/i18n-ru.js найдены дубликаты ключей DICT (${dupKeys.length}): ${dupKeys.slice(0, 5).join(', ')}`);
-    }
-
-    const ignorePos = i18n.indexOf('const IGNORE_TAGS');
-    const rulesPart = i18n.slice(rulesPos, ignorePos === -1 ? i18n.length : ignorePos);
-    const seenRegex = new Set();
-    const dupRegex = [];
-    for (const m of rulesPart.matchAll(/regex:\s*(\/[^/\n]+\/[a-z]*)/g)) {
-      if (seenRegex.has(m[1])) dupRegex.push(m[1]);
-      else seenRegex.add(m[1]);
-    }
-    if (dupRegex.length > 0) {
-      errors.push(`В ${ver}/i18n-ru.js найдены дубликаты RULES (${dupRegex.length})`);
-    }
-  }
-
-  // Пробный запуск i18n-ru.js в изолированном vm
+function createSandbox() {
   const sandbox = {
     console: { log() {}, warn() {}, error() {} },
     Set, Map, WeakMap, RegExp, Math, Array, Object, JSON, Number, String, Boolean, Error,
@@ -208,6 +179,7 @@ function checkWebBundle(ver, errors) {
     location: { hash: '' },
     document: {
       readyState: 'complete',
+      documentElement: { lang: '' },
       body: { tagName: 'BODY', childNodes: [] },
       createTreeWalker() { return { nextNode() { return null; } }; },
       addEventListener() {},
@@ -216,15 +188,182 @@ function checkWebBundle(ver, errors) {
   };
   sandbox.window = sandbox;
   sandbox.self = sandbox;
-  try {
-    vm.runInNewContext(i18n, sandbox);
-    for (const api of REQUIRED_RUNTIME_APIS) {
-      if (!sandbox.window[api]) {
-        errors.push(`После запуска ${ver}/i18n-ru.js не определено window.${api}`);
-      }
+  return sandbox;
+}
+
+function checkDictAndRules(filePath, label, errors) {
+  const content = fs.readFileSync(filePath, 'utf8');
+  const rulesPos = content.indexOf('const RULES = [');
+  if (rulesPos !== -1) {
+    const dictPart = content.slice(0, rulesPos);
+    const seenKeys = new Set();
+    const dupKeys = [];
+    for (const m of dictPart.matchAll(/^[ \t]*"((?:[^"\\]|\\.)+)"\s*:/gm)) {
+      if (seenKeys.has(m[1])) dupKeys.push(m[1]);
+      else seenKeys.add(m[1]);
     }
-  } catch (err) {
-    errors.push(`Ошибка выполнения ${ver}/i18n-ru.js в vm: ${err.message}`);
+    if (dupKeys.length > 0) {
+      errors.push(`В ${label} найдены дубликаты ключей DICT (${dupKeys.length}): ${dupKeys.slice(0, 5).join(', ')}`);
+    }
+    const ignorePos = content.indexOf('const IGNORE_TAGS');
+    const endRulesPos = content.indexOf('const DEFAULT_PROMPTS');
+    const stopPos = ignorePos !== -1 ? ignorePos : (endRulesPos !== -1 ? endRulesPos : content.length);
+    const rulesPart = content.slice(rulesPos, stopPos);
+    const seenRegex = new Set();
+    const dupRegex = [];
+    for (const m of rulesPart.matchAll(/regex:\s*(\/[^/\n]+\/[a-z]*)/g)) {
+      if (seenRegex.has(m[1])) dupRegex.push(m[1]);
+      else seenRegex.add(m[1]);
+    }
+    if (dupRegex.length > 0) {
+      errors.push(`В ${label} найдены дубликаты RULES (${dupRegex.length})`);
+    }
+  }
+  return content;
+}
+
+function checkIcons(allowlist, sourceText, label, errors) {
+  if (!allowlist) return;
+  const usedIcons = new Set(['keep', 'bookmark']);
+  for (const m of sourceText.matchAll(/name:\s*(?:['"]([a-z0-9_]+)['"]|[^,}]+['"]([a-z0-9_]+)['"]\s*:\s*['"]([a-z0-9_]+)['"])/g)) {
+    if (m[1]) usedIcons.add(m[1]);
+    if (m[2]) usedIcons.add(m[2]);
+    if (m[3]) usedIcons.add(m[3]);
+  }
+  const missingIcons = [...usedIcons].filter((ic) => !allowlist.has(ic));
+  if (missingIcons.length > 0) {
+    errors.push(`В main.js отсутствуют иконки из ${label}: ${missingIcons.join(', ')}`);
+  }
+}
+
+function checkWebBundle(ver, errors) {
+  const multilang = isMultilangVersion(ver);
+  const bundleDir = path.join(ROOT, 'resources', ver, 'web_bundle_ru');
+  const htmlPath = path.join(bundleDir, 'index.html');
+  const mainPath = path.join(bundleDir, 'main.js');
+  const legacyI18nPath = path.join(bundleDir, 'i18n-ru.js');
+  const enginePath = path.join(bundleDir, 'i18n-engine.js');
+  const defaultLangJsPath = path.join(bundleDir, 'lang.js');
+  const defaultCorePath = path.join(bundleDir, 'core.json');
+  const metaJsonPath = path.join(bundleDir, 'meta.json');
+
+  const requiredFiles = multilang
+    ? [htmlPath, mainPath, enginePath, defaultLangJsPath, defaultCorePath, metaJsonPath]
+    : [htmlPath, mainPath, legacyI18nPath];
+
+  for (const p of requiredFiles) {
+    if (!fs.existsSync(p)) {
+      errors.push(`Отсутствует файл ${path.relative(ROOT, p)}`);
+      return;
+    }
+  }
+
+  nodeSyntaxCheck(mainPath, errors);
+
+  const html = fs.readFileSync(htmlPath, 'utf8');
+  if (!html.includes('lang="ru"')) errors.push(`В ${ver}/index.html не выставлен lang="ru"`);
+  const mainIdx = html.indexOf('/main.js');
+  if (multilang) {
+    const langIdx = html.indexOf('/lang.js');
+    const engIdx = html.indexOf('/i18n-engine.js');
+    if (langIdx === -1 || engIdx === -1 || mainIdx === -1 || !(langIdx < engIdx && engIdx < mainIdx)) {
+      errors.push(`В ${ver}/index.html порядок скриптов должен быть: /lang.js -> /i18n-engine.js -> /main.js`);
+    }
+  } else {
+    const i18nIdx = html.indexOf('/i18n-ru.js');
+    if (i18nIdx === -1 || mainIdx === -1 || i18nIdx > mainIdx) {
+      errors.push(`В ${ver}/index.html скрипт /i18n-ru.js должен подключаться перед /main.js`);
+    }
+  }
+  if (!html.includes('data-scope-kind')) errors.push(`В ${ver}/index.html отсутствуют стили цветных упоминаний`);
+
+  const main = fs.readFileSync(mainPath, 'utf8');
+  const hooks = multilang ? MAIN_JS_HOOKS_MULTILANG : MAIN_JS_HOOKS_LEGACY;
+  for (const { name, needle } of hooks) {
+    if (!main.includes(needle)) {
+      errors.push(`В ${ver}/main.js отсутствует хук: ${name}`);
+    }
+  }
+  if (multilang && /[а-яА-ЯёЁ]/.test(main)) {
+    errors.push(`В универсальном ${ver}/main.js осталась зашитая кириллица`);
+  }
+  const scopeMatches = (main.match(/data-scope-kind/g) || []).length;
+  if (scopeMatches < 3) {
+    errors.push(`В ${ver}/main.js найдено только ${scopeMatches} вхождений data-scope-kind (ожидается >= 3)`);
+  }
+
+  let allowlist = null;
+  const iconAnchor = main.indexOf('home_repair_service');
+  if (iconAnchor !== -1) {
+    const q1 = main.lastIndexOf('"', iconAnchor);
+    const q2 = main.indexOf('"', iconAnchor);
+    allowlist = new Set(main.slice(q1 + 1, q2).split(/\s+/));
+  }
+
+  if (!multilang) {
+    nodeSyntaxCheck(legacyI18nPath, errors);
+    const i18n = checkDictAndRules(legacyI18nPath, `${ver}/i18n-ru.js`, errors);
+    checkIcons(allowlist, i18n, `${ver}/i18n-ru.js`, errors);
+    const sandbox = createSandbox();
+    try {
+      vm.runInNewContext(i18n, sandbox);
+      for (const api of REQUIRED_RUNTIME_APIS) {
+        if (!sandbox.window[api]) errors.push(`После запуска ${ver}/i18n-ru.js не определено window.${api}`);
+      }
+    } catch (err) {
+      errors.push(`Ошибка выполнения ${ver}/i18n-ru.js в vm: ${err.message}`);
+    }
+    return;
+  }
+
+  nodeSyntaxCheck(enginePath, errors);
+  const engineSrc = fs.readFileSync(enginePath, 'utf8');
+  const engineNonComments = engineSrc.replace(/\/\/.*$/gm, '').replace(/\/\*[\s\S]*?\*\//g, '');
+  if (/[а-яА-ЯёЁ]/.test(engineNonComments)) {
+    errors.push(`В универсальном ${ver}/i18n-engine.js осталась зашитая кириллица в коде`);
+  }
+  checkIcons(allowlist, engineSrc, `${ver}/i18n-engine.js`, errors);
+
+  for (const code of EXPECTED_LANGS) {
+    const langDir = path.join(ROOT, 'langs', code);
+    const corePath = path.join(langDir, 'core.json');
+    const webPath = path.join(langDir, 'web.js');
+    if (!fs.existsSync(corePath) || !fs.existsSync(webPath)) {
+      errors.push(`Отсутствует языковой пакет langs/${code}/ (нужны core.json и web.js)`);
+      continue;
+    }
+    try {
+      const core = JSON.parse(fs.readFileSync(corePath, 'utf8'));
+      if (
+        !core.menu?.items?.File ||
+        !core.menu?.localizationManager ||
+        !core.manager?.title ||
+        !core.tray?.runningAgents ||
+        !core.main?.confirmQuitTitle ||
+        !core.updater?.checkForUpdates ||
+        !core.overlay?.loadingText ||
+        !core.wizard?.heading
+      ) {
+        errors.push(`В langs/${code}/core.json неполная структура разделов`);
+      }
+    } catch (err) {
+      errors.push(`Ошибка JSON в langs/${code}/core.json: ${err.message}`);
+    }
+    nodeSyntaxCheck(webPath, errors);
+    const webSrc = checkDictAndRules(webPath, `langs/${code}/web.js`, errors);
+    const sandbox = createSandbox();
+    try {
+      vm.runInNewContext(webSrc, sandbox);
+      vm.runInNewContext(engineSrc, sandbox);
+      for (const api of REQUIRED_RUNTIME_APIS) {
+        if (!sandbox.window[api]) errors.push(`После запуска ${code} + i18n-engine.js не определено window.${api}`);
+      }
+      if (!sandbox.window.__ruFormatQuestions(3) || !sandbox.window.__ruFormatEmptyList('files')) {
+        errors.push(`Форматтеры ${code} вернули пустую строку`);
+      }
+    } catch (err) {
+      errors.push(`Ошибка выполнения langs/${code}/web.js в vm: ${err.message}`);
+    }
   }
 }
 
@@ -268,8 +407,25 @@ function checkZipCentralDir(zipPath, ver, errors) {
     }
     offset += 46 + nameLen + extraLen + commentLen;
   }
-  for (const req of [`resources/${ver}/app.asar`, `resources/${ver}/web_bundle_ru/main.js`, `resources/${ver}/web_bundle_ru/i18n-ru.js`]) {
+  const reqs = isMultilangVersion(ver)
+    ? [
+        `resources/${ver}/app.asar`,
+        `resources/${ver}/web_bundle_ru/index.html`,
+        `resources/${ver}/web_bundle_ru/main.js`,
+        `resources/${ver}/web_bundle_ru/i18n-engine.js`,
+        `resources/${ver}/web_bundle_ru/meta.json`,
+      ]
+    : [`resources/${ver}/app.asar`, `resources/${ver}/web_bundle_ru/main.js`, `resources/${ver}/web_bundle_ru/i18n-ru.js`];
+  for (const req of reqs) {
     if (!names.has(req)) errors.push(`В архиве ${path.basename(zipPath)} отсутствует ${req}`);
+  }
+  if (isMultilangVersion(ver)) {
+    for (const name of names) {
+      if (name.startsWith('langs/')) {
+        errors.push(`Архив ${path.basename(zipPath)} должен содержать только движок (без ${name})`);
+        break;
+      }
+    }
   }
 }
 
@@ -296,6 +452,39 @@ function checkInstallersAndZip(ver, errors) {
   }
   if (!linuxShBuf.toString('utf8').includes(`"${ver}"`)) {
     errors.push(`Версия ${ver} не добавлена в install-linux.sh`);
+  }
+
+  if (isMultilangVersion(ver)) {
+    const helperPs = path.join(ROOT, 'helpers', 'launcher.ps1');
+    const helperSh = path.join(ROOT, 'helpers', 'launcher.sh');
+    if (!fs.existsSync(helperPs) || !fs.existsSync(helperSh)) {
+      errors.push('Отсутствуют файлы помощника в helpers/ (launcher.ps1 / launcher.sh)');
+    } else {
+      const hPsBuf = fs.readFileSync(helperPs);
+      if (hPsBuf.length >= 3 && hPsBuf[0] === 0xef && hPsBuf[1] === 0xbb && hPsBuf[2] === 0xbf) {
+        errors.push('helpers/launcher.ps1 содержит UTF-8 BOM');
+      }
+      if (fs.readFileSync(helperSh).includes(0x0d)) {
+        errors.push('helpers/launcher.sh содержит CRLF (нужны строго LF)');
+      }
+    }
+
+    const versionsJsonPath = path.join(ROOT, 'versions.json');
+    try {
+      const vj = JSON.parse(fs.readFileSync(versionsJsonPath, 'utf8'));
+      if (!vj.supportedVersions?.includes(ver)) {
+        errors.push(`Версия ${ver} не добавлена в versions.json`);
+      }
+    } catch (err) {
+      errors.push(`Ошибка JSON в versions.json: ${err.message}`);
+    }
+
+    for (const code of EXPECTED_LANGS) {
+      const docName = `README_${code.replace(/-/g, '_').toUpperCase()}.md`;
+      if (!fs.existsSync(path.join(ROOT, 'docs', docName))) {
+        errors.push(`Отсутствует переведённый README: docs/${docName}`);
+      }
+    }
   }
 
   const zipPath = path.join(ROOT, `antigravity-ru-${ver}.zip`);

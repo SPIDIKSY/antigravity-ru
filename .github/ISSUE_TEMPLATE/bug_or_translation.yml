@@ -1,0 +1,50 @@
+name: "Bug Report / Untranslated String"
+description: "Report a bug, layout overflow, or untranslated UI phrase"
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating System
+      options:
+        - Windows
+        - macOS (Apple Silicon)
+        - macOS (Intel)
+        - Linux (x64)
+        - Linux (arm64)
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: Localization Language
+      options:
+        - ru (Русский)
+        - zh-CN (简体中文)
+        - zh-TW (繁體中文)
+        - uk (Українська)
+        - es (Español)
+        - pt-BR (Português)
+        - de (Deutsch)
+        - fr (Français)
+        - ja (日本語)
+        - ko (한국어)
+        - tr (Türkçe)
+        - pl (Polski)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Antigravity Version
+      placeholder: "2.37.0"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened / Untranslated text
+      description: Paste the exact English phrase or describe the bug (screenshots help a lot!)
+    validations:
+      required: true

@@ -83,6 +83,23 @@
     </script>
     <style>
       span.capitalize[id^="dropdown-value-"] { text-transform: none; }
+      /* Layout hardening across 12 languages (long DE/ES/FR/PL/PT-BR/UK labels & wide CJK glyphs) */
+      [role="tablist"] button,
+      [role="tablist"] [role="tab"],
+      nav button,
+      nav a {
+        min-width: 0;
+        max-width: 100%;
+      }
+      [data-testid="prompts-sidebar-button"] span,
+      [role="tablist"] [role="tab"] span {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      button {
+        overflow-wrap: anywhere;
+      }
     </style>
     <style>
       bdi[data-scope-kind="file"], bdi[data-scope-kind="file"] *, span[data-scope-kind="file"], span[data-scope-kind="file"] *, bdi[data-scope-kind="directory"], bdi[data-scope-kind="directory"] *, span[data-scope-kind="directory"], span[data-scope-kind="directory"] *, bdi[data-scope-kind="fileLineRange"], bdi[data-scope-kind="fileLineRange"] *, span[data-scope-kind="fileLineRange"], span[data-scope-kind="fileLineRange"] *, bdi[data-scope-kind="codeContext"], bdi[data-scope-kind="codeContext"] *, span[data-scope-kind="codeContext"], span[data-scope-kind="codeContext"] *, [data-context-item="Files"], [data-context-item="Files"] *, [data-context-item="Folder"], [data-context-item="Folder"] * { color: #4c9aff !important; }
@@ -96,7 +113,8 @@
   <body>
     <div id="root"></div>
     <script defer src="/prism_bundle.js"></script>
-    <script src="/i18n-ru.js"></script>
+    <script src="/lang.js"></script>
+    <script src="/i18n-engine.js"></script>
     <script src="/main.js"></script>
   </body>
 </html>

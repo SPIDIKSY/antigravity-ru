@@ -1,0 +1,14 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Telegram Chat / Support
+    url: https://t.me/spididyanty
+    about: Ask questions, send screenshots, or discuss localization issues in Telegram
+  - name: Support the Project (Tribute in Telegram)
+    url: https://t.me/tribute/app?startapp=dVri
+    about: Support further development directly inside Telegram via Tribute
+  - name: Support the Project (Tribute in Browser / Cards / Crypto)
+    url: https://web.tribute.tg/d/Vri
+    about: Support further development via Tribute in your browser
+  - name: Support the Project (daLink)
+    url: https://dalink.to/spidiksy
+    about: Support further development via daLink

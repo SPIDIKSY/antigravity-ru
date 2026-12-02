@@ -1,0 +1,242 @@
+<div align="center">
+
+<img src="../screenshots/banner.jpg" alt="Antigravity RU — Open Source Localizer" width="100%">
+
+<br><br>
+
+# 🌍 Antigravity 2 多语言本地化工具
+
+**一条命令为 Windows、macOS（Intel 与 Apple Silicon）和 Linux（x64 与 arm64）上的 Google Antigravity 2 提供 12 种语言完整本地化。**
+
+[English](../README.md) · [Русский](README_RU.md) · **简体中文** · [繁體中文](README_ZH_TW.md) · [Українська](README_UK.md) · [Español](README_ES.md) · [Português](README_PT_BR.md) · [Deutsch](README_DE.md) · [Français](README_FR.md) · [日本語](README_JA.md) · [한국어](README_KO.md) · [Türkçe](README_TR.md) · [Polski](README_PL.md)
+
+<br>
+
+[![Antigravity](https://img.shields.io/badge/Antigravity-2.37.0-6366f1?style=for-the-badge&logo=google&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
+[![Languages](https://img.shields.io/badge/Languages-12%20(Auto--Detect)-10b981?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru)
+[![Platform](https://img.shields.io/badge/Windows%20%7C%20macOS%20%7C%20Linux-0078D6?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
+[![License](https://img.shields.io/badge/MIT-License-f59e0b?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru/blob/main/LICENSE)
+
+[![Telegram](https://img.shields.io/badge/Telegram-Support%20%26%20Bugs-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/spididyanty)
+[![Tribute Telegram](https://img.shields.io/badge/Tribute-Telegram-229ED9?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/tribute/app?startapp=dVri)
+[![Tribute Web](https://img.shields.io/badge/Tribute-Browser-10b981?style=for-the-badge&logo=heart&logoColor=white)](https://web.tribute.tg/d/Vri)
+[![Donate](https://img.shields.io/badge/Support-daLink-8b5cf6?style=for-the-badge&logo=heart&logoColor=white)](https://dalink.to/spidiksy)
+
+</div>
+
+---
+
+<details>
+<summary><b>支持的版本、语言与兼容模式</b></summary>
+<br>
+
+支持版本：`2.37.0`、`2.36.0`、`2.35.0`、`2.34.0`、`2.33.0`、`2.32.1`、`2.31.2`、`2.31.0`、`2.29.1`、`2.29.0`、`2.28.0`、`2.26.0`、`2.25.0`。
+
+自 `2.37.0` 起支持 **12 种语言**（`ru`、`zh-CN`、`zh-TW`、`uk`、`es`、`pt-BR`、`de`、`fr`、`ja`、`ko`、`tr`、`pl`），支持自动识别系统语言和交互式菜单（也可使用 `--lang <代码>` / `-Lang <代码>`）。仅下载核心引擎与所选语言。`2.37.0` 以下版本仅支持 `ru`。
+
+如果您的 Antigravity 版本高于上述最新版本，请使用 `-Force` / `--force` 参数安装最新包（`2.37.0`，新增界面元素可能仅部分翻译）：
+
+- **Windows (PowerShell):**
+  ```powershell
+  & ([scriptblock]::Create((irm https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.ps1))) -Force
+  ```
+- **macOS (Intel & Apple Silicon, Terminal):**
+  ```bash
+  curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.sh | bash -s -- --force
+  ```
+- **Linux (`x64` & `arm64`, Terminal):**
+  ```bash
+  curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install-linux.sh | bash -s -- --force
+  ```
+
+</details>
+
+<details>
+<summary><b>内置增强功能（不止于翻译）</b></summary>
+<br>
+
+- **内置语言与更新管理器** — 通过 `帮助 → 本地化与更新…`（Windows/Linux）一键切换 12 种语言、检查 GitHub 更新或恢复原版英文。
+- **更新恢复助手** — 位于应用目录外的轻量启动助手：启动时检测 IDE 更新是否覆盖了汉化，并提供一键更新、兼容迁移或启动原版英文。
+- **置顶项目** — 通过 `⋮` 或右键将常用文件夹固定到单独的“置顶项目”分组（`2.32.1+`）。
+- **彩色上下文标签** — 在聊天输入框与“添加上下文”菜单中为 `@` 和 `/` 标签着色（`2.28.0+`）。
+- **我的提示词** — 自定义设置中的内置提示词管理器及聊天输入栏快捷插入按钮（`2.33.0+`）。
+
+</details>
+
+<details>
+<summary><b>发现错误或未翻译文本？</b></summary>
+<br>
+
+请在 **[GitHub 提交 Issue](https://github.com/SPIDIKSY/antigravity-ru/issues/new/choose)**，或将截图发送至 Telegram 群组 **[t.me/spididyanty](https://t.me/spididyanty)**。
+
+</details>
+
+---
+
+## 快速安装
+
+<details>
+<summary><b>Windows (PowerShell)</b></summary>
+<br>
+
+```powershell
+irm https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.ps1 | iex
+```
+
+交互式菜单支持确认安装、在 12 种语言间切换或恢复原始文件。直接指定语言：`-Lang zh-CN`。
+
+</details>
+
+<details>
+<summary><b>macOS (Intel <code>x86_64</code> & Apple Silicon <code>arm64</code>, Terminal)</b></summary>
+<br>
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.sh | bash
+```
+
+安装过程中 macOS 可能会请求允许 Terminal 控制其他应用——请点击允许。如系统阻止修改应用，请打开 **系统设置 → 隐私与安全性 → App 管理** 并启用 Terminal。
+
+安装程序可能会要求输入 Mac 管理员密码以执行 `sudo`（输入时不会显示字符）。
+
+</details>
+
+<details>
+<summary><b>Linux (<code>x64</code> & <code>arm64</code>, Terminal)</b></summary>
+<br>
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install-linux.sh | bash
+```
+
+支持来自 [antigravity.google/download](https://antigravity.google/download) 的官方 `.tar.gz` 压缩包。如解压到自定义目录，请显式传入路径：`... | bash -s -- --app-dir /path/to/Antigravity-x64`（不支持只读的 Snap/Flatpak 包）。
+
+</details>
+
+<details>
+<summary><b>通过 Antigravity AI 智能体安装（自安装提示词）</b></summary>
+<br>
+
+将以下提示词粘贴到 Antigravity 智能体聊天中，让智能体自动完成本地化安装：
+
+```text
+Install the Antigravity 2 localization from https://github.com/SPIDIKSY/antigravity-ru for my OS and system language:
+- On Windows, run: & ([scriptblock]::Create((irm https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.ps1))) -Install -NoKill
+- On macOS, run: curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.sh | bash -s -- --install --no-kill
+- On Linux, run: curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install-linux.sh | bash -s -- --install --no-kill
+Report the output and let me know when I can restart Antigravity.
+```
+
+</details>
+
+<br>
+
+安装程序在打补丁前会自动备份原始文件，不会触及您的项目、聊天记录、API 密钥和 Google 账号。
+
+---
+
+## 界面截图
+
+<div align="center">
+
+### 主窗口
+<img src="../screenshots/main-window.png" alt="Main Window" width="90%">
+
+<br><br>
+
+### 设置
+<img src="../screenshots/settings-general.png" alt="Settings" width="90%">
+
+<br><br>
+
+### 自定义与扩展市场
+<img src="../screenshots/customizations.png" alt="Customizations & Marketplace" width="90%">
+
+</div>
+
+---
+
+## 已本地化内容
+
+| 区域 | 说明 |
+| :--- | :--- |
+| **设置** | 通用、应用、外观、模型、项目设置、浏览器。 |
+| **聊天与智能体** | 对话菜单、代码审查、智能体提问、步骤摘要、耗时、智能体计划。 |
+| **扩展与命令** | 扩展市场、插件描述、筛选器、斜杠命令、项目菜单、上下文标签。 |
+| **安全与 Git** | 权限预设、访问控制、MCP、Token 用量、Git 分支与变更。 |
+| **系统菜单** | 应用菜单栏、托盘 / Dock、启动加载页、退出确认框以及后台自动更新拦截。 |
+
+---
+
+## 卸载与更新
+
+### 恢复原版英文
+
+**Windows (PowerShell):**
+```powershell
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.ps1))) -Uninstall
+```
+
+**macOS (Intel & Apple Silicon, Terminal):**
+```bash
+curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.sh | bash -s -- --uninstall
+```
+
+**Linux (`x64` & `arm64`, Terminal):**
+```bash
+curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install-linux.sh | bash -s -- --uninstall
+```
+
+### Antigravity 更新后
+
+启用本地化期间会禁用后台静默更新。若您手动更新了 Antigravity，启动助手会在启动时自动检测，您也可以重新运行快速安装命令。
+
+<details>
+<summary><b>手动 Git 安装与补丁结构</b></summary>
+<br>
+
+```bash
+git clone https://github.com/SPIDIKSY/antigravity-ru.git
+cd antigravity-ru
+
+# Windows (PowerShell)
+powershell -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create((Get-Content install.ps1 -Raw -Encoding UTF8))) -Install -Lang ru"
+powershell -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create((Get-Content install.ps1 -Raw -Encoding UTF8))) -Uninstall"
+
+# macOS
+./install.sh --install --lang ru
+./install.sh --uninstall
+
+# Linux
+./install-linux.sh --install --lang ru
+./install-linux.sh --uninstall
+```
+
+核心补丁模块位于 `patch.js`（`dist/i18nCore.js`、`dist/i18nManager.js`、`dist/languageServer.js`、`dist/menu.js`、`dist/tray.js`、`dist/main.js`、`dist/updater.js`、`dist/loadingOverlay.js`、`dist/ideInstall/wizardHtml.js`），Web 引擎位于 `resources/<ver>/web_bundle_ru/`，语言包位于 `langs/<code>/`。
+
+</details>
+
+<details>
+<summary><b>常见问题 (FAQ)</b></summary>
+<br>
+
+- **会丢失项目、聊天记录或账号吗？** 不会 — 所有用户数据、历史和会话均保持原样。
+- **这会绕过地区限制吗？** 不会，仅用于界面本地化。
+
+</details>
+
+---
+
+## 支持项目
+
+<div align="center">
+
+[**通过 daLink 支持**](https://dalink.to/spidiksy) · [**Tribute (Telegram)**](https://t.me/tribute/app?startapp=dVri) · [**Tribute (Browser)**](https://web.tribute.tg/d/Vri)
+
+<br>
+
+<a href="https://dalink.to/spidiksy">
+  <img src="../screenshots/donate-qr.png" alt="Support on daLink QR Code" width="220">
+</a>
+
+</div>
