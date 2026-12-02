@@ -60,19 +60,33 @@
 
 ## Быстрая установка
 
-### Windows (PowerShell)
+<details>
+<summary><b>Windows (PowerShell)</b></summary>
+<br>
 
 ```powershell
 irm https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.ps1 | iex
 ```
 
-### macOS (Intel `x86_64` и Apple Silicon `arm64`, Терминал)
+</details>
+
+<details>
+<summary><b>macOS (Intel <code>x86_64</code> и Apple Silicon <code>arm64</code>, Терминал)</b></summary>
+<br>
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.sh | bash
 ```
 
-### Linux (`x64` и `arm64`, терминал)
+При установке macOS может запросить у Terminal разрешение управлять другими приложениями — разрешите доступ. Если macOS заблокирует изменение приложения, откройте «Настройки системы → Конфиденциальность и безопасность → Управление приложениями» и разрешите Terminal.
+
+Установщик может запросить пароль учётной записи Mac с правами администратора для `sudo` (при вводе символы не отображаются).
+
+</details>
+
+<details>
+<summary><b>Linux (<code>x64</code> и <code>arm64</code>, терминал)</b></summary>
+<br>
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install-linux.sh | bash
@@ -80,11 +94,11 @@ curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/instal
 
 Для Linux используется официальный архив `.tar.gz` со страницы [antigravity.google/download](https://antigravity.google/download). Если Antigravity распакован в нестандартную папку, передайте путь явно: `... | bash -s -- --app-dir /путь/к/Antigravity-x64` (пакеты Snap/Flatpak только для чтения не поддерживаются).
 
+</details>
+
+<br>
+
 Установщик автоматически создаст резервную копию оригинальных файлов и применит перевод, после чего перезапустите Antigravity. Проекты, чаты, ключи API и аккаунт Google не затрагиваются.
-
-При установке macOS может запросить у Terminal разрешение управлять другими приложениями. Если появится системный запрос, разрешите доступ. Если macOS заблокирует изменение приложения, откройте «Настройки системы → Конфиденциальность и безопасность → Управление приложениями» и разрешите Terminal.
-
-Установщик может запросить пароль учётной записи Mac с правами администратора для sudo. При вводе символы пароля не отображаются.
 
 ---
 
