@@ -290,6 +290,14 @@ function checkInstallersAndZip(ver, errors) {
     errors.push(`Версия ${ver} не добавлена в install.sh`);
   }
 
+  const linuxShBuf = fs.readFileSync(path.join(ROOT, 'install-linux.sh'));
+  if (linuxShBuf.includes(0x0d)) {
+    errors.push('install-linux.sh содержит CRLF (нужны строго LF для Linux)');
+  }
+  if (!linuxShBuf.toString('utf8').includes(`"${ver}"`)) {
+    errors.push(`Версия ${ver} не добавлена в install-linux.sh`);
+  }
+
   const zipPath = path.join(ROOT, `antigravity-ru-${ver}.zip`);
   if (fs.existsSync(zipPath)) {
     checkZipCentralDir(zipPath, ver, errors);

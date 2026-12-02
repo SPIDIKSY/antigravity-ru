@@ -137,7 +137,7 @@ printf "${C_CYAN}==========================================================${C_R
 
 if [ "$(uname -s)" != "Darwin" ]; then
     printf "${C_RED}[-] Ошибка: этот скрипт предназначен только для macOS.${C_RESET}\n"
-    printf "    Для Windows используйте install.ps1.\n"
+    printf "    Для Linux используйте install-linux.sh, для Windows — install.ps1.\n"
     exit 1
 fi
 

@@ -2,10 +2,10 @@
 
 # 🇷🇺 Русификатор Antigravity 2
 
-**Полный перевод Antigravity 2 для Windows и macOS (Intel и Apple Silicon) в одну команду.**
+**Полный перевод Antigravity 2 для Windows, macOS (Intel и Apple Silicon) и Linux (x64 и arm64) в одну команду.**
 
 [![Antigravity](https://img.shields.io/badge/Antigravity-2.37.0-6366f1?style=for-the-badge&logo=google&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
-[![Platform](https://img.shields.io/badge/Windows%20%7C%20macOS%20Intel%20%2B%20Apple%20Silicon-0078D6?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
+[![Platform](https://img.shields.io/badge/Windows%20%7C%20macOS%20%7C%20Linux-0078D6?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
 [![License](https://img.shields.io/badge/MIT-License-f59e0b?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru/blob/main/LICENSE)
 
 [![Telegram](https://img.shields.io/badge/Telegram--чат-Вопросы%20и%20баги-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/spididyanty)
@@ -30,6 +30,10 @@
 - **macOS (Intel и Apple Silicon, Терминал):**
   ```bash
   curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.sh | bash -s -- --force
+  ```
+- **Linux (x64 и arm64, терминал):**
+  ```bash
+  curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install-linux.sh | bash -s -- --force
   ```
 
 </details>
@@ -67,6 +71,14 @@ irm https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.ps1 |
 ```bash
 curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.sh | bash
 ```
+
+### Linux (`x64` и `arm64`, терминал)
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install-linux.sh | bash
+```
+
+Для Linux используется официальный архив `.tar.gz` со страницы [antigravity.google/download](https://antigravity.google/download). Если Antigravity распакован в нестандартную папку, передайте путь явно: `... | bash -s -- --app-dir /путь/к/Antigravity-x64` (пакеты Snap/Flatpak только для чтения не поддерживаются).
 
 Установщик автоматически создаст резервную копию оригинальных файлов и применит перевод, после чего перезапустите Antigravity. Проекты, чаты, ключи API и аккаунт Google не затрагиваются.
 
@@ -123,6 +135,11 @@ curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/instal
 curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.sh | bash -s -- --uninstall
 ```
 
+**Linux (x64 и arm64, терминал):**
+```bash
+curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install-linux.sh | bash -s -- --uninstall
+```
+
 ### После обновления Antigravity
 
 Фоновое автообновление при установленном русификаторе отключено. После ручного обновления приложения просто повторно запустите команду быстрой установки.
@@ -145,6 +162,12 @@ powershell -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create((Get-Conte
 ./install.sh --install          # установка
 ./install.sh --install --no-kill # без закрытия Antigravity
 ./install.sh --uninstall        # откат
+
+# Linux (x64 и arm64, терминал)
+./install-linux.sh                    # интерактивное меню
+./install-linux.sh --install          # установка
+./install-linux.sh --install --no-kill # без закрытия Antigravity
+./install-linux.sh --uninstall        # откат
 ```
 
 Список изменяемых файлов ядра отражён в `patch.js`: `dist/languageServer.js`, `dist/menu.js`, `dist/tray.js`, `dist/main.js`, `dist/updater.js`, `dist/loadingOverlay.js`, `dist/ideInstall/wizardHtml.js`, а также `web_bundle_ru` (`i18n-ru.js`, `index.html`, `main.js`).
