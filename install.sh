@@ -446,10 +446,18 @@ read_key_timeout() {
     [ -r /dev/tty ] && tty_fd=1
     if [ "${BASH_VERSINFO[0]:-3}" -ge 4 ]; then
         local k=""
+        local ok=1
         if [ "$tty_fd" -eq 1 ]; then
-            IFS= read -rsn1 -t 0.08 k </dev/tty && { printf '%s' "${k:-ENTER}"; return 0; }
+            IFS= read -rsn1 -t 0.08 k </dev/tty && ok=0
         else
-            IFS= read -rsn1 -t 0.08 k && { printf '%s' "${k:-ENTER}"; return 0; }
+            IFS= read -rsn1 -t 0.08 k && ok=0
+        fi
+        if [ "$ok" -eq 0 ]; then
+            if [ -z "$k" ]; then printf 'ENTER'
+            elif [ "$k" = $'\x7f' ] || [ "$k" = $'\x08' ]; then printf 'BS'
+            elif [ "$k" = $'\x1b' ]; then printf 'ESC'
+            else printf '%s' "$k"; fi
+            return 0
         fi
         return 1
     elif command -v perl >/dev/null 2>&1 && [ -r /dev/tty ]; then
@@ -466,6 +474,7 @@ read_key_timeout() {
                     my $o = ord($ch);
                     if ($o == 10 || $o == 13) { print "ENTER"; }
                     elsif ($o == 27) { print "ESC"; }
+                    elsif ($o == 8 || $o == 127) { print "BS"; }
                     else { print $ch; }
                     $rc = 0;
                 }
@@ -475,11 +484,18 @@ read_key_timeout() {
         ' 2>/dev/null)" && { printf '%s' "$code"; return 0; }
         return 1
     else
-        local k=""
+        local k="" ok=1
         if [ "$tty_fd" -eq 1 ]; then
-            IFS= read -rsn1 -t 1 k </dev/tty && { printf '%s' "${k:-ENTER}"; return 0; }
+            IFS= read -rsn1 -t 1 k </dev/tty && ok=0
         else
-            IFS= read -rsn1 -t 1 k && { printf '%s' "${k:-ENTER}"; return 0; }
+            IFS= read -rsn1 -t 1 k && ok=0
+        fi
+        if [ "$ok" -eq 0 ]; then
+            if [ -z "$k" ]; then printf 'ENTER'
+            elif [ "$k" = $'\x7f' ] || [ "$k" = $'\x08' ]; then printf 'BS'
+            elif [ "$k" = $'\x1b' ]; then printf 'ESC'
+            else printf '%s' "$k"; fi
+            return 0
         fi
         return 1
     fi
@@ -564,7 +580,7 @@ show_interactive_menu() {
     printf '\033[12;%dH \033[90m[0]\033[0m %s' "$info_col" "$MSG_ACT_EXIT"
     printf '\033[%d;3H\033[1;37m%s\033[0m' "$prompt_row" "$MSG_PROMPT"
 
-    local tick=0 last_idx=-1 idx=0 key=""
+    local tick=0 last_idx=-1 idx=0 key="" typed=""
     MENU_CHOICE="1"
     while true; do
         # 1 tick ≈ 80ms; 125 ticks = 10s cycle
@@ -578,20 +594,32 @@ show_interactive_menu() {
             if [ "$p" -le 67 ] || [ "$p" -ge 80 ]; then idx=5; else idx=7; fi
         fi
         if [ "$idx" -ne "$last_idx" ]; then
+            printf '\033[?25l'
             if [ "$sprite_size" -eq 18 ]; then
                 printf '%b' "${PIXEL_F18[$idx]}"
             else
                 printf '%b' "${PIXEL_F12[$idx]}"
             fi
-            printf '\033[%d;%dH' "$prompt_row" "$cursor_col"
+            printf '\033[%d;%dH\033[?25h' "$prompt_row" "$((cursor_col + ${#typed}))"
             last_idx="$idx"
         fi
         if key="$(read_key_timeout)"; then
             case "$key" in
-                ENTER|1) MENU_CHOICE="1"; break ;;
-                2) MENU_CHOICE="2"; printf '2'; break ;;
-                3) MENU_CHOICE="3"; printf '3'; break ;;
-                0|ESC|q|Q) MENU_CHOICE="0"; printf '0'; break ;;
+                ENTER)
+                    MENU_CHOICE="${typed:-1}"
+                    [ "$MENU_CHOICE" = "q" ] || [ "$MENU_CHOICE" = "Q" ] && MENU_CHOICE="0"
+                    break
+                    ;;
+                ESC)
+                    MENU_CHOICE="0"; break ;;
+                BS)
+                    typed=""
+                    printf '\033[%d;%dH  \033[%d;%dH' "$prompt_row" "$cursor_col" "$prompt_row" "$cursor_col"
+                    ;;
+                0|1|2|3|q|Q)
+                    typed="$key"
+                    printf '\033[%d;%dH%s \033[%d;%dH' "$prompt_row" "$cursor_col" "$typed" "$prompt_row" "$((cursor_col + 1))"
+                    ;;
             esac
         fi
         tick=$((tick + 1))
