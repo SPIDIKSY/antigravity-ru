@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Google Antigravity 2 Localizer — Русификатор и локализация на 13 языков</title>
+  <meta name="description" content="Бесплатный open-source русификатор и локализатор Google Antigravity 2 на 13 языков для Windows, macOS и Linux. Установка в одну команду, автообновление переводов и защита от обновлений IDE.">
+  <meta name="keywords" content="русификатор antigravity 2, antigravity на русском, antigravity localizer, локализация google antigravity, google antigravity 2 перевод, antigravity ru, antigravity localization">
+  <link rel="canonical" href="https://spidiksy.github.io/antigravity-ru/">
+
+  <!-- GOOGLE_AND_YANDEX_VERIFICATION_META -->
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Google Antigravity 2 Localizer">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Google Antigravity 2 Localizer — Русификатор и локализация на 13 языков">
+  <meta property="og:description" content="Полная локализация Google Antigravity 2 на 13 языков для Windows, macOS и Linux в одну команду: In-App менеджер, защита от обновлений IDE, закрепление проектов, менеджер промптов и экспорт чатов.">
+  <meta property="og:url" content="https://spidiksy.github.io/antigravity-ru/">
+  <meta property="og:image" content="https://spidiksy.github.io/antigravity-ru/screenshots/banner.jpg">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Google Antigravity 2 Localizer — Русификатор и локализация на 13 языков">
+  <meta name="twitter:description" content="Полная локализация Google Antigravity 2 на 13 языков для Windows, macOS и Linux в одну команду.">
+  <meta name="twitter:image" content="https://spidiksy.github.io/antigravity-ru/screenshots/banner.jpg">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Google Antigravity 2 Localizer",
+    "alternateName": "Antigravity RU",
+    "description": "Open-source локализатор и русификатор Google Antigravity 2 на 13 языков для Windows, macOS и Linux с автообновлением переводов внутри IDE.",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Windows, macOS, Linux",
+    "softwareVersion": "2.37.0",
+    "url": "https://spidiksy.github.io/antigravity-ru/",
+    "downloadUrl": "https://github.com/SPIDIKSY/antigravity-ru",
+    "license": "https://opensource.org/licenses/MIT",
+    "image": "https://spidiksy.github.io/antigravity-ru/screenshots/banner.jpg",
+    "inLanguage": ["ru", "zh-CN", "zh-TW", "uk", "be", "es", "pt-BR", "de", "fr", "ja", "ko", "tr", "pl"],
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0d1117;
+      --surface: #161b22;
+      --surface-alt: #1c2128;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #6366f1;
+      --accent-hover: #818cf8;
+      --accent-soft: rgba(99, 102, 241, 0.14);
+      --green: #3fb950;
+      --green-soft: rgba(63, 185, 80, 0.14);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      --radius: 12px;
+      --max-w: 1040px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent-hover);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-hover);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin-inline: auto;
+      padding-inline: 20px;
+    }
+
+    /* Top bar */
+    .topbar {
+      border-bottom: 1px solid var(--border);
+      background: rgba(13, 17, 23, 0.88);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 60px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .brand:hover {
+      text-decoration: none;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: #a5b4fc;
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      white-space: nowrap;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--surface-alt);
+      border-color: #484f58;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    /* Hero */
+    .hero {
+      padding-block: 48px 36px;
+    }
+
+    .hero-grid {
+      display: grid;
+      gap: 28px;
+    }
+
+    .hero-banner {
+      width: 100%;
+      height: auto;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      display: block;
+    }
+
+    .hero-content {
+      text-align: center;
+      max-width: 780px;
+      margin-inline: auto;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(1.75rem, 3.6vw, 2.6rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-lead {
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    /* Sections */
+    section {
+      padding-block: 36px;
+    }
+
+    .section-head {
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      margin: 0 0 6px;
+      font-size: 1.45rem;
+      letter-spacing: -0.01em;
+    }
+
+    .section-sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    /* Install Tabs */
+    .install-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .tablist {
+      display: flex;
+      overflow-x: auto;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-alt);
+      padding-inline: 8px;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      position: relative;
+      flex: none;
+      background: transparent;
+      border: 0;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 13px 16px;
+      cursor: pointer;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      color: var(--text);
+    }
+
+    .tab-btn[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 8px 0;
+      border-block-end: 2px solid var(--accent-hover);
+    }
+
+    .tab-panel {
+      padding: 20px;
+    }
+
+    .tab-panel[hidden] {
+      display: none;
+    }
+
+    .cmd-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+
+    .cmd-code {
+      margin: 0;
+      font-family: var(--mono);
+      font-size: 0.86rem;
+      color: #c9d1d9;
+      overflow-x: auto;
+      white-space: nowrap;
+      flex: 1;
+    }
+
+    .copy-btn {
+      flex-shrink: 0;
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      background: var(--surface-alt);
+    }
+
+    .copy-btn[data-copied="true"] {
+      background: var(--green-soft);
+      border-color: rgba(63, 185, 80, 0.45);
+      color: var(--green);
+    }
+
+    .cmd-note {
+      margin: 12px 0 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Languages */
+    .lang-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .lang-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+
+    .lang-code {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-hover);
+    }
+
+    /* Features Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+
+    .feature-card h3 {
+      margin: 0 0 6px;
+      font-size: 1.02rem;
+    }
+
+    .feature-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Screenshots */
+    .shots-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .shot-card {
+      margin: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .shot-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .shot-card figcaption {
+      padding: 12px 16px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding-block: 28px 40px;
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        padding-block: 28px 24px;
+      }
+
+      .cmd-box {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .copy-btn {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top">
+        <span>Antigravity 2 Localizer</span>
+        <span class="badge" id="version-badge" title="Актуальная поддерживаемая версия">
+          <span class="badge-dot" aria-hidden="true"></span>
+          <span>v<span id="version-text">2.37.0</span></span>
+        </span>
+      </a>
+      <nav class="nav-actions" aria-label="Ссылки проекта">
+        <a class="btn" href="https://t.me/spididyanty" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <a class="btn btn-primary" href="https://github.com/SPIDIKSY/antigravity-ru" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <img
+          class="hero-banner"
+          src="screenshots/banner.jpg"
+          alt="Google Antigravity 2 Localizer — баннер проекта"
+          width="1024"
+          height="489"
+          fetchpriority="high"
+        >
+        <div class="hero-content">
+          <div class="hero-meta">
+            <span class="badge">13 языков</span>
+            <span class="badge">Windows · macOS · Linux</span>
+            <span class="badge">MIT License</span>
+          </div>
+          <h1>Google Antigravity 2 Localizer — Русификатор и локализация на 13 языков</h1>
+          <p class="hero-lead">
+            Полный перевод интерфейса Google Antigravity 2 в одну команду. Исходные данные, проекты, чаты и API-ключи не затрагиваются, а обновления переводов работают прямо внутри IDE.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#install">Установить в 1 клик</a>
+            <a class="btn" href="https://github.com/SPIDIKSY/antigravity-ru" target="_blank" rel="noopener noreferrer">Репозиторий на GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="install" aria-labelledby="install-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="install-heading">Установка в 1 клик</h2>
+          <p class="section-sub">Выберите операционную систему, скопируйте команду и запустите в терминале. Язык определится автоматически или через меню.</p>
+        </div>
+
+        <div class="install-card">
+          <div class="tablist" role="tablist" aria-label="Операционная система">
+            <button type="button" class="tab-btn" role="tab" id="tab-win" aria-selected="true" tabindex="0" data-panel="panel-win">Windows (PowerShell)</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-mac" aria-selected="false" tabindex="-1" data-panel="panel-mac">macOS (Terminal)</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-linux" aria-selected="false" tabindex="-1" data-panel="panel-linux">Linux (Terminal)</button>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="panel-win" aria-labelledby="tab-win">
+            <div class="cmd-box">
+              <pre class="cmd-code"><code id="cmd-win">irm https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.ps1 | iex</code></pre>
+              <button type="button" class="copy-btn" data-copy-target="cmd-win">Скопировать</button>
+            </div>
+            <p class="cmd-note">Интерактивное меню установки, переключения между 13 языками и отката на английский. Для прямого выбора языка добавьте <code>-Lang ru</code>.</p>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="panel-mac" aria-labelledby="tab-mac" hidden>
+            <div class="cmd-box">
+              <pre class="cmd-code"><code id="cmd-mac">curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.sh | bash</code></pre>
+              <button type="button" class="copy-btn" data-copy-target="cmd-mac">Скопировать</button>
+            </div>
+            <p class="cmd-note">Поддерживаются Intel (<code>x86_64</code>) и Apple Silicon (<code>arm64</code>). При запросе macOS разрешите доступ в разделе «Управление приложениями».</p>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="panel-linux" aria-labelledby="tab-linux" hidden>
+            <div class="cmd-box">
+              <pre class="cmd-code"><code id="cmd-linux">curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install-linux.sh | bash</code></pre>
+              <button type="button" class="copy-btn" data-copy-target="cmd-linux">Скопировать</button>
+            </div>
+            <p class="cmd-note">Поддерживаются <code>x64</code> и <code>arm64</code> (официальный <code>.tar.gz</code>). Для нестандартного пути передайте <code>--app-dir /путь/к/Antigravity</code>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="languages" aria-labelledby="languages-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="languages-heading">13 поддерживаемых языков</h2>
+          <p class="section-sub">Начиная с версии 2.37.0 скачивается только движок и выбранный языковой пакет. Переключение доступно без переустановки.</p>
+        </div>
+
+        <ul class="lang-list">
+          <li class="lang-chip"><span class="lang-code">RU</span> Русский</li>
+          <li class="lang-chip"><span class="lang-code">ZH-CN</span> 简体中文</li>
+          <li class="lang-chip"><span class="lang-code">ZH-TW</span> 繁體中文</li>
+          <li class="lang-chip"><span class="lang-code">UK</span> Українська</li>
+          <li class="lang-chip"><span class="lang-code">BE</span> Беларуская</li>
+          <li class="lang-chip"><span class="lang-code">ES</span> Español</li>
+          <li class="lang-chip"><span class="lang-code">PT-BR</span> Português</li>
+          <li class="lang-chip"><span class="lang-code">DE</span> Deutsch</li>
+          <li class="lang-chip"><span class="lang-code">FR</span> Français</li>
+          <li class="lang-chip"><span class="lang-code">JA</span> 日本語</li>
+          <li class="lang-chip"><span class="lang-code">KO</span> 한국어</li>
+          <li class="lang-chip"><span class="lang-code">TR</span> Türkçe</li>
+          <li class="lang-chip"><span class="lang-code">PL</span> Polski</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="features" aria-labelledby="features-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="features-heading">Ключевые возможности</h2>
+          <p class="section-sub">Помимо полного перевода меню, настроек, агента и расширений, локализатор добавляет полезные инструменты.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <h3>In-App менеджер</h3>
+            <p>Переключение между 13 языками, обновление словарей и откат на оригинальный английский в 1 клик через меню <code>Help → Localization &amp; Updates…</code>.</p>
+          </article>
+
+          <article class="feature-card">
+            <h3>Защита от обновлений IDE</h3>
+            <p>Отключает тихие фоновые обновления, ломающие перевод, а внешний помощник при ручном обновлении IDE предлагает восстановить локализацию в 1 клик.</p>
+          </article>
+
+          <article class="feature-card">
+            <h3>Закрепление проектов</h3>
+            <p>Выносите важные рабочие папки в отдельный блок «Закреплённые проекты» через меню <code>⋮</code> или правый клик мыши.</p>
+          </article>
+
+          <article class="feature-card">
+            <h3>Цветные упоминания</h3>
+            <p>Наглядная цветовая подсветка чипов контекста <code>@</code> и <code>/</code> в окне чата и в меню добавления контекста.</p>
+          </article>
+
+          <article class="feature-card">
+            <h3>Менеджер промптов</h3>
+            <p>Вкладка «Мои промпты» в разделе Customizations и кнопка быстрой вставки сохранённых шаблонов прямо в поле ввода чата.</p>
+          </article>
+
+          <article class="feature-card">
+            <h3>Экспорт чатов в Markdown</h3>
+            <p>Сохранение переписок и целых сессий с агентом в чистый Markdown-файл прямо из окна чата или боковой панели.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="screenshots" aria-labelledby="screenshots-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="screenshots-heading">Скриншоты интерфейса</h2>
+          <p class="section-sub">Локализация охватывает главное окно, настройки, маркетплейс, меню и диалоги агента.</p>
+        </div>
+
+        <div class="shots-grid">
+          <figure class="shot-card">
+            <img src="screenshots/main-window.png" alt="Главное окно Google Antigravity 2 на русском языке" width="1086" height="963" loading="lazy">
+            <figcaption>Главное окно Antigravity 2: проекты, чат с агентом, цветные упоминания и быстрая вставка промптов.</figcaption>
+          </figure>
+
+          <figure class="shot-card">
+            <img src="screenshots/settings-general.png" alt="Переведённый раздел общих настроек Google Antigravity 2" width="1442" height="1141" loading="lazy">
+            <figcaption>Настройки IDE: разделы General, App, Appearance, Models, Project Settings и Browser.</figcaption>
+          </figure>
+
+          <figure class="shot-card">
+            <img src="screenshots/customizations.png" alt="Раздел Customizations и маркетплейс на русском языке" width="1440" height="1149" loading="lazy">
+            <figcaption>Customizations, маркетплейс расширений и встроенный менеджер промптов.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>Google Antigravity 2 Localizer · Open Source (MIT)</span>
+      <div class="footer-links">
+        <a href="https://github.com/SPIDIKSY/antigravity-ru" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/SPIDIKSY/antigravity-ru/issues/new/choose" target="_blank" rel="noopener noreferrer">Сообщить об ошибке</a>
+        <a href="https://t.me/spididyanty" target="_blank" rel="noopener noreferrer">Telegram-чат</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+      var panels = Array.prototype.slice.call(document.querySelectorAll('[role="tabpanel"]'));
+
+      function selectTab(nextTab, moveFocus) {
+        var targetId = nextTab.getAttribute('data-panel');
+        tabs.forEach(function (tab) {
+          var active = tab === nextTab;
+          tab.setAttribute('aria-selected', active ? 'true' : 'false');
+          tab.setAttribute('tabindex', active ? '0' : '-1');
+        });
+        panels.forEach(function (panel) {
+          panel.hidden = panel.id !== targetId;
+        });
+        if (moveFocus) {
+          nextTab.focus();
+        }
+      }
+
+      tabs.forEach(function (tab, index) {
+        tab.addEventListener('click', function () {
+          selectTab(tab, false);
+        });
+        tab.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            selectTab(tabs[(index + 1) % tabs.length], true);
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            selectTab(tabs[(index - 1 + tabs.length) % tabs.length], true);
+          }
+        });
+      });
+
+      var copyButtons = document.querySelectorAll('[data-copy-target]');
+      copyButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var targetEl = document.getElementById(btn.getAttribute('data-copy-target'));
+          if (!targetEl) return;
+          var text = targetEl.textContent.trim();
+
+          function markCopied() {
+            btn.textContent = 'Скопировано';
+            btn.setAttribute('data-copied', 'true');
+            setTimeout(function () {
+              btn.textContent = 'Скопировать';
+              btn.removeAttribute('data-copied');
+            }, 1800);
+          }
+
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(markCopied).catch(function () {});
+          } else {
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+              document.execCommand('copy');
+              markCopied();
+            } finally {
+              document.body.removeChild(ta);
+            }
+          }
+        });
+      });
+
+      fetch('versions.json')
+        .then(function (res) {
+          return res.ok ? res.json() : null;
+        })
+        .then(function (data) {
+          if (data && data.latestVersion) {
+            var el = document.getElementById('version-text');
+            if (el) el.textContent = data.latestVersion;
+          }
+        })
+        .catch(function () {});
+    })();
+  </script>
+</body>
+</html>
