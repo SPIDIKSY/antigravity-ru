@@ -154,7 +154,17 @@ function checkAsar(ver, errors) {
   const checks = multilang ? ASAR_CHECKS_MULTILANG : ASAR_CHECKS_LEGACY;
   const cache = new Map();
   for (const { file, marker } of checks) {
-    if (!cache.has(file)) cache.set(file, readAsarFile(asarPath, file));
+    if (!cache.has(file)) {
+      const text = readAsarFile(asarPath, file);
+      cache.set(file, text);
+      if (text && file.endsWith('.js')) {
+        try {
+          new vm.Script(text, { filename: file });
+        } catch (err) {
+          errors.push(`Синтаксическая ошибка в resources/${ver}/app.asar (${file}): ${err.message}`);
+        }
+      }
+    }
     const content = cache.get(file);
     if (!content) {
       errors.push(`В resources/${ver}/app.asar не найден файл ${file}`);

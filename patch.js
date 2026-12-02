@@ -713,24 +713,26 @@ electron_1.contextBridge.exposeInMainWorld('antigravityI18n', {
   const overlayPath = path.join(extractedDir, 'dist/loadingOverlay.js');
   if (fs.existsSync(overlayPath)) {
     let overlay = ensureRequire(fs.readFileSync(overlayPath, 'utf8'), './i18nCore');
-    overlay = overlay
-      .replace("minimize: 'Minimize'", "minimize: __i18nCore.escapeHtml(__i18nCore.t('overlay', 'minimize', 'Minimize'))")
-      .replace("maximize: 'Maximize'", "maximize: __i18nCore.escapeHtml(__i18nCore.t('overlay', 'maximize', 'Maximize'))")
-      .replace("close: 'Close'", "close: __i18nCore.escapeHtml(__i18nCore.t('overlay', 'close', 'Close'))");
-    if (overlay.includes('Loading Antigravity...')) {
-      overlay = overlay.replace(
-        'Loading Antigravity...',
-        "${__i18nCore.escapeHtml(__i18nCore.t('overlay', 'loadingText', 'Loading Antigravity...'))}"
-      );
-    } else if (!overlay.includes("t('overlay', 'loadingText'")) {
-      const svgIdx = overlay.lastIndexOf('</svg>');
-      if (svgIdx !== -1) {
-        overlay = overlay.slice(0, svgIdx + 6)
-          + "\n  <div style=\"margin-top: 16px; font-size: 13px; font-family: system-ui, sans-serif; opacity: 0.7;\">${__i18nCore.escapeHtml(__i18nCore.t('overlay', 'loadingText', 'Loading Antigravity...'))}</div>"
-          + overlay.slice(svgIdx + 6);
+    if (!overlay.includes("t('overlay'")) {
+      overlay = overlay
+        .replace("minimize: 'Minimize'", "minimize: __i18nCore.escapeHtml(__i18nCore.t('overlay', 'minimize', 'Minimize'))")
+        .replace("maximize: 'Maximize'", "maximize: __i18nCore.escapeHtml(__i18nCore.t('overlay', 'maximize', 'Maximize'))")
+        .replace("close: 'Close'", "close: __i18nCore.escapeHtml(__i18nCore.t('overlay', 'close', 'Close'))");
+      if (overlay.includes('Loading Antigravity...')) {
+        overlay = overlay.replace(
+          'Loading Antigravity...',
+          "${__i18nCore.escapeHtml(__i18nCore.t('overlay', 'loadingText', 'Loading Antigravity...'))}"
+        );
+      } else {
+        const svgIdx = overlay.lastIndexOf('</svg>');
+        if (svgIdx !== -1) {
+          overlay = overlay.slice(0, svgIdx + 6)
+            + "\n  <div style=\"margin-top: 16px; font-size: 13px; font-family: system-ui, sans-serif; opacity: 0.7;\">${__i18nCore.escapeHtml(__i18nCore.t('overlay', 'loadingText', 'Loading Antigravity...'))}</div>"
+            + overlay.slice(svgIdx + 6);
+        }
       }
+      fs.writeFileSync(overlayPath, overlay, 'utf8');
     }
-    fs.writeFileSync(overlayPath, overlay, 'utf8');
     console.log('[+] dist/loadingOverlay.js успешно пропатчен');
   }
 
@@ -738,19 +740,21 @@ electron_1.contextBridge.exposeInMainWorld('antigravityI18n', {
   const wizPath = path.join(extractedDir, 'dist/ideInstall/wizardHtml.js');
   if (fs.existsSync(wizPath)) {
     let wiz = ensureRequire(fs.readFileSync(wizPath, 'utf8'), '../i18nCore');
-    wiz = wiz.replace('Install Antigravity', "${__i18nCore.escapeHtml(__i18nCore.t('wizard', 'installTitle', 'Install Antigravity'))}");
-    wiz = wiz.replace('Installing...', "${__i18nCore.escapeHtml(__i18nCore.t('wizard', 'installing', 'Installing...'))}");
-    wiz = wiz.replace('Installation complete', "${__i18nCore.escapeHtml(__i18nCore.t('wizard', 'installComplete', 'Installation complete'))}");
-    wiz = wiz.replace('<title>Welcome to Antigravity</title>', "<title>${__i18nCore.escapeHtml(__i18nCore.t('wizard', 'title', 'Welcome to Antigravity'))}</title>");
-    wiz = wiz.replace('Setting up…', "${__i18nCore.escapeHtml(__i18nCore.t('wizard', 'settingUp', 'Setting up…'))}");
-    wiz = wiz.replace('<h1>Welcome to the new Antigravity!</h1>', "<h1>${__i18nCore.escapeHtml(__i18nCore.t('wizard', 'heading', 'Welcome to the new Antigravity!'))}</h1>");
-    wiz = wiz.replace(
-      "Antigravity has been redesigned to put agents first with new capabilities. If you'd still like a code editor, you can download it as a separate app named <b>Antigravity IDE</b>.",
-      "${__i18nCore.escapeWizardDescription(__i18nCore.t('wizard', 'description', \"Antigravity has been redesigned to put agents first with new capabilities. If you'd still like a code editor, you can download it as a separate app named <b>Antigravity IDE</b>.\"))}"
-    );
-    wiz = wiz.replace('<span>Download the Antigravity IDE</span>', "<span>${__i18nCore.escapeHtml(__i18nCore.t('wizard', 'downloadIde', 'Download the Antigravity IDE'))}</span>");
-    wiz = wiz.replace('Explore the new Antigravity', "${__i18nCore.escapeHtml(__i18nCore.t('wizard', 'explore', 'Explore the new Antigravity'))}");
-    fs.writeFileSync(wizPath, wiz, 'utf8');
+    if (!wiz.includes("t('wizard'")) {
+      wiz = wiz.replace('Install Antigravity', "${__i18nCore.escapeHtml(__i18nCore.t('wizard', 'installTitle', 'Install Antigravity'))}");
+      wiz = wiz.replace('Installing...', "${__i18nCore.escapeHtml(__i18nCore.t('wizard', 'installing', 'Installing...'))}");
+      wiz = wiz.replace('Installation complete', "${__i18nCore.escapeHtml(__i18nCore.t('wizard', 'installComplete', 'Installation complete'))}");
+      wiz = wiz.replace('<title>Welcome to Antigravity</title>', "<title>${__i18nCore.escapeHtml(__i18nCore.t('wizard', 'title', 'Welcome to Antigravity'))}</title>");
+      wiz = wiz.replace('Setting up…', "${__i18nCore.escapeHtml(__i18nCore.t('wizard', 'settingUp', 'Setting up…'))}");
+      wiz = wiz.replace('<h1>Welcome to the new Antigravity!</h1>', "<h1>${__i18nCore.escapeHtml(__i18nCore.t('wizard', 'heading', 'Welcome to the new Antigravity!'))}</h1>");
+      wiz = wiz.replace(
+        "Antigravity has been redesigned to put agents first with new capabilities. If you'd still like a code editor, you can download it as a separate app named <b>Antigravity IDE</b>.",
+        "${__i18nCore.escapeWizardDescription(__i18nCore.t('wizard', 'description', \"Antigravity has been redesigned to put agents first with new capabilities. If you'd still like a code editor, you can download it as a separate app named <b>Antigravity IDE</b>.\"))}"
+      );
+      wiz = wiz.replace('<span>Download the Antigravity IDE</span>', "<span>${__i18nCore.escapeHtml(__i18nCore.t('wizard', 'downloadIde', 'Download the Antigravity IDE'))}</span>");
+      wiz = wiz.replace('Explore the new Antigravity', "${__i18nCore.escapeHtml(__i18nCore.t('wizard', 'explore', 'Explore the new Antigravity'))}");
+      fs.writeFileSync(wizPath, wiz, 'utf8');
+    }
     console.log('[+] dist/ideInstall/wizardHtml.js успешно пропатчен');
   }
 
