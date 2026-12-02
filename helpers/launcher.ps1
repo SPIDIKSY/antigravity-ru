@@ -19,7 +19,11 @@ if (Test-Path -LiteralPath $asarPath) {
 }
 
 if ($hasBundle) {
-    Start-Process -FilePath $exePath
+    try {
+        (New-Object -ComObject Shell.Application).ShellExecute($exePath, "", $AppDir, "open", 1)
+    } catch {
+        Start-Process -FilePath $exePath
+    }
     return
 }
 

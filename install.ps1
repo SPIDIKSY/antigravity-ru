@@ -359,7 +359,11 @@ function Start-AntigravityApp {
     $exe = Join-Path $AppDir "Antigravity.exe"
     if (-not (Test-Path $exe)) { return }
     Write-Host $msg.RelaunchingApp -ForegroundColor Cyan
-    try { Start-Process -FilePath $exe -WorkingDirectory $AppDir | Out-Null } catch {}
+    try {
+        (New-Object -ComObject Shell.Application).ShellExecute($exe, "", $AppDir, "open", 1)
+    } catch {
+        try { Start-Process -FilePath "$env:SystemRoot\explorer.exe" -ArgumentList "`"$exe`"" | Out-Null } catch {}
+    }
 }
 
 if ($Uninstall) {

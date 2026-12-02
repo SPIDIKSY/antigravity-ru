@@ -75,6 +75,9 @@ const MAIN_JS_HOOKS_MULTILANG = [
   { name: 'Мои промпты (кнопка сайдбара)', needle: 'prompts-sidebar-button' },
   { name: 'Мои промпты (вкладка tab:"prompts")', needle: 'tab:"prompts"' },
   { name: 'Экспорт чата (__ruRenderExportChatButton)', needle: '__ruRenderExportChatButton' },
+  { name: 'Экспорт чата (__ruRegisterMarkdownExporter)', needle: '__ruRegisterMarkdownExporter' },
+  { name: 'Экспорт сессии в сайдбаре (__ruRenderSidebarExportButton)', needle: '__ruRenderSidebarExportButton' },
+  { name: 'Экспорт сессии в меню (__ruPushSidebarExportMenuItems)', needle: '__ruPushSidebarExportMenuItems' },
 ];
 
 const REQUIRED_RUNTIME_APIS_LEGACY = [
@@ -90,6 +93,10 @@ const REQUIRED_RUNTIME_APIS_LEGACY = [
 const REQUIRED_RUNTIME_APIS = [
   ...REQUIRED_RUNTIME_APIS_LEGACY,
   '__ruRenderExportChatButton',
+  '__ruRenderSidebarExportButton',
+  '__ruPushSidebarExportMenuItems',
+  '__ruRegisterMarkdownExporter',
+  '__ruExportConversation',
 ];
 
 function isMultilangVersion(ver) {

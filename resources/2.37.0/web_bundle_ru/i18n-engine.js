@@ -1525,11 +1525,34 @@
       return out;
     }
 
-    function buildConversationMarkdown(anchorEl, includeTime) {
+    let __convertTrajectoryToMarkdown = null;
+    window.__ruRegisterMarkdownExporter = function registerMarkdownExporter(fn) {
+      if (typeof fn === 'function') __convertTrajectoryToMarkdown = fn;
+    };
+
+    function resolveTitle(anchorEl, fallbackTitle) {
+      if (fallbackTitle && String(fallbackTitle).trim()) return String(fallbackTitle).trim();
+      const root = findConversationRoot(anchorEl);
+      const titleEl = (root && root.querySelector && root.querySelector('[data-testid="conversation-title"], h1')) ||
+        document.querySelector('[data-testid="conversation-title"], h1, title');
+      return (titleEl && titleEl.textContent ? titleEl.textContent.trim() : '') || 'Antigravity Conversation';
+    }
+
+    function resolveCascadeId(anchorEl) {
+      if (anchorEl && anchorEl.closest) {
+        const el = anchorEl.closest('[data-quotable-pane-cascade-id], [data-cascade-id]');
+        const id = el && (el.getAttribute('data-quotable-pane-cascade-id') || el.getAttribute('data-cascade-id'));
+        if (id && id !== 'conversation') return id;
+      }
+      const pane = document.querySelector('[data-quotable-pane-cascade-id], [data-testid="conversation-view"][data-cascade-id]');
+      const id = pane && (pane.getAttribute('data-quotable-pane-cascade-id') || pane.getAttribute('data-cascade-id'));
+      return id && id !== 'conversation' ? id : '';
+    }
+
+    function buildConversationMarkdown(anchorEl, includeTime, fallbackTitle) {
       const msgs = collectMessages(anchorEl);
       if (msgs.length === 0) return { count: 0, text: '' };
-      const titleEl = document.querySelector('[data-testid="conversation-title"], h1, title');
-      const rawTitle = (titleEl && titleEl.textContent ? titleEl.textContent.trim() : '') || 'Antigravity Conversation';
+      const rawTitle = resolveTitle(anchorEl, fallbackTitle);
       const userLabel = UI.exportRoleUser || 'User';
       const agentLabel = UI.exportRoleAgent || 'Agent';
       const parts = ['# ' + rawTitle, ''];
@@ -1545,6 +1568,23 @@
       };
     }
 
+    async function fetchFullConversationMarkdown(cascadeId, anchorEl, includeTime, fallbackTitle) {
+      const cid = cascadeId || resolveCascadeId(anchorEl);
+      const title = resolveTitle(anchorEl, fallbackTitle);
+      if (__convertTrajectoryToMarkdown && cid) {
+        try {
+          const res = await __convertTrajectoryToMarkdown({ conversationId: cid });
+          if (res && typeof res.markdown === 'string' && res.markdown.trim()) {
+            const normalized = res.markdown.replace(/\r\n/g, '\n').trim() + '\n';
+            return { count: 1, title, text: normalized, full: true };
+          }
+        } catch (err) {
+          console.warn('[i18n-engine] convertTrajectoryToMarkdown fallback to DOM:', err);
+        }
+      }
+      return buildConversationMarkdown(anchorEl, includeTime, title);
+    }
+
     function safeFileName(title) {
       const base = (title || 'antigravity-chat').replace(/[<>:"/\\|?*\x00-\x1f]/g, '-').replace(/\s+/g, '-').slice(0, 60).replace(/^-+|-+$/g, '') || 'antigravity-chat';
       const d = new Date();
@@ -1553,12 +1593,118 @@
       return base + '_' + stamp + '.md';
     }
 
+    async function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        return;
+      }
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+    }
+
+    function triggerDownload(text, title) {
+      const blob = new Blob([text], { type: 'text/markdown;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = safeFileName(title);
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    window.__ruExportConversation = async function exportConversation(mode, cascadeId, fallbackTitle, anchorEl, includeTime) {
+      const res = await fetchFullConversationMarkdown(cascadeId, anchorEl, includeTime !== false, fallbackTitle);
+      if (!res || !res.text) return false;
+      if (mode === 'copy') {
+        await copyText(res.text);
+      } else {
+        triggerDownload(res.text, res.title);
+      }
+      return true;
+    };
+
+    window.__ruPushSidebarExportMenuItems = function pushSidebarExportMenuItems(items, cascadeId, title, iconFn, focusFn) {
+      if (!Array.isArray(items) || !cascadeId) return;
+      items.push(
+        {
+          id: 'export-md-download',
+          label: UI.exportDownloadMd || 'Download .md file',
+          icon: iconFn ? iconFn('download') : null,
+          testId: 'conversation-export-md-menu-item',
+          onClick: () => {
+            if (focusFn) focusFn();
+            void window.__ruExportConversation('download', cascadeId, title, null, true);
+          }
+        },
+        {
+          id: 'export-md-copy',
+          label: UI.exportCopyMd || 'Copy as Markdown',
+          icon: iconFn ? iconFn('article') : null,
+          testId: 'conversation-copy-md-menu-item',
+          onClick: () => {
+            if (focusFn) focusFn();
+            void window.__ruExportConversation('copy', cascadeId, title, null, true);
+          }
+        }
+      );
+    };
+
+    let __SidebarExportBtnComp = null;
+    window.__ruRenderSidebarExportButton = function renderSidebarExportButton(D, Nq, BtnComp, cascadeId, title, TooltipComp) {
+      if (!__SidebarExportBtnComp) {
+        __SidebarExportBtnComp = function SidebarExportButton({ D, Nq, BtnComp, cascadeId, title, TooltipComp }) {
+          const [busy, setBusy] = D.useState(false);
+          const [done, setDone] = D.useState(false);
+          const tooltipId = D.useId();
+          const label = UI.exportDownloadMd || 'Download .md file';
+
+          const onExportClick = D.useCallback(async (e) => {
+            e.stopPropagation();
+            e.preventDefault();
+            if (busy) return;
+            setBusy(true);
+            try {
+              const ok = await window.__ruExportConversation('download', cascadeId, title, null, true);
+              if (ok) {
+                setDone(true);
+                setTimeout(() => setDone(false), 1200);
+              }
+            } finally {
+              setBusy(false);
+            }
+          }, [busy, cascadeId, title]);
+
+          return D.createElement(D.Fragment, null,
+            D.createElement(BtnComp, {
+              size: 'icon',
+              variant: 'ghost',
+              onClick: onExportClick,
+              'aria-label': label,
+              'data-testid': 'conversation-export-button',
+              'data-tooltip-id': tooltipId
+            }, D.createElement(Nq, { name: done ? 'check' : 'download', size: 16 })),
+            TooltipComp ? D.createElement(TooltipComp, { id: tooltipId, place: 'top' }, label) : null
+          );
+        };
+      }
+      return D.createElement(__SidebarExportBtnComp, { D, Nq, BtnComp, cascadeId, title, TooltipComp });
+    };
+
     let __ExportBtnComp = null;
     window.__ruRenderExportChatButton = function renderExportChatButton(D, Nq, TooltipComp) {
       if (!__ExportBtnComp) {
         __ExportBtnComp = function ExportChatButton({ D, Nq, TooltipComp }) {
           const [isOpen, setIsOpen] = D.useState(false);
           const [copied, setCopied] = D.useState(false);
+          const [busy, setBusy] = D.useState(false);
           const [emptyErr, setEmptyErr] = D.useState(false);
           const [includeTime, setIncludeTime] = D.useState(true);
           const [msgCount, setMsgCount] = D.useState(0);
@@ -1580,47 +1726,28 @@
             return () => document.removeEventListener('pointerdown', onPointerDown);
           }, [isOpen]);
 
-          const handleCopy = D.useCallback(async () => {
-            const res = buildConversationMarkdown(btnRef.current, includeTime);
-            if (!res.count || !res.text) {
-              setEmptyErr(true);
-              return;
-            }
+          const runAction = D.useCallback(async (mode) => {
+            if (busy) return;
+            setBusy(true);
+            setEmptyErr(false);
             try {
-              if (navigator.clipboard && navigator.clipboard.writeText) {
-                await navigator.clipboard.writeText(res.text);
-              } else {
-                const ta = document.createElement('textarea');
-                ta.value = res.text;
-                ta.style.position = 'fixed';
-                ta.style.opacity = '0';
-                document.body.appendChild(ta);
-                ta.select();
-                document.execCommand('copy');
-                ta.remove();
+              const ok = await window.__ruExportConversation(mode, '', '', btnRef.current, includeTime);
+              if (!ok) {
+                setEmptyErr(true);
+                return;
               }
-              setCopied(true);
-              setTimeout(() => { setCopied(false); setIsOpen(false); }, 1100);
-            } catch {}
-          }, [includeTime]);
-
-          const handleDownload = D.useCallback(() => {
-            const res = buildConversationMarkdown(btnRef.current, includeTime);
-            if (!res.count || !res.text) {
+              if (mode === 'copy') {
+                setCopied(true);
+                setTimeout(() => { setCopied(false); setIsOpen(false); }, 1100);
+              } else {
+                setIsOpen(false);
+              }
+            } catch {
               setEmptyErr(true);
-              return;
+            } finally {
+              setBusy(false);
             }
-            const blob = new Blob([res.text], { type: 'text/markdown;charset=utf-8' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = safeFileName(res.title);
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
-            setTimeout(() => URL.revokeObjectURL(url), 1000);
-            setIsOpen(false);
-          }, [includeTime]);
+          }, [busy, includeTime]);
 
           const labelTitle = UI.exportChatTitle || 'Export Markdown';
           return D.createElement('div', { className: 'relative shrink-0 flex items-center' },
@@ -1644,21 +1771,23 @@
                   D.createElement(Nq, { name: 'article', size: 15, className: 'text-primary shrink-0' }),
                   D.createElement('span', { className: 'text-xs font-semibold text-foreground truncate' }, labelTitle)
                 ),
-                D.createElement('span', { className: 'text-[10px] text-muted-foreground bg-secondary px-1.5 py-0.5 rounded shrink-0' }, msgCount)
+                msgCount > 0 ? D.createElement('span', { className: 'text-[10px] text-muted-foreground bg-secondary px-1.5 py-0.5 rounded shrink-0' }, msgCount) : null
               ),
               D.createElement('div', { className: 'p-2 flex flex-col gap-1.5' },
                 D.createElement('button', {
                   type: 'button',
-                  onClick: handleCopy,
-                  className: 'w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-primary text-primary-foreground hover:opacity-90 text-xs font-medium cursor-pointer transition-opacity'
+                  disabled: busy,
+                  onClick: () => runAction('copy'),
+                  className: 'w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-primary text-primary-foreground hover:opacity-90 text-xs font-medium cursor-pointer transition-opacity disabled:opacity-50'
                 },
                   D.createElement(Nq, { name: copied ? 'check' : 'article', size: 14 }),
                   D.createElement('span', { className: 'truncate' }, copied ? (UI.exportCopied || 'Copied!') : (UI.exportCopyMd || 'Copy as Markdown'))
                 ),
                 D.createElement('button', {
                   type: 'button',
-                  onClick: handleDownload,
-                  className: 'w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-secondary text-secondary-foreground hover:bg-muted text-xs font-medium cursor-pointer transition-colors'
+                  disabled: busy,
+                  onClick: () => runAction('download'),
+                  className: 'w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-secondary text-secondary-foreground hover:bg-muted text-xs font-medium cursor-pointer transition-colors disabled:opacity-50'
                 },
                   D.createElement(Nq, { name: 'download', size: 14 }),
                   D.createElement('span', { className: 'truncate' }, UI.exportDownloadMd || 'Download .md file')
