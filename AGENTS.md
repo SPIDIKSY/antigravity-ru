@@ -54,7 +54,7 @@ node verify.js <версия>
 
 Установщики `install.ps1` и `install.sh` сначала качают компактный архив нужной версии из **GitHub Releases** (~7–8 МБ), и только при его отсутствии откатываются на полный архив репозитория (`main.zip`, 230+ МБ).
 
-1. Закоммитить и запушить изменения в `main` (`git push origin main`).
+1. Закоммитить и запушить изменения в `main` (`git push origin main`). **Сами архивы `antigravity-ru-*.zip` в `main` не коммитить** (они в `.gitignore` и хранятся только в GitHub Releases).
 2. Собрать ZIP-архив `antigravity-ru-<версия>.zip` со структурой каталогов строго `resources/<версия>/app.asar` и `resources/<версия>/web_bundle_ru/...` с прямыми слэшами `/` в именах записей ZIP (для совместимости `Expand-Archive` на Windows и `unzip` на macOS).
 3. Опубликовать релиз `v<версия>` с прикреплённым архивом и пометкой `--latest`:
    ```bash
