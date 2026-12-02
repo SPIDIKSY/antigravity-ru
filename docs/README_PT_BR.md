@@ -6,16 +6,16 @@
 
 # 🌍 Localizador do Antigravity 2
 
-**Localização completa do Google Antigravity 2 em 12 idiomas para Windows, macOS (Intel e Apple Silicon) e Linux (x64 e arm64) em um único comando.**
+**Localização completa do Google Antigravity 2 em 13 idiomas para Windows, macOS (Intel e Apple Silicon) e Linux (x64 e arm64) em um único comando.**
 
 *Instale uma única vez — as traduções atualizam sozinhas na IDE, os idiomas mudam em 1 clique e atualizações da IDE são detectadas automaticamente.*
 
-[English](../README.md) · [Русский](README_RU.md) · [简体中文](README_ZH_CN.md) · [繁體中文](README_ZH_TW.md) · [Українська](README_UK.md) · [Español](README_ES.md) · **Português** · [Deutsch](README_DE.md) · [Français](README_FR.md) · [日本語](README_JA.md) · [한국어](README_KO.md) · [Türkçe](README_TR.md) · [Polski](README_PL.md)
+[English](../README.md) · [Русский](README_RU.md) · [简体中文](README_ZH_CN.md) · [繁體中文](README_ZH_TW.md) · [Українська](README_UK.md) · [Беларуская](README_BE.md) · [Español](README_ES.md) · **Português** · [Deutsch](README_DE.md) · [Français](README_FR.md) · [日本語](README_JA.md) · [한국어](README_KO.md) · [Türkçe](README_TR.md) · [Polski](README_PL.md)
 
 <br>
 
 [![Antigravity](https://img.shields.io/badge/Antigravity-2.37.0-6366f1?style=for-the-badge&logo=google&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
-[![Languages](https://img.shields.io/badge/Languages-12%20(Auto--Detect)-10b981?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru)
+[![Languages](https://img.shields.io/badge/Languages-13%20(Auto--Detect)-10b981?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru)
 [![Platform](https://img.shields.io/badge/Windows%20%7C%20macOS%20%7C%20Linux-0078D6?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
 [![License](https://img.shields.io/badge/MIT-License-f59e0b?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru/blob/main/LICENSE)
 
@@ -32,7 +32,7 @@
 
 Versões suportadas: `2.37.0`, `2.36.0`, `2.35.0`, `2.34.0`, `2.33.0`, `2.32.1`, `2.31.2`, `2.31.0`, `2.29.1`, `2.29.0`, `2.28.0`, `2.26.0`, `2.25.0`.
 
-A partir da versão `2.37.0`, há suporte a **12 idiomas** (`ru`, `zh-CN`, `zh-TW`, `uk`, `es`, `pt-BR`, `de`, `fr`, `ja`, `ko`, `tr`, `pl`) com detecção automática do idioma do sistema e menu interativo (além de `--lang <código>` / `-Lang <código>`). Apenas o motor e o idioma escolhido são baixados. Versões abaixo da `2.37.0` suportam apenas `ru`.
+A partir da versão `2.37.0`, há suporte a **13 idiomas** (`ru`, `zh-CN`, `zh-TW`, `uk`, `es`, `pt-BR`, `de`, `fr`, `ja`, `ko`, `tr`, `pl`) com detecção automática do idioma do sistema e menu interativo (além de `--lang <código>` / `-Lang <código>`). Apenas o motor e o idioma escolhido são baixados. Versões abaixo da `2.37.0` suportam apenas `ru`.
 
 Se a sua versão do Antigravity for mais recente que a última listada acima, execute com `-Force` / `--force` para instalar o pacote mais recente (`2.37.0`, tradução parcial de novos elementos possível):
 
@@ -55,7 +55,7 @@ Se a sua versão do Antigravity for mais recente que a última listada acima, ex
 <summary><b>Recursos integrados (além da tradução)</b></summary>
 <br>
 
-- **Gerenciador integrado de idiomas e atualizações** — alterne entre 12 idiomas, verifique atualizações no GitHub ou restaure o inglês original em 1 clique via `Ajuda → Localização e atualizações…` (Windows/Linux).
+- **Gerenciador integrado de idiomas e atualizações** — alterne entre 13 idiomas, verifique atualizações no GitHub ou restaure o inglês original em 1 clique via `Ajuda → Localização e atualizações…` (Windows/Linux).
 - **Assistente de recuperação pós-atualização** — auxiliar leve fora da pasta do app: verifica ao iniciar se uma atualização da IDE removeu a localização e oferece atualização em 1 clique, modo de compatibilidade ou abertura em inglês.
 - **Projetos fixados** — fixe pastas importantes em uma seção separada usando `⋮` ou o botão direito do mouse (`2.32.1+`).
 - **Menções coloridas** — destaque por cor para marcadores `@` e `/` no chat e no menu «Adicionar contexto» (`2.28.0+`).
@@ -83,7 +83,7 @@ Abra uma **[Issue no GitHub](https://github.com/SPIDIKSY/antigravity-ru/issues/n
 irm https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.ps1 | iex
 ```
 
-O menu interativo permite confirmar a instalação, alternar entre os 12 idiomas ou restaurar os arquivos originais. Para definir um idioma diretamente: `-Lang pt-BR`.
+O menu interativo permite confirmar a instalação, alternar entre os 13 idiomas ou restaurar os arquivos originais. Para definir um idioma diretamente: `-Lang pt-BR`.
 
 </details>
 
@@ -191,7 +191,7 @@ curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/instal
 
 Você não precisa reinstalar a localização toda vez que saem novas traduções ou uma nova versão da IDE:
 
-- **Atualizações automáticas de tradução e troca de idioma (na IDE):** ao iniciar o Antigravity, um módulo integrado verifica o GitHub (`versions.json`). Se houver novos dicionários, uma janela de atualização aparece na própria IDE. Você também pode abri-la via `Ajuda → Localização e atualizações…` (Windows/Linux) para alternar entre 12 idiomas ou voltar ao inglês em 1 clique.
+- **Atualizações automáticas de tradução e troca de idioma (na IDE):** ao iniciar o Antigravity, um módulo integrado verifica o GitHub (`versions.json`). Se houver novos dicionários, uma janela de atualização aparece na própria IDE. Você também pode abri-la via `Ajuda → Localização e atualizações…` (Windows/Linux) para alternar entre 13 idiomas ou voltar ao inglês em 1 clique.
 - **Proteção contra atualizações do Antigravity:** atualizações silenciosas em segundo plano ficam desativadas. Se você atualizar manualmente (sobrescrevendo `app.asar`), o auxiliar externo no perfil do usuário detecta na inicialização e oferece atualização em 1 clique, modo de compatibilidade ou abertura em inglês.
 - **Validação segura e backup:** todo arquivo baixado tem a sintaxe validada antes da substituição em disco, e o backup original do `app.asar` é sempre preservado.
 

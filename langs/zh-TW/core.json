@@ -123,6 +123,9 @@
     "btnLater": "稍後",
     "updating": "正在下載並驗證檔案...",
     "errNoWrite": "缺少應用程式資料夾寫入權限，請以系統管理員/sudo 執行安裝程式。",
-    "confirmRestore": "確定要還原英文原版並重啟 Antigravity 嗎？"
+    "confirmRestore": "確定要還原英文原版並重啟 Antigravity 嗎？",
+    "autoUpdateLabel": "啟動時自動檢查翻譯更新",
+    "autoUpdateOn": "已開啟啟動時自動檢查更新。",
+    "autoUpdateOff": "已關閉啟動時自動檢查更新。"
   }
 }

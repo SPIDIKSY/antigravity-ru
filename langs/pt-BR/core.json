@@ -123,6 +123,9 @@
     "btnLater": "Mais tarde",
     "updating": "Baixando e validando arquivos...",
     "errNoWrite": "Sem permissão de escrita na pasta do app. Execute o instalador como administrador/sudo.",
-    "confirmRestore": "Restaurar a interface original em inglês e reiniciar o Antigravity?"
+    "confirmRestore": "Restaurar a interface original em inglês e reiniciar o Antigravity?",
+    "autoUpdateLabel": "Verificar atualizações de tradução ao iniciar",
+    "autoUpdateOn": "Verificação automática de atualizações ativada.",
+    "autoUpdateOff": "Verificação automática de atualizações desativada."
   }
 }

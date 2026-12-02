@@ -25,7 +25,7 @@
 
 ## 3. Патчи веб-бандла (`resources\<версия>\web_bundle_ru\`) и языки (`langs\<код>\`)
 
-- **Языковые пакеты (`langs/<код>/`)** для `2.37.0+` (`ru`, `zh-CN`, `zh-TW`, `uk`, `es`, `pt-BR`, `de`, `fr`, `ja`, `ko`, `tr`, `pl`):
+- **Языковые пакеты (`langs/<код>/`)** для `2.37.0+` (`ru`, `zh-CN`, `zh-TW`, `uk`, `be`, `es`, `pt-BR`, `de`, `fr`, `ja`, `ko`, `tr`, `pl`):
   - `core.json` — переводы 6 модулей Electron.
   - `web.js` — `DICT`, `RULES`, UI-строки, встроенные шаблоны промптов и форматтеры (`formatQuestions`, `formatEmptySearch`, `formatEmptyList`, `formatCommitModal`).
 - **`i18n-engine.js`**: универсальный движок без зашитых строк конкретного языка (DOM-хуки, `MutationObserver`, «Закреплённые проекты», «Мои промпты», `__ruTranslateMenu`). Проверить, что используемые иконки (`restart_alt` и др.) присутствуют в карте иконок `main.js`.

@@ -123,6 +123,9 @@
     "btnLater": "Später",
     "updating": "Dateien werden heruntergeladen & geprüft...",
     "errNoWrite": "Keine Schreibrechte im Programmordner. Installer mit Admin/sudo ausführen.",
-    "confirmRestore": "Originale englische Oberfläche wiederherstellen und Antigravity neu starten?"
+    "confirmRestore": "Originale englische Oberfläche wiederherstellen und Antigravity neu starten?",
+    "autoUpdateLabel": "Beim Start automatisch nach Übersetzungs-Updates suchen",
+    "autoUpdateOn": "Automatische Update-Prüfung aktiviert.",
+    "autoUpdateOff": "Automatische Update-Prüfung deaktiviert."
   }
 }

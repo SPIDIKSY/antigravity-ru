@@ -123,6 +123,9 @@
     "btnLater": "Później",
     "updating": "Pobieranie i sprawdzanie plików...",
     "errNoWrite": "Brak uprawnień zapisu do folderu aplikacji. Uruchom instalator z sudo/adminem.",
-    "confirmRestore": "Przywrócić oryginalny angielski interfejs i uruchomić ponownie Antigravity?"
+    "confirmRestore": "Przywrócić oryginalny angielski interfejs i uruchomić ponownie Antigravity?",
+    "autoUpdateLabel": "Automatycznie sprawdzaj aktualizacje tłumaczenia przy starcie",
+    "autoUpdateOn": "Automatyczne sprawdzanie aktualizacji włączone.",
+    "autoUpdateOff": "Automatyczne sprawdzanie aktualizacji wyłączone."
   }
 }

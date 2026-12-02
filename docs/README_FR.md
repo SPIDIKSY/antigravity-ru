@@ -6,16 +6,16 @@
 
 # 🌍 Localisateur Antigravity 2
 
-**Localisation complète de Google Antigravity 2 en 12 langues pour Windows, macOS (Intel et Apple Silicon) et Linux (x64 et arm64) en une seule commande.**
+**Localisation complète de Google Antigravity 2 en 13 langues pour Windows, macOS (Intel et Apple Silicon) et Linux (x64 et arm64) en une seule commande.**
 
 *Installez une seule fois — les traductions se mettent à jour dans l'IDE, les langues changent en 1 clic et les mises à jour de l'IDE sont détectées automatiquement.*
 
-[English](../README.md) · [Русский](README_RU.md) · [简体中文](README_ZH_CN.md) · [繁體中文](README_ZH_TW.md) · [Українська](README_UK.md) · [Español](README_ES.md) · [Português](README_PT_BR.md) · [Deutsch](README_DE.md) · **Français** · [日本語](README_JA.md) · [한국어](README_KO.md) · [Türkçe](README_TR.md) · [Polski](README_PL.md)
+[English](../README.md) · [Русский](README_RU.md) · [简体中文](README_ZH_CN.md) · [繁體中文](README_ZH_TW.md) · [Українська](README_UK.md) · [Беларуская](README_BE.md) · [Español](README_ES.md) · [Português](README_PT_BR.md) · [Deutsch](README_DE.md) · **Français** · [日本語](README_JA.md) · [한국어](README_KO.md) · [Türkçe](README_TR.md) · [Polski](README_PL.md)
 
 <br>
 
 [![Antigravity](https://img.shields.io/badge/Antigravity-2.37.0-6366f1?style=for-the-badge&logo=google&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
-[![Languages](https://img.shields.io/badge/Languages-12%20(Auto--Detect)-10b981?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru)
+[![Languages](https://img.shields.io/badge/Languages-13%20(Auto--Detect)-10b981?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru)
 [![Platform](https://img.shields.io/badge/Windows%20%7C%20macOS%20%7C%20Linux-0078D6?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
 [![License](https://img.shields.io/badge/MIT-License-f59e0b?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru/blob/main/LICENSE)
 
@@ -32,7 +32,7 @@
 
 Versions prises en charge : `2.37.0`, `2.36.0`, `2.35.0`, `2.34.0`, `2.33.0`, `2.32.1`, `2.31.2`, `2.31.0`, `2.29.1`, `2.29.0`, `2.28.0`, `2.26.0`, `2.25.0`.
 
-À partir de la `2.37.0`, **12 langues** sont prises en charge (`ru`, `zh-CN`, `zh-TW`, `uk`, `es`, `pt-BR`, `de`, `fr`, `ja`, `ko`, `tr`, `pl`) avec détection automatique de la langue système et menu interactif (ou `--lang <code>` / `-Lang <code>`). Seuls le moteur et la langue choisie sont téléchargés. Les versions antérieures à `2.37.0` ne prennent en charge que `ru`.
+À partir de la `2.37.0`, **13 langues** sont prises en charge (`ru`, `zh-CN`, `zh-TW`, `uk`, `es`, `pt-BR`, `de`, `fr`, `ja`, `ko`, `tr`, `pl`) avec détection automatique de la langue système et menu interactif (ou `--lang <code>` / `-Lang <code>`). Seuls le moteur et la langue choisie sont téléchargés. Les versions antérieures à `2.37.0` ne prennent en charge que `ru`.
 
 Si votre version d'Antigravity est plus récente que la dernière listée ci-dessus, lancez avec `-Force` / `--force` pour appliquer le dernier pack (`2.37.0`, traduction partielle possible des nouveaux éléments) :
 
@@ -55,7 +55,7 @@ Si votre version d'Antigravity est plus récente que la dernière listée ci-des
 <summary><b>Fonctionnalités intégrées (au-delà de la traduction)</b></summary>
 <br>
 
-- **Gestionnaire intégré de langues et de mises à jour** — basculez entre 12 langues, vérifiez les mises à jour sur GitHub ou restaurez l'anglais d'origine en 1 clic depuis `Aide → Localisation et mises à jour…` (Windows/Linux).
+- **Gestionnaire intégré de langues et de mises à jour** — basculez entre 13 langues, vérifiez les mises à jour sur GitHub ou restaurez l'anglais d'origine en 1 clic depuis `Aide → Localisation et mises à jour…` (Windows/Linux).
 - **Assistant de récupération après mise à jour** — utilitaire léger hors du dossier de l'application : vérifie au démarrage si une mise à jour de l'IDE a écrasé la traduction et propose la mise à jour en 1 clic, la compatibilité ou le lancement en anglais.
 - **Projets épinglés** — épinglez vos dossiers importants dans une section dédiée via `⋮` ou le clic droit (`2.32.1+`).
 - **Mentions colorées** — puces de contexte `@` et `/` colorées dans le chat et le menu « Ajouter un contexte » (`2.28.0+`).
@@ -83,7 +83,7 @@ Ouvrez une **[Issue sur GitHub](https://github.com/SPIDIKSY/antigravity-ru/issue
 irm https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.ps1 | iex
 ```
 
-Le menu interactif permet de confirmer l'installation, de changer parmi les 12 langues ou de restaurer les fichiers d'origine. Pour définir directement la langue : `-Lang fr`.
+Le menu interactif permet de confirmer l'installation, de changer parmi les 13 langues ou de restaurer les fichiers d'origine. Pour définir directement la langue : `-Lang fr`.
 
 </details>
 
@@ -191,7 +191,7 @@ curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/instal
 
 Inutile de réinstaller manuellement à chaque mise à jour de traduction ou d'Antigravity :
 
-- **Mises à jour automatiques des traductions et changement de langue (dans l'IDE) :** au démarrage d'Antigravity, un module intégré vérifie GitHub (`versions.json`). Si de nouveaux dictionnaires sont disponibles, une fenêtre s'affiche dans l'IDE. Accessible aussi via `Aide → Localisation et mises à jour…` (Windows/Linux) pour passer entre les 12 langues ou restaurer l'anglais en 1 clic.
+- **Mises à jour automatiques des traductions et changement de langue (dans l'IDE) :** au démarrage d'Antigravity, un module intégré vérifie GitHub (`versions.json`). Si de nouveaux dictionnaires sont disponibles, une fenêtre s'affiche dans l'IDE. Accessible aussi via `Aide → Localisation et mises à jour…` (Windows/Linux) pour passer entre les 13 langues ou restaurer l'anglais en 1 clic.
 - **Protection lors des mises à jour d'Antigravity :** les mises à jour silencieuses en arrière-plan sont désactivées. Si vous mettez à jour Antigravity manuellement (`app.asar` remplacé), l'assistant externe léger dans votre profil utilisateur le détecte au démarrage et propose la mise à jour en 1 clic, le mode compatibilité ou le lancement en anglais.
 - **Validation sûre et sauvegarde :** chaque fichier téléchargé est vérifié avant remplacement et la sauvegarde d'origine de `app.asar` est toujours conservée.
 

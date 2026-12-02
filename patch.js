@@ -114,6 +114,7 @@ const LANG_LIST = [
   { code: "zh-CN", name: "简体中文" },
   { code: "zh-TW", name: "繁體中文" },
   { code: "uk", name: "Українська" },
+  { code: "be", name: "Беларуская" },
   { code: "es", name: "Español" },
   { code: "pt-BR", name: "Português (Brasil)" },
   { code: "de", name: "Deutsch" },
@@ -133,7 +134,7 @@ function readMeta() {
   try {
     if (fs.existsSync(metaPath)) return JSON.parse(fs.readFileSync(metaPath, "utf8"));
   } catch {}
-  return { version: electron_1.app.getVersion() || "2.37.0", revision: 1, lang: "ru" };
+  return { version: electron_1.app.getVersion() || "2.37.0", revision: 1, lang: "ru", autoUpdate: true };
 }
 
 function fetchText(url) {
@@ -189,10 +190,12 @@ async function applyLanguageOrUpdate(targetLang, remoteInfo) {
   new vm.Script(webText);
   new vm.Script(engineText);
 
+  const prevMeta = readMeta();
+  const autoUpdate = prevMeta.autoUpdate !== false;
   atomicWrite(path.join(bundleDir, "core.json"), coreText);
   atomicWrite(path.join(bundleDir, "lang.js"), webText);
   atomicWrite(path.join(bundleDir, "i18n-engine.js"), engineText);
-  atomicWrite(path.join(bundleDir, "meta.json"), JSON.stringify({ version: packVer, revision: rev, lang: targetLang }, null, 2) + "\\n");
+  atomicWrite(path.join(bundleDir, "meta.json"), JSON.stringify({ version: packVer, revision: rev, lang: targetLang, autoUpdate }, null, 2) + "\\n");
 
   electron_1.app.relaunch();
   electron_1.app.exit(0);
@@ -260,6 +263,8 @@ function buildHtml(token, statusMsg, isUpdateAvailable, errorMsg) {
   button.primary { background: var(--acc); color: #fff; border-color: transparent; }
   button.danger { color: #ff7b7b; }
   .row-btn { display: flex; gap: 8px; }
+  label.chk { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); cursor: pointer; user-select: none; margin-top: 2px; }
+  label.chk input { width: 15px; height: 15px; accent-color: var(--acc); cursor: pointer; }
 </style>
 </head>
 <body>
@@ -283,6 +288,10 @@ function buildHtml(token, statusMsg, isUpdateAvailable, errorMsg) {
   <div class="card">
     <select id="langSel">\${options}</select>
     <button class="primary" onclick="act('apply', document.getElementById('langSel').value)">\${m("btnApplyLang", "Apply Language & Restart")}</button>
+    <label class="chk">
+      <input type="checkbox" \${meta.autoUpdate !== false ? "checked" : ""} onchange="act('toggleAuto')">
+      <span>\${m("autoUpdateLabel", "Auto-check translation updates on startup")}</span>
+    </label>
   </div>
 
   <div class="actions">
@@ -365,6 +374,20 @@ function openManagerWindow(initialStatus) {
       managerWin.close();
       return;
     }
+    if (action === "toggleAuto") {
+      try {
+        const meta = readMeta();
+        meta.autoUpdate = meta.autoUpdate === false ? true : false;
+        atomicWrite(path.join(i18nCore.resolveBundleDir(), "meta.json"), JSON.stringify(meta, null, 2) + "\\n");
+        const msg = meta.autoUpdate
+          ? i18nCore.t("manager", "autoUpdateOn", "Auto-check for updates enabled.")
+          : i18nCore.t("manager", "autoUpdateOff", "Auto-check for updates disabled.");
+        render(msg, false, "");
+      } catch (e) {
+        render("", false, (e && e.message) || String(e));
+      }
+      return;
+    }
     if (action === "check") {
       try {
         const st = await fetchStatusText();
@@ -412,6 +435,7 @@ function openManagerWindow(initialStatus) {
 function scheduleUpdateCheck() {
   if (checkScheduled) return;
   checkScheduled = true;
+  if (readMeta().autoUpdate === false) return;
   setTimeout(async () => {
     try {
       const st = await fetchStatusText();

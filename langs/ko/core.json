@@ -123,6 +123,9 @@
     "btnLater": "나중에",
     "updating": "파일 다운로드 및 검증 중...",
     "errNoWrite": "앱 폴더 쓰기 권한이 없습니다. 관리자/sudo로 설치기를 실행하세요.",
-    "confirmRestore": "원본 영어 UI로 복원하고 Antigravity를 다시 시작할까요?"
+    "confirmRestore": "원본 영어 UI로 복원하고 Antigravity를 다시 시작할까요?",
+    "autoUpdateLabel": "시작 시 번역 업데이트 자동 확인",
+    "autoUpdateOn": "자동 업데이트 확인이 활성화되었습니다.",
+    "autoUpdateOff": "자동 업데이트 확인이 비활성화되었습니다."
   }
 }

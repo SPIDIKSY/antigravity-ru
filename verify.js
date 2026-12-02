@@ -13,7 +13,7 @@ const { execFileSync } = require('child_process');
 
 const ROOT = __dirname;
 
-const EXPECTED_LANGS = ['ru', 'zh-CN', 'zh-TW', 'uk', 'es', 'pt-BR', 'de', 'fr', 'ja', 'ko', 'tr', 'pl'];
+const EXPECTED_LANGS = ['ru', 'zh-CN', 'zh-TW', 'uk', 'be', 'es', 'pt-BR', 'de', 'fr', 'ja', 'ko', 'tr', 'pl'];
 
 const ASAR_CHECKS_LEGACY = [
   { file: 'dist/languageServer.js', marker: '--web_bundle_path=' },
@@ -147,7 +147,7 @@ function checkAsar(ver, errors) {
     if (!content.includes(marker)) {
       errors.push(`В resources/${ver}/app.asar (${file}) отсутствует патч: ${marker}`);
     }
-    const cyrCheck = file === 'dist/i18nManager.js' ? content.replace(/Русский|Українська/g, '') : content;
+    const cyrCheck = file === 'dist/i18nManager.js' ? content.replace(/Русский|Українська|Беларуская/g, '') : content;
     if (multilang && /[а-яА-ЯёЁ]/.test(cyrCheck)) {
       errors.push(`В универсальном resources/${ver}/app.asar (${file}) осталась кириллица`);
     }
@@ -338,6 +338,7 @@ function checkWebBundle(ver, errors) {
         !core.menu?.items?.File ||
         !core.menu?.localizationManager ||
         !core.manager?.title ||
+        !core.manager?.autoUpdateLabel ||
         !core.tray?.runningAgents ||
         !core.main?.confirmQuitTitle ||
         !core.updater?.checkForUpdates ||

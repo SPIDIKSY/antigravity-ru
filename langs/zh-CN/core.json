@@ -123,6 +123,9 @@
     "btnLater": "稍后",
     "updating": "正在下载并校验文件...",
     "errNoWrite": "没有应用目录写入权限，请使用管理员/sudo 运行安装脚本。",
-    "confirmRestore": "确定恢复为英文原版并重启 Antigravity 吗？"
+    "confirmRestore": "确定恢复为英文原版并重启 Antigravity 吗？",
+    "autoUpdateLabel": "启动时自动检查翻译更新",
+    "autoUpdateOn": "已开启启动时自动检查更新。",
+    "autoUpdateOff": "已关闭启动时自动检查更新。"
   }
 }

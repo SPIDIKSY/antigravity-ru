@@ -123,6 +123,9 @@
     "btnLater": "Plus tard",
     "updating": "Téléchargement et vérification...",
     "errNoWrite": "Droits d’écriture manquants. Lancez l’installateur avec sudo/administrateur.",
-    "confirmRestore": "Restaurer l’interface anglaise d’origine et redémarrer Antigravity ?"
+    "confirmRestore": "Restaurer l’interface anglaise d’origine et redémarrer Antigravity ?",
+    "autoUpdateLabel": "Vérifier les mises à jour de traduction au démarrage",
+    "autoUpdateOn": "Vérification automatique des mises à jour activée.",
+    "autoUpdateOff": "Vérification automatique des mises à jour désactivée."
   }
 }

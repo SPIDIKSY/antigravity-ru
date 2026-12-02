@@ -6,16 +6,16 @@
 
 # 🌍 Antigravity 2 多语言本地化工具
 
-**一条命令为 Windows、macOS（Intel 与 Apple Silicon）和 Linux（x64 与 arm64）上的 Google Antigravity 2 提供 12 种语言完整本地化。**
+**一条命令为 Windows、macOS（Intel 与 Apple Silicon）和 Linux（x64 与 arm64）上的 Google Antigravity 2 提供 13 种语言完整本地化。**
 
 *一次安装即可 — 翻译在 IDE 内自动更新，12 种语言一键切换，IDE 更新也会自动检测。*
 
-[English](../README.md) · [Русский](README_RU.md) · **简体中文** · [繁體中文](README_ZH_TW.md) · [Українська](README_UK.md) · [Español](README_ES.md) · [Português](README_PT_BR.md) · [Deutsch](README_DE.md) · [Français](README_FR.md) · [日本語](README_JA.md) · [한국어](README_KO.md) · [Türkçe](README_TR.md) · [Polski](README_PL.md)
+[English](../README.md) · [Русский](README_RU.md) · **简体中文** · [繁體中文](README_ZH_TW.md) · [Українська](README_UK.md) · [Беларуская](README_BE.md) · [Español](README_ES.md) · [Português](README_PT_BR.md) · [Deutsch](README_DE.md) · [Français](README_FR.md) · [日本語](README_JA.md) · [한국어](README_KO.md) · [Türkçe](README_TR.md) · [Polski](README_PL.md)
 
 <br>
 
 [![Antigravity](https://img.shields.io/badge/Antigravity-2.37.0-6366f1?style=for-the-badge&logo=google&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
-[![Languages](https://img.shields.io/badge/Languages-12%20(Auto--Detect)-10b981?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru)
+[![Languages](https://img.shields.io/badge/Languages-13%20(Auto--Detect)-10b981?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru)
 [![Platform](https://img.shields.io/badge/Windows%20%7C%20macOS%20%7C%20Linux-0078D6?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
 [![License](https://img.shields.io/badge/MIT-License-f59e0b?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru/blob/main/LICENSE)
 
@@ -32,7 +32,7 @@
 
 支持版本：`2.37.0`、`2.36.0`、`2.35.0`、`2.34.0`、`2.33.0`、`2.32.1`、`2.31.2`、`2.31.0`、`2.29.1`、`2.29.0`、`2.28.0`、`2.26.0`、`2.25.0`。
 
-自 `2.37.0` 起支持 **12 种语言**（`ru`、`zh-CN`、`zh-TW`、`uk`、`es`、`pt-BR`、`de`、`fr`、`ja`、`ko`、`tr`、`pl`），支持自动识别系统语言和交互式菜单（也可使用 `--lang <代码>` / `-Lang <代码>`）。仅下载核心引擎与所选语言。`2.37.0` 以下版本仅支持 `ru`。
+自 `2.37.0` 起支持 **13 种语言**（`ru`、`zh-CN`、`zh-TW`、`uk`、`es`、`pt-BR`、`de`、`fr`、`ja`、`ko`、`tr`、`pl`），支持自动识别系统语言和交互式菜单（也可使用 `--lang <代码>` / `-Lang <代码>`）。仅下载核心引擎与所选语言。`2.37.0` 以下版本仅支持 `ru`。
 
 如果您的 Antigravity 版本高于上述最新版本，请使用 `-Force` / `--force` 参数安装最新包（`2.37.0`，新增界面元素可能仅部分翻译）：
 
@@ -55,7 +55,7 @@
 <summary><b>内置增强功能（不止于翻译）</b></summary>
 <br>
 
-- **内置语言与更新管理器** — 通过 `帮助 → 本地化与更新…`（Windows/Linux）一键切换 12 种语言、检查 GitHub 更新或恢复原版英文。
+- **内置语言与更新管理器** — 通过 `帮助 → 本地化与更新…`（Windows/Linux）一键切换 13 种语言、检查 GitHub 更新或恢复原版英文。
 - **更新恢复助手** — 位于应用目录外的轻量启动助手：启动时检测 IDE 更新是否覆盖了汉化，并提供一键更新、兼容迁移或启动原版英文。
 - **置顶项目** — 通过 `⋮` 或右键将常用文件夹固定到单独的“置顶项目”分组（`2.32.1+`）。
 - **彩色上下文标签** — 在聊天输入框与“添加上下文”菜单中为 `@` 和 `/` 标签着色（`2.28.0+`）。
@@ -83,7 +83,7 @@
 irm https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.ps1 | iex
 ```
 
-交互式菜单支持确认安装、在 12 种语言间切换或恢复原始文件。直接指定语言：`-Lang zh-CN`。
+交互式菜单支持确认安装、在 13 种语言间切换或恢复原始文件。直接指定语言：`-Lang zh-CN`。
 
 </details>
 
@@ -191,7 +191,7 @@ curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/instal
 
 翻译包更新或 Antigravity 推出新版本时，无需每次手动重新安装：
 
-- **自动更新翻译词库与切换语言（IDE 内部）：** Antigravity 启动后，内置模块会检查 GitHub（`versions.json`）。如有新翻译或修复，IDE 内会弹出更新窗口；也可随时通过 `帮助 → 本地化与更新…`（Windows/Linux）一键切换 12 种语言或恢复原版英文。
+- **自动更新翻译词库与切换语言（IDE 内部）：** Antigravity 启动后，内置模块会检查 GitHub（`versions.json`）。如有新翻译或修复，IDE 内会弹出更新窗口；也可随时通过 `帮助 → 本地化与更新…`（Windows/Linux）一键切换 13 种语言或恢复原版英文。
 - **Antigravity 主程序更新保护：** 启用本地化期间会关闭后台静默更新，避免界面突然失效。若您手动更新了 Antigravity（覆盖了 `app.asar`），保存在用户目录外的轻量启动助手会在启动时检测到，并提供一键更新、兼容沿用或启动原版英文（平时本地化正常时助手会在毫秒级自动退出，不占用后台）。
 - **安全校验与备份：** 所有下载文件在写入前都会校验语法，原始 `app.asar` 备份始终完整保留。
 

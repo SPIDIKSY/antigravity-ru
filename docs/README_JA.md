@@ -6,16 +6,16 @@
 
 # 🌍 Antigravity 2 ローカライザー
 
-**Windows、macOS（Intel・Apple Silicon）、Linux（x64・arm64）向け Google Antigravity 2 を1コマンドで12言語に完全ローカライズ。**
+**Windows、macOS（Intel・Apple Silicon）、Linux（x64・arm64）向け Google Antigravity 2 を1コマンドで13言語に完全ローカライズ。**
 
 *一度インストールすれば完了 — IDE内で翻訳が自動更新され、12言語の切り替えも1クリック、IDEのアップデートも自動検出します。*
 
-[English](../README.md) · [Русский](README_RU.md) · [简体中文](README_ZH_CN.md) · [繁體中文](README_ZH_TW.md) · [Українська](README_UK.md) · [Español](README_ES.md) · [Português](README_PT_BR.md) · [Deutsch](README_DE.md) · [Français](README_FR.md) · **日本語** · [한국어](README_KO.md) · [Türkçe](README_TR.md) · [Polski](README_PL.md)
+[English](../README.md) · [Русский](README_RU.md) · [简体中文](README_ZH_CN.md) · [繁體中文](README_ZH_TW.md) · [Українська](README_UK.md) · [Беларуская](README_BE.md) · [Español](README_ES.md) · [Português](README_PT_BR.md) · [Deutsch](README_DE.md) · [Français](README_FR.md) · **日本語** · [한국어](README_KO.md) · [Türkçe](README_TR.md) · [Polski](README_PL.md)
 
 <br>
 
 [![Antigravity](https://img.shields.io/badge/Antigravity-2.37.0-6366f1?style=for-the-badge&logo=google&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
-[![Languages](https://img.shields.io/badge/Languages-12%20(Auto--Detect)-10b981?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru)
+[![Languages](https://img.shields.io/badge/Languages-13%20(Auto--Detect)-10b981?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru)
 [![Platform](https://img.shields.io/badge/Windows%20%7C%20macOS%20%7C%20Linux-0078D6?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
 [![License](https://img.shields.io/badge/MIT-License-f59e0b?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru/blob/main/LICENSE)
 
@@ -32,7 +32,7 @@
 
 対応バージョン: `2.37.0`, `2.36.0`, `2.35.0`, `2.34.0`, `2.33.0`, `2.32.1`, `2.31.2`, `2.31.0`, `2.29.1`, `2.29.0`, `2.28.0`, `2.26.0`, `2.25.0`.
 
-`2.37.0` 以降では **12言語**（`ru`, `zh-CN`, `zh-TW`, `uk`, `es`, `pt-BR`, `de`, `fr`, `ja`, `ko`, `tr`, `pl`）に対応し、OS言語の自動検出と対話型メニュー（または `--lang <コード>` / `-Lang <コード>`）を備えています。ダウンロードされるのはエンジンと選択した言語のみです。`2.37.0` 未満は `ru` のみ対応です。
+`2.37.0` 以降では **13言語**（`ru`, `zh-CN`, `zh-TW`, `uk`, `es`, `pt-BR`, `de`, `fr`, `ja`, `ko`, `tr`, `pl`）に対応し、OS言語の自動検出と対話型メニュー（または `--lang <コード>` / `-Lang <コード>`）を備えています。ダウンロードされるのはエンジンと選択した言語のみです。`2.37.0` 未満は `ru` のみ対応です。
 
 お使いの Antigravity が上記より新しい場合は、`-Force` / `--force` を付けて実行し最新パック（`2.37.0`、新要素は一部英語が残る場合あり）を適用してください：
 
@@ -55,7 +55,7 @@
 <summary><b>内蔵機能（翻訳以外の便利機能）</b></summary>
 <br>
 
-- **内蔵の言語・更新マネージャー** — `ヘルプ → ローカライズと更新…`（Windows/Linux）から12言語の切り替え、GitHub の更新確認、またはワンクリックでの英語復元ができます。
+- **内蔵の言語・更新マネージャー** — `ヘルプ → ローカライズと更新…`（Windows/Linux）から13言語の切り替え、GitHub の更新確認、またはワンクリックでの英語復元ができます。
 - **更新復旧ヘルパー** — アプリフォルダ外の軽量起動ヘルパー：起動時に IDE 更新でローカライズが上書きされたかを確認し、ワンクリック更新・互換引き継ぎ・英語版の起動を提案します。
 - **ピン留めプロジェクト** — `⋮` または右クリックで重要なフォルダを専用セクションに固定します（`2.32.1+`）。
 - **カラーメンション** — チャットおよび「コンテキストを追加」メニュー内の `@` と `/` タグを色分け表示します（`2.28.0+`）。
@@ -83,7 +83,7 @@
 irm https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.ps1 | iex
 ```
 
-対話型メニューからインストールの確定、12言語の切り替え、元ファイルの復元ができます。言語を直接指定する場合：`-Lang ja`。
+対話型メニューからインストールの確定、13言語の切り替え、元ファイルの復元ができます。言語を直接指定する場合：`-Lang ja`。
 
 </details>
 
@@ -191,7 +191,7 @@ curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/instal
 
 翻訳の更新や Antigravity 本体のアップデートのたびに、毎回コマンドから再インストールする必要はありません：
 
-- **翻訳辞書の自動更新と言語切り替え（IDE内）：** Antigravity 起動時に内蔵モジュールが GitHub（`versions.json`）を確認します。新しい翻訳があれば IDE 内に更新ウィンドウが表示され、`ヘルプ → ローカライズと更新…`（Windows/Linux）からいつでも12言語の切り替えや英語への復元ができます。
+- **翻訳辞書の自動更新と言語切り替え（IDE内）：** Antigravity 起動時に内蔵モジュールが GitHub（`versions.json`）を確認します。新しい翻訳があれば IDE 内に更新ウィンドウが表示され、`ヘルプ → ローカライズと更新…`（Windows/Linux）からいつでも13言語の切り替えや英語への復元ができます。
 - **Antigravity 本体の更新保護：** ローカライズ有効時はバックグラウンド自動更新が無効になります。手動アップデートで `app.asar` が上書きされた場合でも、ユーザーフォルダの軽量起動ヘルパーが起動時に検出し、1クリック更新・互換モード引き継ぎ・英語版起動を提案します。
 - **安全な構文検証とバックアップ：** ダウンロードしたファイルは置き換え前に構文チェックされ、元の `app.asar` バックアップは常に保持されます。
 

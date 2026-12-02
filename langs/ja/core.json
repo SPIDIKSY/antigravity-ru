@@ -123,6 +123,9 @@
     "btnLater": "後で",
     "updating": "ダウンロードと検証中...",
     "errNoWrite": "アプリフォルダへの書き込み権限がありません。管理者/sudo で実行してください。",
-    "confirmRestore": "元の英語 UI に戻して Antigravity を再起動しますか？"
+    "confirmRestore": "元の英語 UI に戻して Antigravity を再起動しますか？",
+    "autoUpdateLabel": "起動時に翻訳の更新を自動確認する",
+    "autoUpdateOn": "起動時の自動更新チェックを有効にしました。",
+    "autoUpdateOff": "起動時の自動更新チェックを無効にしました。"
   }
 }

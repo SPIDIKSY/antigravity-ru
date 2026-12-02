@@ -6,16 +6,16 @@
 
 # 🌍 Antigravity 2 Localizer
 
-**Full localization of Google Antigravity 2 into 12 languages for Windows, macOS (Intel & Apple Silicon), and Linux (x64 & arm64) in one command.**
+**Full localization of Google Antigravity 2 into 13 languages for Windows, macOS (Intel & Apple Silicon), and Linux (x64 & arm64) in one command.**
 
 *Install once — translations auto-update inside the IDE, languages switch in 1 click, and IDE updates are detected automatically.*
 
-**English** · [Русский](docs/README_RU.md) · [简体中文](docs/README_ZH_CN.md) · [繁體中文](docs/README_ZH_TW.md) · [Українська](docs/README_UK.md) · [Español](docs/README_ES.md) · [Português](docs/README_PT_BR.md) · [Deutsch](docs/README_DE.md) · [Français](docs/README_FR.md) · [日本語](docs/README_JA.md) · [한국어](docs/README_KO.md) · [Türkçe](docs/README_TR.md) · [Polski](docs/README_PL.md)
+**English** · [Русский](docs/README_RU.md) · [简体中文](docs/README_ZH_CN.md) · [繁體中文](docs/README_ZH_TW.md) · [Українська](docs/README_UK.md) · [Беларуская](docs/README_BE.md) · [Español](docs/README_ES.md) · [Português](docs/README_PT_BR.md) · [Deutsch](docs/README_DE.md) · [Français](docs/README_FR.md) · [日本語](docs/README_JA.md) · [한국어](docs/README_KO.md) · [Türkçe](docs/README_TR.md) · [Polski](docs/README_PL.md)
 
 <br>
 
 [![Antigravity](https://img.shields.io/badge/Antigravity-2.37.0-6366f1?style=for-the-badge&logo=google&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
-[![Languages](https://img.shields.io/badge/Languages-12%20(Auto--Detect)-10b981?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru)
+[![Languages](https://img.shields.io/badge/Languages-13%20(Auto--Detect)-10b981?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru)
 [![Platform](https://img.shields.io/badge/Windows%20%7C%20macOS%20%7C%20Linux-0078D6?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
 [![License](https://img.shields.io/badge/MIT-License-f59e0b?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru/blob/main/LICENSE)
 
@@ -32,7 +32,7 @@
 
 Supported versions: `2.37.0`, `2.36.0`, `2.35.0`, `2.34.0`, `2.33.0`, `2.32.1`, `2.31.2`, `2.31.0`, `2.29.1`, `2.29.0`, `2.28.0`, `2.26.0`, `2.25.0`.
 
-Starting from `2.37.0`, **12 languages** are supported (`ru`, `zh-CN`, `zh-TW`, `uk`, `es`, `pt-BR`, `de`, `fr`, `ja`, `ko`, `tr`, `pl`) with automatic OS language detection and an interactive menu (plus `--lang <code>` / `-Lang <code>`). Only the engine and the selected language are downloaded. Versions below `2.37.0` support `ru` only.
+Starting from `2.37.0`, **13 languages** are supported (`ru`, `zh-CN`, `zh-TW`, `uk`, `be`, `es`, `pt-BR`, `de`, `fr`, `ja`, `ko`, `tr`, `pl`) with automatic OS language detection and an interactive menu (plus `--lang <code>` / `-Lang <code>`). Only the engine and the selected language are downloaded. Versions below `2.37.0` support `ru` only.
 
 If your Antigravity version is newer than the latest listed above, run with `-Force` / `--force` to install the latest pack (`2.37.0`, partial translation of new elements possible):
 
@@ -55,7 +55,7 @@ If your Antigravity version is newer than the latest listed above, run with `-Fo
 <summary><b>Built-in Extras (Beyond Translation)</b></summary>
 <br>
 
-- **In-App Language & Update Manager** — switch between 12 languages, check GitHub for updates, or restore original English in 1 click from `Help → Localization & Updates…` (Windows/Linux).
+- **In-App Language & Update Manager** — switch between 13 languages, toggle automatic startup update checks, or restore original English in 1 click from `Help → Localization & Updates…` (Windows/Linux).
 - **Update Recovery Helper** — lightweight launcher helper outside the app folder: checks on startup if an IDE update wiped localization and offers 1-click update, compatibility carryover, or launching English.
 - **Pinned Projects** — pin important folders into a separate "Pinned Projects" section via `⋮` or right-click (`2.32.1+`).
 - **Colored Mentions** — color-coded `@` and `/` context chips in chat and the "Add Context" menu (`2.28.0+`).
@@ -83,7 +83,7 @@ Open an **[Issue on GitHub](https://github.com/SPIDIKSY/antigravity-ru/issues/ne
 irm https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.ps1 | iex
 ```
 
-The interactive menu lets you confirm installation, switch between all 12 languages, or restore the original files. To specify a language directly: `-Lang zh-CN`.
+The interactive menu lets you confirm installation, switch between all 13 languages, or restore the original files. To specify a language directly: `-Lang zh-CN`.
 
 </details>
 
@@ -191,7 +191,7 @@ curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/instal
 
 You don't need to reinstall localization every time translations are updated or a new IDE version comes out:
 
-- **Automatic translation updates & language switching (inside IDE):** Shortly after Antigravity starts, a built-in module checks GitHub (`versions.json`). If newer dictionaries or fixes are available, an update window appears right inside the IDE. You can also open it anytime via `Help → Localization & Updates…` (Windows/Linux) to switch among all 12 languages or roll back to English in 1 click.
+- **Automatic translation updates & language switching (inside IDE):** Shortly after Antigravity starts, a built-in module checks GitHub (`versions.json`). If newer dictionaries or fixes are available, an update window appears right inside the IDE. You can also open it anytime via `Help → Localization & Updates…` (Windows/Linux) to switch among all 13 languages, disable automatic startup checks, or roll back to English in 1 click.
 - **Protection against Antigravity IDE updates:** Background silent updates of Antigravity are disabled while localization is active so they don't break your interface. If you update Antigravity manually (which overwrites `app.asar`), the lightweight external launcher helper installed in your user profile detects it on startup and offers a 1-click update, compatibility mode for the new version, or launching English (if localization is already intact, the helper exits silently in milliseconds and starts Antigravity normally).
 - **Safe validation & backup:** Every downloaded translation file is syntax-verified before replacing files on disk, and your original `app.asar` backup is always preserved.
 

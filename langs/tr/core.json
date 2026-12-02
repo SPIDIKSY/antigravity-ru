@@ -123,6 +123,9 @@
     "btnLater": "Sonra",
     "updating": "Dosyalar indiriliyor ve doğrulanıyor...",
     "errNoWrite": "Uygulama klasörüne yazma izni yok. Yükleyiciyi yönetici/sudo ile çalıştırın.",
-    "confirmRestore": "Orijinal İngilizce arayüz geri yüklenip Antigravity yeniden başlatılsın mı?"
+    "confirmRestore": "Orijinal İngilizce arayüz geri yüklenip Antigravity yeniden başlatılsın mı?",
+    "autoUpdateLabel": "Başlangıçta çeviri güncellemelerini otomatik denetle",
+    "autoUpdateOn": "Otomatik güncelleme denetimi etkinleştirildi.",
+    "autoUpdateOff": "Otomatik güncelleme denetimi devre dışı bırakıldı."
   }
 }

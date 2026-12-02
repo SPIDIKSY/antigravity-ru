@@ -6,16 +6,16 @@
 
 # 🌍 Antigravity 2 다국어 로캘라이저
 
-**단 한 줄의 명령으로 Windows, macOS(Intel & Apple Silicon), Linux(x64 & arm64)용 Google Antigravity 2를 12개 언어로 완벽 현지화합니다.**
+**단 한 줄의 명령으로 Windows, macOS(Intel & Apple Silicon), Linux(x64 & arm64)용 Google Antigravity 2를 13개 언어로 완벽 현지화합니다.**
 
 *한 번만 설치하세요 — IDE 내부에서 번역이 자동 업데이트되고, 1클릭으로 언어를 전환하며, IDE 업데이트도 자동 감지합니다.*
 
-[English](../README.md) · [Русский](README_RU.md) · [简体中文](README_ZH_CN.md) · [繁體中文](README_ZH_TW.md) · [Українська](README_UK.md) · [Español](README_ES.md) · [Português](README_PT_BR.md) · [Deutsch](README_DE.md) · [Français](README_FR.md) · [日本語](README_JA.md) · **한국어** · [Türkçe](README_TR.md) · [Polski](README_PL.md)
+[English](../README.md) · [Русский](README_RU.md) · [简体中文](README_ZH_CN.md) · [繁體中文](README_ZH_TW.md) · [Українська](README_UK.md) · [Беларуская](README_BE.md) · [Español](README_ES.md) · [Português](README_PT_BR.md) · [Deutsch](README_DE.md) · [Français](README_FR.md) · [日本語](README_JA.md) · **한국어** · [Türkçe](README_TR.md) · [Polski](README_PL.md)
 
 <br>
 
 [![Antigravity](https://img.shields.io/badge/Antigravity-2.37.0-6366f1?style=for-the-badge&logo=google&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
-[![Languages](https://img.shields.io/badge/Languages-12%20(Auto--Detect)-10b981?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru)
+[![Languages](https://img.shields.io/badge/Languages-13%20(Auto--Detect)-10b981?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru)
 [![Platform](https://img.shields.io/badge/Windows%20%7C%20macOS%20%7C%20Linux-0078D6?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
 [![License](https://img.shields.io/badge/MIT-License-f59e0b?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru/blob/main/LICENSE)
 
@@ -32,7 +32,7 @@
 
 지원 버전: `2.37.0`, `2.36.0`, `2.35.0`, `2.34.0`, `2.33.0`, `2.32.1`, `2.31.2`, `2.31.0`, `2.29.1`, `2.29.0`, `2.28.0`, `2.26.0`, `2.25.0`.
 
-`2.37.0`부터 **12개 언어**(`ru`, `zh-CN`, `zh-TW`, `uk`, `es`, `pt-BR`, `de`, `fr`, `ja`, `ko`, `tr`, `pl`)를 지원하며 OS 언어 자동 감지 및 대화형 메뉴(또는 `--lang <코드>` / `-Lang <코드>`)를 제공합니다. 엔진과 선택한 언어 팩만 다운로드됩니다. `2.37.0` 미만 버전은 `ru`만 지원합니다.
+`2.37.0`부터 **13개 언어**(`ru`, `zh-CN`, `zh-TW`, `uk`, `es`, `pt-BR`, `de`, `fr`, `ja`, `ko`, `tr`, `pl`)를 지원하며 OS 언어 자동 감지 및 대화형 메뉴(또는 `--lang <코드>` / `-Lang <코드>`)를 제공합니다. 엔진과 선택한 언어 팩만 다운로드됩니다. `2.37.0` 미만 버전은 `ru`만 지원합니다.
 
 사용 중인 Antigravity 버전이 위 목록보다 최신이면 `-Force` / `--force` 플래그로 최신 팩(`2.37.0`, 새 UI 일부만 번역될 수 있음)을 적용하세요:
 
@@ -55,7 +55,7 @@
 <summary><b>내장 편의 기능 (번역 외 추가 기능)</b></summary>
 <br>
 
-- **내장 언어 및 업데이트 관리자** — `도움말 → 현지화 및 업데이트…`(Windows/Linux)에서 12개 언어 전환, GitHub 업데이트 확인 또는 원클릭 영어 복원을 실행할 수 있습니다.
+- **내장 언어 및 업데이트 관리자** — `도움말 → 현지화 및 업데이트…`(Windows/Linux)에서 13개 언어 전환, GitHub 업데이트 확인 또는 원클릭 영어 복원을 실행할 수 있습니다.
 - **업데이트 복구 도우미** — 앱 폴더 외부에 설치되는 경량 실행 도우미로, 시작 시 IDE 업데이트로 현지화가 덮어씌워졌는지 확인해 원클릭 업데이트, 호환 유지 또는 영어 실행을 제안합니다.
 - **고정된 프로젝트** — `⋮` 메뉴나 우클릭으로 주요 폴더를 별도 '고정된 프로젝트' 섹션에 고정합니다(`2.32.1+`).
 - **컬러 멘션** — 채팅 및 '컨텍스트 추가' 메뉴의 `@` / `/` 컨텍스트 칩을 색상별로 구분합니다(`2.28.0+`).
@@ -83,7 +83,7 @@
 irm https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.ps1 | iex
 ```
 
-대화형 메뉴에서 설치 확인, 12개 언어 전환 또는 원본 파일 복원을 수행할 수 있습니다. 언어를 바로 지정하려면: `-Lang ko`.
+대화형 메뉴에서 설치 확인, 13개 언어 전환 또는 원본 파일 복원을 수행할 수 있습니다. 언어를 바로 지정하려면: `-Lang ko`.
 
 </details>
 
@@ -191,7 +191,7 @@ curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/instal
 
 번역이 개선되거나 Antigravity 새 버전이 나올 때마다 매번 다시 설치할 필요가 없습니다:
 
-- **자동 번역 업데이트 및 언어 전환(IDE 내부):** Antigravity 실행 시 내장 모듈이 GitHub(`versions.json`)를 확인합니다. 새 번역이 있으면 IDE 내부에 업데이트 창이 뜨며, `도움말 → 현지화 및 업데이트…`(Windows/Linux)에서 언제든 12개 언어로 전환하거나 영어로 복원할 수 있습니다.
+- **자동 번역 업데이트 및 언어 전환(IDE 내부):** Antigravity 실행 시 내장 모듈이 GitHub(`versions.json`)를 확인합니다. 새 번역이 있으면 IDE 내부에 업데이트 창이 뜨며, `도움말 → 현지화 및 업데이트…`(Windows/Linux)에서 언제든 13개 언어로 전환하거나 영어로 복원할 수 있습니다.
 - **Antigravity IDE 업데이트 보호:** 현지화가 활성화된 동안 백그라운드 자동 업데이트가 차단됩니다. 수동 업데이트로 `app.asar`가 덮어씌워지면 사용자 프로필에 설치된 경량 도우미가 시작 시 감지하여 원클릭 업데이트, 호환 유지 또는 영어 실행을 제안합니다.
 - **안전한 검증 및 백업:** 다운로드된 파일은 디스크 교체 전 문법 검사를 거치며, 원본 `app.asar` 백업은 항상 보존됩니다.
 

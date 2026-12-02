@@ -6,16 +6,16 @@
 
 # 🌍 Antigravity 2 Lokalisierung
 
-**Vollständige Lokalisierung von Google Antigravity 2 in 12 Sprachen für Windows, macOS (Intel & Apple Silicon) und Linux (x64 & arm64) mit einem Befehl.**
+**Vollständige Lokalisierung von Google Antigravity 2 in 13 Sprachen für Windows, macOS (Intel & Apple Silicon) und Linux (x64 & arm64) mit einem Befehl.**
 
 *Einmal installieren — Übersetzungen aktualisieren sich direkt in der IDE, Sprachen wechseln per 1-Klick und IDE-Updates werden automatisch erkannt.*
 
-[English](../README.md) · [Русский](README_RU.md) · [简体中文](README_ZH_CN.md) · [繁體中文](README_ZH_TW.md) · [Українська](README_UK.md) · [Español](README_ES.md) · [Português](README_PT_BR.md) · **Deutsch** · [Français](README_FR.md) · [日本語](README_JA.md) · [한국어](README_KO.md) · [Türkçe](README_TR.md) · [Polski](README_PL.md)
+[English](../README.md) · [Русский](README_RU.md) · [简体中文](README_ZH_CN.md) · [繁體中文](README_ZH_TW.md) · [Українська](README_UK.md) · [Беларуская](README_BE.md) · [Español](README_ES.md) · [Português](README_PT_BR.md) · **Deutsch** · [Français](README_FR.md) · [日本語](README_JA.md) · [한국어](README_KO.md) · [Türkçe](README_TR.md) · [Polski](README_PL.md)
 
 <br>
 
 [![Antigravity](https://img.shields.io/badge/Antigravity-2.37.0-6366f1?style=for-the-badge&logo=google&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
-[![Languages](https://img.shields.io/badge/Languages-12%20(Auto--Detect)-10b981?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru)
+[![Languages](https://img.shields.io/badge/Languages-13%20(Auto--Detect)-10b981?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru)
 [![Platform](https://img.shields.io/badge/Windows%20%7C%20macOS%20%7C%20Linux-0078D6?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
 [![License](https://img.shields.io/badge/MIT-License-f59e0b?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru/blob/main/LICENSE)
 
@@ -32,7 +32,7 @@
 
 Unterstützte Versionen: `2.37.0`, `2.36.0`, `2.35.0`, `2.34.0`, `2.33.0`, `2.32.1`, `2.31.2`, `2.31.0`, `2.29.1`, `2.29.0`, `2.28.0`, `2.26.0`, `2.25.0`.
 
-Ab `2.37.0` werden **12 Sprachen** unterstützt (`ru`, `zh-CN`, `zh-TW`, `uk`, `es`, `pt-BR`, `de`, `fr`, `ja`, `ko`, `tr`, `pl`), inklusive automatischer Erkennung der Systemsprache und interaktivem Menü (sowie `--lang <Code>` / `-Lang <Code>`). Es werden nur die Engine und die gewählte Sprache heruntergeladen. Versionen unter `2.37.0` unterstützen nur `ru`.
+Ab `2.37.0` werden **13 Sprachen** unterstützt (`ru`, `zh-CN`, `zh-TW`, `uk`, `es`, `pt-BR`, `de`, `fr`, `ja`, `ko`, `tr`, `pl`), inklusive automatischer Erkennung der Systemsprache und interaktivem Menü (sowie `--lang <Code>` / `-Lang <Code>`). Es werden nur die Engine und die gewählte Sprache heruntergeladen. Versionen unter `2.37.0` unterstützen nur `ru`.
 
 Falls Ihre Antigravity-Version neuer ist als oben angegeben, starten Sie mit `-Force` / `--force`, um das aktuelle Paket (`2.37.0`) anzuwenden (teilweise Übersetzung neuer Elemente möglich):
 
@@ -55,7 +55,7 @@ Falls Ihre Antigravity-Version neuer ist als oben angegeben, starten Sie mit `-F
 <summary><b>Integrierte Extras (über die Übersetzung hinaus)</b></summary>
 <br>
 
-- **Integrierter Sprach- und Update-Manager** — zwischen 12 Sprachen wechseln, GitHub-Updates prüfen oder per 1-Klick über `Hilfe → Lokalisierung & Updates…` (Windows/Linux) das englische Original wiederherstellen.
+- **Integrierter Sprach- und Update-Manager** — zwischen 13 Sprachen wechseln, GitHub-Updates prüfen oder per 1-Klick über `Hilfe → Lokalisierung & Updates…` (Windows/Linux) das englische Original wiederherstellen.
 - **Update-Wiederherstellungs-Helfer** — schlanker Launcher-Helfer außerhalb des App-Ordners: prüft beim Start, ob ein IDE-Update die Lokalisierung überschrieben hat, und bietet 1-Klick-Update, Kompatibilitätsübernahme oder Start auf Englisch.
 - **Angepinnte Projekte** — wichtige Ordner über `⋮` oder Rechtsklick in einem eigenen Bereich anpinnen (`2.32.1+`).
 - **Farbige Erwähnungen** — farblich markierte `@`- und `/`-Kontext-Chips im Chat und im Menü „Kontext hinzufügen“ (`2.28.0+`).
@@ -83,7 +83,7 @@ Erstellen Sie ein **[Issue auf GitHub](https://github.com/SPIDIKSY/antigravity-r
 irm https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.ps1 | iex
 ```
 
-Über das interaktive Menü können Sie die Installation bestätigen, zwischen allen 12 Sprachen wechseln oder die Originaldateien wiederherstellen. Sprache direkt festlegen: `-Lang de`.
+Über das interaktive Menü können Sie die Installation bestätigen, zwischen allen 13 Sprachen wechseln oder die Originaldateien wiederherstellen. Sprache direkt festlegen: `-Lang de`.
 
 </details>
 
@@ -191,7 +191,7 @@ curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/instal
 
 Sie müssen die Lokalisierung nicht bei jedem Sprach- oder IDE-Update neu installieren:
 
-- **Automatische Übersetzungs-Updates & Sprachwechsel (in der IDE):** Nach dem Start prüft ein integriertes Modul GitHub (`versions.json`). Bei neuen Übersetzungen erscheint direkt in der IDE ein Update-Fenster. Jederzeit erreichbar über `Hilfe → Lokalisierung & Updates…` (Windows/Linux) für 1-Klick-Sprachwechsel (12 Sprachen) oder Rückkehr zu Englisch.
+- **Automatische Übersetzungs-Updates & Sprachwechsel (in der IDE):** Nach dem Start prüft ein integriertes Modul GitHub (`versions.json`). Bei neuen Übersetzungen erscheint direkt in der IDE ein Update-Fenster. Jederzeit erreichbar über `Hilfe → Lokalisierung & Updates…` (Windows/Linux) für 1-Klick-Sprachwechsel (13 Sprachen) oder Rückkehr zu Englisch.
 - **Schutz bei Antigravity-Updates:** Stille Hintergrund-Updates der IDE sind deaktiviert. Nach einem manuellen Update von Antigravity erkennt der schlanke externe Helfer im Benutzerprofil beim Start die Änderung und bietet 1-Klick-Update, Kompatibilitätsmodus oder Start auf Englisch.
 - **Sichere Prüfung & Backup:** Jede heruntergeladene Datei wird vor dem Ersetzen syntaktisch geprüft, und das Original-Backup von `app.asar` bleibt stets erhalten.
 
