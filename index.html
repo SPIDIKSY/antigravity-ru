@@ -474,6 +474,23 @@
       gap: 16px;
     }
 
+    .lang-select {
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .lang-select:hover {
+      background: var(--surface-alt);
+      border-color: #484f58;
+    }
+
     @media (max-width: 640px) {
       .hero {
         padding-block: 28px 24px;
@@ -506,7 +523,23 @@
           <span>v<span id="version-text">2.37.0</span></span>
         </span>
       </a>
-      <nav class="nav-actions" aria-label="Ссылки проекта">
+      <nav class="nav-actions" aria-label="Project links">
+        <select id="lang-select" class="lang-select" aria-label="Language">
+          <option value="ru">RU · Русский</option>
+          <option value="en">EN · English</option>
+          <option value="zh-CN">ZH-CN · 简体中文</option>
+          <option value="zh-TW">ZH-TW · 繁體中文</option>
+          <option value="uk">UK · Українська</option>
+          <option value="be">BE · Беларуская</option>
+          <option value="es">ES · Español</option>
+          <option value="pt-BR">PT-BR · Português</option>
+          <option value="de">DE · Deutsch</option>
+          <option value="fr">FR · Français</option>
+          <option value="ja">JA · 日本語</option>
+          <option value="ko">KO · 한국어</option>
+          <option value="tr">TR · Türkçe</option>
+          <option value="pl">PL · Polski</option>
+        </select>
         <a class="btn" href="https://t.me/spididyanty" target="_blank" rel="noopener noreferrer">Telegram</a>
         <a class="btn btn-primary" href="https://github.com/SPIDIKSY/antigravity-ru" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
@@ -519,24 +552,24 @@
         <img
           class="hero-banner"
           src="screenshots/banner.jpg"
-          alt="Google Antigravity 2 Localizer — баннер проекта"
+          alt="Google Antigravity 2 Localizer"
           width="1024"
           height="489"
           fetchpriority="high"
         >
         <div class="hero-content">
           <div class="hero-meta">
-            <span class="badge">13 языков</span>
+            <span class="badge" data-i18n="badgeLangs">13 языков</span>
             <span class="badge">Windows · macOS · Linux</span>
             <span class="badge">MIT License</span>
           </div>
-          <h1>Google Antigravity 2 Localizer — Русификатор и локализация на 13 языков</h1>
-          <p class="hero-lead">
+          <h1 data-i18n="heroTitle">Google Antigravity 2 Localizer — Русификатор и локализация на 13 языков</h1>
+          <p class="hero-lead" data-i18n="heroLead">
             Полный перевод интерфейса Google Antigravity 2 в одну команду. Исходные данные, проекты, чаты и API-ключи не затрагиваются, а обновления переводов работают прямо внутри IDE.
           </p>
           <div class="hero-cta">
-            <a class="btn btn-primary" href="#install">Установить в 1 клик</a>
-            <a class="btn" href="https://github.com/SPIDIKSY/antigravity-ru" target="_blank" rel="noopener noreferrer">Репозиторий на GitHub</a>
+            <a class="btn btn-primary" href="#install" data-i18n="ctaInstall">Установить в 1 клик</a>
+            <a class="btn" href="https://github.com/SPIDIKSY/antigravity-ru" target="_blank" rel="noopener noreferrer" data-i18n="ctaRepo">Репозиторий на GitHub</a>
           </div>
         </div>
       </div>
@@ -545,12 +578,12 @@
     <section id="install" aria-labelledby="install-heading">
       <div class="container">
         <div class="section-head">
-          <h2 id="install-heading">Установка в 1 клик</h2>
-          <p class="section-sub">Выберите операционную систему, скопируйте команду и запустите в терминале. Язык определится автоматически или через меню.</p>
+          <h2 id="install-heading" data-i18n="installTitle">Установка в 1 клик</h2>
+          <p class="section-sub" data-i18n="installSub">Выберите операционную систему, скопируйте команду и запустите в терминале. Язык определится автоматически или через меню.</p>
         </div>
 
         <div class="install-card">
-          <div class="tablist" role="tablist" aria-label="Операционная система">
+          <div class="tablist" role="tablist" aria-label="OS">
             <button type="button" class="tab-btn" role="tab" id="tab-win" aria-selected="true" tabindex="0" data-panel="panel-win">Windows (PowerShell)</button>
             <button type="button" class="tab-btn" role="tab" id="tab-mac" aria-selected="false" tabindex="-1" data-panel="panel-mac">macOS (Terminal)</button>
             <button type="button" class="tab-btn" role="tab" id="tab-linux" aria-selected="false" tabindex="-1" data-panel="panel-linux">Linux (Terminal)</button>
@@ -559,25 +592,25 @@
           <div class="tab-panel" role="tabpanel" id="panel-win" aria-labelledby="tab-win">
             <div class="cmd-box">
               <pre class="cmd-code"><code id="cmd-win">irm https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.ps1 | iex</code></pre>
-              <button type="button" class="copy-btn" data-copy-target="cmd-win">Скопировать</button>
+              <button type="button" class="copy-btn" data-copy-target="cmd-win" data-i18n="copy">Скопировать</button>
             </div>
-            <p class="cmd-note">Интерактивное меню установки, переключения между 13 языками и отката на английский. Для прямого выбора языка добавьте <code>-Lang ru</code>.</p>
+            <p class="cmd-note" data-i18n-html="noteWin">Интерактивное меню установки, переключения между 13 языками и отката на английский. Для прямого выбора языка добавьте <code>-Lang ru</code>.</p>
           </div>
 
           <div class="tab-panel" role="tabpanel" id="panel-mac" aria-labelledby="tab-mac" hidden>
             <div class="cmd-box">
               <pre class="cmd-code"><code id="cmd-mac">curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.sh | bash</code></pre>
-              <button type="button" class="copy-btn" data-copy-target="cmd-mac">Скопировать</button>
+              <button type="button" class="copy-btn" data-copy-target="cmd-mac" data-i18n="copy">Скопировать</button>
             </div>
-            <p class="cmd-note">Поддерживаются Intel (<code>x86_64</code>) и Apple Silicon (<code>arm64</code>). При запросе macOS разрешите доступ в разделе «Управление приложениями».</p>
+            <p class="cmd-note" data-i18n-html="noteMac">Поддерживаются Intel (<code>x86_64</code>) и Apple Silicon (<code>arm64</code>). При запросе macOS разрешите доступ в разделе «Управление приложениями».</p>
           </div>
 
           <div class="tab-panel" role="tabpanel" id="panel-linux" aria-labelledby="tab-linux" hidden>
             <div class="cmd-box">
               <pre class="cmd-code"><code id="cmd-linux">curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install-linux.sh | bash</code></pre>
-              <button type="button" class="copy-btn" data-copy-target="cmd-linux">Скопировать</button>
+              <button type="button" class="copy-btn" data-copy-target="cmd-linux" data-i18n="copy">Скопировать</button>
             </div>
-            <p class="cmd-note">Поддерживаются <code>x64</code> и <code>arm64</code> (официальный <code>.tar.gz</code>). Для нестандартного пути передайте <code>--app-dir /путь/к/Antigravity</code>.</p>
+            <p class="cmd-note" data-i18n-html="noteLinux">Поддерживаются <code>x64</code> и <code>arm64</code> (официальный <code>.tar.gz</code>). Для нестандартного пути передайте <code>--app-dir /путь/к/Antigravity</code>.</p>
           </div>
         </div>
       </div>
@@ -586,8 +619,8 @@
     <section id="languages" aria-labelledby="languages-heading">
       <div class="container">
         <div class="section-head">
-          <h2 id="languages-heading">13 поддерживаемых языков</h2>
-          <p class="section-sub">Начиная с версии 2.37.0 скачивается только движок и выбранный языковой пакет. Переключение доступно без переустановки.</p>
+          <h2 id="languages-heading" data-i18n="langsTitle">13 поддерживаемых языков</h2>
+          <p class="section-sub" data-i18n="langsSub">Начиная с версии 2.37.0 скачивается только движок и выбранный языковой пакет. Переключение доступно без переустановки.</p>
         </div>
 
         <ul class="lang-list">
@@ -611,39 +644,39 @@
     <section id="features" aria-labelledby="features-heading">
       <div class="container">
         <div class="section-head">
-          <h2 id="features-heading">Ключевые возможности</h2>
-          <p class="section-sub">Помимо полного перевода меню, настроек, агента и расширений, локализатор добавляет полезные инструменты.</p>
+          <h2 id="features-heading" data-i18n="featTitle">Ключевые возможности</h2>
+          <p class="section-sub" data-i18n="featSub">Помимо полного перевода меню, настроек, агента и расширений, локализатор добавляет полезные инструменты.</p>
         </div>
 
         <div class="features-grid">
           <article class="feature-card">
-            <h3>In-App менеджер</h3>
-            <p>Переключение между 13 языками, обновление словарей и откат на оригинальный английский в 1 клик через меню <code>Help → Localization &amp; Updates…</code>.</p>
+            <h3 data-i18n="f1Title">In-App менеджер</h3>
+            <p data-i18n="f1Desc">Переключение между 13 языками, обновление словарей, автопроверка обновлений и откат на английский прямо во вкладке «Локализация».</p>
           </article>
 
           <article class="feature-card">
-            <h3>Защита от обновлений IDE</h3>
-            <p>Отключает тихие фоновые обновления, ломающие перевод, а внешний помощник при ручном обновлении IDE предлагает восстановить локализацию в 1 клик.</p>
+            <h3 data-i18n="f2Title">Защита от обновлений IDE</h3>
+            <p data-i18n="f2Desc">Отключает тихие фоновые обновления, ломающие перевод, а внешний помощник при ручном обновлении IDE предлагает восстановить локализацию в 1 клик.</p>
           </article>
 
           <article class="feature-card">
-            <h3>Закрепление проектов</h3>
-            <p>Выносите важные рабочие папки в отдельный блок «Закреплённые проекты» через меню <code>⋮</code> или правый клик мыши.</p>
+            <h3 data-i18n="f3Title">Закрепление проектов</h3>
+            <p data-i18n-html="f3Desc">Выносите важные рабочие папки в отдельный блок «Закреплённые проекты» через меню <code>⋮</code> или правый клик мыши.</p>
           </article>
 
           <article class="feature-card">
-            <h3>Цветные упоминания</h3>
-            <p>Наглядная цветовая подсветка чипов контекста <code>@</code> и <code>/</code> в окне чата и в меню добавления контекста.</p>
+            <h3 data-i18n="f4Title">Цветные упоминания</h3>
+            <p data-i18n-html="f4Desc">Наглядная цветовая подсветка чипов контекста <code>@</code> и <code>/</code> в окне чата и в меню добавления контекста.</p>
           </article>
 
           <article class="feature-card">
-            <h3>Менеджер промптов</h3>
-            <p>Вкладка «Мои промпты» в разделе Customizations и кнопка быстрой вставки сохранённых шаблонов прямо в поле ввода чата.</p>
+            <h3 data-i18n="f5Title">Локализация и промпты</h3>
+            <p data-i18n="f5Desc">Вкладка «Локализация» в боковой панели с настройками автообновлений, менеджером промптов и кнопкой быстрой вставки в чат.</p>
           </article>
 
           <article class="feature-card">
-            <h3>Экспорт чатов в Markdown</h3>
-            <p>Сохранение переписок и целых сессий с агентом в чистый Markdown-файл прямо из окна чата или боковой панели.</p>
+            <h3 data-i18n="f6Title">Экспорт чатов в Markdown</h3>
+            <p data-i18n="f6Desc">Сохранение целой переписки с агентом в чистый файл .md прямо из боковой панели сессий или окна чата.</p>
           </article>
         </div>
       </div>
@@ -652,24 +685,24 @@
     <section id="screenshots" aria-labelledby="screenshots-heading">
       <div class="container">
         <div class="section-head">
-          <h2 id="screenshots-heading">Скриншоты интерфейса</h2>
-          <p class="section-sub">Локализация охватывает главное окно, настройки, маркетплейс, меню и диалоги агента.</p>
+          <h2 id="screenshots-heading" data-i18n="shotsTitle">Скриншоты интерфейса</h2>
+          <p class="section-sub" data-i18n="shotsSub">Локализация охватывает главное окно, настройки, маркетплейс, меню и диалоги агента.</p>
         </div>
 
         <div class="shots-grid">
           <figure class="shot-card">
-            <img src="screenshots/main-window.png" alt="Главное окно Google Antigravity 2 на русском языке" width="1086" height="963" loading="lazy">
-            <figcaption>Главное окно Antigravity 2: проекты, чат с агентом, цветные упоминания и быстрая вставка промптов.</figcaption>
+            <img src="screenshots/main-window.png" alt="Google Antigravity 2 main window" width="1086" height="963" loading="lazy">
+            <figcaption data-i18n="s1Cap">Главное окно Antigravity 2: проекты, чат с агентом, цветные упоминания и быстрая вставка промптов.</figcaption>
           </figure>
 
           <figure class="shot-card">
-            <img src="screenshots/settings-general.png" alt="Переведённый раздел общих настроек Google Antigravity 2" width="1442" height="1141" loading="lazy">
-            <figcaption>Настройки IDE: разделы General, App, Appearance, Models, Project Settings и Browser.</figcaption>
+            <img src="screenshots/settings-general.png" alt="Google Antigravity 2 settings" width="1442" height="1141" loading="lazy">
+            <figcaption data-i18n="s2Cap">Настройки IDE: разделы General, App, Appearance, Models, Project Settings и Browser.</figcaption>
           </figure>
 
           <figure class="shot-card">
-            <img src="screenshots/customizations.png" alt="Раздел Customizations и маркетплейс на русском языке" width="1440" height="1149" loading="lazy">
-            <figcaption>Customizations, маркетплейс расширений и встроенный менеджер промптов.</figcaption>
+            <img src="screenshots/customizations.png" alt="Google Antigravity 2 customizations" width="1440" height="1149" loading="lazy">
+            <figcaption data-i18n="s3Cap">Вкладка «Локализация», маркетплейс расширений и встроенный менеджер промптов.</figcaption>
           </figure>
         </div>
       </div>
@@ -681,14 +714,612 @@
       <span>Google Antigravity 2 Localizer · Open Source (MIT)</span>
       <div class="footer-links">
         <a href="https://github.com/SPIDIKSY/antigravity-ru" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://github.com/SPIDIKSY/antigravity-ru/issues/new/choose" target="_blank" rel="noopener noreferrer">Сообщить об ошибке</a>
-        <a href="https://t.me/spididyanty" target="_blank" rel="noopener noreferrer">Telegram-чат</a>
+        <a href="https://github.com/SPIDIKSY/antigravity-ru/issues/new/choose" target="_blank" rel="noopener noreferrer" data-i18n="footerBug">Сообщить об ошибке</a>
+        <a href="https://t.me/spididyanty" target="_blank" rel="noopener noreferrer" data-i18n="footerTg">Telegram-чат</a>
       </div>
     </div>
   </footer>
 
   <script>
     (function () {
+      var I18N = {
+        ru: {
+          pageTitle: 'Google Antigravity 2 Localizer — Русификатор и локализация на 13 языков',
+          badgeLangs: '13 языков',
+          heroTitle: 'Google Antigravity 2 Localizer — Русификатор и локализация на 13 языков',
+          heroLead: 'Полный перевод интерфейса Google Antigravity 2 в одну команду. Исходные данные, проекты, чаты и API-ключи не затрагиваются, а обновления переводов работают прямо внутри IDE.',
+          ctaInstall: 'Установить в 1 клик',
+          ctaRepo: 'Репозиторий на GitHub',
+          installTitle: 'Установка в 1 клик',
+          installSub: 'Выберите операционную систему, скопируйте команду и запустите в терминале. Язык определится автоматически или через меню.',
+          copy: 'Скопировать',
+          copied: 'Скопировано',
+          noteWin: 'Интерактивное меню установки, переключения между 13 языками и отката на английский. Для прямого выбора языка добавьте <code>-Lang ru</code>.',
+          noteMac: 'Поддерживаются Intel (<code>x86_64</code>) и Apple Silicon (<code>arm64</code>). При запросе macOS разрешите доступ в разделе «Управление приложениями».',
+          noteLinux: 'Поддерживаются <code>x64</code> и <code>arm64</code> (официальный <code>.tar.gz</code>). Для нестандартного пути передайте <code>--app-dir /путь/к/Antigravity</code>.',
+          langsTitle: '13 поддерживаемых языков',
+          langsSub: 'Начиная с версии 2.37.0 скачивается только движок и выбранный языковой пакет. Переключение доступно без переустановки.',
+          featTitle: 'Ключевые возможности',
+          featSub: 'Помимо полного перевода меню, настроек, агента и расширений, локализатор добавляет полезные инструменты.',
+          f1Title: 'In-App менеджер',
+          f1Desc: 'Переключение между 13 языками, обновление словарей, автопроверка обновлений и откат на английский прямо во вкладке «Локализация».',
+          f2Title: 'Защита от обновлений IDE',
+          f2Desc: 'Отключает тихие фоновые обновления, ломающие перевод, а внешний помощник при ручном обновлении IDE предлагает восстановить локализацию в 1 клик.',
+          f3Title: 'Закрепление проектов',
+          f3Desc: 'Выносите важные рабочие папки в отдельный блок «Закреплённые проекты» через меню <code>⋮</code> или правый клик мыши.',
+          f4Title: 'Цветные упоминания',
+          f4Desc: 'Наглядная цветовая подсветка чипов контекста <code>@</code> и <code>/</code> в окне чата и в меню добавления контекста.',
+          f5Title: 'Локализация и промпты',
+          f5Desc: 'Вкладка «Локализация» в боковой панели с настройками автообновлений, менеджером промптов и кнопкой быстрой вставки в чат.',
+          f6Title: 'Экспорт чатов в Markdown',
+          f6Desc: 'Сохранение целой переписки с агентом в чистый файл .md прямо из боковой панели сессий или окна чата.',
+          shotsTitle: 'Скриншоты интерфейса',
+          shotsSub: 'Локализация охватывает главное окно, настройки, маркетплейс, меню и диалоги агента.',
+          s1Cap: 'Главное окно Antigravity 2: проекты, чат с агентом, цветные упоминания и быстрая вставка промптов.',
+          s2Cap: 'Настройки IDE: разделы General, App, Appearance, Models, Project Settings и Browser.',
+          s3Cap: 'Вкладка «Локализация», маркетплейс расширений и встроенный менеджер промптов.',
+          footerBug: 'Сообщить об ошибке',
+          footerTg: 'Telegram-чат'
+        },
+        en: {
+          pageTitle: 'Google Antigravity 2 Localizer — 13-Language UI Localization',
+          badgeLangs: '13 languages',
+          heroTitle: 'Google Antigravity 2 Localizer — Full UI Localization in 13 Languages',
+          heroLead: 'Complete interface translation for Google Antigravity 2 in one command. Your projects, chats, and API keys stay untouched, with built-in updates inside the IDE.',
+          ctaInstall: 'One-click install',
+          ctaRepo: 'GitHub Repository',
+          installTitle: 'One-click installation',
+          installSub: 'Select your OS, copy the command, and run it in your terminal. Your system language is detected automatically.',
+          copy: 'Copy',
+          copied: 'Copied',
+          noteWin: 'Interactive menu for installation, switching across 13 languages, or restoring English. Add <code>-Lang en</code> / <code>-Lang ru</code> for direct selection.',
+          noteMac: 'Supports Intel (<code>x86_64</code>) and Apple Silicon (<code>arm64</code>). Grant App Management permission when macOS prompts.',
+          noteLinux: 'Supports <code>x64</code> and <code>arm64</code> (official <code>.tar.gz</code>). Pass <code>--app-dir /path/to/Antigravity</code> for custom paths.',
+          langsTitle: '13 supported languages',
+          langsSub: 'Starting from v2.37.0 only the engine and your chosen language pack are downloaded. Switch languages anytime without reinstalling.',
+          featTitle: 'Key features',
+          featSub: 'Beyond translating menus, settings, agent panels, and extensions, the localizer adds handy productivity tools.',
+          f1Title: 'In-App Manager',
+          f1Desc: 'Switch between 13 languages, update packs, toggle auto-update checks, and restore English right inside the Localization tab.',
+          f2Title: 'IDE Update Protection',
+          f2Desc: 'Disables silent background updates that break translations, and offers one-click recovery when you manually update the IDE.',
+          f3Title: 'Pinned Projects',
+          f3Desc: 'Pin important workspaces into a dedicated Pinned Projects section via the <code>⋮</code> menu or right-click.',
+          f4Title: 'Colored Mentions',
+          f4Desc: 'Clear color-coded highlights for <code>@</code> and <code>/</code> context chips in chat and context menus.',
+          f5Title: 'Localization & Prompts',
+          f5Desc: 'Dedicated Localization tab in the sidebar combining auto-update settings with a prompt manager and quick chat insertion.',
+          f6Title: 'Markdown Chat Export',
+          f6Desc: 'Export entire agent conversations to clean .md files directly from the sidebar session list or chat toolbar.',
+          shotsTitle: 'Interface screenshots',
+          shotsSub: 'Localization covers the main window, settings, marketplace, menus, and agent dialogs.',
+          s1Cap: 'Main Antigravity 2 window: projects, agent chat, colored mentions, and quick prompt insertion.',
+          s2Cap: 'IDE Settings: General, App, Appearance, Models, Project Settings, and Browser.',
+          s3Cap: 'Localization tab, extensions marketplace, and built-in prompt manager.',
+          footerBug: 'Report an issue',
+          footerTg: 'Telegram chat'
+        },
+        'zh-CN': {
+          pageTitle: 'Google Antigravity 2 Localizer — 支持 13 种语言的界面本地化',
+          badgeLangs: '13 种语言',
+          heroTitle: 'Google Antigravity 2 Localizer — 13 种语言界面本地化工具',
+          heroLead: '一条命令即可完成 Google Antigravity 2 界面翻译。您的项目、对话和 API 密钥完全保留，支持在 IDE 内直接更新语言包。',
+          ctaInstall: '一键安装',
+          ctaRepo: 'GitHub 仓库',
+          installTitle: '一键安装',
+          installSub: '选择您的操作系统，复制命令并在终端中运行，系统语言将自动识别。',
+          copy: '复制',
+          copied: '已复制',
+          noteWin: '支持交互式安装、切换 13 种语言以及恢复原版英文。可直接附加 <code>-Lang zh-CN</code> 指定语言。',
+          noteMac: '支持 Intel (<code>x86_64</code>) 与 Apple Silicon (<code>arm64</code>)。请在 macOS 提示时允许“应用程序管理”权限。',
+          noteLinux: '支持 <code>x64</code> 与 <code>arm64</code>。如需指定路径，请使用 <code>--app-dir /path/to/Antigravity</code>。',
+          langsTitle: '支持 13 种语言',
+          langsSub: '从 2.37.0 版本起仅下载引擎和所选语言包，无需重装即可随时切换语言。',
+          featTitle: '核心功能',
+          featSub: '除了完整翻译菜单、设置和智能体界面外，还内置多项实用工具。',
+          f1Title: '应用内语言管理器',
+          f1Desc: '直接在“本地化”标签页中切换 13 种语言、检查更新、开启/关闭自动检查或恢复英文原版。',
+          f2Title: '防止更新覆盖翻译',
+          f2Desc: '禁用会重置翻译的静默后台更新，并在手动更新 IDE 后提供一键恢复。',
+          f3Title: '置顶项目',
+          f3Desc: '通过 <code>⋮</code> 菜单或右键将常用工作区固定到“置顶项目”区域。',
+          f4Title: '彩色上下文标签',
+          f4Desc: '在聊天框与上下文菜单中为 <code>@</code> 和 <code>/</code> 标签提供醒目的颜色高亮。',
+          f5Title: '本地化与提示词管理',
+          f5Desc: '侧边栏集成“本地化”标签页，同时提供自动更新设置与快捷提示词模板管理。',
+          f6Title: '导出对话为 Markdown',
+          f6Desc: '直接从左侧会话列表或聊天工具栏将完整对话导出为整洁的 .md 文件。',
+          shotsTitle: '界面截图',
+          shotsSub: '全面覆盖主窗口、设置、扩展市场、菜单和智能体对话。',
+          s1Cap: '主窗口：项目列表、智能体对话、彩色引用和快捷提示词。',
+          s2Cap: 'IDE 设置界面：常规、外观、模型、项目设置与浏览器。',
+          s3Cap: '本地化设置、扩展市场与内置提示词管理器。',
+          footerBug: '反馈问题',
+          footerTg: 'Telegram 群组'
+        },
+        'zh-TW': {
+          pageTitle: 'Google Antigravity 2 Localizer — 支援 13 種語言的介面在地化',
+          badgeLangs: '13 種語言',
+          heroTitle: 'Google Antigravity 2 Localizer — 13 種語言介面在地化工具',
+          heroLead: '一行指令即可完成 Google Antigravity 2 介面翻譯。專案、對話與 API 金鑰完全保留，並支援在 IDE 內直接更新語言包。',
+          ctaInstall: '一鍵安裝',
+          ctaRepo: 'GitHub 儲存庫',
+          installTitle: '一鍵安裝',
+          installSub: '選擇您的作業系統，複製指令並在終端機執行，系統語言將自動偵測。',
+          copy: '複製',
+          copied: '已複製',
+          noteWin: '支援互動式安裝、切換 13 種語言及還原英文原版。可附加 <code>-Lang zh-TW</code> 直接指定語言。',
+          noteMac: '支援 Intel (<code>x86_64</code>) 與 Apple Silicon (<code>arm64</code>)。macOS 提示時請允許「應用程式管理」權限。',
+          noteLinux: '支援 <code>x64</code> 與 <code>arm64</code>。若需自訂路徑請加上 <code>--app-dir /path/to/Antigravity</code>。',
+          langsTitle: '支援 13 種語言',
+          langsSub: '自 2.37.0 起僅下載核心引擎與所選語言包，無需重新安裝即可切換。',
+          featTitle: '核心功能',
+          featSub: '除了完整翻譯選單、設定與代理介面，亦內建多項實用功能。',
+          f1Title: '內建語言管理器',
+          f1Desc: '直接在「在地化」分頁中切換 13 種語言、檢查更新、設定自動更新或還原英文。',
+          f2Title: '更新保護機制',
+          f2Desc: '停用會覆蓋翻譯的靜默背景更新，並於手動更新後提供一鍵還原翻譯。',
+          f3Title: '釘選專案',
+          f3Desc: '透過 <code>⋮</code> 選單或右鍵將常用資料夾釘選至頂部區域。',
+          f4Title: '彩色上下文標籤',
+          f4Desc: '為聊天室與選單中的 <code>@</code> 與 <code>/</code> 標籤提供色彩區分。',
+          f5Title: '在地化與提示詞管理',
+          f5Desc: '側邊欄「在地化」分頁整合自動更新設定與提示詞快速插入工具。',
+          f6Title: '匯出對話為 Markdown',
+          f6Desc: '直接從左側工作階段或對話工具列將完整對話匯出為 .md 檔案。',
+          shotsTitle: '介面截圖',
+          shotsSub: '涵蓋主視窗、設定、擴充市集、選單與代理對話框。',
+          s1Cap: '主視窗：專案、代理對話、彩色標籤與快速提示詞。',
+          s2Cap: 'IDE 設定：一般、外觀、模型、專案設定與瀏覽器。',
+          s3Cap: '在地化分頁、擴充市集與內建提示詞管理器。',
+          footerBug: '回報問題',
+          footerTg: 'Telegram 社群'
+        },
+        uk: {
+          pageTitle: 'Google Antigravity 2 Localizer — Локалізація на 13 мов',
+          badgeLangs: '13 мов',
+          heroTitle: 'Google Antigravity 2 Localizer — Локалізація на 13 мов',
+          heroLead: 'Повний переклад інтерфейсу Google Antigravity 2 однією командою. Ваші проєкти, чати та API-ключі не зачіпаються.',
+          ctaInstall: 'Встановити в 1 клік',
+          ctaRepo: 'Репозиторій GitHub',
+          installTitle: 'Встановлення в 1 клік',
+          installSub: 'Оберіть ОС, скопіюйте команду та запустіть у терміналі. Мова визначиться автоматично.',
+          copy: 'Копіювати',
+          copied: 'Скопійовано',
+          noteWin: 'Інтерактивне меню для встановлення, вибору з 13 мов і повернення англійської. Додайте <code>-Lang uk</code> для прямого вибору.',
+          noteMac: 'Підтримуються Intel (<code>x86_64</code>) та Apple Silicon (<code>arm64</code>).',
+          noteLinux: 'Підтримуються <code>x64</code> та <code>arm64</code>. Для власного шляху передайте <code>--app-dir /шлях</code>.',
+          langsTitle: '13 підтримуваних мов',
+          langsSub: 'Починаючи з 2.37.0 завантажується лише рушій та обраний мовний пакет.',
+          featTitle: 'Основні можливості',
+          featSub: 'Окрім повного перекладу меню, налаштувань і чату агента, додаються корисні інструменти.',
+          f1Title: 'Менеджер у IDE',
+          f1Desc: 'Перемикання 13 мов, оновлення словників, автоперевірка оновлень і відкат на англійську у вкладці «Локалізація».',
+          f2Title: 'Захист від оновлень IDE',
+          f2Desc: 'Вимикає тихі фонові оновлення, що скидають переклад.',
+          f3Title: 'Закріплення проєктів',
+          f3Desc: 'Закріплюйте важливі папки через меню <code>⋮</code> або правий клік.',
+          f4Title: 'Кольорові згадки',
+          f4Desc: 'Кольорове підсвічування тегів контексту <code>@</code> і <code>/</code> у чаті.',
+          f5Title: 'Локалізація та промпти',
+          f5Desc: 'Вкладка «Локалізація» у бічній панелі з налаштуваннями автооновлень і менеджером промптів.',
+          f6Title: 'Експорт чатів у Markdown',
+          f6Desc: 'Збереження всієї переписки в .md файл прямо зі списку сесій зліва або з панелі чату.',
+          shotsTitle: 'Скріншоти інтерфейсу',
+          shotsSub: 'Повний переклад головного вікна, налаштувань, маркетплейсу та діалогів агента.',
+          s1Cap: 'Головне вікно Antigravity 2: проєкти, чат, кольорові згадки та промпти.',
+          s2Cap: 'Налаштування IDE: General, App, Appearance, Models, Project Settings та Browser.',
+          s3Cap: 'Вкладка «Локалізація», маркетплейс та вбудований менеджер промптів.',
+          footerBug: 'Повідомити про помилку',
+          footerTg: 'Telegram-чат'
+        },
+        be: {
+          pageTitle: 'Google Antigravity 2 Localizer — Лакалізацыя на 13 моў',
+          badgeLangs: '13 моў',
+          heroTitle: 'Google Antigravity 2 Localizer — Лакалізацыя на 13 моў',
+          heroLead: 'Поўны пераклад інтэрфейсу Google Antigravity 2 адной камандай. Вашы праекты, чаты і API-ключы захоўваюцца.',
+          ctaInstall: 'Усталяваць у 1 клік',
+          ctaRepo: 'Рэпазіторый GitHub',
+          installTitle: 'Усталяванне ў 1 клік',
+          installSub: 'Выберыце АС, скапіруйце каманду і запусціце ў тэрмінале.',
+          copy: 'Скапіраваць',
+          copied: 'Скапіравана',
+          noteWin: 'Інтэрактыўнае меню для 13 моў і вяртання англійскай. Дадайце <code>-Lang be</code> для прамога выбару.',
+          noteMac: 'Падтрымліваюцца Intel (<code>x86_64</code>) і Apple Silicon (<code>arm64</code>).',
+          noteLinux: 'Падтрымліваюцца <code>x64</code> і <code>arm64</code>. Для свайго шляху дадайце <code>--app-dir /шлях</code>.',
+          langsTitle: '13 моў падтрымкі',
+          langsSub: 'З версіі 2.37.0 спампоўваецца толькі рухавік і абраны моўны пакет.',
+          featTitle: 'Асноўныя магчымасці',
+          featSub: 'Поўны пераклад меню, налад, агента і дадатковыя інструменты.',
+          f1Title: 'Менеджар у IDE',
+          f1Desc: 'Пераключэнне паміж 13 мовамі, аўтаправерка абнаўленняў і адкат у адной укладцы «Лакалізацыя».',
+          f2Title: 'Абарона ад абнаўленняў IDE',
+          f2Desc: 'Адключае ціхія фонавыя абнаўленні, якія скідваюць пераклад.',
+          f3Title: 'Замацаванне праектаў',
+          f3Desc: 'Замацоўвайце важныя папкі праз меню <code>⋮</code> або правы клік.',
+          f4Title: 'Каляровыя згадкі',
+          f4Desc: 'Падсветка чыпаў кантэксту <code>@</code> і <code>/</code> у чаце.',
+          f5Title: 'Лакалізацыя і промпты',
+          f5Desc: 'Укладка «Лакалізацыя» з наладамі аўтаабнаўленняў і менеджарам промптаў.',
+          f6Title: 'Экспарт чатаў у Markdown',
+          f6Desc: 'Захаванне поўнай перапіскі ў .md файл прама з левай панэлі сесій або акна чата.',
+          shotsTitle: 'Скрыншоты інтэрфейсу',
+          shotsSub: 'Пераклад галоўнага акна, налад, маркетплейса і дыялогаў агента.',
+          s1Cap: 'Галоўнае акно Antigravity 2: праекты, чат, каляровыя згадкі і промпты.',
+          s2Cap: 'Налады IDE: General, App, Appearance, Models, Project Settings і Browser.',
+          s3Cap: 'Укладка «Лакалізацыя», маркетплейс і менеджар промптаў.',
+          footerBug: 'Паведаміць пра памылку',
+          footerTg: 'Telegram-чат'
+        },
+        es: {
+          pageTitle: 'Google Antigravity 2 Localizer — Localización en 13 idiomas',
+          badgeLangs: '13 idiomas',
+          heroTitle: 'Google Antigravity 2 Localizer — Localización completa en 13 idiomas',
+          heroLead: 'Traducción completa de Google Antigravity 2 con un solo comando. Tus proyectos, chats y claves API permanecen intactos.',
+          ctaInstall: 'Instalar en 1 clic',
+          ctaRepo: 'Repositorio GitHub',
+          installTitle: 'Instalación en 1 clic',
+          installSub: 'Elige tu sistema operativo, copia el comando y ejecútalo en la terminal.',
+          copy: 'Copiar',
+          copied: 'Copiado',
+          noteWin: 'Menú interactivo para instalar, cambiar entre 13 idiomas o restaurar el inglés. Añade <code>-Lang es</code>.',
+          noteMac: 'Compatible con Intel (<code>x86_64</code>) y Apple Silicon (<code>arm64</code>).',
+          noteLinux: 'Compatible con <code>x64</code> y <code>arm64</code>. Usa <code>--app-dir /ruta</code> para rutas personalizadas.',
+          langsTitle: '13 idiomas disponibles',
+          langsSub: 'Desde la versión 2.37.0 solo se descarga el motor y el paquete de idioma elegido.',
+          featTitle: 'Características principales',
+          featSub: 'Además de traducir menús, ajustes y agente, incluye herramientas adicionales.',
+          f1Title: 'Gestor integrado',
+          f1Desc: 'Cambia entre 13 idiomas, activa o desactiva las actualizaciones automáticas y restaura el inglés desde la pestaña Localización.',
+          f2Title: 'Protección contra actualizaciones',
+          f2Desc: 'Desactiva las actualizaciones silenciosas en segundo plano que rompen la traducción.',
+          f3Title: 'Fijar proyectos',
+          f3Desc: 'Fija carpetas de trabajo importantes desde el menú <code>⋮</code> o clic derecho.',
+          f4Title: 'Menciones con color',
+          f4Desc: 'Resaltado de color para chips <code>@</code> y <code>/</code> en el chat.',
+          f5Title: 'Localización y prompts',
+          f5Desc: 'Pestaña Localización en la barra lateral con ajustes de actualización y gestor de prompts.',
+          f6Title: 'Exportar chats a Markdown',
+          f6Desc: 'Exporta conversaciones completas a archivos .md desde la barra lateral o el chat.',
+          shotsTitle: 'Capturas de pantalla',
+          shotsSub: 'La localización cubre la ventana principal, ajustes, marketplace y diálogos del agente.',
+          s1Cap: 'Ventana principal de Antigravity 2: proyectos, chat del agente, menciones y prompts.',
+          s2Cap: 'Ajustes del IDE: General, App, Apariencia, Modelos, Proyecto y Navegador.',
+          s3Cap: 'Pestaña Localización, marketplace y gestor de prompts integrado.',
+          footerBug: 'Reportar un error',
+          footerTg: 'Chat de Telegram'
+        },
+        'pt-BR': {
+          pageTitle: 'Google Antigravity 2 Localizer — Localização em 13 idiomas',
+          badgeLangs: '13 idiomas',
+          heroTitle: 'Google Antigravity 2 Localizer — Localização em 13 idiomas',
+          heroLead: 'Tradução completa do Google Antigravity 2 em um único comando. Seus projetos, chats e chaves de API permanecem intactos.',
+          ctaInstall: 'Instalar em 1 clique',
+          ctaRepo: 'Repositório GitHub',
+          installTitle: 'Instalação em 1 clique',
+          installSub: 'Escolha seu sistema operacional, copie o comando e execute no terminal.',
+          copy: 'Copiar',
+          copied: 'Copiado',
+          noteWin: 'Menu interativo para instalar, alternar entre 13 idiomas ou restaurar o inglês. Adicione <code>-Lang pt-BR</code>.',
+          noteMac: 'Suporte para Intel (<code>x86_64</code>) e Apple Silicon (<code>arm64</code>).',
+          noteLinux: 'Suporte para <code>x64</code> e <code>arm64</code>. Use <code>--app-dir /caminho</code> para pastas personalizadas.',
+          langsTitle: '13 idiomas suportados',
+          langsSub: 'A partir da versão 2.37.0, apenas o motor e o pacote de idioma escolhido são baixados.',
+          featTitle: 'Principais recursos',
+          featSub: 'Além da tradução completa de menus e ajustes, inclui recursos extras.',
+          f1Title: 'Gerenciador no app',
+          f1Desc: 'Alterne entre 13 idiomas, configure atualizações automáticas e restaure o inglês na aba Localização.',
+          f2Title: 'Proteção contra atualizações',
+          f2Desc: 'Desativa atualizações silenciosas em segundo plano que sobrescrevem a tradução.',
+          f3Title: 'Fixar projetos',
+          f3Desc: 'Fixe pastas de trabalho importantes pelo menu <code>⋮</code> ou clique direito.',
+          f4Title: 'Menções coloridas',
+          f4Desc: 'Destaque visual colorido para chips <code>@</code> e <code>/</code> no chat.',
+          f5Title: 'Localização e prompts',
+          f5Desc: 'Aba Localização na barra lateral com ajustes de atualização e gerenciador de prompts.',
+          f6Title: 'Exportar chats para Markdown',
+          f6Desc: 'Salve conversas inteiras em arquivo .md diretamente pela barra lateral ou pelo chat.',
+          shotsTitle: 'Capturas de tela',
+          shotsSub: 'A tradução cobre a janela principal, configurações, marketplace e diálogos do agente.',
+          s1Cap: 'Janela principal do Antigravity 2: projetos, chat, menções coloridas e prompts rápidos.',
+          s2Cap: 'Configurações do IDE: Geral, App, Aparência, Modelos, Projeto e Navegador.',
+          s3Cap: 'Aba Localização, marketplace e gerenciador de prompts.',
+          footerBug: 'Reportar erro',
+          footerTg: 'Chat no Telegram'
+        },
+        de: {
+          pageTitle: 'Google Antigravity 2 Localizer — Lokalisierung in 13 Sprachen',
+          badgeLangs: '13 Sprachen',
+          heroTitle: 'Google Antigravity 2 Localizer — Lokalisierung in 13 Sprachen',
+          heroLead: 'Vollständige Übersetzung von Google Antigravity 2 mit einem Befehl. Projekte, Chats und API-Schlüssel bleiben unangetastet.',
+          ctaInstall: '1-Klick-Installation',
+          ctaRepo: 'GitHub-Repository',
+          installTitle: '1-Klick-Installation',
+          installSub: 'Betriebssystem wählen, Befehl kopieren und im Terminal ausführen.',
+          copy: 'Kopieren',
+          copied: 'Kopiert',
+          noteWin: 'Interaktives Menü für 13 Sprachen und Zurücksetzen auf Englisch. Füge <code>-Lang de</code> für Direktauswahl hinzu.',
+          noteMac: 'Unterstützt Intel (<code>x86_64</code>) und Apple Silicon (<code>arm64</code>).',
+          noteLinux: 'Unterstützt <code>x64</code> und <code>arm64</code>. Nutze <code>--app-dir /pfad</code> für eigene Pfade.',
+          langsTitle: '13 unterstützte Sprachen',
+          langsSub: 'Ab v2.37.0 werden nur noch Engine und das gewählte Sprachpaket heruntergeladen.',
+          featTitle: 'Hauptfunktionen',
+          featSub: 'Neben der vollständigen Übersetzung bietet der Localizer praktische Zusatzfunktionen.',
+          f1Title: 'In-App-Manager',
+          f1Desc: 'Zwischen 13 Sprachen wechseln, Auto-Updates verwalten und Englisch wiederherstellen – direkt im Tab Lokalisierung.',
+          f2Title: 'Update-Schutz',
+          f2Desc: 'Deaktiviert stille Hintergrund-Updates der IDE, die Übersetzungen überschreiben.',
+          f3Title: 'Projekte anheften',
+          f3Desc: 'Wichtige Arbeitsbereiche über <code>⋮</code> oder Rechtsklick anheften.',
+          f4Title: 'Farbige Erwähnungen',
+          f4Desc: 'Farbliche Hervorhebung für <code>@</code>- und <code>/</code>-Kontextchips im Chat.',
+          f5Title: 'Lokalisierung & Prompts',
+          f5Desc: 'Eigener Tab „Lokalisierung“ in der Seitenleiste für Update-Einstellungen und Prompt-Manager.',
+          f6Title: 'Markdown-Chat-Export',
+          f6Desc: 'Ganze Unterhaltungen direkt aus der Sitzungsliste oder dem Chat als .md-Datei speichern.',
+          shotsTitle: 'Oberflächen-Screenshots',
+          shotsSub: 'Umfasst Hauptfenster, Einstellungen, Marketplace, Menüs und Agent-Dialoge.',
+          s1Cap: 'Hauptfenster von Antigravity 2: Projekte, Chat, farbige Erwähnungen und Prompts.',
+          s2Cap: 'IDE-Einstellungen: Allgemein, App, Erscheinungsbild, Modelle, Projekt und Browser.',
+          s3Cap: 'Tab Lokalisierung, Marketplace und integrierter Prompt-Manager.',
+          footerBug: 'Fehler melden',
+          footerTg: 'Telegram-Chat'
+        },
+        fr: {
+          pageTitle: 'Google Antigravity 2 Localizer — Localisation en 13 langues',
+          badgeLangs: '13 langues',
+          heroTitle: 'Google Antigravity 2 Localizer — Localisation en 13 langues',
+          heroLead: 'Traduction complète de Google Antigravity 2 en une commande. Vos projets, discussions et clés API restent intacts.',
+          ctaInstall: 'Installation en 1 clic',
+          ctaRepo: 'Dépôt GitHub',
+          installTitle: 'Installation en 1 clic',
+          installSub: 'Choisissez votre système, copiez la commande et lancez-la dans votre terminal.',
+          copy: 'Copier',
+          copied: 'Copié',
+          noteWin: 'Menu interactif pour installer, changer parmi 13 langues ou restaurer l’anglais. Ajoutez <code>-Lang fr</code>.',
+          noteMac: 'Compatible Intel (<code>x86_64</code>) et Apple Silicon (<code>arm64</code>).',
+          noteLinux: 'Compatible <code>x64</code> et <code>arm64</code>. Utilisez <code>--app-dir /chemin</code> si besoin.',
+          langsTitle: '13 langues prises en charge',
+          langsSub: 'Depuis la v2.37.0, seuls le moteur et le pack de langue choisi sont téléchargés.',
+          featTitle: 'Fonctionnalités clés',
+          featSub: 'En plus de la traduction complète, l’outil ajoute des fonctions pratiques.',
+          f1Title: 'Gestionnaire intégré',
+          f1Desc: 'Changez de langue, gérez les mises à jour automatiques et restaurez l’anglais depuis l’onglet Localisation.',
+          f2Title: 'Protection contre les mises à jour',
+          f2Desc: 'Désactive les mises à jour silencieuses qui écrasent la traduction.',
+          f3Title: 'Projets épinglés',
+          f3Desc: 'Épinglez vos dossiers importants via le menu <code>⋮</code> ou le clic droit.',
+          f4Title: 'Mentions colorées',
+          f4Desc: 'Mise en couleur claire des puces <code>@</code> et <code>/</code> dans le chat.',
+          f5Title: 'Localisation & Prompts',
+          f5Desc: 'Onglet Localisation dans la barre latérale regroupant mises à jour et gestionnaire de prompts.',
+          f6Title: 'Export Markdown',
+          f6Desc: 'Exportez des conversations complètes en .md directement depuis la barre latérale ou le chat.',
+          shotsTitle: 'Captures d’écran',
+          shotsSub: 'Couvre la fenêtre principale, les paramètres, le marketplace et les dialogues.',
+          s1Cap: 'Fenêtre principale : projets, chat, mentions colorées et insertion rapide de prompts.',
+          s2Cap: 'Paramètres de l’IDE : Général, App, Apparence, Modèles, Projet et Navigateur.',
+          s3Cap: 'Onglet Localisation, marketplace et gestionnaire de prompts intégré.',
+          footerBug: 'Signaler un bug',
+          footerTg: 'Chat Telegram'
+        },
+        ja: {
+          pageTitle: 'Google Antigravity 2 Localizer — 13言語対応ローカライザー',
+          badgeLangs: '13言語',
+          heroTitle: 'Google Antigravity 2 Localizer — 13言語対応の完全ローカライズ',
+          heroLead: 'コマンド1つで Google Antigravity 2 のUIを翻訳。プロジェクトやチャット履歴、APIキーはそのまま保持されます。',
+          ctaInstall: 'ワンクリック導入',
+          ctaRepo: 'GitHub リポジトリ',
+          installTitle: 'ワンクリック導入',
+          installSub: 'OSを選んでコマンドをコピーし、ターミナルで実行してください。言語は自動判定されます。',
+          copy: 'コピー',
+          copied: 'コピー済み',
+          noteWin: '13言語の切り替えや英語への復元メニュー付き。<code>-Lang ja</code> で直接指定できます。',
+          noteMac: 'Intel (<code>x86_64</code>) と Apple Silicon (<code>arm64</code>) に対応しています。',
+          noteLinux: '<code>x64</code> と <code>arm64</code> に対応。カスタムパスには <code>--app-dir /path</code> を指定してください。',
+          langsTitle: '13の対応言語',
+          langsSub: 'v2.37.0 以降はエンジンと選択した言語パックのみをダウンロードします。',
+          featTitle: '主な機能',
+          featSub: 'メニュー・設定・エージェント画面の完全翻訳に加え、便利な拡張機能を備えています。',
+          f1Title: 'アプリ内マネージャー',
+          f1Desc: '「ローカライズ」タブ内で13言語の切り替え、自動更新の確認設定、英語への復元が行えます。',
+          f2Title: 'IDE更新保護',
+          f2Desc: '翻訳を上書きするサイレント更新を無効化し、手動更新後もワンクリックで復元できます。',
+          f3Title: 'プロジェクトのピン留め',
+          f3Desc: '<code>⋮</code> メニューまたは右クリックで重要なフォルダを上部へ固定します。',
+          f4Title: 'カラーメンション',
+          f4Desc: 'チャット内の <code>@</code> と <code>/</code> チップを見やすく色分けします。',
+          f5Title: 'ローカライズ＆プロンプト',
+          f5Desc: 'サイドバーの「ローカライズ」タブに更新設定とプロンプト管理機能を統合しました。',
+          f6Title: 'Markdownエクスポート',
+          f6Desc: '左側のセッション一覧やチャット下部から会話全体を .md ファイルとして保存できます。',
+          shotsTitle: 'スクリーンショット',
+          shotsSub: 'メイン画面、設定、マーケットプレイス、エージェント対話を網羅しています。',
+          s1Cap: 'メイン画面：プロジェクト、エージェントチャット、カラーメンション、プロンプト挿入。',
+          s2Cap: 'IDE設定：General、App、Appearance、Models、Project Settings、Browser。',
+          s3Cap: 'ローカライズタブ、拡張機能マーケットプレイス、内蔵プロンプトマネージャー。',
+          footerBug: 'バグを報告',
+          footerTg: 'Telegram チャット'
+        },
+        ko: {
+          pageTitle: 'Google Antigravity 2 Localizer — 13개 언어 지원 로컬라이저',
+          badgeLangs: '13개 언어',
+          heroTitle: 'Google Antigravity 2 Localizer — 13개 언어 인터페이스 번역',
+          heroLead: '명령어 한 줄로 Google Antigravity 2 UI를 완벽하게 번역합니다. 프로젝트, 대화 기록, API 키는 안전하게 유지됩니다.',
+          ctaInstall: '원클릭 설치',
+          ctaRepo: 'GitHub 저장소',
+          installTitle: '원클릭 설치',
+          installSub: '운영체제를 선택하고 명령어를 복사해 터미널에서 실행하세요. 시스템 언어가 자동 감지됩니다.',
+          copy: '복사',
+          copied: '복사됨',
+          noteWin: '13개 언어 전환 및 영어 복원 메뉴 지원. <code>-Lang ko</code> 옵션으로 바로 지정할 수 있습니다.',
+          noteMac: 'Intel (<code>x86_64</code>) 및 Apple Silicon (<code>arm64</code>)을 지원합니다.',
+          noteLinux: '<code>x64</code> 및 <code>arm64</code> 지원. 사용자 지정 경로는 <code>--app-dir /path</code>를 사용하세요.',
+          langsTitle: '13개 지원 언어',
+          langsSub: 'v2.37.0부터는 엔진과 선택한 언어 팩만 다운로드되며 재설치 없이 전환할 수 있습니다.',
+          featTitle: '주요 기능',
+          featSub: '메뉴, 설정, 에이전트 UI 전체 번역과 함께 다양한 편의 기능을 제공합니다.',
+          f1Title: '인앱 관리자',
+          f1Desc: '현지화 탭에서 13개 언어 전환, 자동 업데이트 확인 설정, 영어 원복을 바로 실행할 수 있습니다.',
+          f2Title: 'IDE 업데이트 보호',
+          f2Desc: '번역을 덮어쓰는 백그라운드 자동 업데이트를 차단합니다.',
+          f3Title: '프로젝트 고정',
+          f3Desc: '<code>⋮</code> 메뉴나 우클릭으로 자주 쓰는 폴더를 상단에 고정할 수 있습니다.',
+          f4Title: '컬러 멘션',
+          f4Desc: '채팅창과 메뉴의 <code>@</code>, <code>/</code> 칩을 색상으로 구분해 표시합니다.',
+          f5Title: '현지화 및 프롬프트',
+          f5Desc: '사이드바의 현지화 탭에 자동 업데이트 설정과 프롬프트 관리 기능을 통합했습니다.',
+          f6Title: 'Markdown 대화 내보내기',
+          f6Desc: '왼쪽 세션 목록이나 채팅 도구 모음에서 전체 대화를 .md 파일로 저장할 수 있습니다.',
+          shotsTitle: '인터페이스 스크린샷',
+          shotsSub: '메인 창, 설정, 마켓플레이스, 에이전트 대화창을 모두 지원합니다.',
+          s1Cap: '메인 창: 프로젝트, 에이전트 채팅, 컬러 멘션 및 빠른 프롬프트 삽입.',
+          s2Cap: 'IDE 설정: General, App, Appearance, Models, Project Settings 및 Browser.',
+          s3Cap: '현지화 탭, 확장 마켓플레이스 및 내장 프롬프트 관리자.',
+          footerBug: '버그 신고',
+          footerTg: 'Telegram 채팅'
+        },
+        tr: {
+          pageTitle: 'Google Antigravity 2 Localizer — 13 Dil Desteği',
+          badgeLangs: '13 dil',
+          heroTitle: 'Google Antigravity 2 Localizer — 13 Dilde Arayüz Çevirisi',
+          heroLead: 'Tek komutla Google Antigravity 2 arayüzünü yerelleştirin. Projeleriniz, sohbetleriniz ve API anahtarlarınız korunur.',
+          ctaInstall: 'Tek tıkla kur',
+          ctaRepo: 'GitHub Deposu',
+          installTitle: 'Tek tıkla kurulum',
+          installSub: 'İşletim sisteminizi seçin, komutu kopyalayın ve terminalde çalıştırın.',
+          copy: 'Kopyala',
+          copied: 'Kopyalandı',
+          noteWin: '13 dil arası geçiş ve İngilizceye dönüş menüsü içerir. Doğrudan seçim için <code>-Lang tr</code> ekleyin.',
+          noteMac: 'Intel (<code>x86_64</code>) ve Apple Silicon (<code>arm64</code>) desteklenir.',
+          noteLinux: '<code>x64</code> ve <code>arm64</code> desteklenir. Özel yol için <code>--app-dir /yol</code> kullanın.',
+          langsTitle: 'Desteklenen 13 dil',
+          langsSub: 'v2.37.0 itibarıyla yalnızca motor ve seçilen dil paketi indirilir.',
+          featTitle: 'Öne çıkan özellikler',
+          featSub: 'Tam arayüz çevirisinin yanında kullanışlı araçlar sunar.',
+          f1Title: 'Uygulama içi yönetici',
+          f1Desc: 'Yerelleştirme sekmesinden 13 dil arasında geçiş yapın, otomatik güncelleme kontrolünü yönetin veya İngilizceye dönün.',
+          f2Title: 'IDE güncelleme koruması',
+          f2Desc: 'Çeviriyi bozan sessiz arka plan güncellemelerini devre dışı bırakır.',
+          f3Title: 'Proje sabitleme',
+          f3Desc: 'Önemli klasörleri <code>⋮</code> menüsü veya sağ tıkla sabitleyin.',
+          f4Title: 'Renkli bahsetmeler',
+          f4Desc: 'Sohbette <code>@</code> ve <code>/</code> etiketlerini renkli vurgular.',
+          f5Title: 'Yerelleştirme ve İstemler',
+          f5Desc: 'Kenar çubuğundaki Yerelleştirme sekmesi güncelleme ayarlarını ve istem yöneticisini birleştirir.',
+          f6Title: 'Markdown olarak dışa aktar',
+          f6Desc: 'Tüm sohbet geçmişini sol oturum listesinden veya sohbetten .md dosyası olarak kaydedin.',
+          shotsTitle: 'Arayüz görüntüleri',
+          shotsSub: 'Ana pencere, ayarlar, mağaza ve ajan pencerelerini kapsar.',
+          s1Cap: 'Ana pencere: projeler, ajan sohbeti, renkli bahsetmeler ve hızlı istem ekleme.',
+          s2Cap: 'IDE Ayarları: Genel, Uygulama, Görünüm, Modeller, Proje ve Tarayıcı.',
+          s3Cap: 'Yerelleştirme sekmesi, eklenti mağazası ve yerleşik istem yöneticisi.',
+          footerBug: 'Hata bildir',
+          footerTg: 'Telegram sohbeti'
+        },
+        pl: {
+          pageTitle: 'Google Antigravity 2 Localizer — Lokalizacja w 13 językach',
+          badgeLangs: '13 języków',
+          heroTitle: 'Google Antigravity 2 Localizer — Pełna lokalizacja w 13 językach',
+          heroLead: 'Pełne tłumaczenie interfejsu Google Antigravity 2 jednym poleceniem. Projekty, czaty i klucze API pozostają nienaruszone.',
+          ctaInstall: 'Instalacja 1 kliknięciem',
+          ctaRepo: 'Repozytorium GitHub',
+          installTitle: 'Instalacja 1 kliknięciem',
+          installSub: 'Wybierz system operacyjny, skopiuj polecenie i uruchom w terminalu.',
+          copy: 'Kopiuj',
+          copied: 'Skopiowano',
+          noteWin: 'Interaktywne menu dla 13 języków i powrotu do angielskiego. Dodaj <code>-Lang pl</code>.',
+          noteMac: 'Obsługuje Intel (<code>x86_64</code>) i Apple Silicon (<code>arm64</code>).',
+          noteLinux: 'Obsługuje <code>x64</code> i <code>arm64</code>. Dla własnej ścieżki dodaj <code>--app-dir /ścieżka</code>.',
+          langsTitle: '13 obsługiwanych języków',
+          langsSub: 'Od wersji 2.37.0 pobierany jest tylko silnik oraz wybrany pakiet językowy.',
+          featTitle: 'Najważniejsze funkcje',
+          featSub: 'Oprócz tłumaczenia menu, ustawień i agenta oferuje przydatne narzędzia.',
+          f1Title: 'Menedżer w aplikacji',
+          f1Desc: 'Przełączaj 13 języków, zarządzaj autoaktualizacjami i przywracaj angielski w zakładce Lokalizacja.',
+          f2Title: 'Ochrona przed aktualizacjami',
+          f2Desc: 'Wyłącza ciche aktualizacje w tle, które nadpisują tłumaczenie.',
+          f3Title: 'Przypinanie projektów',
+          f3Desc: 'Przypinaj ważne foldery robocze przez menu <code>⋮</code> lub prawy przycisk myszy.',
+          f4Title: 'Kolorowe wzmianki',
+          f4Desc: 'Kolorowe wyróżnienie znaczników <code>@</code> i <code>/</code> w oknie czatu.',
+          f5Title: 'Lokalizacja i prompty',
+          f5Desc: 'Zakładka Lokalizacja w panelu bocznym łącząca ustawienia aktualizacji z menedżerem promptów.',
+          f6Title: 'Eksport czatów do Markdown',
+          f6Desc: 'Zapisuj całe rozmowy do czystego pliku .md z paska sesji po lewej lub z okna czatu.',
+          shotsTitle: 'Zrzuty ekranu',
+          shotsSub: 'Obejmuje główne okno, ustawienia, marketplace, menu oraz okna dialogowe agenta.',
+          s1Cap: 'Główne okno Antigravity 2: projekty, czat, kolorowe wzmianki i szybkie prompty.',
+          s2Cap: 'Ustawienia IDE: Ogólne, Aplikacja, Wygląd, Modele, Projekt i Przeglądarka.',
+          s3Cap: 'Zakładka Lokalizacja, marketplace rozszerzeń i wbudowany menedżer promptów.',
+          footerBug: 'Zgłoś błąd',
+          footerTg: 'Czat Telegram'
+        }
+      };
+
+      var currentLang = 'ru';
+      var langSelect = document.getElementById('lang-select');
+
+      function resolveLang(raw) {
+        if (!raw) return null;
+        var s = String(raw).trim();
+        var low = s.toLowerCase();
+        if (I18N[s]) return s;
+        if (low === 'zh-tw' || low === 'zh-hk' || low === 'zh-mo' || low.indexOf('zh-hant') === 0) return 'zh-TW';
+        if (low.indexOf('zh') === 0) return 'zh-CN';
+        if (low.indexOf('pt') === 0) return 'pt-BR';
+        var base = low.split(/[-_]/)[0];
+        return I18N[base] ? base : null;
+      }
+
+      function detectInitialLang() {
+        try {
+          var q = new URLSearchParams(window.location.search).get('lang');
+          var fromQuery = resolveLang(q);
+          if (fromQuery) return fromQuery;
+        } catch (e) {}
+        try {
+          var saved = resolveLang(localStorage.getItem('agy_site_lang'));
+          if (saved) return saved;
+        } catch (e) {}
+        var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || navigator.userLanguage || 'en'];
+        for (var i = 0; i < list.length; i++) {
+          var matched = resolveLang(list[i]);
+          if (matched) return matched;
+        }
+        return 'en';
+      }
+
+      function applyLanguage(lang) {
+        var code = I18N[lang] ? lang : 'en';
+        currentLang = code;
+        var dict = I18N[code];
+        document.documentElement.lang = code;
+        document.title = dict.pageTitle;
+        if (langSelect) langSelect.value = code;
+
+        var textEls = document.querySelectorAll('[data-i18n]');
+        for (var i = 0; i < textEls.length; i++) {
+          var k = textEls[i].getAttribute('data-i18n');
+          if (dict[k]) textEls[i].textContent = dict[k];
+        }
+        var htmlEls = document.querySelectorAll('[data-i18n-html]');
+        for (var j = 0; j < htmlEls.length; j++) {
+          var hk = htmlEls[j].getAttribute('data-i18n-html');
+          if (dict[hk]) htmlEls[j].innerHTML = dict[hk];
+        }
+      }
+
+      if (langSelect) {
+        langSelect.addEventListener('change', function () {
+          var next = langSelect.value;
+          applyLanguage(next);
+          try { localStorage.setItem('agy_site_lang', next); } catch (e) {}
+        });
+      }
+
+      applyLanguage(detectInitialLang());
+
       var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
       var panels = Array.prototype.slice.call(document.querySelectorAll('[role="tabpanel"]'));
 
@@ -730,10 +1361,12 @@
           var text = targetEl.textContent.trim();
 
           function markCopied() {
-            btn.textContent = 'Скопировано';
+            var dict = I18N[currentLang] || I18N.en;
+            btn.textContent = dict.copied;
             btn.setAttribute('data-copied', 'true');
             setTimeout(function () {
-              btn.textContent = 'Скопировать';
+              var curDict = I18N[currentLang] || I18N.en;
+              btn.textContent = curDict.copy;
               btn.removeAttribute('data-copied');
             }, 1800);
           }
