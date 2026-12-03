@@ -3489,6 +3489,11 @@
     "exportIncludeTime": "包含时间戳",
     "exportRoleUser": "用户",
     "exportRoleAgent": "代理",
+    "exportDetailLevel": "详细程度",
+    "exportModeDialogue": "仅对话",
+    "exportModeCompact": "精简版",
+    "exportModeDetailed": "详细版",
+    "exportModeFull": "完整转储",
     "localizationTab": "本地化"
 },
     formatQuestions(n) {

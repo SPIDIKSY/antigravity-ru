@@ -3487,6 +3487,11 @@
     "exportIncludeTime": "메시지 시간 포함",
     "exportRoleUser": "사용자",
     "exportRoleAgent": "에이전트",
+    "exportDetailLevel": "상세 수준",
+    "exportModeDialogue": "대화만",
+    "exportModeCompact": "요약",
+    "exportModeDetailed": "상세",
+    "exportModeFull": "전체 덤프",
     "localizationTab": "현지화"
 },
     formatQuestions(n) {

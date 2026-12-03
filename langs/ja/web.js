@@ -3487,6 +3487,11 @@
     "exportIncludeTime": "メッセージのタイムスタンプを含める",
     "exportRoleUser": "ユーザー",
     "exportRoleAgent": "エージェント",
+    "exportDetailLevel": "詳細レベル",
+    "exportModeDialogue": "会話のみ",
+    "exportModeCompact": "簡易版",
+    "exportModeDetailed": "詳細版",
+    "exportModeFull": "完全ダンプ",
     "localizationTab": "ローカライズ"
 },
     formatQuestions(n) {

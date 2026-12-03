@@ -3492,6 +3492,11 @@ const RULES = [
     "exportIncludeTime": "Включать время сообщений",
     "exportRoleUser": "Пользователь",
     "exportRoleAgent": "Агент",
+    "exportDetailLevel": "Детализация",
+    "exportModeDialogue": "Только диалог",
+    "exportModeCompact": "Сокращённый",
+    "exportModeDetailed": "Подробный",
+    "exportModeFull": "Полный дамп",
     "localizationTab": "Локализация"
 },
     formatQuestions(n) {

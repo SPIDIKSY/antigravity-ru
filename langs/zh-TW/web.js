@@ -3489,6 +3489,11 @@
     "exportIncludeTime": "包含時間戳記",
     "exportRoleUser": "使用者",
     "exportRoleAgent": "代理程式",
+    "exportDetailLevel": "詳細程度",
+    "exportModeDialogue": "僅對話",
+    "exportModeCompact": "精簡版",
+    "exportModeDetailed": "詳細版",
+    "exportModeFull": "完整傾印",
     "localizationTab": "在地化"
 },
     formatQuestions(n) {

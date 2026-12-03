@@ -3489,6 +3489,11 @@
     "exportIncludeTime": "Incluir marcas de tiempo",
     "exportRoleUser": "Usuario",
     "exportRoleAgent": "Agente",
+    "exportDetailLevel": "Nivel de detalle",
+    "exportModeDialogue": "Solo diálogo",
+    "exportModeCompact": "Compacto",
+    "exportModeDetailed": "Detallado",
+    "exportModeFull": "Volcado completo",
     "localizationTab": "Localización"
 },
     formatQuestions(n) {

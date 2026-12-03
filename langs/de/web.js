@@ -3487,6 +3487,11 @@
     "exportIncludeTime": "Nachrichtenzeitstempel einschließen",
     "exportRoleUser": "Benutzer",
     "exportRoleAgent": "Agent",
+    "exportDetailLevel": "Detailgrad",
+    "exportModeDialogue": "Nur Dialog",
+    "exportModeCompact": "Kompakt",
+    "exportModeDetailed": "Detailliert",
+    "exportModeFull": "Vollständig",
     "localizationTab": "Lokalisierung"
 },
     formatQuestions(n) {

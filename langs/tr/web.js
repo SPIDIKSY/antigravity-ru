@@ -3487,6 +3487,11 @@
     "exportIncludeTime": "Mesaj saatlerini dahil et",
     "exportRoleUser": "Kullanıcı",
     "exportRoleAgent": "Ajan",
+    "exportDetailLevel": "Ayrıntı düzeyi",
+    "exportModeDialogue": "Yalnızca diyalog",
+    "exportModeCompact": "Kısa",
+    "exportModeDetailed": "Ayrıntılı",
+    "exportModeFull": "Tam döküm",
     "localizationTab": "Yerelleştirme"
 },
     formatQuestions(n) {

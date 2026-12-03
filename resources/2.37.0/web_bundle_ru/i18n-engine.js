@@ -1688,10 +1688,379 @@
       return out;
     }
 
-    let __convertTrajectoryToMarkdown = null;
-    window.__ruRegisterMarkdownExporter = function registerMarkdownExporter(fn) {
-      if (typeof fn === 'function') __convertTrajectoryToMarkdown = fn;
+    let __exportApi = null;
+    window.__ruRegisterMarkdownExporter = function registerMarkdownExporter(apiOrFn) {
+      if (typeof apiOrFn === 'function') {
+        __exportApi = Object.assign(__exportApi || {}, { convertTrajectoryToMarkdown: apiOrFn });
+      } else if (apiOrFn && typeof apiOrFn === 'object') {
+        __exportApi = Object.assign(__exportApi || {}, apiOrFn);
+      }
     };
+
+    const EXPORT_MODE_KEY = 'agy_export_detail_mode';
+    const VALID_MODES = ['dialogue', 'compact', 'detailed', 'full'];
+
+    function getSavedExportMode() {
+      try {
+        const v = localStorage.getItem(EXPORT_MODE_KEY);
+        if (v && VALID_MODES.includes(v)) return v;
+      } catch {}
+      return 'detailed';
+    }
+
+    function saveExportMode(mode) {
+      if (!VALID_MODES.includes(mode)) return;
+      try { localStorage.setItem(EXPORT_MODE_KEY, mode); } catch {}
+    }
+
+    function safeJson(val, pretty) {
+      try {
+        return JSON.stringify(val, (k, v) => {
+          if (typeof v === 'bigint') return v.toString();
+          if (v instanceof Uint8Array) return '<Uint8Array:' + v.length + '>';
+          return v;
+        }, pretty ? 2 : 0);
+      } catch {
+        return String(val || '');
+      }
+    }
+
+    function fenceCode(text, lang) {
+      const body = String(text == null ? '' : text).replace(/\r\n/g, '\n').replace(/\n+$/, '');
+      const fence = body.includes('```') ? '````' : '```';
+      return fence + (lang || '') + '\n' + body + '\n' + fence;
+    }
+
+    function formatAnyCode(val, langHint) {
+      if (val == null) return '';
+      if (typeof val === 'string') {
+        const trimmed = val.trim();
+        if (!trimmed) return '';
+        if (!langHint && (trimmed.startsWith('{') || trimmed.startsWith('['))) {
+          try {
+            const parsed = JSON.parse(trimmed);
+            return fenceCode(safeJson(parsed, true), 'json');
+          } catch {}
+        }
+        return fenceCode(val, langHint || 'text');
+      }
+      return fenceCode(safeJson(val, true), langHint || 'json');
+    }
+
+    function formatProtoTs(ts) {
+      if (!ts) return '';
+      try {
+        if (typeof ts === 'string') {
+          const d = new Date(ts);
+          return isNaN(d.getTime()) ? ts : d.toLocaleString();
+        }
+        if (typeof ts === 'object' && ts.seconds != null) {
+          const ms = Number(ts.seconds) * 1000 + Math.floor(Number(ts.nanos || 0) / 1e6);
+          const d = new Date(ms);
+          return isNaN(d.getTime()) ? '' : d.toLocaleString();
+        }
+      } catch {}
+      return '';
+    }
+
+    function pickStepTime(step) {
+      const m = step && step.metadata;
+      if (!m) return '';
+      return formatProtoTs(m.createdAt || m.timestamp || m.startedAt || m.completedAt);
+    }
+
+    function cleanUri(uri) {
+      if (!uri || typeof uri !== 'string') return '';
+      return uri.replace(/^file:\/\/\/?/i, '');
+    }
+
+    function extractUserText(val) {
+      if (!val) return '';
+      if (typeof val.userResponse === 'string' && val.userResponse.trim()) return val.userResponse.trim();
+      if (Array.isArray(val.items) && val.items.length) {
+        const parts = [];
+        for (const item of val.items) {
+          if (!item) continue;
+          if (typeof item === 'string') { parts.push(item); continue; }
+          const c = item.item && item.item.case;
+          const v = item.item && item.item.value;
+          if (c === 'text' && typeof v === 'string') parts.push(v);
+          else if (typeof item.text === 'string') parts.push(item.text);
+          else if (c && v) parts.push('[' + c + ': ' + (v.uri || v.path || v.name || safeJson(v, false)) + ']');
+        }
+        if (parts.length) return parts.join('').trim();
+      }
+      if (typeof val.text === 'string' && val.text.trim()) return val.text.trim();
+      if (typeof val.query === 'string' && val.query.trim()) return val.query.trim();
+      return '';
+    }
+
+    function extractContentBlocks(blocks) {
+      if (!Array.isArray(blocks) || !blocks.length) return [];
+      const out = [];
+      for (const b of blocks) {
+        if (!b || !b.block) continue;
+        const c = b.block.case;
+        const v = b.block.value;
+        if (!v) continue;
+        if (c === 'text' || c === 'markdown') {
+          const txt = typeof v === 'string' ? v : (v.text || v.content || '');
+          if (txt) out.push(txt);
+        } else if (c === 'code' || c === 'terminal') {
+          const code = v.code || v.output || v.text || v.content || '';
+          const lang = v.language || (c === 'terminal' ? 'text' : '');
+          if (code) out.push(fenceCode(code, lang));
+        } else if (c === 'json') {
+          out.push(formatAnyCode(v.json || v, 'json'));
+        } else {
+          out.push(formatAnyCode(v, 'json'));
+        }
+      }
+      return out;
+    }
+
+    function summarizeArgs(args) {
+      if (!args) return '';
+      let obj = args;
+      if (typeof obj === 'string') {
+        try { obj = JSON.parse(obj); } catch { return obj.length > 160 ? obj.slice(0, 160) + '...' : obj; }
+      }
+      if (!obj || typeof obj !== 'object') return String(obj);
+      const priorityKeys = ['ServerName', 'ToolName', 'CommandLine', 'TargetFile', 'Path', 'AbsolutePath', 'query', 'Query', 'Url', 'url', 'SearchPath', 'Role', 'TypeName'];
+      const picked = [];
+      for (const k of priorityKeys) {
+        if (obj[k] != null && obj[k] !== '') {
+          const s = typeof obj[k] === 'string' ? obj[k] : safeJson(obj[k], false);
+          picked.push(k + '=' + (s.length > 80 ? s.slice(0, 80) + '...' : s));
+        }
+      }
+      if (picked.length) return picked.join(', ');
+      const raw = safeJson(obj, false);
+      return raw.length > 160 ? raw.slice(0, 160) + '...' : raw;
+    }
+
+    function formatToolStep(step, detailMode) {
+      const sc = step.step && step.step.case;
+      const sv = (step.step && step.step.value) || {};
+      const metaTool = step.metadata && step.metadata.toolCall;
+      const isFull = detailMode === 'full';
+      const lines = [];
+
+      if (sc === 'mcpTool') {
+        const srv = sv.serverName || 'mcp';
+        const tName = (sv.toolCall && sv.toolCall.name) || (metaTool && metaTool.name) || 'tool';
+        const argsRaw = (sv.toolCall && sv.toolCall.argumentsJson) || (metaTool && metaTool.argumentsJson) || sv.args;
+        const resRaw = sv.resultString || (sv.result && sv.result.value) || sv.result;
+        lines.push('### MCP: `' + srv + ' / ' + tName + '`');
+        if (isFull) {
+          if (argsRaw) lines.push('**Arguments:**', formatAnyCode(argsRaw, 'json'));
+          if (resRaw) lines.push('**Result:**', formatAnyCode(resRaw));
+        } else if (argsRaw) {
+          const sum = summarizeArgs(argsRaw);
+          if (sum) lines.push('- Args: `' + sum + '`');
+        }
+        return lines.join('\n\n');
+      }
+
+      if (sc === 'runCommand' || sc === 'sendCommandInput' || sc === 'commandStatus') {
+        const cmd = sv.commandLine || sv.command || (sv.args && sv.args.CommandLine) || '';
+        const cwd = sv.cwd || '';
+        const exitCode = sv.exitCode != null ? sv.exitCode : (sv.statusCode != null ? sv.statusCode : null);
+        const out = (sv.combinedOutput && (sv.combinedOutput.full || sv.combinedOutput.truncated)) || sv.output || sv.stdout || '';
+        lines.push('### Command' + (cmd ? ': `' + cmd.replace(/`/g, '\\`') + '`' : ''));
+        const metaParts = [];
+        if (cwd) metaParts.push('cwd: `' + cwd + '`');
+        if (exitCode != null) metaParts.push('exit: `' + exitCode + '`');
+        if (metaParts.length) lines.push('- ' + metaParts.join(' | '));
+        if (isFull && out) {
+          lines.push('**Output:**', fenceCode(out, 'text'));
+        }
+        return lines.join('\n\n');
+      }
+
+      if (sc === 'viewFile' || sc === 'viewFileOutline' || sc === 'viewCodeItem') {
+        const uri = cleanUri(sv.absolutePathUri || sv.fileUri || (sv.path && sv.path.absoluteUri) || (sv.args && (sv.args.AbsolutePath || sv.args.Path)));
+        const range = (sv.startLine != null || sv.endLine != null) ? (' (L' + (sv.startLine || 1) + (sv.endLine ? '-L' + sv.endLine : '') + ')') : '';
+        lines.push('### View: `' + (uri || sc) + '`' + range);
+        if (isFull) {
+          const content = sv.content || sv.text || (sv.result && sv.result.value) || '';
+          if (content) lines.push(formatAnyCode(content, 'text'));
+        }
+        return lines.join('\n\n');
+      }
+
+      if (sc === 'listDirectory' || sc === 'find' || sc === 'grepSearch' || sc === 'codeSearch') {
+        const target = cleanUri(sv.directoryPathUri || sv.searchPathUri || (sv.args && (sv.args.DirectoryPath || sv.args.SearchPath || sv.args.SearchDirectory)) || '');
+        const query = sv.query || sv.pattern || (sv.args && (sv.args.Query || sv.args.Pattern)) || '';
+        lines.push('### Search (' + sc + ')' + (query ? ': `' + query + '`' : '') + (target ? ' in `' + target + '`' : ''));
+        if (isFull) {
+          const res = sv.results || sv.matches || sv.entries || sv.result || sv.output;
+          if (res && (!Array.isArray(res) || res.length)) lines.push(formatAnyCode(res));
+        }
+        return lines.join('\n\n');
+      }
+
+      if (sc === 'codeAction' || sc === 'fileChange' || sc === 'move' || sc === 'deleteDirectory') {
+        const target = cleanUri(
+          (sv.actionSpec && sv.actionSpec.spec && sv.actionSpec.spec.value && sv.actionSpec.spec.value.path && sv.actionSpec.spec.value.path.absoluteUri) ||
+          sv.targetFile || sv.absolutePathUri || (sv.args && (sv.args.TargetFile || sv.args.Path)) || ''
+        );
+        const instr = (sv.actionSpec && sv.actionSpec.instruction) || sv.description || sv.instruction || (sv.args && sv.args.Instruction) || '';
+        lines.push('### Edit: `' + (target || sc) + '`');
+        if (instr) lines.push(instr);
+        if (isFull) {
+          const diff = sv.diff || sv.patch || (sv.actionSpec && sv.actionSpec.spec && sv.actionSpec.spec.value && (sv.actionSpec.spec.value.replacementChunks || sv.actionSpec.spec.value.codeContent));
+          if (diff) lines.push(formatAnyCode(diff, typeof diff === 'string' ? 'diff' : 'json'));
+        }
+        return lines.join('\n\n');
+      }
+
+      if (sc === 'searchWeb' || sc === 'readUrlContent') {
+        const q = sv.query || sv.url || (sv.args && (sv.args.query || sv.args.Url)) || '';
+        lines.push('### Web (' + sc + ')' + (q ? ': ' + q : ''));
+        if (isFull) {
+          const content = sv.summary || sv.content || sv.results || sv.result;
+          if (content) lines.push(typeof content === 'string' ? content : formatAnyCode(content, 'json'));
+        }
+        return lines.join('\n\n');
+      }
+
+      if (sc === 'invokeSubagent' || sc === 'browserSubagent') {
+        const role = sv.role || (sv.args && sv.args.Role) || '';
+        const prompt = sv.prompt || (sv.args && sv.args.Prompt) || '';
+        lines.push('### Subagent: `' + (sv.typeName || sc) + (role ? ' (' + role + ')' : '') + '`');
+        if (prompt) lines.push(isFull ? '**Prompt:**\n\n' + prompt : '- Prompt: ' + (prompt.length > 140 ? prompt.slice(0, 140) + '...' : prompt));
+        if (isFull && sv.result) lines.push('**Result:**', formatAnyCode(sv.result));
+        return lines.join('\n\n');
+      }
+
+      if (sc === 'askQuestion') {
+        const qs = sv.questions || (sv.args && sv.args.questions) || [];
+        lines.push('### Ask Question');
+        if (Array.isArray(qs)) {
+          for (const q of qs) {
+            if (q && q.question) lines.push('- ' + q.question);
+          }
+        }
+        return lines.join('\n\n');
+      }
+
+      if (sc === 'errorMessage' || step.error) {
+        const err = sv.error || step.error || {};
+        const msg = err.userErrorMessage || err.shortError || err.fullError || safeJson(err, false);
+        lines.push('### Error', fenceCode(msg, 'text'));
+        return lines.join('\n\n');
+      }
+
+      if (sc === 'generic' || metaTool) {
+        const tName = (metaTool && metaTool.name) || sv.toolName || sc || 'tool';
+        const args = sv.args || (metaTool && metaTool.argumentsJson);
+        lines.push('### Tool: `' + tName + '`');
+        if (isFull) {
+          if (args) lines.push('**Arguments:**', formatAnyCode(args, 'json'));
+          const blocks = extractContentBlocks(sv.result && sv.result.stepRenderInfo && sv.result.stepRenderInfo.contentBlocks);
+          if (blocks.length) {
+            lines.push('**Output:**', blocks.join('\n\n'));
+          } else if (sv.result) {
+            lines.push('**Result:**', formatAnyCode(sv.result));
+          }
+        } else if (args) {
+          const sum = summarizeArgs(args);
+          if (sum) lines.push('- Args: `' + sum + '`');
+        }
+        return lines.join('\n\n');
+      }
+
+      if (isFull && sv && Object.keys(sv).length) {
+        return '### Step: `' + (sc || step.type || 'unknown') + '`\n\n' + formatAnyCode(sv, 'json');
+      }
+      return '';
+    }
+
+    function buildTrajectoryMarkdown(trajectory, title, detailMode, includeTime, fileDiffs) {
+      const steps = (trajectory && Array.isArray(trajectory.steps)) ? trajectory.steps : [];
+      if (!steps.length) return '';
+
+      const userLabel = UI.exportRoleUser || 'User';
+      const agentLabel = UI.exportRoleAgent || 'Agent';
+      const parts = ['# ' + title, ''];
+      let openAgentTurn = false;
+
+      for (let i = 0; i < steps.length; i++) {
+        const step = steps[i];
+        if (!step) continue;
+        const sc = step.step && step.step.case;
+        const sv = (step.step && step.step.value) || {};
+        const ts = includeTime ? pickStepTime(step) : '';
+
+        if (sc === 'userInput') {
+          const txt = extractUserText(sv);
+          if (!txt) continue;
+          openAgentTurn = false;
+          parts.push('## ' + userLabel + (ts ? ' (' + ts + ')' : ''), '', txt, '');
+          continue;
+        }
+
+        if (sc === 'plannerResponse') {
+          const resp = (sv.response || sv.text || '').trim();
+          const thinking = (sv.thinking || sv.thinkingContent || sv.reasoning || '').trim();
+          const toolCalls = Array.isArray(sv.toolCalls) ? sv.toolCalls : [];
+
+          if (detailMode === 'dialogue' && !resp) continue;
+          if (!resp && !thinking && (!toolCalls.length || detailMode === 'dialogue')) continue;
+
+          if (!openAgentTurn) {
+            parts.push('## ' + agentLabel + (ts ? ' (' + ts + ')' : ''), '');
+            openAgentTurn = true;
+          }
+          if (detailMode === 'full' && thinking) {
+            parts.push('<details>\n<summary>Thinking</summary>\n\n' + thinking + '\n\n</details>', '');
+          }
+          if (resp) {
+            parts.push(resp, '');
+          }
+          if (detailMode !== 'dialogue' && toolCalls.length) {
+            const callLines = toolCalls.map(tc => {
+              const name = tc.name || 'tool';
+              if (detailMode === 'full' && tc.argumentsJson) {
+                return '- `' + name + '`\n\n' + formatAnyCode(tc.argumentsJson, 'json');
+              }
+              return '- `' + name + '`';
+            });
+            parts.push('**Tool calls:**\n' + callLines.join('\n'), '');
+          }
+          continue;
+        }
+
+        if (detailMode === 'dialogue') continue;
+        if (sc === 'checkpoint' || sc === 'ephemeralMessage' || sc === 'systemMessage') {
+          if (detailMode !== 'full') continue;
+        }
+
+        const block = formatToolStep(step, detailMode);
+        if (block) {
+          if (!openAgentTurn) {
+            parts.push('## ' + agentLabel + (ts ? ' (' + ts + ')' : ''), '');
+            openAgentTurn = true;
+          }
+          parts.push(block, '');
+        }
+      }
+
+      if (detailMode === 'full' && fileDiffs && Array.isArray(fileDiffs.fileDiffs) && fileDiffs.fileDiffs.length) {
+        parts.push('## File Diffs', '');
+        for (const fd of fileDiffs.fileDiffs) {
+          const uri = cleanUri(fd.fileUri || fd.uri || fd.path || '');
+          const diff = fd.diff || fd.unifiedDiff || '';
+          if (uri) parts.push('### `' + uri + '`');
+          if (diff) parts.push(fenceCode(diff, 'diff'));
+          else parts.push(formatAnyCode(fd, 'json'));
+          parts.push('');
+        }
+      }
+
+      return parts.join('\n').replace(/\n{3,}/g, '\n\n').trim() + '\n';
+    }
 
     function resolveTitle(anchorEl, fallbackTitle) {
       if (fallbackTitle && String(fallbackTitle).trim()) return String(fallbackTitle).trim();
@@ -1731,12 +2100,34 @@
       };
     }
 
-    async function fetchFullConversationMarkdown(cascadeId, anchorEl, includeTime, fallbackTitle) {
+    async function fetchFullConversationMarkdown(cascadeId, anchorEl, includeTime, fallbackTitle, detailMode) {
       const cid = cascadeId || resolveCascadeId(anchorEl);
       const title = resolveTitle(anchorEl, fallbackTitle);
-      if (__convertTrajectoryToMarkdown && cid) {
+      const mode = VALID_MODES.includes(detailMode) ? detailMode : getSavedExportMode();
+
+      if (mode !== 'compact' && __exportApi && __exportApi.getCascadeTrajectory && cid) {
         try {
-          const res = await __convertTrajectoryToMarkdown({ conversationId: cid });
+          const [trajRes, diffsRes] = await Promise.all([
+            __exportApi.getCascadeTrajectory({ cascadeId: cid, verbosity: 3 }),
+            mode === 'full' && __exportApi.getTrajectoryFileDiffs
+              ? __exportApi.getTrajectoryFileDiffs({ conversationId: cid }).catch(() => null)
+              : Promise.resolve(null)
+          ]);
+          const traj = trajRes && trajRes.trajectory;
+          if (traj && Array.isArray(traj.steps) && traj.steps.length) {
+            const md = buildTrajectoryMarkdown(traj, title, mode, includeTime, diffsRes);
+            if (md && md.trim()) {
+              return { count: traj.steps.length, title, text: md, full: true };
+            }
+          }
+        } catch (err) {
+          console.warn('[i18n-engine] getCascadeTrajectory fallback:', err);
+        }
+      }
+
+      if (__exportApi && __exportApi.convertTrajectoryToMarkdown && cid) {
+        try {
+          const res = await __exportApi.convertTrajectoryToMarkdown({ conversationId: cid });
           if (res && typeof res.markdown === 'string' && res.markdown.trim()) {
             const normalized = res.markdown.replace(/\r\n/g, '\n').trim() + '\n';
             return { count: 1, title, text: normalized, full: true };
@@ -1783,8 +2174,8 @@
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
-    window.__ruExportConversation = async function exportConversation(mode, cascadeId, fallbackTitle, anchorEl, includeTime) {
-      const res = await fetchFullConversationMarkdown(cascadeId, anchorEl, includeTime !== false, fallbackTitle);
+    window.__ruExportConversation = async function exportConversation(mode, cascadeId, fallbackTitle, anchorEl, includeTime, detailMode) {
+      const res = await fetchFullConversationMarkdown(cascadeId, anchorEl, includeTime !== false, fallbackTitle, detailMode);
       if (!res || !res.text) return false;
       if (mode === 'copy') {
         await copyText(res.text);
@@ -1870,6 +2261,7 @@
           const [busy, setBusy] = D.useState(false);
           const [emptyErr, setEmptyErr] = D.useState(false);
           const [includeTime, setIncludeTime] = D.useState(true);
+          const [detailMode, setDetailMode] = D.useState(getSavedExportMode);
           const [msgCount, setMsgCount] = D.useState(0);
           const tooltipId = D.useId();
           const btnRef = D.useRef(null);
@@ -1879,6 +2271,7 @@
             if (!isOpen) return;
             setEmptyErr(false);
             setCopied(false);
+            setDetailMode(getSavedExportMode());
             try { setMsgCount(collectMessages(btnRef.current).length); } catch { setMsgCount(0); }
             function onPointerDown(e) {
               if (popRef.current && !popRef.current.contains(e.target) && !btnRef.current?.contains(e.target)) {
@@ -1889,12 +2282,17 @@
             return () => document.removeEventListener('pointerdown', onPointerDown);
           }, [isOpen]);
 
+          const onSelectMode = D.useCallback((m) => {
+            setDetailMode(m);
+            saveExportMode(m);
+          }, []);
+
           const runAction = D.useCallback(async (mode) => {
             if (busy) return;
             setBusy(true);
             setEmptyErr(false);
             try {
-              const ok = await window.__ruExportConversation(mode, '', '', btnRef.current, includeTime);
+              const ok = await window.__ruExportConversation(mode, '', '', btnRef.current, includeTime, detailMode);
               if (!ok) {
                 setEmptyErr(true);
                 return;
@@ -1910,7 +2308,14 @@
             } finally {
               setBusy(false);
             }
-          }, [busy, includeTime]);
+          }, [busy, includeTime, detailMode]);
+
+          const modeOptions = [
+            { id: 'dialogue', label: UI.exportModeDialogue || 'Dialogue only' },
+            { id: 'compact', label: UI.exportModeCompact || 'Compact (built-in)' },
+            { id: 'detailed', label: UI.exportModeDetailed || 'Detailed (with tools)' },
+            { id: 'full', label: UI.exportModeFull || 'Full dump (raw data)' }
+          ];
 
           const labelTitle = UI.exportChatTitle || 'Export Markdown';
           return D.createElement('div', { className: 'relative shrink-0 flex items-center' },
@@ -1927,7 +2332,7 @@
 
             isOpen && D.createElement('div', {
               ref: popRef,
-              className: 'agy-overlay-item absolute bottom-full mb-2 left-0 z-50 w-64 rounded-xl border border-border bg-card shadow-2xl flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-100'
+              className: 'agy-overlay-item absolute bottom-full mb-2 left-0 z-50 w-72 rounded-xl border border-border bg-card shadow-2xl flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-100'
             },
               D.createElement('div', { className: 'p-2.5 border-b border-border/60 flex items-center justify-between gap-2 bg-muted/30' },
                 D.createElement('div', { className: 'flex items-center gap-1.5 min-w-0' },
@@ -1937,6 +2342,22 @@
                 msgCount > 0 ? D.createElement('span', { className: 'text-[10px] text-muted-foreground bg-secondary px-1.5 py-0.5 rounded shrink-0' }, msgCount) : null
               ),
               D.createElement('div', { className: 'p-2 flex flex-col gap-1.5' },
+                D.createElement('div', { className: 'px-1 pt-0.5 text-[10px] font-medium uppercase tracking-wider text-muted-foreground' },
+                  UI.exportDetailLevel || 'Detail level'
+                ),
+                D.createElement('div', { className: 'grid grid-cols-2 gap-1 pb-1' },
+                  modeOptions.map(opt =>
+                    D.createElement('button', {
+                      key: opt.id,
+                      type: 'button',
+                      onClick: () => onSelectMode(opt.id),
+                      className: 'px-2 py-1.5 rounded-md text-[11px] font-medium text-left truncate transition-colors cursor-pointer border ' +
+                        (detailMode === opt.id
+                          ? 'bg-primary/15 text-primary border-primary/40'
+                          : 'bg-secondary/50 text-muted-foreground border-transparent hover:bg-muted hover:text-foreground')
+                    }, opt.label)
+                  )
+                ),
                 D.createElement('button', {
                   type: 'button',
                   disabled: busy,

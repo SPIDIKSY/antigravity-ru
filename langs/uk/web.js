@@ -3492,6 +3492,11 @@
     "exportIncludeTime": "Додавати мітки часу",
     "exportRoleUser": "Користувач",
     "exportRoleAgent": "Агент",
+    "exportDetailLevel": "Деталізація",
+    "exportModeDialogue": "Лише діалог",
+    "exportModeCompact": "Скорочений",
+    "exportModeDetailed": "Детальний",
+    "exportModeFull": "Повний дамп",
     "localizationTab": "Локалізація"
 },
     formatQuestions(n) {

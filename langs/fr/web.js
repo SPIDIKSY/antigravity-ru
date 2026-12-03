@@ -3487,6 +3487,11 @@
     "exportIncludeTime": "Inclure l'horodatage des messages",
     "exportRoleUser": "Utilisateur",
     "exportRoleAgent": "Agent",
+    "exportDetailLevel": "Niveau de détail",
+    "exportModeDialogue": "Dialogue seul",
+    "exportModeCompact": "Compact",
+    "exportModeDetailed": "Détaillé",
+    "exportModeFull": "Export complet",
     "localizationTab": "Localisation"
 },
     formatQuestions(n) {

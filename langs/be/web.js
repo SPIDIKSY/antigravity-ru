@@ -3490,6 +3490,11 @@
     "exportIncludeTime": "Уключаць час",
     "exportRoleUser": "Карыстальнік",
     "exportRoleAgent": "Агент",
+    "exportDetailLevel": "Дэталізацыя",
+    "exportModeDialogue": "Толькі дыялог",
+    "exportModeCompact": "Скарочаны",
+    "exportModeDetailed": "Падрабязны",
+    "exportModeFull": "Поўны дамп",
     "localizationTab": "Лакалізацыя"
 },
     formatQuestions(n) {

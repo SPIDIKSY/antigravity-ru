@@ -3490,6 +3490,11 @@
     "exportIncludeTime": "Dołącz czas wiadomości",
     "exportRoleUser": "Użytkownik",
     "exportRoleAgent": "Agent",
+    "exportDetailLevel": "Szczegółowość",
+    "exportModeDialogue": "Tylko dialog",
+    "exportModeCompact": "Skrócony",
+    "exportModeDetailed": "Szczegółowy",
+    "exportModeFull": "Pełny zrzut",
     "localizationTab": "Lokalizacja"
 },
     formatQuestions(n) {
