@@ -304,10 +304,22 @@ function checkWebBundle(ver, errors) {
   if (!html.includes('data-scope-kind')) errors.push(`В ${ver}/index.html отсутствуют стили цветных упоминаний`);
 
   const main = fs.readFileSync(mainPath, 'utf8');
+  const nativePins = (() => {
+    const [maj, min] = ver.split('.').map(Number);
+    return maj > 2 || (maj === 2 && min >= 38);
+  })();
+  const pinHooks = ['__ruPinnedProjects', '__ruRegisterProjects', '__ruE3cPin'];
   const hooks = multilang ? MAIN_JS_HOOKS_MULTILANG : MAIN_JS_HOOKS_LEGACY;
   for (const { name, needle } of hooks) {
+    if (nativePins && pinHooks.includes(needle)) continue;
     if (!main.includes(needle)) {
       errors.push(`В ${ver}/main.js отсутствует хук: ${name}`);
+    }
+  }
+  if (nativePins) {
+    if (!main.includes('pinnedProjectIds')) errors.push(`В ${ver}/main.js отсутствует нативный признак pinnedProjectIds`);
+    for (const hook of pinHooks) {
+      if (main.includes(hook)) errors.push(`В ${ver}/main.js остался собственный хук закрепления: ${hook}`);
     }
   }
   if (multilang && /[а-яА-ЯёЁ]/.test(main)) {
@@ -344,6 +356,11 @@ function checkWebBundle(ver, errors) {
 
   nodeSyntaxCheck(enginePath, errors);
   const engineSrc = fs.readFileSync(enginePath, 'utf8');
+  if (nativePins) {
+    for (const hook of pinHooks) {
+      if (engineSrc.includes(hook)) errors.push(`В ${ver}/i18n-engine.js остался собственный хук закрепления: ${hook}`);
+    }
+  }
   const engineNonComments = engineSrc.replace(/\/\/.*$/gm, '').replace(/\/\*[\s\S]*?\*\//g, '');
   if (/[а-яА-ЯёЁ]/.test(engineNonComments)) {
     errors.push(`В универсальном ${ver}/i18n-engine.js осталась зашитая кириллица в коде`);
@@ -383,6 +400,7 @@ function checkWebBundle(ver, errors) {
       vm.runInNewContext(webSrc, sandbox);
       vm.runInNewContext(engineSrc, sandbox);
       for (const api of REQUIRED_RUNTIME_APIS) {
+        if (nativePins && [...pinHooks, '__ruGetProjectInfo'].includes(api)) continue;
         if (!sandbox.window[api]) errors.push(`После запуска ${code} + i18n-engine.js не определено window.${api}`);
       }
       if (!sandbox.window.__ruFormatQuestions(3) || !sandbox.window.__ruFormatEmptyList('files')) {

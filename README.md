@@ -14,7 +14,7 @@
 
 <br>
 
-[![Antigravity](https://img.shields.io/badge/Antigravity-2.37.0-6366f1?style=for-the-badge&logo=google&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
+[![Antigravity](https://img.shields.io/badge/Antigravity-2.38.0-6366f1?style=for-the-badge&logo=google&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
 [![Languages](https://img.shields.io/badge/Languages-13%20(Auto--Detect)-10b981?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru)
 [![Platform](https://img.shields.io/badge/Windows%20%7C%20macOS%20%7C%20Linux-0078D6?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
 [![License](https://img.shields.io/badge/MIT-License-f59e0b?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru/blob/main/LICENSE)
@@ -30,11 +30,11 @@
 <summary><b>Supported Versions, Languages & Compatibility Mode</b></summary>
 <br>
 
-Supported versions: `2.37.0`, `2.36.0`, `2.35.0`, `2.34.0`, `2.33.0`, `2.32.1`, `2.31.2`, `2.31.0`, `2.29.1`, `2.29.0`, `2.28.0`, `2.26.0`, `2.25.0`.
+Supported versions: `2.38.0`, `2.37.0`, `2.36.0`, `2.35.0`, `2.34.0`, `2.33.0`, `2.32.1`, `2.31.2`, `2.31.0`, `2.29.1`, `2.29.0`, `2.28.0`, `2.26.0`, `2.25.0`.
 
 Starting from `2.37.0`, **13 languages** are supported (`ru`, `zh-CN`, `zh-TW`, `uk`, `be`, `es`, `pt-BR`, `de`, `fr`, `ja`, `ko`, `tr`, `pl`) with automatic OS language detection and an interactive menu (plus `--lang <code>` / `-Lang <code>`). Only the engine and the selected language are downloaded. Versions below `2.37.0` support `ru` only.
 
-If your Antigravity version is newer than the latest listed above, run with `-Force` / `--force` to install the latest pack (`2.37.0`, partial translation of new elements possible):
+If your Antigravity version is newer than the latest listed above, run with `-Force` / `--force` to install the latest pack (`2.38.0`, partial translation of new elements possible):
 
 - **Windows (PowerShell):**
   ```powershell
@@ -57,7 +57,7 @@ If your Antigravity version is newer than the latest listed above, run with `-Fo
 
 - **In-App Language & Update Manager** — switch between 13 languages, toggle automatic startup update checks, or restore original English in 1 click from `Help → Localization & Updates…` (Windows/Linux).
 - **Update Recovery Helper** — lightweight launcher helper outside the app folder: checks on startup if an IDE update wiped localization and offers 1-click update, compatibility carryover, or launching English.
-- **Pinned Projects** — pin important folders into a separate "Pinned Projects" section via `⋮` or right-click (`2.32.1+`).
+- **Pinned Projects** — versions `2.32.1`–`2.37.0` provide a separate "Pinned Projects" section. Starting with `2.38.0`, use Antigravity's built-in pinning instead.
 - **Colored Mentions** — color-coded `@` and `/` context chips in chat and the "Add Context" menu (`2.28.0+`).
 - **My Prompts** — built-in prompt manager in Customizations and quick-insert button in the chat input bar (`2.33.0+`).
 

@@ -1,5 +1,5 @@
 {
-  "latestVersion": "2.37.0",
+  "latestVersion": "2.38.0",
   "latestRevision": 2,
   "multilangMinVersion": "2.37.0",
   "supportedVersions": [
@@ -15,7 +15,8 @@
     "2.34.0",
     "2.35.0",
     "2.36.0",
-    "2.37.0"
+    "2.37.0",
+    "2.38.0"
   ],
   "languages": [
     "ru",
