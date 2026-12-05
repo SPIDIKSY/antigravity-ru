@@ -9,6 +9,21 @@
   }
 
   const DICT = {
+  "Pinned": "Закреплённые",
+  "Pin Project": "Закрепить проект",
+  "Unpin Project": "Открепить проект",
+  "Pin Entire Project": "Закрепить весь проект",
+  "Last Activity": "Последняя активность",
+  "Decorations": "Индикаторы",
+  "API Keys": "Ключи API",
+  "Gemini API Key": "Ключ API Gemini",
+  "Gemini API key": "Ключ API Gemini",
+  "Enter API key": "Введите ключ API",
+  "your Google AI Studio key": "свой ключ Google AI Studio",
+  "to use Gemini models at API pricing for chats on this computer.": "для использования моделей Gemini в чатах на этом компьютере по тарифам API.",
+  "Add your Google AI Studio key to use Gemini models at API pricing for chats on this computer.": "Добавьте ключ Google AI Studio, чтобы использовать модели Gemini в чатах на этом компьютере по тарифам API.",
+  "Available on paid Google AI Pro and Ultra plans. Not included with your current plan.": "Доступно на платных тарифах Google AI Pro и Ultra. Не входит в ваш текущий тариф.",
+  "Paid Pro": "Платный Pro",
   // --- Context menu additions ---
   "Reveal in File Explorer": "Показать в проводнике",
   "Open in Cider": "Открыть в Cider",
