@@ -9,6 +9,21 @@
   }
 
   const DICT = {
+  "Pinned": "Sabitlenenler",
+  "Pin Project": "Projeyi sabitle",
+  "Unpin Project": "Sabitlemeyi kaldır",
+  "Pin Entire Project": "Tüm projeyi sabitle",
+  "Last Activity": "Son etkinlik",
+  "Decorations": "Göstergeler",
+  "API Keys": "API Anahtarları",
+  "Gemini API Key": "Gemini API Anahtarı",
+  "Gemini API key": "Gemini API anahtarı",
+  "Enter API key": "API anahtarını girin",
+  "your Google AI Studio key": "Google AI Studio anahtarınızı",
+  "to use Gemini models at API pricing for chats on this computer.": "ekleyerek bu bilgisayardaki sohbetlerde Gemini modellerini API fiyatlandırmasıyla kullanın.",
+  "Add your Google AI Studio key to use Gemini models at API pricing for chats on this computer.": "Bu bilgisayardaki sohbetlerde Gemini modellerini API fiyatlandırmasıyla kullanmak için Google AI Studio anahtarınızı ekleyin.",
+  "Available on paid Google AI Pro and Ultra plans. Not included with your current plan.": "Ücretli Google AI Pro ve Ultra planlarında kullanılabilir. Mevcut planınıza dahil değildir.",
+  "Paid Pro": "Ücretli Pro",
   "Hide snow": "Karı gizle",
   "Hide Seasonal Touches": "Mevsimsel dokunuşları gizle",
   "Seasonal touches": "Mevsimsel dokunuşlar",

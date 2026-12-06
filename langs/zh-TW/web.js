@@ -9,6 +9,21 @@
   }
 
   const DICT = {
+  "Pinned": "已釘選",
+  "Pin Project": "釘選專案",
+  "Unpin Project": "取消釘選專案",
+  "Pin Entire Project": "釘選整個專案",
+  "Last Activity": "最近活動",
+  "Decorations": "裝飾標記",
+  "API Keys": "API 金鑰",
+  "Gemini API Key": "Gemini API 金鑰",
+  "Gemini API key": "Gemini API 金鑰",
+  "Enter API key": "輸入 API 金鑰",
+  "your Google AI Studio key": "您的 Google AI Studio 金鑰",
+  "to use Gemini models at API pricing for chats on this computer.": "以便在此電腦的對話中依 API 計價使用 Gemini 模型。",
+  "Add your Google AI Studio key to use Gemini models at API pricing for chats on this computer.": "新增您的 Google AI Studio 金鑰，以便在此電腦的對話中依 API 計價使用 Gemini 模型。",
+  "Available on paid Google AI Pro and Ultra plans. Not included with your current plan.": "僅適用於付費版 Google AI Pro 和 Ultra 方案。不包含在您目前的方案中。",
+  "Paid Pro": "付費 Pro",
   "Hide snow": "隱藏雪花",
   "Hide Seasonal Touches": "隱藏節日裝飾",
   "Seasonal touches": "節日裝飾",

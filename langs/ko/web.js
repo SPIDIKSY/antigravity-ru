@@ -9,6 +9,21 @@
   }
 
   const DICT = {
+  "Pinned": "고정됨",
+  "Pin Project": "프로젝트 고정",
+  "Unpin Project": "프로젝트 고정 해제",
+  "Pin Entire Project": "전체 프로젝트 고정",
+  "Last Activity": "최근 활동",
+  "Decorations": "표시기",
+  "API Keys": "API 키",
+  "Gemini API Key": "Gemini API 키",
+  "Gemini API key": "Gemini API 키",
+  "Enter API key": "API 키 입력",
+  "your Google AI Studio key": "Google AI Studio 키",
+  "to use Gemini models at API pricing for chats on this computer.": "를 입력하면 이 컴퓨터의 채팅에서 API 요금제로 Gemini 모델을 사용할 수 있습니다.",
+  "Add your Google AI Studio key to use Gemini models at API pricing for chats on this computer.": "이 컴퓨터의 채팅에서 API 요금제로 Gemini 모델을 사용하려면 Google AI Studio 키를 추가하세요.",
+  "Available on paid Google AI Pro and Ultra plans. Not included with your current plan.": "유료 Google AI Pro 및 Ultra 요금제에서 사용할 수 있습니다. 현재 요금제에는 포함되어 있지 않습니다.",
+  "Paid Pro": "유료 Pro",
   "Hide snow": "눈 숨기기",
   "Hide Seasonal Touches": "시즌 효과 숨기기",
   "Seasonal touches": "시즌 효과",

@@ -9,6 +9,21 @@
   }
 
   const DICT = {
+  "Pinned": "ピン留め済み",
+  "Pin Project": "プロジェクトをピン留め",
+  "Unpin Project": "ピン留めを解除",
+  "Pin Entire Project": "プロジェクト全体をピン留め",
+  "Last Activity": "最終アクティビティ",
+  "Decorations": "デコレーション",
+  "API Keys": "API キー",
+  "Gemini API Key": "Gemini API キー",
+  "Gemini API key": "Gemini API キー",
+  "Enter API key": "API キーを入力",
+  "your Google AI Studio key": "Google AI Studio キー",
+  "to use Gemini models at API pricing for chats on this computer.": "を設定すると、このコンピューターのチャットで Gemini モデルを API 料金で利用できます。",
+  "Add your Google AI Studio key to use Gemini models at API pricing for chats on this computer.": "このコンピューターのチャットで Gemini モデルを API 料金で利用するには、Google AI Studio キーを追加してください。",
+  "Available on paid Google AI Pro and Ultra plans. Not included with your current plan.": "有料の Google AI Pro および Ultra プランで利用可能です。現在のプランには含まれていません。",
+  "Paid Pro": "有料 Pro",
   "Hide snow": "雪を非表示",
   "Hide Seasonal Touches": "季節の演出を非表示",
   "Seasonal touches": "季節の演出",

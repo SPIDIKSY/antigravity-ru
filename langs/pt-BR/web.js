@@ -9,6 +9,21 @@
   }
 
   const DICT = {
+  "Pinned": "Fixados",
+  "Pin Project": "Fixar projeto",
+  "Unpin Project": "Desafixar projeto",
+  "Pin Entire Project": "Fixar projeto inteiro",
+  "Last Activity": "Última atividade",
+  "Decorations": "Indicadores",
+  "API Keys": "Chaves de API",
+  "Gemini API Key": "Chave de API do Gemini",
+  "Gemini API key": "Chave de API do Gemini",
+  "Enter API key": "Digite a chave de API",
+  "your Google AI Studio key": "sua chave do Google AI Studio",
+  "to use Gemini models at API pricing for chats on this computer.": "para usar modelos Gemini com preços de API nos chats deste computador.",
+  "Add your Google AI Studio key to use Gemini models at API pricing for chats on this computer.": "Adicione sua chave do Google AI Studio para usar modelos Gemini com preços de API nos chats deste computador.",
+  "Available on paid Google AI Pro and Ultra plans. Not included with your current plan.": "Disponível nos planos pagos Google AI Pro e Ultra. Não incluído no seu plano atual.",
+  "Paid Pro": "Pro pago",
   "Hide snow": "Ocultar neve",
   "Hide Seasonal Touches": "Ocultar toques sazonais",
   "Seasonal touches": "Toques sazonais",

@@ -70,7 +70,8 @@
     "openTitle": "Адкрыць Antigravity",
     "open": "Адкрыць",
     "quit": "Выхад",
-    "tooltip": "Antigravity"
+    "tooltip": "Antigravity",
+    "noAgentsRunning": "Няма запушчаных агентаў"
   },
   "main": {
     "newWindow": "Новае акно",
@@ -78,7 +79,12 @@
     "confirmQuitConfirm": "Выйсці",
     "confirmQuitCancel": "Адмена",
     "confirmQuitDetail": "Магчыма, ёсць працуючыя агенты або фонавыя задачы.",
-    "confirmQuitDetailAll": "Усе запушчаныя агенты будуць спынены."
+    "confirmQuitDetailAll": "Усе запушчаныя агенты будуць спынены.",
+    "noAgentsRunning": "Няма запушчаных агентаў",
+    "openApp": "Адкрыць Antigravity",
+    "quit": "Выйсці",
+    "cancel": "Адмена",
+    "confirmQuitMessage": "Вы сапраўды хочаце выйсці з Antigravity?"
   },
   "updater": {
     "checkForUpdates": "Праверыць абнаўленні",

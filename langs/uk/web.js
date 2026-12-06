@@ -9,6 +9,21 @@
   }
 
   const DICT = {
+  "Pinned": "Закріплені",
+  "Pin Project": "Закріпити проєкт",
+  "Unpin Project": "Відкріпити проєкт",
+  "Pin Entire Project": "Закріпити весь проєкт",
+  "Last Activity": "Остання активність",
+  "Decorations": "Індикатори",
+  "API Keys": "Ключі API",
+  "Gemini API Key": "Ключ API Gemini",
+  "Gemini API key": "Ключ API Gemini",
+  "Enter API key": "Введіть ключ API",
+  "your Google AI Studio key": "свій ключ Google AI Studio",
+  "to use Gemini models at API pricing for chats on this computer.": "для використання моделей Gemini у чатах на цьому комп’ютері за тарифами API.",
+  "Add your Google AI Studio key to use Gemini models at API pricing for chats on this computer.": "Додайте ключ Google AI Studio, щоб використовувати моделі Gemini у чатах на цьому комп’ютері за тарифами API.",
+  "Available on paid Google AI Pro and Ultra plans. Not included with your current plan.": "Доступно на платних тарифах Google AI Pro та Ultra. Не входить до вашого поточного тарифу.",
+  "Paid Pro": "Платний Pro",
   "Hide snow": "Сховати сніг",
   "Hide Seasonal Touches": "Сховати сезонні ефекти",
   "Seasonal touches": "Сезонні ефекти",

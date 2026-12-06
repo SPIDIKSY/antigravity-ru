@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
   <title>Google Antigravity 2 Localizer — Русификатор и локализация на 13 языков</title>
   <meta name="description" content="Бесплатный open-source русификатор и локализатор Google Antigravity 2 на 13 языков для Windows, macOS и Linux. Установка в одну команду, автообновление переводов и защита от обновлений IDE.">
   <meta name="keywords" content="русификатор antigravity 2, antigravity на русском, antigravity localizer, локализация google antigravity, google antigravity 2 перевод, antigravity ru, antigravity localization">
@@ -32,7 +33,7 @@
     "description": "Open-source локализатор и русификатор Google Antigravity 2 на 13 языков для Windows, macOS и Linux с автообновлением переводов внутри IDE.",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "Windows, macOS, Linux",
-    "softwareVersion": "2.37.0",
+    "softwareVersion": "2.38.0",
     "url": "https://spidiksy.github.io/antigravity-ru/",
     "downloadUrl": "https://github.com/SPIDIKSY/antigravity-ru",
     "license": "https://opensource.org/licenses/MIT",
@@ -49,21 +50,30 @@
   <style>
     :root {
       color-scheme: dark;
-      --bg: #0d1117;
-      --surface: #161b22;
-      --surface-alt: #1c2128;
-      --border: #30363d;
-      --text: #e6edf3;
-      --muted: #8b949e;
-      --accent: #6366f1;
-      --accent-hover: #818cf8;
-      --accent-soft: rgba(99, 102, 241, 0.14);
-      --green: #3fb950;
-      --green-soft: rgba(63, 185, 80, 0.14);
+      --bg: #101010;
+      --shell: #141414;
+      --surface: #181818;
+      --surface-elevated: #1f1f1f;
+      --surface-hover: #262626;
+      --border: rgba(255, 255, 255, 0.1);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --text: #e6e6e6;
+      --text-secondary: #b8b8b8;
+      --muted: #8f8f8f;
+      --cta: #f2f2f2;
+      --cta-fg: #101010;
+      --accent: #4c9aff;
+      --term-green: #3fb950;
+      --term-amber: #d4a72c;
+      --term-red: #f85149;
+      --home-glow: rgba(76, 154, 255, 0.11);
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
       --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-      --radius: 12px;
-      --max-w: 1040px;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --radius-pill: 9999px;
+      --max-w: 1080px;
+      scrollbar-color: rgba(255, 255, 255, 0.22) #141414;
     }
 
     *, *::before, *::after {
@@ -72,19 +82,24 @@
 
     html {
       scroll-behavior: smooth;
+      background-color: var(--bg);
     }
 
     body {
       margin: 0;
       font-family: var(--sans);
-      background: var(--bg);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(68% 420px at 50% 0%, var(--home-glow) 0%, rgba(76, 154, 255, 0.03) 55%, transparent 100%),
+        radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+      background-size: 100% 100%, 24px 24px;
       color: var(--text);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
 
     a {
-      color: var(--accent-hover);
+      color: var(--accent);
       text-decoration: none;
     }
 
@@ -93,7 +108,7 @@
     }
 
     :focus-visible {
-      outline: 2px solid var(--accent-hover);
+      outline: 2px solid var(--accent);
       outline-offset: 2px;
     }
 
@@ -104,14 +119,15 @@
       padding-inline: 20px;
     }
 
-    /* Top bar */
+    /* Topbar (Antigravity glass header) */
     .topbar {
-      border-bottom: 1px solid var(--border);
-      background: rgba(13, 17, 23, 0.88);
-      backdrop-filter: blur(8px);
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 20;
+      border-bottom: 1px solid var(--border);
+      background: rgba(16, 16, 16, 0.82);
+      backdrop-filter: blur(18px) saturate(1.4);
+      -webkit-backdrop-filter: blur(18px) saturate(1.4);
     }
 
     .topbar-inner {
@@ -123,11 +139,12 @@
     }
 
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 10px;
-      font-weight: 700;
-      font-size: 1rem;
+      font-weight: 600;
+      font-size: 0.96rem;
+      letter-spacing: -0.01em;
       color: var(--text);
     }
 
@@ -135,31 +152,49 @@
       text-decoration: none;
     }
 
+    .brand-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
     .badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      background: var(--accent-soft);
-      color: #a5b4fc;
-      border: 1px solid rgba(99, 102, 241, 0.35);
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 500;
+      background: var(--surface-elevated);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
       white-space: nowrap;
     }
 
     .badge-dot {
-      width: 7px;
-      height: 7px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
-      background: var(--green);
+      background: var(--term-green);
+      box-shadow: 0 0 8px rgba(63, 185, 80, 0.65);
     }
 
     .nav-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .btn {
@@ -167,55 +202,80 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 9px 16px;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      font-weight: 600;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.85rem;
+      font-weight: 500;
       border: 1px solid var(--border);
-      background: var(--surface);
+      background: var(--surface-elevated);
       color: var(--text);
       cursor: pointer;
-      transition: background-color 0.15s ease, border-color 0.15s ease;
+      transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
     }
 
     .btn:hover {
-      background: var(--surface-alt);
-      border-color: #484f58;
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
       text-decoration: none;
     }
 
     .btn-primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
+      background: var(--cta);
+      border-color: var(--cta);
+      color: var(--cta-fg);
+      font-weight: 600;
     }
 
     .btn-primary:hover {
-      background: var(--accent-hover);
-      border-color: var(--accent-hover);
+      background: var(--cta);
+      border-color: var(--cta);
+      opacity: 0.9;
+    }
+
+    .btn-lg {
+      height: 42px;
+      padding: 0 20px;
+      font-size: 0.92rem;
+    }
+
+    .lang-select {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      color-scheme: dark;
+    }
+
+    .lang-select:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    .lang-select option {
+      background: #181818;
+      color: #e6e6e6;
     }
 
     /* Hero */
     .hero {
-      padding-block: 48px 36px;
+      padding-block: 44px 36px;
     }
 
     .hero-grid {
       display: grid;
-      gap: 28px;
-    }
-
-    .hero-banner {
-      width: 100%;
-      height: auto;
-      border-radius: var(--radius);
-      border: 1px solid var(--border);
-      display: block;
+      gap: 32px;
     }
 
     .hero-content {
       text-align: center;
-      max-width: 780px;
+      max-width: 820px;
       margin-inline: auto;
     }
 
@@ -223,79 +283,149 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 10px;
-      margin-bottom: 16px;
+      gap: 8px;
+      margin-bottom: 18px;
     }
 
     h1 {
       margin: 0 0 14px;
-      font-size: clamp(1.75rem, 3.6vw, 2.6rem);
-      line-height: 1.2;
-      letter-spacing: -0.02em;
+      font-size: clamp(1.85rem, 3.8vw, 2.75rem);
+      font-weight: 600;
+      line-height: 1.16;
+      letter-spacing: -0.025em;
+      color: #f4f4f4;
     }
 
     .hero-lead {
-      margin: 0 0 24px;
-      color: var(--muted);
-      font-size: 1.05rem;
+      margin: 0 auto 26px;
+      max-width: 680px;
+      color: var(--text-secondary);
+      font-size: 1.02rem;
     }
 
     .hero-cta {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
+      gap: 10px;
+    }
+
+    .window-frame {
+      border-radius: var(--radius);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      overflow: hidden;
+      box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.85);
+    }
+
+    .window-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       gap: 12px;
+      padding: 10px 14px;
+      background: var(--shell);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .window-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .window-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .window-dot.red { background: rgba(248, 81, 73, 0.75); }
+    .window-dot.amber { background: rgba(212, 167, 44, 0.75); }
+    .window-dot.green { background: rgba(63, 185, 80, 0.75); }
+
+    .window-title {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .hero-banner {
+      width: 100%;
+      height: auto;
+      display: block;
     }
 
     /* Sections */
     section {
-      padding-block: 36px;
+      padding-block: 38px;
+      border-top: 1px solid var(--border);
     }
 
     .section-head {
-      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 22px;
     }
 
     h2 {
-      margin: 0 0 6px;
-      font-size: 1.45rem;
-      letter-spacing: -0.01em;
+      margin: 0;
+      font-size: clamp(1.32rem, 2.5vw, 1.72rem);
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: #f0f0f0;
     }
 
     .section-sub {
       margin: 0;
       color: var(--muted);
-      font-size: 0.96rem;
+      max-width: 72ch;
+      font-size: 0.95rem;
     }
 
-    /* Install Tabs */
-    .install-card {
+    /* Terminal Install Card */
+    .terminal-card {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       border-radius: var(--radius);
       overflow: hidden;
+      box-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.8);
+    }
+
+    .terminal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 10px 14px;
+      background: var(--shell);
+      border-bottom: 1px solid var(--border);
     }
 
     .tablist {
-      display: flex;
-      overflow-x: auto;
-      border-bottom: 1px solid var(--border);
-      background: var(--surface-alt);
-      padding-inline: 8px;
+      display: inline-flex;
+      flex-wrap: wrap;
       gap: 4px;
+      padding: 3px;
+      border-radius: var(--radius-pill);
+      background: var(--bg);
+      border: 1px solid var(--border);
     }
 
     .tab-btn {
-      position: relative;
-      flex: none;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      border: none;
       background: transparent;
-      border: 0;
       color: var(--muted);
-      font-family: inherit;
-      font-size: 0.92rem;
-      font-weight: 600;
-      padding: 13px 16px;
+      font-family: var(--mono);
+      font-size: 0.79rem;
+      font-weight: 500;
       cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
     }
 
     .tab-btn:hover {
@@ -303,18 +433,13 @@
     }
 
     .tab-btn[aria-selected="true"] {
+      background: var(--surface-elevated);
       color: var(--text);
+      box-shadow: inset 0 0 0 1px var(--border-strong);
     }
 
-    .tab-btn[aria-selected="true"]::after {
-      content: "";
-      position: absolute;
-      inset: auto 8px 0;
-      border-block-end: 2px solid var(--accent-hover);
-    }
-
-    .tab-panel {
-      padding: 20px;
+    .terminal-body {
+      padding: 18px;
     }
 
     .tab-panel[hidden] {
@@ -326,108 +451,187 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      background: var(--bg);
+      background: #0b0b0b;
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: var(--radius-sm);
       padding: 12px 14px;
+    }
+
+    .cmd-line {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .cmd-prompt {
+      font-family: var(--mono);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--term-green);
+      user-select: none;
+      flex-shrink: 0;
     }
 
     .cmd-code {
       margin: 0;
-      font-family: var(--mono);
-      font-size: 0.86rem;
-      color: #c9d1d9;
       overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 0.88rem;
+      color: #f0f0f0;
       white-space: nowrap;
-      flex: 1;
     }
 
     .copy-btn {
       flex-shrink: 0;
-      padding: 7px 12px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: var(--surface);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 32px;
+      padding: 0 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-elevated);
       color: var(--text);
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 500;
       cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
 
     .copy-btn:hover {
-      background: var(--surface-alt);
+      background: var(--surface-hover);
     }
 
     .copy-btn[data-copied="true"] {
-      background: var(--green-soft);
+      background: rgba(63, 185, 80, 0.14);
       border-color: rgba(63, 185, 80, 0.45);
-      color: var(--green);
+      color: #7ee787;
     }
 
     .cmd-note {
-      margin: 12px 0 0;
-      font-size: 0.88rem;
+      margin: 12px 2px 0;
       color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .cmd-note code {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 6px;
+      color: var(--text);
     }
 
     /* Languages */
     .lang-list {
-      display: flex;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
       gap: 8px;
-      list-style: none;
-      margin: 0;
       padding: 0;
+      margin: 0;
+      list-style: none;
     }
 
     .lang-chip {
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      border-radius: 8px;
+      gap: 10px;
       background: var(--surface);
       border: 1px solid var(--border);
-      font-size: 0.88rem;
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .lang-chip:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-elevated);
     }
 
     .lang-code {
       font-family: var(--mono);
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--accent-hover);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      border-radius: 6px;
+      min-width: 48px;
+      text-align: center;
     }
 
-    /* Features Grid */
+    /* Features */
     .features-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 14px;
+      gap: 12px;
     }
 
     .feature-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 18px 20px;
+      padding: 18px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .feature-card:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-elevated);
+    }
+
+    .feature-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .feature-tag {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--term-green);
+      background: rgba(63, 185, 80, 0.1);
+      border: 1px solid rgba(63, 185, 80, 0.25);
+      padding: 2px 7px;
+      border-radius: 6px;
     }
 
     .feature-card h3 {
-      margin: 0 0 6px;
-      font-size: 1.02rem;
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text);
     }
 
     .feature-card p {
       margin: 0;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--muted);
+    }
+
+    .feature-card code {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      color: var(--text);
+      background: var(--bg);
+      padding: 1px 5px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
     }
 
     /* Screenshots */
     .shots-grid {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
     }
 
     .shot-card {
@@ -436,28 +640,35 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.15s ease;
+    }
+
+    .shot-card:hover {
+      border-color: var(--border-strong);
     }
 
     .shot-card img {
-      display: block;
       width: 100%;
       height: auto;
+      display: block;
+      border-bottom: 1px solid var(--border);
     }
 
     .shot-card figcaption {
-      padding: 12px 16px;
-      font-size: 0.9rem;
-      color: var(--muted);
-      border-top: 1px solid var(--border);
+      padding: 12px 14px;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
     }
 
     /* Footer */
     footer {
       border-top: 1px solid var(--border);
-      padding-block: 28px 40px;
-      margin-top: 24px;
+      background: var(--shell);
+      padding-block: 24px;
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.86rem;
     }
 
     .footer-inner {
@@ -474,23 +685,6 @@
       gap: 16px;
     }
 
-    .lang-select {
-      padding: 8px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 0.86rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .lang-select:hover {
-      background: var(--surface-alt);
-      border-color: #484f58;
-    }
-
     @media (max-width: 640px) {
       .hero {
         padding-block: 28px 24px;
@@ -503,6 +697,7 @@
 
       .copy-btn {
         width: 100%;
+        justify-content: center;
       }
     }
 
@@ -517,10 +712,11 @@
   <header class="topbar">
     <div class="container topbar-inner">
       <a class="brand" href="#top">
+        <span class="brand-icon" aria-hidden="true">&gt;_</span>
         <span>Antigravity 2 Localizer</span>
-        <span class="badge" id="version-badge" title="Актуальная поддерживаемая версия">
+        <span class="badge" id="version-badge" title="Current supported version">
           <span class="badge-dot" aria-hidden="true"></span>
-          <span>v<span id="version-text">2.37.0</span></span>
+          <span>v<span id="version-text">2.38.0</span></span>
         </span>
       </a>
       <nav class="nav-actions" aria-label="Project links">
@@ -547,19 +743,11 @@
   </header>
 
   <main id="top">
-    <section class="hero">
+    <section class="hero" style="border-top:none;">
       <div class="container hero-grid">
-        <img
-          class="hero-banner"
-          src="screenshots/banner.jpg"
-          alt="Google Antigravity 2 Localizer"
-          width="1024"
-          height="489"
-          fetchpriority="high"
-        >
         <div class="hero-content">
           <div class="hero-meta">
-            <span class="badge" data-i18n="badgeLangs">13 языков</span>
+            <span class="badge"><span class="badge-dot" aria-hidden="true"></span><span data-i18n="badgeLangs">13 языков</span></span>
             <span class="badge">Windows · macOS · Linux</span>
             <span class="badge">MIT License</span>
           </div>
@@ -568,9 +756,29 @@
             Полный перевод интерфейса Google Antigravity 2 в одну команду. Исходные данные, проекты, чаты и API-ключи не затрагиваются, а обновления переводов работают прямо внутри IDE.
           </p>
           <div class="hero-cta">
-            <a class="btn btn-primary" href="#install" data-i18n="ctaInstall">Установить в 1 клик</a>
-            <a class="btn" href="https://github.com/SPIDIKSY/antigravity-ru" target="_blank" rel="noopener noreferrer" data-i18n="ctaRepo">Репозиторий на GitHub</a>
+            <a class="btn btn-primary btn-lg" href="#install" data-i18n="ctaInstall">Установить в 1 клик</a>
+            <a class="btn btn-lg" href="https://github.com/SPIDIKSY/antigravity-ru" target="_blank" rel="noopener noreferrer" data-i18n="ctaRepo">Репозиторий на GitHub</a>
           </div>
+        </div>
+
+        <div class="window-frame">
+          <div class="window-bar">
+            <div class="window-dots" aria-hidden="true">
+              <span class="window-dot red"></span>
+              <span class="window-dot amber"></span>
+              <span class="window-dot green"></span>
+            </div>
+            <span class="window-title">antigravity-localizer · preview</span>
+            <span class="window-title">13 langs</span>
+          </div>
+          <img
+            class="hero-banner"
+            src="screenshots/banner.jpg"
+            alt="Google Antigravity 2 Localizer"
+            width="1024"
+            height="489"
+            fetchpriority="high"
+          >
         </div>
       </div>
     </section>
@@ -582,35 +790,53 @@
           <p class="section-sub" data-i18n="installSub">Выберите операционную систему, скопируйте команду и запустите в терминале. Язык определится автоматически или через меню.</p>
         </div>
 
-        <div class="install-card">
-          <div class="tablist" role="tablist" aria-label="OS">
-            <button type="button" class="tab-btn" role="tab" id="tab-win" aria-selected="true" tabindex="0" data-panel="panel-win">Windows (PowerShell)</button>
-            <button type="button" class="tab-btn" role="tab" id="tab-mac" aria-selected="false" tabindex="-1" data-panel="panel-mac">macOS (Terminal)</button>
-            <button type="button" class="tab-btn" role="tab" id="tab-linux" aria-selected="false" tabindex="-1" data-panel="panel-linux">Linux (Terminal)</button>
+        <div class="terminal-card">
+          <div class="terminal-header">
+            <div class="window-dots" aria-hidden="true">
+              <span class="window-dot red"></span>
+              <span class="window-dot amber"></span>
+              <span class="window-dot green"></span>
+            </div>
+            <div class="tablist" role="tablist" aria-label="OS">
+              <button type="button" class="tab-btn" role="tab" id="tab-win" aria-selected="true" tabindex="0" data-panel="panel-win">Windows (PowerShell)</button>
+              <button type="button" class="tab-btn" role="tab" id="tab-mac" aria-selected="false" tabindex="-1" data-panel="panel-mac">macOS (Terminal)</button>
+              <button type="button" class="tab-btn" role="tab" id="tab-linux" aria-selected="false" tabindex="-1" data-panel="panel-linux">Linux (Terminal)</button>
+            </div>
           </div>
 
-          <div class="tab-panel" role="tabpanel" id="panel-win" aria-labelledby="tab-win">
-            <div class="cmd-box">
-              <pre class="cmd-code"><code id="cmd-win">irm https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.ps1 | iex</code></pre>
-              <button type="button" class="copy-btn" data-copy-target="cmd-win" data-i18n="copy">Скопировать</button>
+          <div class="terminal-body">
+            <div class="tab-panel" role="tabpanel" id="panel-win" aria-labelledby="tab-win">
+              <div class="cmd-box">
+                <div class="cmd-line">
+                  <span class="cmd-prompt" aria-hidden="true">PS&gt;</span>
+                  <pre class="cmd-code"><code id="cmd-win">irm https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.ps1 | iex</code></pre>
+                </div>
+                <button type="button" class="copy-btn" data-copy-target="cmd-win" data-i18n="copy">Скопировать</button>
+              </div>
+              <p class="cmd-note" data-i18n-html="noteWin">Интерактивное меню установки, переключения между 13 языками и отката на английский. Для прямого выбора языка добавьте <code>-Lang ru</code>.</p>
             </div>
-            <p class="cmd-note" data-i18n-html="noteWin">Интерактивное меню установки, переключения между 13 языками и отката на английский. Для прямого выбора языка добавьте <code>-Lang ru</code>.</p>
-          </div>
 
-          <div class="tab-panel" role="tabpanel" id="panel-mac" aria-labelledby="tab-mac" hidden>
-            <div class="cmd-box">
-              <pre class="cmd-code"><code id="cmd-mac">curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.sh | bash</code></pre>
-              <button type="button" class="copy-btn" data-copy-target="cmd-mac" data-i18n="copy">Скопировать</button>
+            <div class="tab-panel" role="tabpanel" id="panel-mac" aria-labelledby="tab-mac" hidden>
+              <div class="cmd-box">
+                <div class="cmd-line">
+                  <span class="cmd-prompt" aria-hidden="true">$</span>
+                  <pre class="cmd-code"><code id="cmd-mac">curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.sh | bash</code></pre>
+                </div>
+                <button type="button" class="copy-btn" data-copy-target="cmd-mac" data-i18n="copy">Скопировать</button>
+              </div>
+              <p class="cmd-note" data-i18n-html="noteMac">Поддерживаются Intel (<code>x86_64</code>) и Apple Silicon (<code>arm64</code>). При запросе macOS разрешите доступ в разделе «Управление приложениями».</p>
             </div>
-            <p class="cmd-note" data-i18n-html="noteMac">Поддерживаются Intel (<code>x86_64</code>) и Apple Silicon (<code>arm64</code>). При запросе macOS разрешите доступ в разделе «Управление приложениями».</p>
-          </div>
 
-          <div class="tab-panel" role="tabpanel" id="panel-linux" aria-labelledby="tab-linux" hidden>
-            <div class="cmd-box">
-              <pre class="cmd-code"><code id="cmd-linux">curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install-linux.sh | bash</code></pre>
-              <button type="button" class="copy-btn" data-copy-target="cmd-linux" data-i18n="copy">Скопировать</button>
+            <div class="tab-panel" role="tabpanel" id="panel-linux" aria-labelledby="tab-linux" hidden>
+              <div class="cmd-box">
+                <div class="cmd-line">
+                  <span class="cmd-prompt" aria-hidden="true">$</span>
+                  <pre class="cmd-code"><code id="cmd-linux">curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install-linux.sh | bash</code></pre>
+                </div>
+                <button type="button" class="copy-btn" data-copy-target="cmd-linux" data-i18n="copy">Скопировать</button>
+              </div>
+              <p class="cmd-note" data-i18n-html="noteLinux">Поддерживаются <code>x64</code> и <code>arm64</code> (официальный <code>.tar.gz</code>). Для нестандартного пути передайте <code>--app-dir /путь/к/Antigravity</code>.</p>
             </div>
-            <p class="cmd-note" data-i18n-html="noteLinux">Поддерживаются <code>x64</code> и <code>arm64</code> (официальный <code>.tar.gz</code>). Для нестандартного пути передайте <code>--app-dir /путь/к/Antigravity</code>.</p>
           </div>
         </div>
       </div>
@@ -650,32 +876,50 @@
 
         <div class="features-grid">
           <article class="feature-card">
-            <h3 data-i18n="f1Title">In-App менеджер</h3>
+            <div class="feature-head">
+              <span class="feature-tag">01</span>
+              <h3 data-i18n="f1Title">In-App менеджер</h3>
+            </div>
             <p data-i18n="f1Desc">Переключение между 13 языками, обновление словарей, автопроверка обновлений и откат на английский прямо во вкладке «Локализация».</p>
           </article>
 
           <article class="feature-card">
-            <h3 data-i18n="f2Title">Защита от обновлений IDE</h3>
+            <div class="feature-head">
+              <span class="feature-tag">02</span>
+              <h3 data-i18n="f2Title">Защита от обновлений IDE</h3>
+            </div>
             <p data-i18n="f2Desc">Отключает тихие фоновые обновления, ломающие перевод, а внешний помощник при ручном обновлении IDE предлагает восстановить локализацию в 1 клик.</p>
           </article>
 
           <article class="feature-card">
-            <h3 data-i18n="f3Title">Закрепление проектов</h3>
+            <div class="feature-head">
+              <span class="feature-tag">03</span>
+              <h3 data-i18n="f3Title">Закрепление проектов</h3>
+            </div>
             <p data-i18n-html="f3Desc">Выносите важные рабочие папки в отдельный блок «Закреплённые проекты» через меню <code>⋮</code> или правый клик мыши.</p>
           </article>
 
           <article class="feature-card">
-            <h3 data-i18n="f4Title">Цветные упоминания</h3>
+            <div class="feature-head">
+              <span class="feature-tag">04</span>
+              <h3 data-i18n="f4Title">Цветные упоминания</h3>
+            </div>
             <p data-i18n-html="f4Desc">Наглядная цветовая подсветка чипов контекста <code>@</code> и <code>/</code> в окне чата и в меню добавления контекста.</p>
           </article>
 
           <article class="feature-card">
-            <h3 data-i18n="f5Title">Локализация и промпты</h3>
+            <div class="feature-head">
+              <span class="feature-tag">05</span>
+              <h3 data-i18n="f5Title">Локализация и промпты</h3>
+            </div>
             <p data-i18n="f5Desc">Вкладка «Локализация» в боковой панели с настройками автообновлений, менеджером промптов и кнопкой быстрой вставки в чат.</p>
           </article>
 
           <article class="feature-card">
-            <h3 data-i18n="f6Title">Экспорт чатов в Markdown</h3>
+            <div class="feature-head">
+              <span class="feature-tag">06</span>
+              <h3 data-i18n="f6Title">Экспорт чатов в Markdown</h3>
+            </div>
             <p data-i18n="f6Desc">Сохранение целой переписки с агентом в чистый файл .md прямо из боковой панели сессий или окна чата.</p>
           </article>
         </div>
