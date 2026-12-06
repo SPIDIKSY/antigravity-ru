@@ -27,6 +27,7 @@ exports.escapeWizardDescription = escapeWizardDescription;
 exports.resolveBundleDir = resolveBundleDir;
 
 const fs = require("fs");
+const os = require("os");
 const path = require("path");
 const electron_1 = require("electron");
 
@@ -100,6 +101,7 @@ exports.scheduleUpdateCheck = scheduleUpdateCheck;
 exports.registerIpcHandlers = registerIpcHandlers;
 
 const fs = require("fs");
+const os = require("os");
 const path = require("path");
 const https = require("https");
 const crypto = require("crypto");
@@ -448,6 +450,134 @@ function scheduleUpdateCheck() {
   }, 4500);
 }
 
+const PROMPT_STORAGE_KEYS = ["antigravity_ru_prompts_v3", "antigravity_ru_prompts_v2", "antigravity_ru_prompts"];
+
+function resolveSharedPromptsPath() {
+  return path.join(os.homedir(), ".gemini", "antigravity", "user_prompts.json");
+}
+
+function parsePromptArray(val) {
+  if (Array.isArray(val)) return val;
+  if (typeof val === "string") {
+    try {
+      const parsed = JSON.parse(val);
+      if (Array.isArray(parsed)) return parsed;
+    } catch {}
+  }
+  return null;
+}
+
+function collectLegacyStoragePaths() {
+  const candidates = [];
+  const seen = new Set();
+  const add = (p) => {
+    if (!p) return;
+    const norm = path.resolve(p);
+    const key = process.platform === "win32" ? norm.toLowerCase() : norm;
+    if (seen.has(key)) return;
+    seen.add(key);
+    try {
+      if (fs.existsSync(norm)) candidates.push(norm);
+    } catch {}
+  };
+  try { add(path.join(electron_1.app.getPath("userData"), "app_storage.json")); } catch {}
+  try { add(path.join(electron_1.app.getPath("appData"), "Antigravity", "app_storage.json")); } catch {}
+  try { add(path.join(electron_1.app.getPath("appData"), "antigravity", "app_storage.json")); } catch {}
+  try {
+    const geminiDir = path.join(os.homedir(), ".gemini");
+    add(path.join(geminiDir, "antigravity", "app_storage.json"));
+    if (fs.existsSync(geminiDir)) {
+      for (const entry of fs.readdirSync(geminiDir)) {
+        if (entry.toLowerCase().includes("antigravity")) {
+          add(path.join(geminiDir, entry, "app_storage.json"));
+        }
+      }
+    }
+  } catch {}
+  return candidates;
+}
+
+function mergePromptLists(lists) {
+  const custom = [];
+  const builtin = [];
+  const seen = new Set();
+  for (const list of lists) {
+    if (!Array.isArray(list)) continue;
+    for (const item of list) {
+      if (!item || typeof item !== "object") continue;
+      const key = typeof item.id === "string" && item.id.trim()
+        ? "id:" + item.id.trim()
+        : "tc:" + String(item.title || "") + "\\0" + String(item.content || "");
+      if (seen.has(key)) continue;
+      seen.add(key);
+      if (item.isBuiltin) builtin.push(item);
+      else custom.push(item);
+    }
+  }
+  return custom.concat(builtin);
+}
+
+function writeSharedPrompts(list) {
+  if (!Array.isArray(list)) {
+    return { ok: false, error: "Invalid prompt list" };
+  }
+  const filePath = resolveSharedPromptsPath();
+  const dir = path.dirname(filePath);
+  if (!fs.existsSync(dir)) {
+    fs.mkdirSync(dir, { recursive: true });
+  }
+  const data = JSON.stringify(list, null, 2) + "\\n";
+  try {
+    atomicWrite(filePath, data);
+  } catch (e) {
+    const code = e && e.code;
+    if (code === "EPERM" || code === "EACCES" || code === "EBUSY") {
+      fs.writeFileSync(filePath, data, "utf8");
+    } else {
+      throw e;
+    }
+  }
+  try {
+    for (const win of electron_1.BrowserWindow.getAllWindows()) {
+      if (win && !win.isDestroyed() && win.webContents && !win.webContents.isDestroyed()) {
+        win.webContents.send("i18n:prompts-changed", list);
+      }
+    }
+  } catch {}
+  return { ok: true };
+}
+
+function readSharedPrompts() {
+  const filePath = resolveSharedPromptsPath();
+  try {
+    if (fs.existsSync(filePath)) {
+      const parsed = JSON.parse(fs.readFileSync(filePath, "utf8"));
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        return parsed;
+      }
+    }
+  } catch {}
+  const collected = [];
+  for (const storagePath of collectLegacyStoragePaths()) {
+    try {
+      const obj = JSON.parse(fs.readFileSync(storagePath, "utf8"));
+      if (!obj || typeof obj !== "object") continue;
+      for (const k of PROMPT_STORAGE_KEYS) {
+        const arr = parsePromptArray(obj[k]);
+        if (arr && arr.length > 0) collected.push(arr);
+      }
+    } catch {}
+  }
+  if (collected.length > 0) {
+    const merged = mergePromptLists(collected);
+    if (merged.length > 0) {
+      try { writeSharedPrompts(merged); } catch {}
+      return merged;
+    }
+  }
+  return null;
+}
+
 function registerIpcHandlers() {
   if (ipcRegistered) return;
   ipcRegistered = true;
@@ -518,6 +648,22 @@ function registerIpcHandlers() {
   ipc.handle("i18n:open-manager", () => {
     openManagerWindow();
     return { ok: true };
+  });
+
+  ipc.handle("i18n:get-prompts", () => {
+    try {
+      return readSharedPrompts();
+    } catch {
+      return null;
+    }
+  });
+
+  ipc.handle("i18n:save-prompts", (_event, list) => {
+    try {
+      return writeSharedPrompts(list);
+    } catch (e) {
+      return { ok: false, error: (e && e.message) || String(e) };
+    }
   });
 }
 `;
@@ -684,6 +830,13 @@ electron_1.contextBridge.exposeInMainWorld('antigravityI18n', {
     applyLang: (lang) => electron_1.ipcRenderer.invoke('i18n:apply-lang', lang),
     restore: () => electron_1.ipcRenderer.invoke('i18n:restore'),
     openManager: () => electron_1.ipcRenderer.invoke('i18n:open-manager'),
+    getPrompts: () => electron_1.ipcRenderer.invoke('i18n:get-prompts'),
+    savePrompts: (list) => electron_1.ipcRenderer.invoke('i18n:save-prompts', list),
+    onPromptsChanged: (cb) => {
+        const handler = (_e, list) => { try { cb(list); } catch {} };
+        electron_1.ipcRenderer.on('i18n:prompts-changed', handler);
+        return () => electron_1.ipcRenderer.removeListener('i18n:prompts-changed', handler);
+    },
 });`;
       pl = pl.replace(plAnchor, bridgeCode);
       fs.writeFileSync(preloadPath, pl, 'utf8');

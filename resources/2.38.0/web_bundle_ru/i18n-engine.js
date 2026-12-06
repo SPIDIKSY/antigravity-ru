@@ -300,6 +300,11 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
       } catch {}
+      if (typeof window !== 'undefined' && window.antigravityI18n && typeof window.antigravityI18n.savePrompts === 'function') {
+        try {
+          window.antigravityI18n.savePrompts(list).catch(() => {});
+        } catch {}
+      }
       if (typeof window !== 'undefined' && window.nativeStorage && typeof window.nativeStorage.updateItems === 'function') {
         try {
           window.nativeStorage.updateItems({ [STORAGE_KEY]: list }).catch(() => {});
@@ -308,51 +313,105 @@
       notifyListeners();
     }
 
-    function hydrateFromNativeStorage() {
-      if (typeof window === 'undefined' || !window.nativeStorage || typeof window.nativeStorage.getItems !== 'function') {
-        return;
+    function parseStoredList(val) {
+      if (Array.isArray(val)) return val;
+      if (typeof val === 'string') {
+        try {
+          const parsed = JSON.parse(val);
+          if (Array.isArray(parsed)) return parsed;
+        } catch {}
       }
-      window.nativeStorage.getItems().then((items) => {
-        if (!items) return;
-        if (Array.isArray(items[STORAGE_KEY])) {
-          const fromDisk = sanitizePrompts(items[STORAGE_KEY]);
-          const current = readPrompts();
-          if (fromDisk.length > 0) {
-            if (JSON.stringify(fromDisk) !== JSON.stringify(current)) {
-              cachedPrompts = fromDisk;
-              try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(fromDisk));
-              } catch {}
-              notifyListeners();
-            }
-            return;
+      return null;
+    }
+
+    function hasCustomPrompts(list) {
+      return Array.isArray(list) && list.some(p => p && !p.isBuiltin && !DEFAULT_PROMPTS.some(d => d.id === p.id));
+    }
+
+    function applyHydratedPrompts(rawList) {
+      const fromDisk = sanitizePrompts(rawList);
+      if (fromDisk.length === 0) return false;
+      const current = readPrompts();
+      if (JSON.stringify(fromDisk) !== JSON.stringify(current)) {
+        cachedPrompts = fromDisk;
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(fromDisk));
+        } catch {}
+        notifyListeners();
+      }
+      return true;
+    }
+
+    function hydrateFromLegacyNativeStorage() {
+      if (typeof window === 'undefined' || !window.nativeStorage || typeof window.nativeStorage.getItems !== 'function') {
+        return Promise.resolve(false);
+      }
+      return window.nativeStorage.getItems().then((items) => {
+        if (!items) return false;
+        const storedList = parseStoredList(items[STORAGE_KEY]);
+        if (storedList && applyHydratedPrompts(storedList)) {
+          if (window.antigravityI18n && typeof window.antigravityI18n.savePrompts === 'function') {
+            try { window.antigravityI18n.savePrompts(cachedPrompts).catch(() => {}); } catch {}
           }
+          return true;
         }
         for (const oldKey of OLD_STORAGE_KEYS) {
-          if (Array.isArray(items[oldKey])) {
-            const fromOldDisk = sanitizePrompts(items[oldKey]);
+          const oldList = parseStoredList(items[oldKey]);
+          if (oldList) {
+            const fromOldDisk = sanitizePrompts(oldList);
             const merged = mergeWithUserPrompts(fromOldDisk);
             cachedPrompts = merged;
             try {
               localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
             } catch {}
+            if (window.antigravityI18n && typeof window.antigravityI18n.savePrompts === 'function') {
+              try { window.antigravityI18n.savePrompts(merged).catch(() => {}); } catch {}
+            }
             window.nativeStorage.updateItems({ [STORAGE_KEY]: merged }).catch(() => {});
             notifyListeners();
-            return;
+            return true;
           }
         }
-        if (cachedPrompts && cachedPrompts.length > 0) {
+        if (hasCustomPrompts(cachedPrompts)) {
+          if (window.antigravityI18n && typeof window.antigravityI18n.savePrompts === 'function') {
+            try { window.antigravityI18n.savePrompts(cachedPrompts).catch(() => {}); } catch {}
+          }
           window.nativeStorage.updateItems({ [STORAGE_KEY]: cachedPrompts }).catch(() => {});
         }
-      }).catch(() => {});
+        return false;
+      }).catch(() => false);
+    }
+
+    function hydrateFromNativeStorage() {
+      if (typeof window === 'undefined') return;
+      if (window.antigravityI18n && typeof window.antigravityI18n.getPrompts === 'function') {
+        window.antigravityI18n.getPrompts().then((shared) => {
+          const sharedList = parseStoredList(shared);
+          if (sharedList && applyHydratedPrompts(sharedList)) {
+            return;
+          }
+          return hydrateFromLegacyNativeStorage();
+        }).catch(() => hydrateFromLegacyNativeStorage());
+        return;
+      }
+      hydrateFromLegacyNativeStorage();
+    }
+
+    if (typeof window !== 'undefined' && window.antigravityI18n && typeof window.antigravityI18n.onPromptsChanged === 'function') {
+      try {
+        window.antigravityI18n.onPromptsChanged((val) => {
+          const rawList = parseStoredList(val);
+          if (rawList) applyHydratedPrompts(rawList);
+        });
+      } catch {}
     }
 
     if (typeof window !== 'undefined' && window.nativeStorage && typeof window.nativeStorage.onChanged === 'function') {
       try {
         window.nativeStorage.onChanged((changes) => {
           if (changes && STORAGE_KEY in changes) {
-            const val = changes[STORAGE_KEY];
-            const parsed = Array.isArray(val) ? sanitizePrompts(val) : DEFAULT_PROMPTS.slice();
+            const rawList = parseStoredList(changes[STORAGE_KEY]);
+            const parsed = rawList ? sanitizePrompts(rawList) : DEFAULT_PROMPTS.slice();
             const current = readPrompts();
             if (JSON.stringify(parsed) !== JSON.stringify(current)) {
               cachedPrompts = parsed;
@@ -379,6 +438,7 @@
       getPrompts() {
         return readPrompts();
       },
+      hydrate: hydrateFromNativeStorage,
       savePrompt(item) {
         if (!item) return;
         const list = readPrompts().slice();
@@ -418,16 +478,19 @@
       }
     };
 
-    // Компонент страницы «Мои промпты» в разделе «Дополнения»
+    // Prompts page component in Customizations
     let __PromptsPageComp = null;
     window.__ruRenderPromptsPage = function renderPromptsPage(D, Nq, searchQuery, SI) {
       if (!__PromptsPageComp) {
         __PromptsPageComp = function PromptsPage({ D, Nq, searchQuery, SI }) {
           const [prompts, setPrompts] = D.useState(() => window.__ruPrompts.getPrompts());
       D.useEffect(() => {
-        return window.__ruPrompts.subscribe(() => {
+        const unsub = window.__ruPrompts.subscribe(() => {
           setPrompts(window.__ruPrompts.getPrompts());
         });
+        setPrompts(window.__ruPrompts.getPrompts());
+        window.__ruPrompts.hydrate();
+        return unsub;
       }, []);
 
       const [selectedTag, setSelectedTag] = D.useState('all');
@@ -1098,9 +1161,12 @@
       const popoverRef = D.useRef(null);
 
       D.useEffect(() => {
-        return window.__ruPrompts.subscribe(() => {
+        const unsub = window.__ruPrompts.subscribe(() => {
           setPrompts(window.__ruPrompts.getPrompts());
         });
+        setPrompts(window.__ruPrompts.getPrompts());
+        window.__ruPrompts.hydrate();
+        return unsub;
       }, []);
 
       D.useEffect(() => {
@@ -1114,13 +1180,21 @@
 
       D.useEffect(() => {
         if (!isOpen) return;
+        window.__ruPrompts.hydrate();
         function onPointerDown(e) {
           if (popoverRef.current && !popoverRef.current.contains(e.target) && !buttonRef.current?.contains(e.target)) {
             setIsOpen(false);
           }
         }
+        function onKeyDown(e) {
+          if (e.key === 'Escape') setIsOpen(false);
+        }
         document.addEventListener('pointerdown', onPointerDown);
-        return () => document.removeEventListener('pointerdown', onPointerDown);
+        window.addEventListener('keydown', onKeyDown);
+        return () => {
+          document.removeEventListener('pointerdown', onPointerDown);
+          window.removeEventListener('keydown', onKeyDown);
+        };
       }, [isOpen]);
 
       let navigate = null;
@@ -1166,23 +1240,24 @@
         }, D.createElement(Nq, { name: 'bookmark', size: 16 })),
         TooltipComp && !isOpen ? D.createElement(TooltipComp, { id: tooltipId, place: 'top' }, UI.myPrompts || 'My Prompts') : null,
 
-        // Всплывающее меню
+        // Quick prompts popover
         isOpen && D.createElement('div', {
           ref: popoverRef,
-          className: 'absolute bottom-full mb-2 left-0 z-50 w-80 max-h-96 rounded-xl border border-border bg-card shadow-2xl flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-100'
+          className: 'agy-overlay surface-glass absolute bottom-full mb-2 left-0 z-50 w-80 max-h-96 rounded-xl border border-border bg-card text-foreground shadow-lg flex flex-col overflow-hidden',
+          style: { backgroundColor: 'var(--card)', color: 'var(--foreground)' }
         },
-          // Шапка меню
-          D.createElement('div', { className: 'p-2.5 border-b border-border/60 flex items-center justify-between gap-2 bg-muted/30' },
-            D.createElement('div', { className: 'flex items-center gap-1.5' },
-              D.createElement(Nq, { name: 'bookmark', size: 15, className: 'text-primary' }),
-              D.createElement('span', { className: 'text-xs font-semibold text-foreground' }, UI.myPrompts || 'My Prompts')
+          // Popover header
+          D.createElement('div', { className: 'px-3 py-2.5 border-b border-border/50 flex items-center justify-between gap-2' },
+            D.createElement('div', { className: 'flex items-center gap-1.5 min-w-0' },
+              D.createElement(Nq, { name: 'bookmark', size: 14, className: 'text-muted-foreground shrink-0' }),
+              D.createElement('span', { className: 'text-xs font-medium text-foreground truncate' }, UI.myPrompts || 'My Prompts')
             ),
-            D.createElement('span', { className: 'text-[10px] text-muted-foreground bg-secondary px-1.5 py-0.5 rounded' }, prompts.length)
+            D.createElement('span', { className: 'inline-flex items-center px-2 py-0.5 rounded-full text-[11px] bg-muted text-muted-foreground shrink-0' }, prompts.length)
           ),
 
-          // Поле быстрого поиска
-          D.createElement('div', { className: 'p-2 border-b border-border/40' },
-            D.createElement('div', { className: 'flex items-center gap-1.5 px-2 py-1 rounded-lg bg-muted/60 border border-border/50 text-xs' },
+          // Search input
+          D.createElement('div', { className: 'px-2.5 py-2 border-b border-border/40' },
+            D.createElement('div', { className: 'agy-field flex items-center gap-2 h-8 px-2.5 rounded-lg bg-secondary/40 border border-border/60 focus-within:border-border text-xs' },
               D.createElement(Nq, { name: 'search', size: 14, className: 'text-muted-foreground shrink-0' }),
               D.createElement('input', {
                 type: 'text',
@@ -1200,35 +1275,36 @@
             )
           ),
 
-          // Список элементов
-          D.createElement('div', { className: 'flex-1 overflow-y-auto max-h-56 p-1 flex flex-col gap-0.5 [scrollbar-gutter:stable]' },
+          // Prompt list
+          D.createElement('div', { className: 'flex-1 overflow-y-auto max-h-60 p-1.5 flex flex-col gap-0.5' },
             items.length === 0
               ? D.createElement('div', { className: 'p-4 text-center text-xs text-muted-foreground' }, UI.noPromptsFound || 'No prompts found')
               : items.map(p => {
-                  return D.createElement('div', {
+                  return D.createElement('button', {
                     key: p.id,
+                    type: 'button',
                     onClick: () => handleSelectPrompt(p),
-                    className: 'flex flex-col gap-0.5 p-2 rounded-lg hover:bg-muted cursor-pointer transition-colors text-left group'
+                    className: 'agy-overlay-item w-full flex flex-col gap-0.5 px-2.5 py-2 rounded-lg hover:bg-muted/70 cursor-pointer transition-colors text-left outline-none focus-visible:ring-1 focus-visible:ring-primary'
                   },
-                    D.createElement('div', { className: 'flex items-center justify-between gap-1.5' },
-                      D.createElement('span', { className: 'text-xs font-medium text-foreground group-hover:text-primary transition-colors truncate' }, p.title),
-                      p.tags && p.tags[0] && D.createElement('span', { className: 'text-[9px] px-1.5 py-0.2 rounded bg-secondary text-secondary-foreground shrink-0' }, p.tags[0])
+                    D.createElement('div', { className: 'flex items-center justify-between gap-2 w-full' },
+                      D.createElement('span', { className: 'text-xs font-medium text-foreground truncate' }, p.title),
+                      p.tags && p.tags[0] && D.createElement('span', { className: 'inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] bg-muted text-muted-foreground shrink-0' }, p.tags[0])
                     ),
                     p.description && D.createElement('span', { className: 'text-[11px] text-muted-foreground line-clamp-1' }, p.description),
-                    D.createElement('span', { className: 'text-[10px] text-muted-foreground/75 font-mono line-clamp-1 mt-0.5' }, p.content)
+                    D.createElement('span', { className: 'text-[11px] text-muted-foreground/80 font-mono line-clamp-1' }, p.content)
                   );
                 })
           ),
 
-          // Подвал меню
-          D.createElement('div', { className: 'p-2 border-t border-border/60 bg-muted/20 flex items-center justify-between text-xs' },
+          // Popover footer
+          D.createElement('div', { className: 'p-1.5 border-t border-border/50' },
             D.createElement('button', {
               type: 'button',
               onClick: handleGoToManager,
-              className: 'text-xs text-primary hover:underline flex items-center gap-1 cursor-pointer font-medium'
+              className: 'agy-overlay-item w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-xs text-secondary-foreground hover:text-foreground hover:bg-muted/70 transition-colors cursor-pointer'
             },
-              D.createElement(Nq, { name: 'open_in_new', size: 13 }),
-              UI.allPromptsTabLink || 'All prompts →'
+              D.createElement('span', { className: 'truncate' }, UI.allPromptsTabLink || 'All prompts'),
+              D.createElement(Nq, { name: 'open_in_new', size: 13, className: 'text-muted-foreground shrink-0' })
             )
           )
         )
@@ -1998,6 +2074,7 @@
           const [detailMode, setDetailMode] = D.useState(getSavedExportMode);
           const [msgCount, setMsgCount] = D.useState(0);
           const tooltipId = D.useId();
+          const timeSwitchId = D.useId();
           const btnRef = D.useRef(null);
           const popRef = D.useRef(null);
 
@@ -2012,8 +2089,15 @@
                 setIsOpen(false);
               }
             }
+            function onKeyDown(e) {
+              if (e.key === 'Escape') setIsOpen(false);
+            }
             document.addEventListener('pointerdown', onPointerDown);
-            return () => document.removeEventListener('pointerdown', onPointerDown);
+            window.addEventListener('keydown', onKeyDown);
+            return () => {
+              document.removeEventListener('pointerdown', onPointerDown);
+              window.removeEventListener('keydown', onKeyDown);
+            };
           }, [isOpen]);
 
           const onSelectMode = D.useCallback((m) => {
@@ -2066,60 +2150,81 @@
 
             isOpen && D.createElement('div', {
               ref: popRef,
-              className: 'agy-overlay-item absolute bottom-full mb-2 left-0 z-50 w-72 rounded-xl border border-border bg-card shadow-2xl flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-100'
+              className: 'agy-overlay surface-glass absolute bottom-full mb-2 left-0 z-50 w-72 rounded-xl border border-border bg-card text-foreground shadow-lg flex flex-col overflow-hidden',
+              style: { backgroundColor: 'var(--card)', color: 'var(--foreground)' }
             },
-              D.createElement('div', { className: 'p-2.5 border-b border-border/60 flex items-center justify-between gap-2 bg-muted/30' },
+              D.createElement('div', { className: 'px-3 py-2.5 border-b border-border/50 flex items-center justify-between gap-2' },
                 D.createElement('div', { className: 'flex items-center gap-1.5 min-w-0' },
-                  D.createElement(Nq, { name: 'article', size: 15, className: 'text-primary shrink-0' }),
-                  D.createElement('span', { className: 'text-xs font-semibold text-foreground truncate' }, labelTitle)
+                  D.createElement(Nq, { name: 'article', size: 14, className: 'text-muted-foreground shrink-0' }),
+                  D.createElement('span', { className: 'text-xs font-medium text-foreground truncate' }, labelTitle)
                 ),
-                msgCount > 0 ? D.createElement('span', { className: 'text-[10px] text-muted-foreground bg-secondary px-1.5 py-0.5 rounded shrink-0' }, msgCount) : null
+                msgCount > 0 ? D.createElement('span', { className: 'inline-flex items-center px-2 py-0.5 rounded-full text-[11px] bg-muted text-muted-foreground shrink-0' }, msgCount) : null
               ),
-              D.createElement('div', { className: 'p-2 flex flex-col gap-1.5' },
-                D.createElement('div', { className: 'px-1 pt-0.5 text-[10px] font-medium uppercase tracking-wider text-muted-foreground' },
+              D.createElement('div', { className: 'p-2.5 flex flex-col gap-2' },
+                D.createElement('div', { className: 'px-0.5 text-[10px] font-medium uppercase tracking-wider text-muted-foreground' },
                   UI.exportDetailLevel || 'Detail level'
                 ),
-                D.createElement('div', { className: 'grid grid-cols-2 gap-1 pb-1' },
-                  modeOptions.map(opt =>
-                    D.createElement('button', {
+                D.createElement('div', { className: 'grid grid-cols-2 gap-1.5' },
+                  modeOptions.map(opt => {
+                    const isSelected = detailMode === opt.id;
+                    return D.createElement('button', {
                       key: opt.id,
                       type: 'button',
                       onClick: () => onSelectMode(opt.id),
-                      className: 'px-2 py-1.5 rounded-md text-[11px] font-medium text-left truncate transition-colors cursor-pointer border ' +
-                        (detailMode === opt.id
-                          ? 'bg-primary/15 text-primary border-primary/40'
-                          : 'bg-secondary/50 text-muted-foreground border-transparent hover:bg-muted hover:text-foreground')
-                    }, opt.label)
+                      className: 'agy-overlay-item flex items-center justify-between gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] text-left transition-colors cursor-pointer border ' +
+                        (isSelected
+                          ? 'font-medium bg-secondary text-foreground border-border'
+                          : 'border-transparent bg-muted/30 text-muted-foreground hover:bg-muted/70 hover:text-foreground')
+                    },
+                      D.createElement('span', { className: 'truncate' }, opt.label),
+                      isSelected ? D.createElement(Nq, { name: 'check', size: 12, className: 'shrink-0 text-foreground' }) : null
+                    );
+                  })
+                ),
+                D.createElement('div', { className: 'flex flex-col gap-1.5 pt-0.5' },
+                  D.createElement('button', {
+                    type: 'button',
+                    disabled: busy,
+                    onClick: () => runAction('copy'),
+                    className: 'agy-button agy-button-sm w-full flex items-center justify-center gap-2 h-8 px-3 rounded-lg text-xs font-medium cursor-pointer transition-opacity disabled:opacity-50 ' +
+                      (copied ? 'bg-success/10 text-success border border-border/50' : 'bg-foreground text-background hover:opacity-90')
+                  },
+                    D.createElement(Nq, { name: copied ? 'check' : 'article', size: 14 }),
+                    D.createElement('span', { className: 'truncate' }, copied ? (UI.exportCopied || 'Copied!') : (UI.exportCopyMd || 'Copy as Markdown'))
+                  ),
+                  D.createElement('button', {
+                    type: 'button',
+                    disabled: busy,
+                    onClick: () => runAction('download'),
+                    className: 'agy-button agy-button-sm w-full flex items-center justify-center gap-2 h-8 px-3 rounded-lg text-xs font-medium bg-secondary text-foreground hover:bg-secondary/80 border border-border/60 transition-colors cursor-pointer disabled:opacity-50'
+                  },
+                    D.createElement(Nq, { name: 'download', size: 14 }),
+                    D.createElement('span', { className: 'truncate' }, UI.exportDownloadMd || 'Download .md file')
                   )
                 ),
-                D.createElement('button', {
-                  type: 'button',
-                  disabled: busy,
-                  onClick: () => runAction('copy'),
-                  className: 'w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-primary text-primary-foreground hover:opacity-90 text-xs font-medium cursor-pointer transition-opacity disabled:opacity-50'
-                },
-                  D.createElement(Nq, { name: copied ? 'check' : 'article', size: 14 }),
-                  D.createElement('span', { className: 'truncate' }, copied ? (UI.exportCopied || 'Copied!') : (UI.exportCopyMd || 'Copy as Markdown'))
+                D.createElement('div', { className: 'pt-2.5 mt-0.5 border-t border-border/50 flex items-center justify-between gap-3' },
+                  D.createElement('span', {
+                    id: timeSwitchId,
+                    onClick: () => setIncludeTime(v => !v),
+                    className: 'text-xs text-secondary-foreground select-none cursor-pointer truncate'
+                  }, UI.exportIncludeTime || 'Include timestamps'),
+                  D.createElement('button', {
+                    type: 'button',
+                    role: 'switch',
+                    'aria-checked': includeTime,
+                    'aria-labelledby': timeSwitchId,
+                    onClick: () => setIncludeTime(v => !v),
+                    className: 'relative inline-flex items-center h-4 w-7 rounded-full transition-colors duration-200 shrink-0 cursor-pointer outline-none focus-visible:ring-1 focus-visible:ring-primary ' +
+                      (includeTime ? 'bg-foreground' : 'bg-secondary border border-border')
+                  },
+                    D.createElement('span', {
+                      className: 'inline-block h-3 w-3 rounded-full transition-transform duration-200 shadow-sm ' +
+                        (includeTime ? 'bg-background' : 'bg-muted-foreground'),
+                      style: { transform: includeTime ? 'translateX(14px)' : 'translateX(2px)' }
+                    })
+                  )
                 ),
-                D.createElement('button', {
-                  type: 'button',
-                  disabled: busy,
-                  onClick: () => runAction('download'),
-                  className: 'w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-secondary text-secondary-foreground hover:bg-muted text-xs font-medium cursor-pointer transition-colors disabled:opacity-50'
-                },
-                  D.createElement(Nq, { name: 'download', size: 14 }),
-                  D.createElement('span', { className: 'truncate' }, UI.exportDownloadMd || 'Download .md file')
-                ),
-                D.createElement('label', { className: 'flex items-center gap-2 px-1 pt-1 text-[11px] text-muted-foreground cursor-pointer select-none' },
-                  D.createElement('input', {
-                    type: 'checkbox',
-                    checked: includeTime,
-                    onChange: e => setIncludeTime(!!e.target.checked),
-                    className: 'rounded border-border cursor-pointer'
-                  }),
-                  D.createElement('span', { className: 'truncate' }, UI.exportIncludeTime || 'Include timestamps')
-                ),
-                emptyErr && D.createElement('div', { className: 'text-[11px] text-destructive px-1 pt-0.5' }, UI.exportEmpty || 'No messages in chat yet')
+                emptyErr && D.createElement('div', { className: 'text-[11px] px-2.5 py-1.5 rounded-lg bg-error/10 border border-error/30 text-error' }, UI.exportEmpty || 'No messages in chat yet')
               )
             )
           );
