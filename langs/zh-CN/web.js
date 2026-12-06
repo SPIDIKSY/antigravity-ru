@@ -9,6 +9,10 @@
   }
 
   const DICT = {
+  "Hide snow": "隐藏雪花",
+  "Hide Seasonal Touches": "隐藏节日装饰",
+  "Seasonal touches": "节日装饰",
+  "Small holiday details through Jan 1": "截至 1 月 1 日的小型节日装饰效果",
   "Reveal in File Explorer": "在文件资源管理器中显示",
   "Open in Cider": "在苹果酒中打开",
   "Archive Project": "档案项目",

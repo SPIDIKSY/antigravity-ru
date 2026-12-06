@@ -9,6 +9,10 @@
   }
 
   const DICT = {
+  "Hide snow": "Скрыть снег",
+  "Hide Seasonal Touches": "Скрыть сезонные эффекты",
+  "Seasonal touches": "Сезонные эффекты",
+  "Small holiday details through Jan 1": "Небольшие праздничные детали до 1 января",
   "Pinned": "Закреплённые",
   "Pin Project": "Закрепить проект",
   "Unpin Project": "Открепить проект",

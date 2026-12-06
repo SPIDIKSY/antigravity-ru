@@ -9,6 +9,10 @@
   }
 
   const DICT = {
+  "Hide snow": "Ukryj śnieg",
+  "Hide Seasonal Touches": "Ukryj akcenty sezonowe",
+  "Seasonal touches": "Akcenty sezonowe",
+  "Small holiday details through Jan 1": "Drobne świąteczne detale do 1 stycznia",
   "Reveal in File Explorer": "Pokaż w Eksploratorze plików",
   "Open in Cider": "Otwórz w Cider",
   "Archive Project": "Archiwizuj projekt",

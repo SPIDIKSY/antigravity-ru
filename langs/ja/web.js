@@ -9,6 +9,10 @@
   }
 
   const DICT = {
+  "Hide snow": "雪を非表示",
+  "Hide Seasonal Touches": "季節の演出を非表示",
+  "Seasonal touches": "季節の演出",
+  "Small holiday details through Jan 1": "1月1日までのささやかなホリデー演出",
   "Reveal in File Explorer": "エクスプローラーで表示",
   "Open in Cider": "Cider で開く",
   "Archive Project": "プロジェクトをアーカイブ",

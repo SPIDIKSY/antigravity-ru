@@ -534,16 +534,41 @@
 
       return D.createElement('div', { className: 'flex flex-col gap-6 w-full animate-in fade-in duration-200' },
         D.createElement(LocalizationSettingsCard, { D, Nq }),
-        // Верхняя панель: теги фильтрации и кнопки управления
-        D.createElement('div', { className: 'flex flex-wrap items-center justify-between gap-3 border-b border-border/60 pb-4' },
-          D.createElement('div', { className: 'flex flex-wrap items-center gap-1.5' },
+        // Prompts section header and filter bar
+        D.createElement('div', { className: 'flex flex-col gap-3' },
+          D.createElement('div', { className: 'flex flex-wrap items-center justify-between gap-3' },
+            D.createElement('div', { className: 'flex items-center gap-2 min-w-0' },
+              D.createElement('h2', { className: 'text-base font-medium text-foreground m-0 truncate' }, UI.myPrompts || 'My Prompts'),
+              D.createElement('span', { className: 'inline-flex items-center px-2 py-0.5 rounded-full text-[11px] bg-muted text-muted-foreground shrink-0' }, prompts.length)
+            ),
+            D.createElement('div', { className: 'flex items-center gap-2 shrink-0' },
+              D.createElement('button', {
+                type: 'button',
+                onClick: handleReset,
+                title: UI.resetBtnTitle || 'Reset to defaults',
+                className: 'agy-button agy-button-sm inline-flex items-center gap-1.5 h-7 px-2.5 rounded-lg text-xs text-muted-foreground hover:text-foreground hover:bg-secondary border border-border/50 transition-colors cursor-pointer'
+              },
+                D.createElement(Nq, { name: 'restart_alt', size: 14 }),
+                UI.resetBtn || 'Reset'
+              ),
+              D.createElement('button', {
+                type: 'button',
+                onClick: handleOpenCreate,
+                className: 'agy-button agy-button-sm inline-flex items-center gap-1.5 h-7 px-3 rounded-lg text-xs font-medium bg-secondary text-foreground hover:bg-secondary/80 border border-border/60 transition-colors cursor-pointer'
+              },
+                D.createElement(Nq, { name: 'add', size: 15 }),
+                UI.addPromptBtn || 'Add prompt'
+              )
+            )
+          ),
+          D.createElement('div', { className: 'flex flex-wrap items-center gap-1.5 pb-3 border-b border-border/50' },
             D.createElement('button', {
               type: 'button',
               onClick: () => setSelectedTag('all'),
-              className: 'px-2.5 py-1 rounded-lg text-xs font-medium cursor-pointer transition-colors ' +
+              className: 'agy-pill px-2.5 py-1 rounded-full text-xs cursor-pointer transition-colors ' +
                 (selectedTag === 'all'
-                  ? 'bg-primary text-primary-foreground'
-                  : 'bg-secondary/40 text-secondary-foreground hover:bg-secondary hover:text-foreground')
+                  ? 'font-medium bg-secondary text-foreground border border-border'
+                  : 'text-muted-foreground hover:text-foreground hover:bg-secondary/50 border border-transparent')
             }, (UI.filterAll || 'All') + ' (' + prompts.length + ')'),
             allTags.map(tag => {
               const count = prompts.filter(p => (p.tags || []).includes(tag)).length;
@@ -552,35 +577,16 @@
                 key: tag,
                 type: 'button',
                 onClick: () => setSelectedTag(tag),
-                className: 'px-2.5 py-1 rounded-lg text-xs font-medium cursor-pointer transition-colors ' +
+                className: 'agy-pill px-2.5 py-1 rounded-full text-xs cursor-pointer transition-colors ' +
                   (isActive
-                    ? 'bg-primary text-primary-foreground'
-                    : 'bg-secondary/40 text-secondary-foreground hover:bg-secondary hover:text-foreground')
+                    ? 'font-medium bg-secondary text-foreground border border-border'
+                    : 'text-muted-foreground hover:text-foreground hover:bg-secondary/50 border border-transparent')
               }, tag + ' (' + count + ')');
             })
-          ),
-          D.createElement('div', { className: 'flex items-center gap-2' },
-            D.createElement('button', {
-              type: 'button',
-              onClick: handleReset,
-              title: UI.resetBtnTitle || 'Reset to defaults',
-              className: 'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs text-muted-foreground hover:text-foreground hover:bg-muted transition-colors cursor-pointer border border-border/40'
-            },
-              D.createElement(Nq, { name: 'restart_alt', size: 14 }),
-              UI.resetBtn || 'Reset'
-            ),
-            D.createElement('button', {
-              type: 'button',
-              onClick: handleOpenCreate,
-              className: 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-primary text-primary-foreground hover:bg-primary/90 transition-colors cursor-pointer shadow-sm'
-            },
-              D.createElement(Nq, { name: 'add', size: 16 }),
-              UI.addPromptBtn || 'Add prompt'
-            )
           )
         ),
 
-        // Список / Сетка карточек
+        // Prompts grid
         filtered.length === 0
           ? D.createElement('div', { className: 'flex flex-col items-center justify-center p-12 text-center border border-dashed border-border rounded-xl text-muted-foreground gap-3' },
               D.createElement(Nq, { name: 'bookmark', size: 36, className: 'opacity-40' }),
@@ -589,64 +595,64 @@
               D.createElement('button', {
                 type: 'button',
                 onClick: handleOpenCreate,
-                className: 'mt-2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-primary text-primary-foreground hover:bg-primary/90 transition-colors cursor-pointer'
+                className: 'agy-button agy-button-sm mt-2 inline-flex items-center gap-1.5 h-8 px-3 rounded-lg text-xs font-medium bg-secondary text-foreground hover:bg-secondary/80 border border-border/60 transition-colors cursor-pointer'
               },
                 D.createElement(Nq, { name: 'add', size: 14 }),
                 UI.createFirstPromptBtn || 'Create first prompt'
               )
             )
-          : D.createElement('div', { className: 'grid grid-cols-1 md:grid-cols-2 gap-4' },
+          : D.createElement('div', { className: 'grid grid-cols-1 sm:grid-cols-2 gap-3' },
               filtered.map(p => {
                 const isCopied = copiedId === p.id;
                 return D.createElement('div', {
                   key: p.id,
-                  className: 'flex flex-col justify-between rounded-xl border border-border bg-card p-4 transition-all duration-150 hover:border-border/80 hover:shadow-md'
+                  className: 'agy-card flex flex-col justify-between rounded-xl border border-border/60 bg-card p-4 transition-colors hover:border-border'
                 },
-                  // Верх карточки
+                  // Card header
                   D.createElement('div', { className: 'flex flex-col gap-2' },
                     D.createElement('div', { className: 'flex items-start justify-between gap-2' },
                       D.createElement('div', { className: 'flex flex-col min-w-0' },
-                        D.createElement('h3', { className: 'font-semibold text-foreground text-sm leading-snug break-words' }, p.title),
+                        D.createElement('h3', { className: 'font-medium text-foreground text-sm leading-snug break-words m-0' }, p.title),
                         p.description && D.createElement('p', { className: 'text-xs text-muted-foreground mt-0.5 line-clamp-2' }, p.description)
                       ),
-                      // Кнопки управления (редактировать/удалить)
+                      // Card actions (edit/delete)
                       D.createElement('div', { className: 'flex items-center gap-1 shrink-0' },
                         D.createElement('button', {
                           type: 'button',
                           onClick: () => handleOpenEdit(p),
                           title: UI.editTooltip || 'Edit',
-                          className: 'p-1 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition-colors cursor-pointer'
+                          className: 'p-1 rounded-md text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors cursor-pointer'
                         }, D.createElement(Nq, { name: 'edit', size: 15 })),
                         D.createElement('button', {
                           type: 'button',
                           onClick: () => handleDelete(p),
                           title: UI.deleteTooltip || 'Delete',
-                          className: 'p-1 rounded-md text-muted-foreground hover:text-red-500 hover:bg-red-500/10 transition-colors cursor-pointer'
+                          className: 'p-1 rounded-md text-muted-foreground hover:text-error hover:bg-error/10 transition-colors cursor-pointer'
                         }, D.createElement(Nq, { name: 'delete', size: 15 }))
                       )
                     ),
-                    // Теги
-                    p.tags && p.tags.length > 0 && D.createElement('div', { className: 'flex flex-wrap gap-1 mt-1' },
+                    // Tags
+                    p.tags && p.tags.length > 0 && D.createElement('div', { className: 'flex flex-wrap gap-1 mt-0.5' },
                       p.tags.map(t => D.createElement('span', {
                         key: t,
-                        className: 'inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-secondary text-secondary-foreground'
+                        className: 'inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-normal bg-muted text-muted-foreground'
                       }, t))
                     ),
-                    // Блок содержимого
+                    // Prompt content preview
                     D.createElement('div', {
-                      className: 'mt-2 p-2.5 rounded-lg bg-muted/40 border border-border/50 font-mono text-xs text-foreground/90 whitespace-pre-wrap max-h-36 overflow-y-auto select-text leading-relaxed'
+                      className: 'mt-2 p-2.5 rounded-lg bg-muted/30 border border-border/40 font-mono text-xs text-foreground/90 whitespace-pre-wrap max-h-36 overflow-y-auto select-text leading-relaxed'
                     }, p.content)
                   ),
 
-                  // Нижние действия
+                  // Card footer
                   D.createElement('div', { className: 'flex items-center justify-end gap-2 mt-4 pt-3 border-t border-border/40' },
                     D.createElement('button', {
                       type: 'button',
                       onClick: () => handleCopy(p),
-                      className: 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs transition-colors cursor-pointer ' +
+                      className: 'agy-button agy-button-xs inline-flex items-center gap-1.5 h-7 px-2.5 rounded-lg text-xs transition-colors cursor-pointer ' +
                         (isCopied
-                          ? 'bg-green-500/10 text-green-600 dark:text-green-400 font-medium'
-                          : 'bg-secondary/40 text-secondary-foreground hover:bg-secondary hover:text-foreground')
+                          ? 'bg-success/10 text-success font-medium'
+                          : 'bg-secondary/50 text-secondary-foreground hover:bg-secondary hover:text-foreground')
                     },
                       D.createElement(Nq, { name: isCopied ? 'check' : 'content_copy', size: 14 }),
                       isCopied ? (UI.copiedBtn || 'Copied!') : (UI.copyBtn || 'Copy')
@@ -670,6 +676,118 @@
       return D.createElement(__PromptsPageComp, { D, Nq, searchQuery, SI });
     };
 
+    function ThemeLanguageSelect({ D, Nq, value, options, disabled, onChange }) {
+      const [open, setOpen] = D.useState(false);
+      const [highlightedIndex, setHighlightedIndex] = D.useState(0);
+      const rootRef = D.useRef(null);
+      const triggerRef = D.useRef(null);
+
+      const selectedIndex = D.useMemo(
+        () => Math.max(0, options.findIndex(opt => opt.code === value)),
+        [options, value]
+      );
+      const selectedOption = options[selectedIndex] || options[0] || { code: value || 'ru', name: value || 'ru' };
+
+      D.useEffect(() => {
+        if (!open) return;
+        setHighlightedIndex(selectedIndex);
+        function onPointerDown(e) {
+          if (rootRef.current && !rootRef.current.contains(e.target)) {
+            setOpen(false);
+          }
+        }
+        document.addEventListener('pointerdown', onPointerDown);
+        return () => document.removeEventListener('pointerdown', onPointerDown);
+      }, [open, selectedIndex]);
+
+      const selectAt = (idx) => {
+        const opt = options[idx];
+        if (!opt) return;
+        onChange(opt.code);
+        setOpen(false);
+        if (triggerRef.current) triggerRef.current.focus();
+      };
+
+      const handleKeyDown = (e) => {
+        if (disabled) return;
+        if (!open) {
+          if (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            setHighlightedIndex(selectedIndex);
+            setOpen(true);
+          }
+          return;
+        }
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          setOpen(false);
+          if (triggerRef.current) triggerRef.current.focus();
+        } else if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          setHighlightedIndex(i => (i + 1) % options.length);
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          setHighlightedIndex(i => (i - 1 + options.length) % options.length);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          setHighlightedIndex(0);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          setHighlightedIndex(Math.max(0, options.length - 1));
+        } else if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          selectAt(highlightedIndex);
+        }
+      };
+
+      return D.createElement('div', { ref: rootRef, className: 'relative inline-block', onKeyDown: handleKeyDown },
+        D.createElement('button', {
+          ref: triggerRef,
+          type: 'button',
+          disabled: disabled,
+          'aria-haspopup': 'listbox',
+          'aria-expanded': open,
+          onClick: () => { if (!disabled) setOpen(v => !v); },
+          className: 'agy-select-trigger inline-flex items-center justify-between gap-2 h-8 px-3 rounded-lg bg-secondary/50 hover:bg-secondary border border-border text-xs text-foreground cursor-pointer transition-colors outline-none focus-visible:ring-1 focus-visible:ring-primary min-w-[200px] disabled:opacity-50 disabled:cursor-not-allowed'
+        },
+          D.createElement('span', { className: 'truncate' }, selectedOption.name + ' (' + selectedOption.code + ')'),
+          D.createElement(Nq, {
+            name: 'keyboard_arrow_down',
+            size: 14,
+            className: 'shrink-0 text-muted-foreground transition-transform duration-150 ' + (open ? 'rotate-180' : '')
+          })
+        ),
+        open && !disabled ? D.createElement('div', {
+          role: 'listbox',
+          className: 'agy-overlay surface-glass absolute left-0 top-full mt-1.5 z-50 min-w-full w-max max-w-[280px] border border-border rounded-xl bg-card text-foreground shadow-lg flex flex-col p-1 max-h-60 overflow-y-auto',
+          style: { backgroundColor: 'var(--card)', color: 'var(--foreground)' }
+        }, options.map((l, idx) => {
+          const isSelected = l.code === value;
+          const isHighlighted = idx === highlightedIndex;
+          return D.createElement('button', {
+            key: l.code,
+            type: 'button',
+            role: 'option',
+            'aria-selected': isSelected,
+            onMouseEnter: () => setHighlightedIndex(idx),
+            onClick: () => selectAt(idx),
+            className: 'agy-overlay-item w-full flex items-center justify-between gap-2.5 px-2.5 py-1.5 rounded-lg text-xs text-left cursor-pointer transition-colors ' +
+              (isSelected
+                ? 'bg-secondary text-foreground font-medium'
+                : isHighlighted
+                  ? 'bg-muted/70 text-foreground'
+                  : 'text-secondary-foreground hover:bg-muted/70 hover:text-foreground')
+          },
+            D.createElement('span', { className: 'truncate' }, l.name),
+            D.createElement('span', { className: 'inline-flex items-center gap-1.5 shrink-0' },
+              D.createElement('span', { className: 'text-[11px] font-mono text-muted-foreground' }, l.code),
+              isSelected ? D.createElement(Nq, { name: 'check', size: 14, className: 'shrink-0 text-foreground' }) : null
+            )
+          );
+        })) : null
+      );
+    }
+
     function LocalizationSettingsCard({ D, Nq }) {
       const api = typeof window !== 'undefined' ? window.antigravityI18n : null;
       const [state, setState] = D.useState(null);
@@ -679,6 +797,7 @@
       const [updateAvail, setUpdateAvail] = D.useState(false);
       const [errorText, setErrorText] = D.useState('');
       const [busy, setBusy] = D.useState(false);
+      const switchLabelId = D.useId();
 
       D.useEffect(() => {
         if (!api || typeof api.getState !== 'function') return;
@@ -697,8 +816,8 @@
       const mgr = (state && state.coreManager) || {};
       const m = (k, fb) => mgr[k] || fb;
 
-      const handleAutoUpdateChange = async (e) => {
-        const next = !!e.target.checked;
+      const handleAutoUpdateChange = async (nextVal) => {
+        const next = !!nextVal;
         setAutoUpdate(next);
         setErrorText('');
         try {
@@ -764,71 +883,98 @@
         ? state.langs
         : [{ code: LANG.code || 'ru', name: LANG.nativeName || LANG.name || 'Russian' }];
 
+      const hasPendingAction = updateAvail || !!(state && state.lang && selectedLang !== state.lang);
+
       return D.createElement('div', {
-        className: 'rounded-xl border border-border bg-card p-4 flex flex-col gap-3 shadow-xs',
+        className: 'agy-card rounded-xl border border-border/60 bg-card p-4 flex flex-col gap-4',
         'data-testid': 'localization-settings-card'
       },
-        D.createElement('div', { className: 'flex flex-wrap items-center justify-between gap-2' },
-          D.createElement('div', { className: 'flex items-center gap-2 min-w-0' },
-            D.createElement(Nq, { name: 'language', size: 18, className: 'text-primary shrink-0' }),
+        D.createElement('div', { className: 'flex flex-wrap items-center justify-between gap-3' },
+          D.createElement('div', { className: 'flex items-center gap-3 min-w-0' },
+            D.createElement('div', { className: 'w-9 h-9 rounded-xl bg-secondary/60 border border-border/60 flex items-center justify-center text-foreground/80 shrink-0' },
+              D.createElement(Nq, { name: 'language', size: 18 })
+            ),
             D.createElement('div', { className: 'flex flex-col min-w-0' },
-              D.createElement('span', { className: 'text-sm font-semibold text-foreground truncate' }, m('title', 'Antigravity Localizer')),
+              D.createElement('span', { className: 'text-sm font-medium text-foreground truncate' }, m('title', 'Antigravity Localizer')),
               D.createElement('span', { className: 'text-xs text-muted-foreground truncate' }, m('subtitle', 'Language & Update Manager'))
             )
           ),
-          state ? D.createElement('span', { className: 'text-[11px] font-mono px-2 py-0.5 rounded-md bg-secondary text-secondary-foreground' },
+          state ? D.createElement('span', { className: 'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-muted text-muted-foreground border border-border/50 shrink-0' },
             'v' + (state.version || '2.37.0') + ' (rev ' + (state.revision || 1) + ') · ' + (state.lang || 'ru')
           ) : null
         ),
 
-        D.createElement('div', { className: 'flex flex-wrap items-center gap-2' },
-          D.createElement('select', {
-            value: selectedLang,
-            disabled: busy,
-            onChange: e => setSelectedLang(e.target.value),
-            className: 'px-3 py-1.5 rounded-lg bg-muted/60 border border-border text-xs text-foreground outline-none focus:border-primary min-w-[190px]'
-          }, langs.map(l => D.createElement('option', { key: l.code, value: l.code }, l.name + ' (' + l.code + ')'))),
+        D.createElement('div', { className: 'flex flex-wrap items-center justify-between gap-2.5' },
+          D.createElement('div', { className: 'flex flex-wrap items-center gap-2' },
+            D.createElement(ThemeLanguageSelect, {
+              D: D,
+              Nq: Nq,
+              value: selectedLang,
+              options: langs,
+              disabled: busy,
+              onChange: setSelectedLang
+            }),
 
-          D.createElement('button', {
-            type: 'button',
-            disabled: busy,
-            onClick: handleApplyLang,
-            className: 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-primary text-primary-foreground hover:bg-primary/90 transition-colors cursor-pointer disabled:opacity-50'
-          },
-            D.createElement(Nq, { name: 'check', size: 14 }),
-            updateAvail ? m('btnUpdate', 'Update Now') : m('btnApplyLang', 'Apply Language & Restart')
+            D.createElement('button', {
+              type: 'button',
+              disabled: busy,
+              onClick: handleApplyLang,
+              className: 'agy-button agy-button-sm inline-flex items-center gap-1.5 h-8 px-3 rounded-lg text-xs font-medium cursor-pointer disabled:opacity-50 ' +
+                (hasPendingAction
+                  ? 'bg-foreground text-background hover:opacity-90 transition-opacity'
+                  : 'bg-secondary text-foreground hover:bg-secondary/80 border border-border/60 transition-colors')
+            },
+              D.createElement(Nq, { name: 'check', size: 14 }),
+              updateAvail ? m('btnUpdate', 'Update Now') : m('btnApplyLang', 'Apply Language & Restart')
+            )
           ),
 
+          D.createElement('div', { className: 'flex flex-wrap items-center gap-2' },
+            D.createElement('button', {
+              type: 'button',
+              disabled: busy,
+              onClick: handleCheckUpdates,
+              className: 'agy-button agy-button-sm inline-flex items-center gap-1.5 h-8 px-3 rounded-lg text-xs font-medium bg-transparent text-secondary-foreground hover:text-foreground hover:bg-secondary border border-border/60 transition-colors cursor-pointer disabled:opacity-50'
+            },
+              D.createElement(Nq, { name: 'restart_alt', size: 14 }),
+              m('btnCheck', 'Check for Updates')
+            ),
+
+            state && state.canRestore ? D.createElement('button', {
+              type: 'button',
+              disabled: busy,
+              onClick: handleRestore,
+              className: 'agy-button agy-button-sm inline-flex items-center gap-1.5 h-8 px-3 rounded-lg text-xs font-medium bg-transparent text-error hover:bg-error/10 border border-border/60 transition-colors cursor-pointer disabled:opacity-50'
+            }, m('btnRestore', 'Restore English')) : null
+          )
+        ),
+
+        D.createElement('div', { className: 'flex items-center justify-between gap-4 pt-3 border-t border-border/50' },
+          D.createElement('span', {
+            id: switchLabelId,
+            onClick: () => { if (!busy) handleAutoUpdateChange(!autoUpdate); },
+            className: 'text-xs text-secondary-foreground select-none cursor-pointer'
+          }, m('autoUpdateLabel', 'Check for translation updates automatically on startup')),
           D.createElement('button', {
             type: 'button',
+            role: 'switch',
             disabled: busy,
-            onClick: handleCheckUpdates,
-            className: 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-secondary text-secondary-foreground hover:bg-muted transition-colors cursor-pointer border border-border/40 disabled:opacity-50'
+            'aria-checked': autoUpdate,
+            'aria-labelledby': switchLabelId,
+            onClick: () => handleAutoUpdateChange(!autoUpdate),
+            className: 'relative inline-flex items-center h-5 w-9 rounded-full transition-colors duration-200 shrink-0 cursor-pointer outline-none focus-visible:ring-1 focus-visible:ring-primary disabled:opacity-50 ' +
+              (autoUpdate ? 'bg-foreground' : 'bg-secondary border border-border')
           },
-            D.createElement(Nq, { name: 'restart_alt', size: 14 }),
-            m('btnCheck', 'Check for Updates')
-          ),
-
-          state && state.canRestore ? D.createElement('button', {
-            type: 'button',
-            disabled: busy,
-            onClick: handleRestore,
-            className: 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-destructive hover:bg-destructive/10 transition-colors cursor-pointer border border-border/40 disabled:opacity-50'
-          }, m('btnRestore', 'Restore English')) : null
+            D.createElement('span', {
+              className: 'inline-block h-3.5 w-3.5 rounded-full transition-transform duration-200 shadow-sm ' +
+                (autoUpdate ? 'bg-background' : 'bg-muted-foreground'),
+              style: { transform: autoUpdate ? 'translateX(19px)' : 'translateX(3px)' }
+            })
+          )
         ),
 
-        D.createElement('label', { className: 'inline-flex items-center gap-2 text-xs text-muted-foreground cursor-pointer select-none w-fit' },
-          D.createElement('input', {
-            type: 'checkbox',
-            checked: autoUpdate,
-            onChange: handleAutoUpdateChange,
-            className: 'rounded border-border cursor-pointer'
-          }),
-          D.createElement('span', null, m('autoUpdateLabel', 'Check for translation updates automatically on startup'))
-        ),
-
-        statusText ? D.createElement('div', { className: 'text-xs px-3 py-2 rounded-lg bg-primary/10 border border-primary/25 text-foreground' }, statusText) : null,
-        errorText ? D.createElement('div', { className: 'text-xs px-3 py-2 rounded-lg bg-destructive/10 border border-destructive/25 text-destructive' }, errorText) : null
+        statusText ? D.createElement('div', { className: 'text-xs px-3 py-2 rounded-lg bg-secondary/50 border border-border/60 text-foreground' }, statusText) : null,
+        errorText ? D.createElement('div', { className: 'text-xs px-3 py-2 rounded-lg bg-error/10 border border-error/30 text-error' }, errorText) : null
       );
     }
 
@@ -848,20 +994,20 @@
       }, [onClose]);
 
       return D.createElement('div', {
-        className: 'fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-150',
+        className: 'fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-150',
         onClick: (e) => { if (e.target === e.currentTarget) onClose(); }
       },
         D.createElement('div', {
-          className: 'bg-card border border-border rounded-2xl shadow-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-6 flex flex-col gap-4 animate-in zoom-in-95 duration-150'
+          className: 'agy-dialog bg-card border border-border rounded-2xl shadow-2xl max-w-xl w-full max-h-full overflow-y-auto p-6 flex flex-col gap-4 animate-in zoom-in-95 duration-150'
         },
           D.createElement('div', { className: 'flex items-center justify-between border-b border-border/60 pb-3' },
-            D.createElement('h2', { className: 'text-base font-semibold text-foreground m-0' },
+            D.createElement('h2', { className: 'text-base font-medium text-foreground m-0' },
               initialData.id ? (UI.modalEditTitle || 'Edit prompt') : (UI.modalNewTitle || 'New prompt')
             ),
             D.createElement('button', {
               type: 'button',
               onClick: onClose,
-              className: 'p-1 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition-colors cursor-pointer'
+              className: 'p-1 rounded-md text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors cursor-pointer'
             }, D.createElement(Nq, { name: 'close', size: 18 }))
           ),
 
@@ -873,7 +1019,7 @@
                 value: title,
                 onChange: e => setTitle(e.target.value),
                 placeholder: UI.placeholderTitle || 'Title...',
-                className: 'px-3 py-2 rounded-lg bg-muted/50 border border-border text-sm text-foreground placeholder:text-muted-foreground outline-none focus:border-primary transition-colors'
+                className: 'agy-field px-3 py-2 rounded-lg bg-muted/50 border border-border text-sm text-foreground placeholder:text-muted-foreground outline-none focus:border-primary transition-colors'
               })
             ),
 
@@ -884,7 +1030,7 @@
                 value: tags,
                 onChange: e => setTags(e.target.value),
                 placeholder: UI.placeholderTags || 'Tags...',
-                className: 'px-3 py-2 rounded-lg bg-muted/50 border border-border text-sm text-foreground placeholder:text-muted-foreground outline-none focus:border-primary transition-colors'
+                className: 'agy-field px-3 py-2 rounded-lg bg-muted/50 border border-border text-sm text-foreground placeholder:text-muted-foreground outline-none focus:border-primary transition-colors'
               })
             ),
 
@@ -895,7 +1041,7 @@
                 value: description,
                 onChange: e => setDescription(e.target.value),
                 placeholder: UI.placeholderDescription || 'Description...',
-                className: 'px-3 py-2 rounded-lg bg-muted/50 border border-border text-sm text-foreground placeholder:text-muted-foreground outline-none focus:border-primary transition-colors'
+                className: 'agy-field px-3 py-2 rounded-lg bg-muted/50 border border-border text-sm text-foreground placeholder:text-muted-foreground outline-none focus:border-primary transition-colors'
               })
             ),
 
@@ -906,7 +1052,7 @@
                 value: content,
                 onChange: e => setContent(e.target.value),
                 placeholder: UI.placeholderContent || 'Prompt text...',
-                className: 'px-3 py-2 rounded-lg bg-muted/50 border border-border text-xs font-mono text-foreground placeholder:text-muted-foreground outline-none focus:border-primary transition-colors resize-y leading-relaxed'
+                className: 'agy-textarea px-3 py-2 rounded-lg bg-muted/50 border border-border text-xs font-mono text-foreground placeholder:text-muted-foreground outline-none focus:border-primary transition-colors resize-y leading-relaxed'
               })
             )
           ),
@@ -915,7 +1061,7 @@
             D.createElement('button', {
               type: 'button',
               onClick: onClose,
-              className: 'px-4 py-2 rounded-lg text-xs font-medium text-secondary-foreground hover:bg-muted transition-colors cursor-pointer'
+              className: 'agy-button agy-button-sm px-4 py-2 rounded-lg text-xs font-medium text-secondary-foreground hover:bg-secondary transition-colors cursor-pointer'
             }, UI.cancelBtn || 'Cancel'),
             D.createElement('button', {
               type: 'button',
@@ -927,7 +1073,7 @@
                 content: content,
                 isBuiltin: initialData.isBuiltin
               }),
-              className: 'px-4 py-2 rounded-lg text-xs font-medium bg-primary text-primary-foreground hover:bg-primary/90 transition-colors cursor-pointer shadow-sm'
+              className: 'agy-button agy-button-sm px-4 py-2 rounded-lg text-xs font-medium bg-foreground text-background hover:opacity-90 transition-opacity cursor-pointer'
             }, UI.saveBtn || 'Save')
           )
         )

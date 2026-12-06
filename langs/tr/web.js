@@ -9,6 +9,10 @@
   }
 
   const DICT = {
+  "Hide snow": "Karı gizle",
+  "Hide Seasonal Touches": "Mevsimsel dokunuşları gizle",
+  "Seasonal touches": "Mevsimsel dokunuşlar",
+  "Small holiday details through Jan 1": "1 Ocak'a kadar küçük tatil detayları",
   "Reveal in File Explorer": "Dosya Gezgininde Göster",
   "Open in Cider": "Cider'da Aç",
   "Archive Project": "Projeyi Arşivle",

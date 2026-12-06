@@ -100,6 +100,28 @@
       button {
         overflow-wrap: anywhere;
       }
+      select {
+        background-color: var(--secondary);
+        color: var(--foreground);
+        border-color: var(--border);
+      }
+      select option {
+        background-color: var(--card);
+        color: var(--foreground);
+      }
+      @supports (appearance: base-select) {
+        select.agy-native-select,
+        select.agy-native-select::picker(select) {
+          appearance: base-select;
+        }
+        select.agy-native-select::picker(select) {
+          background-color: var(--card);
+          color: var(--foreground);
+          border: 1px solid var(--border);
+          border-radius: 10px;
+          padding: 4px;
+        }
+      }
     </style>
     <style>
       bdi[data-scope-kind="file"], bdi[data-scope-kind="file"] *, span[data-scope-kind="file"], span[data-scope-kind="file"] *, bdi[data-scope-kind="directory"], bdi[data-scope-kind="directory"] *, span[data-scope-kind="directory"], span[data-scope-kind="directory"] *, bdi[data-scope-kind="fileLineRange"], bdi[data-scope-kind="fileLineRange"] *, span[data-scope-kind="fileLineRange"], span[data-scope-kind="fileLineRange"] *, bdi[data-scope-kind="codeContext"], bdi[data-scope-kind="codeContext"] *, span[data-scope-kind="codeContext"], span[data-scope-kind="codeContext"] *, [data-context-item="Files"], [data-context-item="Files"] *, [data-context-item="Folder"], [data-context-item="Folder"] * { color: #4c9aff !important; }

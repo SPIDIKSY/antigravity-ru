@@ -9,6 +9,10 @@
   }
 
   const DICT = {
+  "Hide snow": "눈 숨기기",
+  "Hide Seasonal Touches": "시즌 효과 숨기기",
+  "Seasonal touches": "시즌 효과",
+  "Small holiday details through Jan 1": "1월 1일까지 표시되는 작은 연말 효과",
   "Reveal in File Explorer": "파일 탐색기에서 보기",
   "Open in Cider": "Cider에서 열기",
   "Archive Project": "프로젝트 보관",
