@@ -3498,7 +3498,8 @@
     "exportModeCompact": "Compacto",
     "exportModeDetailed": "Detalhado",
     "exportModeFull": "Dump completo",
-    "localizationTab": "Localização"
+    "localizationTab": "Localização",
+    "openReleaseGithub": "Ver lançamento no GitHub"
 },
     formatQuestions(n) {
       return n + ' ' + plural(n, "pergunta", "perguntas", "perguntas");

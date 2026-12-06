@@ -3496,7 +3496,8 @@
     "exportModeCompact": "簡易版",
     "exportModeDetailed": "詳細版",
     "exportModeFull": "完全ダンプ",
-    "localizationTab": "ローカライズ"
+    "localizationTab": "ローカライズ",
+    "openReleaseGithub": "GitHubでリリースを見る"
 },
     formatQuestions(n) {
       return n + " 件の質問";

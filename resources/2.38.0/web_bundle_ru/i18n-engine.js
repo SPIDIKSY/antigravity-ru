@@ -851,16 +851,81 @@
       );
     }
 
+    // Shared update status store for sidebar Update badge and LocalizationSettingsCard
+    let currentUpdateInfo = null;
+    const updateListeners = new Set();
+
+    function setSharedUpdateInfo(info) {
+      if (!info || typeof info !== 'object') return;
+      currentUpdateInfo = info;
+      updateListeners.forEach((fn) => {
+        try { fn(currentUpdateInfo); } catch {}
+      });
+    }
+
+    if (typeof window !== 'undefined' && window.antigravityI18n) {
+      if (typeof window.antigravityI18n.onUpdateStatus === 'function') {
+        try {
+          window.antigravityI18n.onUpdateStatus((st) => {
+            if (st) setSharedUpdateInfo(st);
+          });
+        } catch {}
+      }
+      if (typeof window.antigravityI18n.getState === 'function') {
+        try {
+          window.antigravityI18n.getState().then((st) => {
+            if (st && st.updateInfo) setSharedUpdateInfo(st.updateInfo);
+          }).catch(() => {});
+        } catch {}
+      }
+    }
+
+    let __UpdateBadgeComp = null;
+    window.__ruRenderUpdateBadge = function renderUpdateBadge(D, Nq) {
+      if (!__UpdateBadgeComp) {
+        __UpdateBadgeComp = function SidebarUpdateBadge({ D }) {
+          const [info, setInfo] = D.useState(() => currentUpdateInfo);
+
+          D.useEffect(() => {
+            const listener = (next) => setInfo(next);
+            updateListeners.add(listener);
+            if (currentUpdateInfo) setInfo(currentUpdateInfo);
+            const api = typeof window !== 'undefined' ? window.antigravityI18n : null;
+            if (!currentUpdateInfo && api && typeof api.getState === 'function') {
+              api.getState().then((st) => {
+                if (st && st.updateInfo) setSharedUpdateInfo(st.updateInfo);
+              }).catch(() => {});
+            }
+            return () => { updateListeners.delete(listener); };
+          }, []);
+
+          if (!info || !info.update) return null;
+          return D.createElement('span', {
+            'data-testid': 'localization-update-badge',
+            className: 'ml-auto inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-foreground text-background shrink-0'
+          }, 'Update');
+        };
+      }
+      return D.createElement(__UpdateBadgeComp, { D, Nq });
+    };
+
     function LocalizationSettingsCard({ D, Nq }) {
       const api = typeof window !== 'undefined' ? window.antigravityI18n : null;
       const [state, setState] = D.useState(null);
       const [selectedLang, setSelectedLang] = D.useState(LANG.code || 'ru');
       const [autoUpdate, setAutoUpdate] = D.useState(true);
       const [statusText, setStatusText] = D.useState('');
-      const [updateAvail, setUpdateAvail] = D.useState(false);
+      const [updateInfo, setUpdateInfo] = D.useState(() => currentUpdateInfo);
       const [errorText, setErrorText] = D.useState('');
       const [busy, setBusy] = D.useState(false);
       const switchLabelId = D.useId();
+
+      D.useEffect(() => {
+        const listener = (next) => setUpdateInfo(next);
+        updateListeners.add(listener);
+        if (currentUpdateInfo) setUpdateInfo(currentUpdateInfo);
+        return () => { updateListeners.delete(listener); };
+      }, []);
 
       D.useEffect(() => {
         if (!api || typeof api.getState !== 'function') return;
@@ -870,6 +935,7 @@
           setState(st);
           if (st.lang) setSelectedLang(st.lang);
           setAutoUpdate(st.autoUpdate !== false);
+          if (st.updateInfo) setSharedUpdateInfo(st.updateInfo);
         }).catch(() => {});
         return () => { cancelled = true; };
       }, [api]);
@@ -878,6 +944,16 @@
 
       const mgr = (state && state.coreManager) || {};
       const m = (k, fb) => mgr[k] || fb;
+      const updateAvail = !!(updateInfo && updateInfo.update);
+
+      const handleOpenRelease = (url) => {
+        const target = url || (state && state.releaseUrl) || 'https://github.com/SPIDIKSY/antigravity-ru/releases/latest';
+        if (api && typeof api.openRelease === 'function') {
+          api.openRelease(target).catch(() => {});
+          return;
+        }
+        try { window.open(target, '_blank', 'noopener,noreferrer'); } catch {}
+      };
 
       const handleAutoUpdateChange = async (nextVal) => {
         const next = !!nextVal;
@@ -900,8 +976,15 @@
         try {
           const res = await api.checkUpdates();
           if (res && res.ok) {
-            setStatusText(res.text || m('statusUpToDate', 'Language pack is up to date.'));
-            setUpdateAvail(!!res.update);
+            const nextInfo = {
+              update: !!res.update,
+              text: res.text || m('statusUpToDate', 'Language pack is up to date.'),
+              latestVersion: res.latestVersion || (state && state.version) || '2.38.0',
+              latestRevision: res.latestRevision || (state && state.revision) || 1,
+              releaseUrl: res.releaseUrl || (state && state.releaseUrl) || 'https://github.com/SPIDIKSY/antigravity-ru/releases/latest'
+            };
+            setSharedUpdateInfo(nextInfo);
+            setStatusText(nextInfo.text);
           } else {
             setErrorText((res && res.error) || m('statusOffline', 'Could not check updates on GitHub.'));
           }
@@ -962,10 +1045,50 @@
               D.createElement('span', { className: 'text-xs text-muted-foreground truncate' }, m('subtitle', 'Language & Update Manager'))
             )
           ),
-          state ? D.createElement('span', { className: 'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-muted text-muted-foreground border border-border/50 shrink-0' },
-            'v' + (state.version || '2.37.0') + ' (rev ' + (state.revision || 1) + ') · ' + (state.lang || 'ru')
+          state ? D.createElement('button', {
+            type: 'button',
+            onClick: () => handleOpenRelease(state.releaseUrl),
+            title: UI.openReleaseGithub || 'View release on GitHub',
+            className: 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-muted text-muted-foreground hover:text-foreground border border-border/50 transition-colors cursor-pointer shrink-0'
+          },
+            'v' + (state.version || '2.37.0') + ' (rev ' + (state.revision || 1) + ') · ' + (state.lang || 'ru'),
+            D.createElement(Nq, { name: 'open_in_new', size: 11 })
           ) : null
         ),
+
+        updateAvail ? D.createElement('div', {
+          'data-testid': 'localization-update-banner',
+          className: 'rounded-xl border border-border bg-secondary/40 p-3 flex flex-col gap-2.5'
+        },
+          D.createElement('div', { className: 'flex flex-wrap items-center justify-between gap-2' },
+            D.createElement('div', { className: 'flex items-center gap-2 min-w-0' },
+              D.createElement(Nq, { name: 'download', size: 14, className: 'text-foreground shrink-0' }),
+              D.createElement('span', { className: 'text-xs font-medium text-foreground' }, updateInfo.text)
+            ),
+            D.createElement('span', { className: 'inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-mono bg-muted text-muted-foreground border border-border/50 shrink-0' },
+              'v' + (updateInfo.latestVersion || (state && state.version) || '2.38.0') + ' (rev ' + (updateInfo.latestRevision || 1) + ')'
+            )
+          ),
+          D.createElement('div', { className: 'flex flex-wrap items-center gap-2' },
+            D.createElement('button', {
+              type: 'button',
+              onClick: () => handleOpenRelease(updateInfo.releaseUrl),
+              className: 'agy-button agy-button-sm inline-flex items-center gap-1.5 h-7 px-2.5 rounded-lg text-xs font-medium bg-card text-foreground hover:bg-secondary border border-border transition-colors cursor-pointer'
+            },
+              D.createElement(Nq, { name: 'open_in_new', size: 13 }),
+              UI.openReleaseGithub || 'View release on GitHub'
+            ),
+            D.createElement('button', {
+              type: 'button',
+              disabled: busy,
+              onClick: handleApplyLang,
+              className: 'agy-button agy-button-sm inline-flex items-center gap-1.5 h-7 px-2.5 rounded-lg text-xs font-medium bg-foreground text-background hover:opacity-90 transition-opacity cursor-pointer disabled:opacity-50'
+            },
+              D.createElement(Nq, { name: 'download', size: 13 }),
+              m('btnUpdate', 'Update Now')
+            )
+          )
+        ) : null,
 
         D.createElement('div', { className: 'flex flex-wrap items-center justify-between gap-2.5' },
           D.createElement('div', { className: 'flex flex-wrap items-center gap-2' },
@@ -1036,7 +1159,7 @@
           )
         ),
 
-        statusText ? D.createElement('div', { className: 'text-xs px-3 py-2 rounded-lg bg-secondary/50 border border-border/60 text-foreground' }, statusText) : null,
+        statusText && (!updateAvail || busy) ? D.createElement('div', { className: 'text-xs px-3 py-2 rounded-lg bg-secondary/50 border border-border/60 text-foreground' }, statusText) : null,
         errorText ? D.createElement('div', { className: 'text-xs px-3 py-2 rounded-lg bg-error/10 border border-error/30 text-error' }, errorText) : null
       );
     }

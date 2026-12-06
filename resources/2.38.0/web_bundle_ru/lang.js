@@ -3383,6 +3383,7 @@
       pinProject: 'Закрепить проект',
       unpinProject: 'Открепить проект',
       myPrompts: 'Мои промпты',
+      openReleaseGithub: 'Открыть релиз на GitHub',
       promptsLoading: 'Раздел промптов загружается...',
       untitledPrompt: 'Без названия',
       newPromptDefaultTitle: 'Новый промпт',

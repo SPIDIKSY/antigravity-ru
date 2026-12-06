@@ -3499,7 +3499,8 @@
     "exportModeCompact": "Скарочаны",
     "exportModeDetailed": "Падрабязны",
     "exportModeFull": "Поўны дамп",
-    "localizationTab": "Лакалізацыя"
+    "localizationTab": "Лакалізацыя",
+    "openReleaseGithub": "Адкрыць рэліз на GitHub"
 },
     formatQuestions(n) {
       return n + ' ' + plural(n, "пытанне", "пытанні", "пытанняў");

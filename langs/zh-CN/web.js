@@ -3498,7 +3498,8 @@
     "exportModeCompact": "精简版",
     "exportModeDetailed": "详细版",
     "exportModeFull": "完整转储",
-    "localizationTab": "本地化"
+    "localizationTab": "本地化",
+    "openReleaseGithub": "在 GitHub 查看发布"
 },
     formatQuestions(n) {
       return "" + n + " 个问题";

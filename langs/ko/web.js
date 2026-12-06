@@ -3496,7 +3496,8 @@
     "exportModeCompact": "요약",
     "exportModeDetailed": "상세",
     "exportModeFull": "전체 덤프",
-    "localizationTab": "현지화"
+    "localizationTab": "현지화",
+    "openReleaseGithub": "GitHub에서 릴리스 보기"
 },
     formatQuestions(n) {
       return "질문 " + n + "개";

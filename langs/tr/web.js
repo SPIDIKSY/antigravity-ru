@@ -3496,7 +3496,8 @@
     "exportModeCompact": "Kısa",
     "exportModeDetailed": "Ayrıntılı",
     "exportModeFull": "Tam döküm",
-    "localizationTab": "Yerelleştirme"
+    "localizationTab": "Yerelleştirme",
+    "openReleaseGithub": "GitHub'da sürümü aç"
 },
     formatQuestions(n) {
       return n + " soru";

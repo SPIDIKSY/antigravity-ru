@@ -3496,7 +3496,8 @@
     "exportModeCompact": "Compact",
     "exportModeDetailed": "Détaillé",
     "exportModeFull": "Export complet",
-    "localizationTab": "Localisation"
+    "localizationTab": "Localisation",
+    "openReleaseGithub": "Voir la version sur GitHub"
 },
     formatQuestions(n) {
       return n + " " + plural(n, "question", "questions", "questions");

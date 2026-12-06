@@ -3501,7 +3501,8 @@
     "exportModeCompact": "Скорочений",
     "exportModeDetailed": "Детальний",
     "exportModeFull": "Повний дамп",
-    "localizationTab": "Локалізація"
+    "localizationTab": "Локалізація",
+    "openReleaseGithub": "Відкрити реліз на GitHub"
 },
     formatQuestions(n) {
       return n + ' ' + plural(n, "питання", "питання", "питань");

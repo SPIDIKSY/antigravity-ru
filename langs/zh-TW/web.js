@@ -3498,7 +3498,8 @@
     "exportModeCompact": "精簡版",
     "exportModeDetailed": "詳細版",
     "exportModeFull": "完整傾印",
-    "localizationTab": "在地化"
+    "localizationTab": "在地化",
+    "openReleaseGithub": "在 GitHub 查看發佈"
 },
     formatQuestions(n) {
       return "" + n + " 個問題";

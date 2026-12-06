@@ -110,6 +110,7 @@ const electron_1 = require("electron");
 const i18nCore = require("./i18nCore");
 
 const RAW_BASE = "https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main";
+const RELEASE_BASE = "https://github.com/SPIDIKSY/antigravity-ru/releases";
 const ACTION_ORIGIN = "https://agy-i18n.invalid";
 
 const LANG_LIST = [
@@ -132,6 +133,21 @@ let managerWin = null;
 let checkScheduled = false;
 let ipcRegistered = false;
 let lastRemoteInfo = null;
+let lastUpdateStatus = null;
+
+function buildReleaseUrl(ver) {
+  return ver ? (RELEASE_BASE + "/tag/v" + encodeURIComponent(ver)) : (RELEASE_BASE + "/latest");
+}
+
+function broadcastUpdateStatus(status) {
+  try {
+    for (const win of electron_1.BrowserWindow.getAllWindows()) {
+      if (win && !win.isDestroyed() && win.webContents && !win.webContents.isDestroyed()) {
+        win.webContents.send("i18n:update-status", status);
+      }
+    }
+  } catch {}
+}
 
 function readMeta() {
   const metaPath = path.join(i18nCore.resolveBundleDir(), "meta.json");
@@ -326,18 +342,26 @@ async function fetchStatusText() {
   const meta = readMeta();
   const info = JSON.parse(await fetchText(RAW_BASE + "/versions.json"));
   lastRemoteInfo = info;
-  const hasNewRev = Number(info.latestRevision || 0) > Number(meta.revision || 0) || (info.latestVersion && info.latestVersion !== meta.version);
-  if (hasNewRev) {
-    return {
-      update: true,
-      info,
-      text: i18nCore.t("manager", "statusUpdateAvail", "Update available (v{ver}, rev {rev})!", {
-        ver: info.latestVersion || meta.version,
-        rev: info.latestRevision || 1
+  const latestVersion = info.latestVersion || meta.version;
+  const latestRevision = Number(info.latestRevision || 1);
+  const hasNewRev = latestRevision > Number(meta.revision || 0) || (info.latestVersion && info.latestVersion !== meta.version);
+  const releaseUrl = buildReleaseUrl(latestVersion);
+  const text = hasNewRev
+    ? i18nCore.t("manager", "statusUpdateAvail", "Update available (v{ver}, rev {rev})!", {
+        ver: latestVersion,
+        rev: latestRevision
       })
-    };
-  }
-  return { update: false, info, text: i18nCore.t("manager", "statusUpToDate", "Language pack is up to date.") };
+    : i18nCore.t("manager", "statusUpToDate", "Language pack is up to date.");
+  const status = {
+    update: !!hasNewRev,
+    text,
+    latestVersion,
+    latestRevision,
+    releaseUrl
+  };
+  lastUpdateStatus = status;
+  broadcastUpdateStatus(status);
+  return { ...status, info };
 }
 
 function openManagerWindow(initialStatus) {
@@ -442,12 +466,9 @@ function scheduleUpdateCheck() {
   if (readMeta().autoUpdate === false) return;
   setTimeout(async () => {
     try {
-      const st = await fetchStatusText();
-      if (st.update) {
-        openManagerWindow(st);
-      }
+      await fetchStatusText();
     } catch {}
-  }, 4500);
+  }, 2500);
 }
 
 const PROMPT_STORAGE_KEYS = ["antigravity_ru_prompts_v3", "antigravity_ru_prompts_v2", "antigravity_ru_prompts"];
@@ -595,7 +616,9 @@ function registerIpcHandlers() {
       appVersion: appVer,
       langs: LANG_LIST,
       canRestore: process.platform !== "darwin" && hasBackup(),
-      coreManager: i18nCore.getSection("manager")
+      coreManager: i18nCore.getSection("manager"),
+      updateInfo: lastUpdateStatus,
+      releaseUrl: buildReleaseUrl(meta.version || appVer)
     };
   });
 
@@ -610,9 +633,28 @@ function registerIpcHandlers() {
   ipc.handle("i18n:check-updates", async () => {
     try {
       const st = await fetchStatusText();
-      return { ok: true, text: st.text, update: !!st.update };
+      return {
+        ok: true,
+        text: st.text,
+        update: !!st.update,
+        latestVersion: st.latestVersion,
+        latestRevision: st.latestRevision,
+        releaseUrl: st.releaseUrl
+      };
     } catch {
       return { ok: false, error: i18nCore.t("manager", "statusOffline", "Could not check updates on GitHub.") };
+    }
+  });
+
+  ipc.handle("i18n:open-release", (_event, targetUrl) => {
+    const safeUrl = (typeof targetUrl === "string" && targetUrl.startsWith(RELEASE_BASE))
+      ? targetUrl
+      : (RELEASE_BASE + "/latest");
+    try {
+      void electron_1.shell.openExternal(safeUrl);
+      return { ok: true, url: safeUrl };
+    } catch (e) {
+      return { ok: false, error: (e && e.message) || String(e) };
     }
   });
 
@@ -836,6 +878,12 @@ electron_1.contextBridge.exposeInMainWorld('antigravityI18n', {
         const handler = (_e, list) => { try { cb(list); } catch {} };
         electron_1.ipcRenderer.on('i18n:prompts-changed', handler);
         return () => electron_1.ipcRenderer.removeListener('i18n:prompts-changed', handler);
+    },
+    openRelease: (url) => electron_1.ipcRenderer.invoke('i18n:open-release', url),
+    onUpdateStatus: (cb) => {
+        const handler = (_e, st) => { try { cb(st); } catch {} };
+        electron_1.ipcRenderer.on('i18n:update-status', handler);
+        return () => electron_1.ipcRenderer.removeListener('i18n:update-status', handler);
     },
 });`;
       pl = pl.replace(plAnchor, bridgeCode);

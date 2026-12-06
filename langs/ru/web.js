@@ -3516,7 +3516,8 @@ const RULES = [
     "exportModeCompact": "Сокращённый",
     "exportModeDetailed": "Подробный",
     "exportModeFull": "Полный дамп",
-    "localizationTab": "Локализация"
+    "localizationTab": "Локализация",
+    "openReleaseGithub": "Открыть релиз на GitHub"
 },
     formatQuestions(n) {
       return n + ' ' + plural(n, 'вопрос', 'вопроса', 'вопросов');
