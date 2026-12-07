@@ -461,6 +461,39 @@
         '[data-ru-ctx-compact-btn]:hover { background: var(--secondary); }',
         '[data-ru-ctx-compact-btn][data-urgent="1"] { background: var(--foreground); color: var(--background); border-color: transparent; }',
         '[data-ru-ctx-compact-btn][data-urgent="1"]:hover { opacity: 0.9; }',
+        '[data-ru-ctx-panel] { display: flex; flex-direction: column; width: 100%; box-sizing: border-box; background: linear-gradient(180deg, color-mix(in srgb, var(--card) 96%, #0b1220) 0%, color-mix(in srgb, var(--background) 98%, #070b14) 100%); }',
+        '[data-ru-ctx-main] { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; padding: 12px; align-items: stretch; }',
+        '[data-ru-ctx-tube-col] { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 6px; padding-right: 10px; border-right: 1px solid color-mix(in srgb, var(--border) 45%, transparent); }',
+        '[data-ru-ctx-tube-top] { width: 100%; display: flex; align-items: baseline; justify-content: space-between; font-size: 10.5px; font-variant-numeric: tabular-nums; color: var(--muted-foreground); }',
+        '[data-ru-ctx-tube-top] strong { color: var(--foreground); font-size: 11.5px; font-weight: 600; }',
+        '[data-ru-ctx-tube-stage] { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; flex: 1 1 auto; min-height: 128px; }',
+        '[data-ru-ctx-tube] { position: relative; width: 28px; height: 124px; border-radius: 999px; padding: 3px; border: 1px solid rgba(148, 163, 184, 0.3); background: linear-gradient(180deg, rgba(15, 23, 42, 0.85), rgba(2, 6, 23, 0.95)); box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.7), 0 0 14px rgba(56, 189, 248, 0.08); overflow: hidden; display: flex; align-items: flex-end; box-sizing: border-box; }',
+        '[data-ru-ctx-tube]::after { content: ""; position: absolute; inset: 3px 6px 3px 5px; width: 4px; border-radius: 999px; background: linear-gradient(180deg, rgba(255,255,255,0.22), rgba(255,255,255,0.02)); pointer-events: none; z-index: 2; }',
+        '[data-ru-ctx-tube-fill] { position: relative; width: 100%; border-radius: 999px; transition: height 0.35s ease; background: linear-gradient(180deg, #38bdf8 0%, #2563eb 65%, #1d4ed8 100%); box-shadow: 0 0 16px rgba(56, 189, 248, 0.55); }',
+        '[data-ru-ctx-tube-fill]::before { content: ""; position: absolute; top: 0; left: 1px; right: 1px; height: 3px; border-radius: 999px; background: rgba(255, 255, 255, 0.65); }',
+        '[data-ru-ctx-tube-fill][data-tone="warn"] { background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%); box-shadow: 0 0 16px rgba(251, 191, 36, 0.5); }',
+        '[data-ru-ctx-tube-fill][data-tone="high"] { background: linear-gradient(180deg, #fb7185 0%, #e11d48 100%); box-shadow: 0 0 16px rgba(251, 113, 133, 0.55); }',
+        '[data-ru-ctx-ticks] { display: flex; flex-direction: column; justify-content: space-between; height: 108px; font-size: 9px; line-height: 10px; color: var(--muted-foreground); font-variant-numeric: tabular-nums; opacity: 0.78; }',
+        '[data-ru-ctx-status] { font-size: 9.5px; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600; padding: 2px 7px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--border) 60%, transparent); color: #38bdf8; background: rgba(56, 189, 248, 0.08); }',
+        '[data-ru-ctx-status][data-tone="warn"] { color: #fbbf24; background: rgba(251, 191, 36, 0.1); }',
+        '[data-ru-ctx-status][data-tone="high"] { color: #fb7185; background: rgba(251, 113, 133, 0.12); }',
+        '[data-ru-ctx-detail-col] { display: flex; flex-direction: column; gap: 8px; min-width: 0; }',
+        '[data-ru-ctx-head] { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding-bottom: 6px; border-bottom: 1px solid color-mix(in srgb, var(--border) 45%, transparent); }',
+        '[data-ru-ctx-head-title] { font-size: 11.5px; font-weight: 600; color: var(--foreground); }',
+        '[data-ru-ctx-head-val] { font-size: 10.5px; font-variant-numeric: tabular-nums; color: var(--muted-foreground); }',
+        '[data-ru-ctx-rows] { display: flex; flex-direction: column; gap: 4px; }',
+        '[data-ru-ctx-row] { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11px; color: var(--muted-foreground); }',
+        '[data-ru-ctx-row-left] { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }',
+        '[data-ru-ctx-dot] { width: 6px; height: 6px; border-radius: 999px; flex-shrink: 0; background: #38bdf8; box-shadow: 0 0 6px rgba(56, 189, 248, 0.7); }',
+        '[data-ru-ctx-dot="conv"] { background: #60a5fa; box-shadow: 0 0 6px rgba(96, 165, 250, 0.65); }',
+        '[data-ru-ctx-dot="free"] { background: rgba(148, 163, 184, 0.45); box-shadow: none; }',
+        '[data-ru-ctx-row-val] { font-variant-numeric: tabular-nums; color: var(--foreground); font-weight: 500; }',
+        '[data-ru-ctx-quotas] { padding-top: 6px; border-top: 1px solid color-mix(in srgb, var(--border) 45%, transparent); }',
+        '[data-ru-ctx-quotas] > div { padding: 0 !important; }',
+        '[data-ru-ctx-footer] { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; border-top: 1px solid color-mix(in srgb, var(--border) 50%, transparent); background: color-mix(in srgb, var(--secondary) 35%, transparent); }',
+        '[data-ru-ctx-cache] { font-size: 10.5px; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }',
+        '[data-ru-ctx-cache] strong { color: var(--foreground); font-weight: 500; }',
+        '[data-ru-ctx-footer] [data-ru-ctx-compact-btn] { width: auto; height: 26px; padding: 0 10px; font-size: 11px; }',
         '[data-ru-home-card] { width: 100%; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--border) 70%, transparent); background: color-mix(in srgb, var(--card) 92%, transparent); color: var(--foreground); overflow: hidden; box-sizing: border-box; }',
         '[data-ru-home-card-head] { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; }',
         '[data-ru-home-card-title] { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: var(--foreground); min-width: 0; }',
@@ -484,11 +517,12 @@
         '[data-ru-gh-months] > span { white-space: nowrap; overflow: visible; }',
         '[data-ru-gh-grid] { display: grid; grid-template-rows: repeat(7, 10px); grid-auto-flow: column; grid-auto-columns: 10px; gap: 3px; }',
         '[data-ru-heatmap-cell] { width: 10px; height: 10px; border-radius: 2px; background: color-mix(in srgb, var(--muted) 65%, transparent); border: 1px solid color-mix(in srgb, var(--border) 35%, transparent); box-sizing: border-box; }',
+        '[data-ru-heatmap-cell]:hover { outline: 1px solid rgba(255,255,255,0.35); outline-offset: 0px; }',
         '[data-ru-heatmap-cell][data-empty="1"] { opacity: 0; pointer-events: none; }',
         '[data-ru-heatmap-cell][data-lvl="1"] { background: #0e4429; border-color: rgba(255,255,255,0.06); }',
-        '[data-ru-heatmap-cell][data-lvl="2"] { background: #006d32; border-color: rgba(255,255,255,0.06); }',
-        '[data-ru-heatmap-cell][data-lvl="3"] { background: #26a641; border-color: rgba(255,255,255,0.08); }',
-        '[data-ru-heatmap-cell][data-lvl="4"] { background: #39d353; border-color: rgba(255,255,255,0.12); }',
+        '[data-ru-heatmap-cell][data-lvl="2"] { background: #006d32; border-color: rgba(255,255,255,0.08); }',
+        '[data-ru-heatmap-cell][data-lvl="3"] { background: #26a641; border-color: rgba(255,255,255,0.12); box-shadow: 0 0 6px rgba(38, 166, 65, 0.35); }',
+        '[data-ru-heatmap-cell][data-lvl="4"] { background: #39d353; border-color: rgba(255,255,255,0.18); box-shadow: 0 0 8px rgba(57, 211, 83, 0.5); }',
         '[data-ru-gh-footer] { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 11px; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }',
         '[data-ru-gh-legend] { display: inline-flex; align-items: center; gap: 4px; font-size: 10px; color: var(--muted-foreground); }',
         '[data-ru-gh-legend] [data-ru-heatmap-cell] { width: 10px; height: 10px; }',
@@ -500,7 +534,7 @@
         '[data-ru-model-name] { font-weight: 500; color: var(--foreground); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }',
         '[data-ru-model-meta] { font-size: 10.5px; color: var(--muted-foreground); font-variant-numeric: tabular-nums; flex-shrink: 0; }',
         '[data-ru-model-bar] { width: 100%; height: 4px; border-radius: 999px; background: color-mix(in srgb, var(--muted) 75%, transparent); overflow: hidden; }',
-        '[data-ru-model-bar-fill] { height: 100%; border-radius: 999px; background: #26a641; }',
+        '[data-ru-model-bar-fill] { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #2563eb 0%, #38bdf8 55%, #39d353 100%); box-shadow: 0 0 8px rgba(56, 189, 248, 0.35); }',
         '[data-ru-models-quotas] { border-left: 1px solid color-mix(in srgb, var(--border) 45%, transparent); padding-left: 12px; min-width: 0; }',
         '[data-ru-models-quotas] > div { padding: 0 !important; }',
         '@media (max-width: 720px) { [data-ru-models-quotas] { border-left: none; padding-left: 0; border-top: 1px solid color-mix(in srgb, var(--border) 45%, transparent); padding-top: 10px; } }'
@@ -3444,6 +3478,141 @@
           D.createElement('span', null, UI.contextCompactBtn || 'Compact chat (/compact)')
         )
       );
+    };
+
+    let cachedCacheSizeBytes = null;
+    function formatCtxTok(n) {
+      const v = Number(n) || 0;
+      if (v >= 1e6) return (v / 1e6).toFixed(1).replace(/\.0$/, '') + 'M';
+      if (v >= 1e3) return (v / 1e3).toFixed(1).replace(/\.0$/, '') + 'K';
+      return String(Math.round(v));
+    }
+    function formatCtxMb(bytes) {
+      const b = Number(bytes) || 0;
+      if (b <= 0) return '0 MB';
+      return Math.max(0.1, b / (1024 * 1024)).toFixed(1) + ' MB';
+    }
+
+    let __ContextPopoverComp = null;
+    window.__ruRenderContextPopover = function renderContextPopover(D, Nq, summary, percent, closePopover, QuotaComp) {
+      if (!__ContextPopoverComp) {
+        __ContextPopoverComp = function ContextPopover({ D, Nq, summary, percent, closePopover, QuotaComp }) {
+          const [cacheBytes, setCacheBytes] = D.useState(cachedCacheSizeBytes);
+          D.useEffect(() => {
+            let alive = true;
+            if (window.antigravityI18n && typeof window.antigravityI18n.getUsageStats === 'function') {
+              Promise.resolve(window.antigravityI18n.getUsageStats()).then((res) => {
+                if (alive && res && typeof res.cacheSizeBytes === 'number') {
+                  cachedCacheSizeBytes = res.cacheSizeBytes;
+                  setCacheBytes(res.cacheSizeBytes);
+                }
+              }).catch(() => {});
+            }
+            return () => { alive = false; };
+          }, []);
+
+          const s = summary || {};
+          const maxTok = Number(s.maxTokens) || 0;
+          const usedTok = Number(s.usedTokens) || 0;
+          const instrTok = Number(s.instructionTokens) || 0;
+          const convTok = Number(s.conversationTokens) || 0;
+          const freeTok = maxTok > 0 ? Math.max(0, Number(s.freeTokens) || (maxTok - usedTok)) : 0;
+          const pct = typeof percent === 'number' ? percent : (maxTok > 0 ? Math.round((usedTok / maxTok) * 100) : 0);
+          const tone = pct >= 90 ? 'high' : pct >= 75 ? 'warn' : 'ok';
+          const statusLabel = tone === 'high'
+            ? (UI.contextStatusHigh || 'HIGH')
+            : tone === 'warn'
+              ? (UI.contextStatusWarn || 'WARN')
+              : (UI.contextStatusOk || 'OK');
+          const fillH = Math.min(100, Math.max(pct, 3));
+
+          const handleCompact = (e) => {
+            if (e && e.stopPropagation) e.stopPropagation();
+            if (typeof closePopover === 'function') {
+              try { closePopover(); } catch {}
+            }
+            if (typeof window.__ruInsertIntoActiveEditor === 'function') {
+              window.__ruInsertIntoActiveEditor('/compact');
+            }
+          };
+
+          return D.createElement('div', { 'data-ru-ctx-panel': '1' },
+            D.createElement('div', { 'data-ru-ctx-main': '1' },
+              D.createElement('div', { 'data-ru-ctx-tube-col': '1' },
+                D.createElement('div', { 'data-ru-ctx-tube-top': '1' },
+                  D.createElement('span', null, maxTok > 0 ? formatCtxTok(maxTok) : '—'),
+                  D.createElement('strong', null, pct + '%')
+                ),
+                D.createElement('div', { 'data-ru-ctx-tube-stage': '1' },
+                  D.createElement('div', { 'data-ru-ctx-tube': '1' },
+                    D.createElement('div', {
+                      'data-ru-ctx-tube-fill': '1',
+                      'data-tone': tone,
+                      style: { height: fillH + '%' }
+                    })
+                  ),
+                  maxTok > 0 && D.createElement('div', { 'data-ru-ctx-ticks': '1' },
+                    D.createElement('span', null, formatCtxTok(maxTok * 0.75)),
+                    D.createElement('span', null, formatCtxTok(maxTok * 0.5)),
+                    D.createElement('span', null, formatCtxTok(maxTok * 0.25))
+                  )
+                ),
+                D.createElement('div', { 'data-ru-ctx-status': '1', 'data-tone': tone }, statusLabel)
+              ),
+              D.createElement('div', { 'data-ru-ctx-detail-col': '1' },
+                D.createElement('div', { 'data-ru-ctx-head': '1' },
+                  D.createElement('span', { 'data-ru-ctx-head-title': '1' }, UI.contextWindowTitle || 'Context Window'),
+                  D.createElement('span', { 'data-ru-ctx-head-val': '1' },
+                    maxTok > 0 ? (formatCtxTok(usedTok) + ' / ' + formatCtxTok(maxTok)) : (pct + '%')
+                  )
+                ),
+                maxTok > 0 && D.createElement('div', { 'data-ru-ctx-rows': '1' },
+                  D.createElement('div', { 'data-ru-ctx-row': '1' },
+                    D.createElement('span', { 'data-ru-ctx-row-left': '1' },
+                      D.createElement('span', { 'data-ru-ctx-dot': 'instr' }),
+                      UI.contextInstrLabel || 'Instructions'
+                    ),
+                    D.createElement('span', { 'data-ru-ctx-row-val': '1' }, formatCtxTok(instrTok))
+                  ),
+                  D.createElement('div', { 'data-ru-ctx-row': '1' },
+                    D.createElement('span', { 'data-ru-ctx-row-left': '1' },
+                      D.createElement('span', { 'data-ru-ctx-dot': 'conv' }),
+                      UI.contextConvLabel || 'Conversation'
+                    ),
+                    D.createElement('span', { 'data-ru-ctx-row-val': '1' }, formatCtxTok(convTok))
+                  ),
+                  D.createElement('div', { 'data-ru-ctx-row': '1' },
+                    D.createElement('span', { 'data-ru-ctx-row-left': '1' },
+                      D.createElement('span', { 'data-ru-ctx-dot': 'free' }),
+                      UI.contextFreeLabel || 'Free'
+                    ),
+                    D.createElement('span', { 'data-ru-ctx-row-val': '1' }, formatCtxTok(freeTok))
+                  )
+                ),
+                QuotaComp && D.createElement('div', { 'data-ru-ctx-quotas': '1' },
+                  D.createElement(QuotaComp, null)
+                )
+              )
+            ),
+            D.createElement('div', { 'data-ru-ctx-footer': '1' },
+              D.createElement('span', { 'data-ru-ctx-cache': '1' },
+                (UI.contextCacheLabel || 'Cache') + ': ',
+                D.createElement('strong', null, cacheBytes !== null ? formatCtxMb(cacheBytes) : '—')
+              ),
+              D.createElement('button', {
+                type: 'button',
+                'data-ru-ctx-compact-btn': '1',
+                'data-urgent': pct >= 75 ? '1' : '0',
+                onClick: handleCompact
+              },
+                D.createElement(Nq, { name: 'restart_alt', size: 13 }),
+                D.createElement('span', null, UI.contextCompactBtn || 'Compact (/compact)')
+              )
+            )
+          );
+        };
+      }
+      return D.createElement(__ContextPopoverComp, { D, Nq, summary, percent, closePopover, QuotaComp });
     };
   })();
 

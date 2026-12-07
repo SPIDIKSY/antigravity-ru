@@ -266,7 +266,14 @@ async function applyLanguageOrUpdate(targetLang, remoteInfo) {
   if (asarBuf) {
     const resDir = process.resourcesPath || path.join(__dirname, "..", "resources");
     const targetAsar = path.join(resDir, "app.asar");
-    if (fs.existsSync(targetAsar)) {
+    let asarDiffers = true;
+    try {
+      if (fs.existsSync(targetAsar)) {
+        const curBuf = fs.readFileSync(targetAsar);
+        if (curBuf.equals(asarBuf)) asarDiffers = false;
+      }
+    } catch {}
+    if (asarDiffers && fs.existsSync(targetAsar)) {
       if (process.platform === "win32") {
         try {
           const pendingAsar = path.join(resDir, "app.asar.pending_" + process.pid);
@@ -309,13 +316,15 @@ async function applyLanguageOrUpdate(targetLang, remoteInfo) {
             "Remove-Item -LiteralPath $MyInvocation.MyCommand.Path -Force -ErrorAction SilentlyContinue"
           ];
           fs.writeFileSync(swapScriptPath, psLines.join("\\r\\n") + "\\r\\n", "utf8");
-          const child = cp.spawn("powershell.exe", ["-NoProfile", "-ExecutionPolicy", "Bypass", "-WindowStyle", "Hidden", "-File", swapScriptPath], {
+          const psExe = path.join(process.env.SystemRoot || "C:\\\\Windows", "System32", "WindowsPowerShell", "v1.0", "powershell.exe");
+          const cmdExe = process.env.ComSpec || "cmd.exe";
+          const child = cp.spawn(cmdExe, ["/d", "/c", "start", "", "/b", psExe, "-NoProfile", "-ExecutionPolicy", "Bypass", "-WindowStyle", "Hidden", "-File", swapScriptPath], {
             detached: true,
             stdio: "ignore",
             windowsHide: true
           });
           child.unref();
-          electron_1.app.exit(0);
+          setTimeout(() => { electron_1.app.exit(0); }, 400);
           return;
         } catch {}
       } else if (process.platform === "linux") {
@@ -571,9 +580,22 @@ function openManagerWindow(initialStatus) {
   }
 }
 
+function cleanupPendingAsars() {
+  try {
+    const resDir = process.resourcesPath || path.join(__dirname, "..", "resources");
+    if (!fs.existsSync(resDir)) return;
+    for (const fn of fs.readdirSync(resDir)) {
+      if (fn.startsWith("app.asar.pending_")) {
+        try { fs.unlinkSync(path.join(resDir, fn)); } catch {}
+      }
+    }
+  } catch {}
+}
+
 function scheduleUpdateCheck() {
   if (checkScheduled) return;
   checkScheduled = true;
+  cleanupPendingAsars();
   if (readMeta().autoUpdate === false) return;
   setTimeout(async () => {
     try {
@@ -915,7 +937,8 @@ function parseTranscriptStats(filePath, sig) {
 }
 
 function readUsageStats() {
-  const brainDir = path.join(os.homedir(), ".gemini", "antigravity", "brain");
+  const agyRoot = path.join(os.homedir(), ".gemini", "antigravity");
+  const brainDir = path.join(agyRoot, "brain");
   const byDay = {};
   const byModelMap = {};
   const byYearModelMap = {};
@@ -924,6 +947,7 @@ function readUsageStats() {
   let totalCacheTokens = 0;
   let totalCalls = 0;
   let totalConvos = 0;
+  let cacheSizeBytes = 0;
 
   try {
     if (fs.existsSync(brainDir)) {
@@ -935,6 +959,7 @@ function readUsageStats() {
         try {
           if (!fs.existsSync(tp)) continue;
           st = fs.statSync(tp);
+          cacheSizeBytes += st.size || 0;
         } catch { continue; }
         const sig = String(st.mtimeMs) + ":" + String(st.size);
         const parsed = parseTranscriptStats(tp, sig);
@@ -986,6 +1011,29 @@ function readUsageStats() {
     }
   } catch {}
 
+  try {
+    for (const sub of ["conversations", "conversations_archive"]) {
+      const dir = path.join(agyRoot, sub);
+      if (!fs.existsSync(dir)) continue;
+      for (const fn of fs.readdirSync(dir)) {
+        if (!fn.endsWith(".pb")) continue;
+        try {
+          const st = fs.statSync(path.join(dir, fn));
+          cacheSizeBytes += st.size || 0;
+          const dt = formatLocalDateKey(new Date(st.mtimeMs).toISOString());
+          if (dt) {
+            yearsSet.add(dt.year);
+            if (!byDay[dt.dateKey]) {
+              byDay[dt.dateKey] = { tokens: 0, inputTokens: 0, outputTokens: 0, cacheReadTokens: 0, calls: 1 };
+            } else if (byDay[dt.dateKey].calls === 0) {
+              byDay[dt.dateKey].calls = 1;
+            }
+          }
+        } catch {}
+      }
+    }
+  } catch {}
+
   const byModel = Object.values(byModelMap).sort((a, b) => b.totalTokens - a.totalTokens);
   const byYearModel = {};
   for (const [yr, mMap] of Object.entries(byYearModelMap)) {
@@ -1003,7 +1051,8 @@ function readUsageStats() {
     totalTokens,
     totalCacheTokens,
     totalCalls,
-    totalConvos
+    totalConvos,
+    cacheSizeBytes
   };
 }
 
