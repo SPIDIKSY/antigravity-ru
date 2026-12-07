@@ -150,20 +150,252 @@
         border-radius: 999px !important;
         color: var(--secondary-foreground);
       }
-      html[data-ag-cs-style] #root [data-ru-popover].agy-overlay {
+      #root [data-ru-popover] {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        padding: 0 !important;
+        margin: 0;
+        overflow: hidden !important;
+        box-sizing: border-box;
+      }
+      #root [data-ru-popover="prompts"] {
+        width: 320px;
+        max-width: calc(100vw - 16px);
+      }
+      #root [data-ru-popover="export"] {
+        width: 288px;
+        max-width: calc(100vw - 16px);
+      }
+      #root [data-ru-popover] [data-ru-popover-header] {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 10px 12px;
+        border-bottom: 1px solid color-mix(in srgb, var(--border) 50%, transparent);
+        flex-shrink: 0;
+      }
+      #root [data-ru-popover] [data-ru-popover-header] > div {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        min-width: 0;
+      }
+      #root [data-ru-popover] [data-ru-popover-badge] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2px 8px;
+        border-radius: 9999px;
+        font-size: 11px;
+        line-height: 15px;
+        flex-shrink: 0;
+      }
+      #root [data-ru-popover] [data-ru-popover-search] {
+        padding: 8px 10px;
+        border-bottom: 1px solid color-mix(in srgb, var(--border) 40%, transparent);
+        flex-shrink: 0;
+      }
+      #root [data-ru-popover] [data-ru-search-box] {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        height: 32px;
+        padding: 0 10px;
+        border-radius: 8px;
+        background: color-mix(in srgb, var(--secondary) 40%, transparent);
+        border: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+        box-sizing: border-box;
+      }
+      #root [data-ru-popover] [data-ru-search-box]:focus-within {
+        border-color: var(--border);
+      }
+      #root [data-ru-popover] [data-ru-search-box] input {
+        width: 100%;
+        min-width: 0;
+        border: none !important;
+        outline: none !important;
+        box-shadow: none !important;
+        background: transparent !important;
         padding: 0 !important;
         margin: 0 !important;
-        overflow: hidden !important;
+        font-size: 12px;
+        line-height: 16px;
+        color: var(--foreground);
       }
-      html[data-ag-cs-style] #root [data-ru-popover].agy-overlay button[role="switch"] {
+      #root [data-ru-popover] [data-ru-prompt-list] {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 2px;
+        padding: 6px;
+        overflow-y: auto;
+        max-height: 240px;
+        flex: 1 1 auto;
+        min-height: 0;
+      }
+      #root [data-ru-popover] button[data-ru-prompt-item] {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        width: 100%;
+        flex-shrink: 0 !important;
+        min-height: 0 !important;
+        padding: 8px 10px !important;
+        gap: 2px !important;
+        border-radius: 8px;
+        text-align: left;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        box-sizing: border-box;
+      }
+      #root [data-ru-popover] button[data-ru-prompt-item]:hover {
+        background: color-mix(in srgb, var(--muted) 70%, transparent);
+      }
+      #root [data-ru-popover] button[data-ru-prompt-item] > div {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        width: 100%;
+        min-width: 0;
+      }
+      #root [data-ru-popover] [data-ru-prompt-tag] {
+        display: inline-flex;
+        align-items: center;
+        padding: 2px 6px;
+        border-radius: 9999px;
+        font-size: 10px;
+        line-height: 14px;
+        flex-shrink: 0;
+      }
+      #root [data-ru-popover] [data-ru-prompt-desc] {
+        display: block;
+        font-size: 11px;
+        line-height: 15px;
+        color: var(--muted-foreground);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        width: 100%;
+        flex-shrink: 0;
+      }
+      #root [data-ru-popover] [data-ru-prompt-preview] {
+        display: block;
+        font-size: 11px;
+        line-height: 15px;
+        color: color-mix(in srgb, var(--muted-foreground) 80%, transparent);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        width: 100%;
+        flex-shrink: 0;
+      }
+      #root [data-ru-popover] [data-ru-popover-footer] {
+        padding: 6px;
+        border-top: 1px solid color-mix(in srgb, var(--border) 50%, transparent);
+        flex-shrink: 0;
+      }
+      #root [data-ru-popover] button[data-ru-popover-footer-btn] {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        width: 100%;
+        font-size: 12px !important;
+        line-height: 16px !important;
+        min-height: 30px !important;
+        padding: 6px 10px !important;
+        gap: 8px !important;
+        border-radius: 8px;
+        box-sizing: border-box;
+      }
+      #root [data-ru-popover] [data-ru-export-body] {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        padding: 10px;
+      }
+      #root [data-ru-popover] [data-ru-export-label] {
+        padding: 0 2px;
+        font-size: 10px;
+        line-height: 14px;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--muted-foreground);
+      }
+      #root [data-ru-popover] [data-ru-export-modes] {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+      }
+      #root [data-ru-popover] button[data-ru-export-mode] {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 11px !important;
+        line-height: 15px !important;
+        min-height: 28px !important;
+        padding: 5px 8px !important;
+        gap: 6px !important;
+        border-radius: 8px;
+        box-sizing: border-box;
+      }
+      #root [data-ru-popover] button[data-ru-export-mode][data-selected="0"] {
+        background: color-mix(in srgb, var(--muted) 30%, transparent);
+      }
+      #root [data-ru-popover] button[data-ru-export-mode][data-selected="0"]:hover {
+        background: color-mix(in srgb, var(--muted) 70%, transparent);
+      }
+      #root [data-ru-popover] [data-ru-export-actions] {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding-top: 2px;
+      }
+      #root [data-ru-popover] button[data-ru-export-action] {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        font-size: 12px !important;
+        line-height: 16px !important;
+        min-height: 32px !important;
+        height: 32px !important;
+        padding: 0 12px !important;
+        gap: 8px !important;
+        border-radius: 8px;
+        box-sizing: border-box;
+      }
+      #root [data-ru-popover] button[data-ru-export-action="download"] {
+        border: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+      }
+      #root [data-ru-popover] button[data-ru-export-action="download"]:hover {
+        background: color-mix(in srgb, var(--secondary) 80%, transparent);
+      }
+      #root [data-ru-popover] [data-ru-export-switch-row] {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding-top: 10px;
+        margin-top: 2px;
+        border-top: 1px solid color-mix(in srgb, var(--border) 50%, transparent);
+      }
+      #root [data-ru-popover] button[role="switch"] {
         min-height: 16px !important;
         height: 16px !important;
         width: 28px !important;
         padding: 0 !important;
         border-radius: 9999px !important;
         gap: 0 !important;
+        flex-shrink: 0 !important;
       }
-      html[data-ag-cs-style] #root [data-ru-popover].agy-overlay button[data-ru-clear-btn] {
+      #root [data-ru-popover] button[data-ru-clear-btn] {
         min-height: 20px !important;
         height: 20px !important;
         width: 20px !important;
@@ -173,33 +405,9 @@
         display: inline-flex !important;
         align-items: center !important;
         justify-content: center !important;
-      }
-      html[data-ag-cs-style] #root [data-ru-popover].agy-overlay button[data-ru-export-mode] {
-        font-size: 11px !important;
-        line-height: 15px !important;
-        min-height: 28px !important;
-        padding: 5px 8px !important;
-        gap: 6px !important;
-      }
-      html[data-ag-cs-style] #root [data-ru-popover].agy-overlay button[data-ru-export-action] {
-        font-size: 12px !important;
-        line-height: 16px !important;
-        min-height: 32px !important;
-        height: 32px !important;
-        padding: 0 12px !important;
-        gap: 8px !important;
-      }
-      html[data-ag-cs-style] #root [data-ru-popover].agy-overlay button[data-ru-prompt-item] {
-        min-height: 0 !important;
-        padding: 7px 10px !important;
-        gap: 2px !important;
-      }
-      html[data-ag-cs-style] #root [data-ru-popover].agy-overlay button[data-ru-popover-footer-btn] {
-        font-size: 12px !important;
-        line-height: 16px !important;
-        min-height: 30px !important;
-        padding: 6px 10px !important;
-        gap: 8px !important;
+        flex-shrink: 0 !important;
+        border: none !important;
+        background: transparent !important;
       }
       h2[data-ru-appearance-label] { font-size: 0 !important; line-height: 0 !important; }
       h2[data-ru-appearance-label]::before { content: attr(data-ru-appearance-label); font-size: 1.5rem; line-height: 2rem; font-weight: inherit; color: inherit; }

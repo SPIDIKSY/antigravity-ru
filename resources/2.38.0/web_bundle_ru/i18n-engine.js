@@ -293,13 +293,38 @@
         '[data-ru-popover] { margin: 0; inset: auto; padding: 0; }',
         '[data-ru-popover]::backdrop { background: transparent; pointer-events: none; }',
         'html[data-ag-cs-style][data-ag-cs-composer="on"] #root .agy-composer-footer [data-ru-composer-btn] { width: 28px !important; height: 28px !important; min-width: 28px !important; min-height: 28px !important; padding: 0 !important; border-radius: 999px !important; color: var(--secondary-foreground); }',
-        'html[data-ag-cs-style] #root [data-ru-popover].agy-overlay { padding: 0 !important; margin: 0 !important; overflow: hidden !important; }',
-        'html[data-ag-cs-style] #root [data-ru-popover].agy-overlay button[role="switch"] { min-height: 16px !important; height: 16px !important; width: 28px !important; padding: 0 !important; border-radius: 9999px !important; gap: 0 !important; }',
-        'html[data-ag-cs-style] #root [data-ru-popover].agy-overlay button[data-ru-clear-btn] { min-height: 20px !important; height: 20px !important; width: 20px !important; padding: 0 !important; border-radius: 6px !important; gap: 0 !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; }',
-        'html[data-ag-cs-style] #root [data-ru-popover].agy-overlay button[data-ru-export-mode] { font-size: 11px !important; line-height: 15px !important; min-height: 28px !important; padding: 5px 8px !important; gap: 6px !important; }',
-        'html[data-ag-cs-style] #root [data-ru-popover].agy-overlay button[data-ru-export-action] { font-size: 12px !important; line-height: 16px !important; min-height: 32px !important; height: 32px !important; padding: 0 12px !important; gap: 8px !important; }',
-        'html[data-ag-cs-style] #root [data-ru-popover].agy-overlay button[data-ru-prompt-item] { min-height: 0 !important; padding: 7px 10px !important; gap: 2px !important; }',
-        'html[data-ag-cs-style] #root [data-ru-popover].agy-overlay button[data-ru-popover-footer-btn] { font-size: 12px !important; line-height: 16px !important; min-height: 30px !important; padding: 6px 10px !important; gap: 8px !important; }',
+        '#root [data-ru-popover] { display: flex !important; flex-direction: column !important; align-items: stretch !important; padding: 0 !important; margin: 0; overflow: hidden !important; box-sizing: border-box; }',
+        '#root [data-ru-popover="prompts"] { width: 320px; max-width: calc(100vw - 16px); }',
+        '#root [data-ru-popover="export"] { width: 288px; max-width: calc(100vw - 16px); }',
+        '#root [data-ru-popover] [data-ru-popover-header] { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; border-bottom: 1px solid color-mix(in srgb, var(--border) 50%, transparent); flex-shrink: 0; }',
+        '#root [data-ru-popover] [data-ru-popover-header] > div { display: flex; align-items: center; gap: 6px; min-width: 0; }',
+        '#root [data-ru-popover] [data-ru-popover-badge] { display: inline-flex; align-items: center; justify-content: center; padding: 2px 8px; border-radius: 9999px; font-size: 11px; line-height: 15px; flex-shrink: 0; }',
+        '#root [data-ru-popover] [data-ru-popover-search] { padding: 8px 10px; border-bottom: 1px solid color-mix(in srgb, var(--border) 40%, transparent); flex-shrink: 0; }',
+        '#root [data-ru-popover] [data-ru-search-box] { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 10px; border-radius: 8px; background: color-mix(in srgb, var(--secondary) 40%, transparent); border: 1px solid color-mix(in srgb, var(--border) 60%, transparent); box-sizing: border-box; }',
+        '#root [data-ru-popover] [data-ru-search-box]:focus-within { border-color: var(--border); }',
+        '#root [data-ru-popover] [data-ru-search-box] input { width: 100%; min-width: 0; border: none !important; outline: none !important; box-shadow: none !important; background: transparent !important; padding: 0 !important; margin: 0 !important; font-size: 12px; line-height: 16px; color: var(--foreground); }',
+        '#root [data-ru-popover] [data-ru-prompt-list] { display: flex; flex-direction: column; align-items: stretch; gap: 2px; padding: 6px; overflow-y: auto; max-height: 240px; flex: 1 1 auto; min-height: 0; }',
+        '#root [data-ru-popover] button[data-ru-prompt-item] { display: flex !important; flex-direction: column !important; align-items: stretch !important; width: 100%; flex-shrink: 0 !important; min-height: 0 !important; padding: 8px 10px !important; gap: 2px !important; border-radius: 8px; text-align: left; border: none; background: transparent; cursor: pointer; box-sizing: border-box; }',
+        '#root [data-ru-popover] button[data-ru-prompt-item]:hover { background: color-mix(in srgb, var(--muted) 70%, transparent); }',
+        '#root [data-ru-popover] button[data-ru-prompt-item] > div { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-width: 0; }',
+        '#root [data-ru-popover] [data-ru-prompt-tag] { display: inline-flex; align-items: center; padding: 2px 6px; border-radius: 9999px; font-size: 10px; line-height: 14px; flex-shrink: 0; }',
+        '#root [data-ru-popover] [data-ru-prompt-desc] { display: block; font-size: 11px; line-height: 15px; color: var(--muted-foreground); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; flex-shrink: 0; }',
+        '#root [data-ru-popover] [data-ru-prompt-preview] { display: block; font-size: 11px; line-height: 15px; color: color-mix(in srgb, var(--muted-foreground) 80%, transparent); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; flex-shrink: 0; }',
+        '#root [data-ru-popover] [data-ru-popover-footer] { padding: 6px; border-top: 1px solid color-mix(in srgb, var(--border) 50%, transparent); flex-shrink: 0; }',
+        '#root [data-ru-popover] button[data-ru-popover-footer-btn] { display: flex !important; align-items: center !important; justify-content: space-between !important; width: 100%; font-size: 12px !important; line-height: 16px !important; min-height: 30px !important; padding: 6px 10px !important; gap: 8px !important; border-radius: 8px; box-sizing: border-box; }',
+        '#root [data-ru-popover] [data-ru-export-body] { display: flex; flex-direction: column; align-items: stretch; gap: 8px; padding: 10px; }',
+        '#root [data-ru-popover] [data-ru-export-label] { padding: 0 2px; font-size: 10px; line-height: 14px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted-foreground); }',
+        '#root [data-ru-popover] [data-ru-export-modes] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }',
+        '#root [data-ru-popover] button[data-ru-export-mode] { display: flex; align-items: center; justify-content: space-between; font-size: 11px !important; line-height: 15px !important; min-height: 28px !important; padding: 5px 8px !important; gap: 6px !important; border-radius: 8px; box-sizing: border-box; }',
+        '#root [data-ru-popover] button[data-ru-export-mode][data-selected="0"] { background: color-mix(in srgb, var(--muted) 30%, transparent); }',
+        '#root [data-ru-popover] button[data-ru-export-mode][data-selected="0"]:hover { background: color-mix(in srgb, var(--muted) 70%, transparent); }',
+        '#root [data-ru-popover] [data-ru-export-actions] { display: flex; flex-direction: column; gap: 6px; padding-top: 2px; }',
+        '#root [data-ru-popover] button[data-ru-export-action] { display: flex; align-items: center; justify-content: center; width: 100%; font-size: 12px !important; line-height: 16px !important; min-height: 32px !important; height: 32px !important; padding: 0 12px !important; gap: 8px !important; border-radius: 8px; box-sizing: border-box; }',
+        '#root [data-ru-popover] button[data-ru-export-action="download"] { border: 1px solid color-mix(in srgb, var(--border) 60%, transparent); }',
+        '#root [data-ru-popover] button[data-ru-export-action="download"]:hover { background: color-mix(in srgb, var(--secondary) 80%, transparent); }',
+        '#root [data-ru-popover] [data-ru-export-switch-row] { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 10px; margin-top: 2px; border-top: 1px solid color-mix(in srgb, var(--border) 50%, transparent); }',
+        '#root [data-ru-popover] button[role="switch"] { min-height: 16px !important; height: 16px !important; width: 28px !important; padding: 0 !important; border-radius: 9999px !important; gap: 0 !important; flex-shrink: 0 !important; }',
+        '#root [data-ru-popover] button[data-ru-clear-btn] { min-height: 20px !important; height: 20px !important; width: 20px !important; padding: 0 !important; border-radius: 6px !important; gap: 0 !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; flex-shrink: 0 !important; border: none !important; background: transparent !important; }',
         'h2[data-ru-appearance-label] { font-size: 0 !important; line-height: 0 !important; }',
         'h2[data-ru-appearance-label]::before { content: attr(data-ru-appearance-label); font-size: 1.5rem; line-height: 2rem; font-weight: inherit; color: inherit; }',
         'h2.text-xl[data-ru-appearance-label]::before { font-size: 1.25rem; line-height: 1.75rem; }',
@@ -1552,17 +1577,17 @@
           style: { backgroundColor: 'var(--card)', color: 'var(--foreground)' }
         },
           // Popover header
-          D.createElement('div', { className: 'px-3 py-2.5 border-b border-border/50 flex items-center justify-between gap-2' },
+          D.createElement('div', { 'data-ru-popover-header': '1', className: 'px-3 py-2.5 border-b border-border/50 flex items-center justify-between gap-2' },
             D.createElement('div', { className: 'flex items-center gap-1.5 min-w-0' },
               D.createElement(Nq, { name: 'bookmark', size: 14, className: 'text-muted-foreground shrink-0' }),
               D.createElement('span', { className: 'text-xs font-medium text-foreground truncate' }, UI.myPrompts || 'My Prompts')
             ),
-            D.createElement('span', { className: 'inline-flex items-center px-2 py-0.5 rounded-full text-[11px] bg-muted text-muted-foreground shrink-0' }, prompts.length)
+            D.createElement('span', { 'data-ru-popover-badge': '1', className: 'inline-flex items-center px-2 py-0.5 rounded-full text-[11px] bg-muted text-muted-foreground shrink-0' }, prompts.length)
           ),
 
           // Search input
-          D.createElement('div', { className: 'px-2.5 py-2 border-b border-border/40' },
-            D.createElement('div', { className: 'agy-field flex items-center gap-2 h-8 px-2.5 rounded-lg bg-secondary/40 border border-border/60 focus-within:border-border text-xs' },
+          D.createElement('div', { 'data-ru-popover-search': '1', className: 'px-2.5 py-2 border-b border-border/40' },
+            D.createElement('div', { 'data-ru-search-box': '1', className: 'agy-field flex items-center gap-2 h-8 px-2.5 rounded-lg bg-secondary/40 border border-border/60 focus-within:border-border text-xs' },
               D.createElement(Nq, { name: 'search', size: 14, className: 'text-muted-foreground shrink-0' }),
               D.createElement('input', {
                 type: 'text',
@@ -1582,10 +1607,11 @@
           ),
 
           // Prompt list
-          D.createElement('div', { className: 'flex-1 overflow-y-auto max-h-60 p-1.5 flex flex-col gap-0.5' },
+          D.createElement('div', { 'data-ru-prompt-list': '1', className: 'flex-1 overflow-y-auto max-h-60 p-1.5 flex flex-col gap-0.5' },
             items.length === 0
               ? D.createElement('div', { className: 'p-4 text-center text-xs text-muted-foreground' }, UI.noPromptsFound || 'No prompts found')
               : items.map(p => {
+                  const previewText = (p.content || '').replace(/\s+/g, ' ').trim();
                   return D.createElement('button', {
                     key: p.id,
                     type: 'button',
@@ -1595,16 +1621,16 @@
                   },
                     D.createElement('div', { className: 'flex items-center justify-between gap-2 w-full' },
                       D.createElement('span', { className: 'text-xs font-medium text-foreground truncate' }, p.title),
-                      p.tags && p.tags[0] && D.createElement('span', { className: 'inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] bg-muted text-muted-foreground shrink-0' }, p.tags[0])
+                      p.tags && p.tags[0] && D.createElement('span', { 'data-ru-prompt-tag': '1', className: 'inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] bg-muted text-muted-foreground shrink-0' }, p.tags[0])
                     ),
-                    p.description && D.createElement('span', { className: 'text-[11px] text-muted-foreground line-clamp-1' }, p.description),
-                    D.createElement('span', { className: 'text-[11px] text-muted-foreground/80 font-mono line-clamp-1' }, p.content)
+                    p.description && D.createElement('span', { 'data-ru-prompt-desc': '1', className: 'text-[11px] text-muted-foreground line-clamp-1' }, p.description),
+                    previewText && D.createElement('span', { 'data-ru-prompt-preview': '1', className: 'text-[11px] text-muted-foreground/80 font-mono line-clamp-1' }, previewText)
                   );
                 })
           ),
 
           // Popover footer
-          D.createElement('div', { className: 'p-1.5 border-t border-border/50' },
+          D.createElement('div', { 'data-ru-popover-footer': '1', className: 'p-1.5 border-t border-border/50' },
             D.createElement('button', {
               type: 'button',
               'data-ru-popover-footer-btn': '1',
@@ -2475,24 +2501,25 @@
               className: 'agy-overlay surface-glass fixed z-50 w-72 rounded-xl border border-border bg-card text-foreground shadow-lg flex flex-col overflow-hidden',
               style: { backgroundColor: 'var(--card)', color: 'var(--foreground)' }
             },
-              D.createElement('div', { className: 'px-3 py-2.5 border-b border-border/50 flex items-center justify-between gap-2' },
+              D.createElement('div', { 'data-ru-popover-header': '1', className: 'px-3 py-2.5 border-b border-border/50 flex items-center justify-between gap-2' },
                 D.createElement('div', { className: 'flex items-center gap-1.5 min-w-0' },
                   D.createElement(Nq, { name: 'article', size: 14, className: 'text-muted-foreground shrink-0' }),
                   D.createElement('span', { className: 'text-xs font-medium text-foreground truncate' }, labelTitle)
                 ),
-                msgCount > 0 ? D.createElement('span', { className: 'inline-flex items-center px-2 py-0.5 rounded-full text-[11px] bg-muted text-muted-foreground shrink-0' }, msgCount) : null
+                msgCount > 0 ? D.createElement('span', { 'data-ru-popover-badge': '1', className: 'inline-flex items-center px-2 py-0.5 rounded-full text-[11px] bg-muted text-muted-foreground shrink-0' }, msgCount) : null
               ),
-              D.createElement('div', { className: 'p-2.5 flex flex-col gap-2' },
-                D.createElement('div', { className: 'px-0.5 text-[10px] font-medium uppercase tracking-wider text-muted-foreground' },
+              D.createElement('div', { 'data-ru-export-body': '1', className: 'p-2.5 flex flex-col gap-2' },
+                D.createElement('div', { 'data-ru-export-label': '1', className: 'px-0.5 text-[10px] font-medium uppercase tracking-wider text-muted-foreground' },
                   UI.exportDetailLevel || 'Detail level'
                 ),
-                D.createElement('div', { className: 'grid grid-cols-2 gap-1.5' },
+                D.createElement('div', { 'data-ru-export-modes': '1', className: 'grid grid-cols-2 gap-1.5' },
                   modeOptions.map(opt => {
                     const isSelected = detailMode === opt.id;
                     return D.createElement('button', {
                       key: opt.id,
                       type: 'button',
                       'data-ru-export-mode': opt.id,
+                      'data-selected': isSelected ? '1' : '0',
                       onClick: () => onSelectMode(opt.id),
                       className: 'agy-overlay-item flex items-center justify-between gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] text-left transition-colors cursor-pointer border ' +
                         (isSelected
@@ -2504,7 +2531,7 @@
                     );
                   })
                 ),
-                D.createElement('div', { className: 'flex flex-col gap-1.5 pt-0.5' },
+                D.createElement('div', { 'data-ru-export-actions': '1', className: 'flex flex-col gap-1.5 pt-0.5' },
                   D.createElement('button', {
                     type: 'button',
                     disabled: busy,
@@ -2527,7 +2554,7 @@
                     D.createElement('span', { className: 'truncate' }, UI.exportDownloadMd || 'Download .md file')
                   )
                 ),
-                D.createElement('div', { className: 'pt-2.5 mt-0.5 border-t border-border/50 flex items-center justify-between gap-3' },
+                D.createElement('div', { 'data-ru-export-switch-row': '1', className: 'pt-2.5 mt-0.5 border-t border-border/50 flex items-center justify-between gap-3' },
                   D.createElement('span', {
                     id: timeSwitchId,
                     onClick: () => setIncludeTime(v => !v),
