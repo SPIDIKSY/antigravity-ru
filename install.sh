@@ -1204,7 +1204,9 @@ if [ "$IS_MULTILANG" = true ]; then
         printf "${C_RED}[-] Не удалось скопировать языковой пакет (%s).\n" "$TARGET_LANG"
         exit 1
     fi
-    printf '{"version":"%s","revision":2,"lang":"%s"}\n' "$CHOSEN_VERSION" "$TARGET_LANG" | run_priv tee "$INSTALL_STAGE/web_bundle_ru/meta.json" >/dev/null || true
+    PACK_REV=$(grep -o '"revision"[[:space:]]*:[[:space:]]*[0-9]*' "$INSTALL_STAGE/web_bundle_ru/meta.json" 2>/dev/null | grep -o '[0-9]*' | head -n 1 || true)
+    [ -z "$PACK_REV" ] && PACK_REV=17
+    printf '{"version":"%s","revision":%s,"lang":"%s"}\n' "$CHOSEN_VERSION" "$PACK_REV" "$TARGET_LANG" | run_priv tee "$INSTALL_STAGE/web_bundle_ru/meta.json" >/dev/null || true
 fi
 if ! run_priv test -s "$INSTALL_STAGE/app.asar" || ! run_priv test -r "$INSTALL_STAGE/web_bundle_ru/index.html" || ! run_priv test -r "$INSTALL_STAGE/web_bundle_ru/main.js" || { [ "$IS_MULTILANG" = true ] && { ! run_priv test -r "$INSTALL_STAGE/web_bundle_ru/i18n-engine.js" || ! run_priv test -r "$INSTALL_STAGE/web_bundle_ru/lang.js" || ! run_priv test -r "$INSTALL_STAGE/web_bundle_ru/core.json"; }; } || { [ "$IS_MULTILANG" = false ] && ! run_priv test -r "$INSTALL_STAGE/web_bundle_ru/i18n-ru.js"; }; then
     printf "${C_RED}[-] Подготовленные файлы неполные или недоступны для чтения. Установка отменена.\n"

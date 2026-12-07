@@ -279,16 +279,30 @@ async function applyLanguageOrUpdate(targetLang, remoteInfo) {
             "$pidToWait = " + String(process.pid),
             "$pending = '" + psEsc(pendingAsar) + "'",
             "$target = '" + psEsc(targetAsar) + "'",
+            "$resDir = '" + psEsc(resDir) + "'",
             "$exe = '" + psEsc(process.execPath) + "'",
             "$deadline = [DateTime]::UtcNow.AddSeconds(20)",
             "while ([DateTime]::UtcNow -lt $deadline) {",
-            "  if (-not (Get-Process -Id $pidToWait -ErrorAction SilentlyContinue)) { break }",
+            "  $alive = Get-Process -Id $pidToWait -ErrorAction SilentlyContinue",
+            "  $sameExe = @(Get-Process -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $exe })",
+            "  if (-not $alive -and $sameExe.Count -eq 0) { break }",
             "  Start-Sleep -Milliseconds 200",
             "}",
-            "Start-Sleep -Milliseconds 300",
-            "try {",
-            "  if (Test-Path -LiteralPath $pending) { Move-Item -LiteralPath $pending -Destination $target -Force }",
-            "} catch {}",
+            "$moved = $false",
+            "for ($i = 0; $i -lt 25; $i++) {",
+            "  try {",
+            "    if (Test-Path -LiteralPath $pending) {",
+            "      Move-Item -LiteralPath $pending -Destination $target -Force -ErrorAction Stop",
+            "    }",
+            "    $moved = $true",
+            "    break",
+            "  } catch {",
+            "    Start-Sleep -Milliseconds 300",
+            "  }",
+            "}",
+            "if ($moved) {",
+            "  Get-ChildItem -LiteralPath $resDir -Filter 'app.asar.pending_*' -ErrorAction SilentlyContinue | Remove-Item -Force -ErrorAction SilentlyContinue",
+            "}",
             (relaunchArgs.length > 0
               ? "$argList = @(" + psArgsArr + "); Start-Process -FilePath $exe -ArgumentList $argList"
               : "Start-Process -FilePath $exe"),
@@ -696,6 +710,61 @@ function readSharedPrompts() {
   return null;
 }
 
+function resolveSharedCollectionsPath() {
+  return path.join(os.homedir(), ".gemini", "antigravity", "project_collections.json");
+}
+
+function readSharedCollections() {
+  const filePath = resolveSharedCollectionsPath();
+  try {
+    if (!fs.existsSync(filePath)) return null;
+    const parsed = JSON.parse(fs.readFileSync(filePath, "utf8"));
+    if (parsed && typeof parsed === "object" && Array.isArray(parsed.collections) && parsed.assignments && typeof parsed.assignments === "object") {
+      return {
+        collections: parsed.collections,
+        assignments: parsed.assignments,
+        activeFilter: typeof parsed.activeFilter === "string" ? parsed.activeFilter : "all"
+      };
+    }
+  } catch {}
+  return null;
+}
+
+function writeSharedCollections(payload) {
+  if (!payload || typeof payload !== "object" || !Array.isArray(payload.collections) || !payload.assignments || typeof payload.assignments !== "object") {
+    return { ok: false, error: "Invalid collections payload" };
+  }
+  const normalized = {
+    collections: payload.collections,
+    assignments: payload.assignments,
+    activeFilter: typeof payload.activeFilter === "string" ? payload.activeFilter : "all"
+  };
+  const filePath = resolveSharedCollectionsPath();
+  const dir = path.dirname(filePath);
+  if (!fs.existsSync(dir)) {
+    fs.mkdirSync(dir, { recursive: true });
+  }
+  const data = JSON.stringify(normalized, null, 2) + "\\n";
+  try {
+    atomicWrite(filePath, data);
+  } catch (e) {
+    const code = e && e.code;
+    if (code === "EPERM" || code === "EACCES" || code === "EBUSY") {
+      fs.writeFileSync(filePath, data, "utf8");
+    } else {
+      throw e;
+    }
+  }
+  try {
+    for (const win of electron_1.BrowserWindow.getAllWindows()) {
+      if (win && !win.isDestroyed() && win.webContents && !win.webContents.isDestroyed()) {
+        win.webContents.send("i18n:collections-changed", normalized);
+      }
+    }
+  } catch {}
+  return { ok: true };
+}
+
 function registerIpcHandlers() {
   if (ipcRegistered) return;
   ipcRegistered = true;
@@ -800,6 +869,22 @@ function registerIpcHandlers() {
   ipc.handle("i18n:save-prompts", (_event, list) => {
     try {
       return writeSharedPrompts(list);
+    } catch (e) {
+      return { ok: false, error: (e && e.message) || String(e) };
+    }
+  });
+
+  ipc.handle("i18n:get-collections", () => {
+    try {
+      return readSharedCollections();
+    } catch {
+      return null;
+    }
+  });
+
+  ipc.handle("i18n:save-collections", (_event, payload) => {
+    try {
+      return writeSharedCollections(payload);
     } catch (e) {
       return { ok: false, error: (e && e.message) || String(e) };
     }
@@ -975,6 +1060,13 @@ electron_1.contextBridge.exposeInMainWorld('antigravityI18n', {
         const handler = (_e, list) => { try { cb(list); } catch {} };
         electron_1.ipcRenderer.on('i18n:prompts-changed', handler);
         return () => electron_1.ipcRenderer.removeListener('i18n:prompts-changed', handler);
+    },
+    getCollections: () => electron_1.ipcRenderer.invoke('i18n:get-collections'),
+    saveCollections: (payload) => electron_1.ipcRenderer.invoke('i18n:save-collections', payload),
+    onCollectionsChanged: (cb) => {
+        const handler = (_e, payload) => { try { cb(payload); } catch {} };
+        electron_1.ipcRenderer.on('i18n:collections-changed', handler);
+        return () => electron_1.ipcRenderer.removeListener('i18n:collections-changed', handler);
     },
     openRelease: (url) => electron_1.ipcRenderer.invoke('i18n:open-release', url),
     onUpdateStatus: (cb) => {

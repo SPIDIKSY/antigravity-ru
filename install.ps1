@@ -585,8 +585,16 @@ try {
         if ($LangCorePath -and (Test-Path $LangCorePath)) {
             Copy-Item -Path $LangCorePath -Destination (Join-Path $TargetBundle "core.json") -Force
         }
-        $metaObj = @{ version = $ChosenVersion; revision = 2; lang = $TargetLang } | ConvertTo-Json
-        [IO.File]::WriteAllText((Join-Path $TargetBundle "meta.json"), $metaObj, (New-Object System.Text.UTF8Encoding($false)))
+        $packRev = 17
+        $metaFile = Join-Path $TargetBundle "meta.json"
+        if (Test-Path $metaFile) {
+            try {
+                $existingMeta = Get-Content -LiteralPath $metaFile -Raw -Encoding UTF8 | ConvertFrom-Json
+                if ($existingMeta -and $existingMeta.revision) { $packRev = [int]$existingMeta.revision }
+            } catch {}
+        }
+        $metaObj = @{ version = $ChosenVersion; revision = $packRev; lang = $TargetLang } | ConvertTo-Json
+        [IO.File]::WriteAllText($metaFile, $metaObj, (New-Object System.Text.UTF8Encoding($false)))
     }
 
     Write-Host ([string]::Format($msg.CopyingAsar, $ChosenVersion)) -ForegroundColor Cyan

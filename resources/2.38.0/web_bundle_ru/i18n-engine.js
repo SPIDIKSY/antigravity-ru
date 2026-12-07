@@ -342,7 +342,19 @@
         '[data-ru-col-pick-btn] { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; padding: 0; border-radius: 6px; border: 1px solid transparent; background: transparent; color: var(--muted-foreground); cursor: pointer; flex-shrink: 0; }',
         '[data-ru-col-pick-btn]:hover { background: color-mix(in srgb, var(--muted) 70%, transparent); color: var(--foreground); }',
         '[data-ru-col-pick-btn][data-selected="1"] { background: var(--secondary); color: var(--foreground); border-color: var(--border); }',
-        '[data-ru-col-editor] { display: flex; flex-direction: column; gap: 4px; width: 100%; padding: 4px 6px; border-radius: 8px; border: 1px solid color-mix(in srgb, var(--border) 65%, transparent); background: color-mix(in srgb, var(--card) 90%, transparent); box-sizing: border-box; }',
+        '[data-ru-col-modal-backdrop] { position: fixed; inset: 0; z-index: 2147483000; background: rgba(0, 0, 0, 0.55); display: flex; align-items: center; justify-content: center; padding: 16px; }',
+        '[data-ru-col-modal] { width: 320px; max-width: calc(100vw - 32px); padding: 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--popover, var(--card)); color: var(--foreground); box-shadow: 0 18px 48px rgba(0, 0, 0, 0.48); display: flex; flex-direction: column; gap: 10px; box-sizing: border-box; font-family: inherit; }',
+        '[data-ru-col-modal-title] { font-size: 13px; font-weight: 600; color: var(--foreground); margin: 0; }',
+        '[data-ru-col-modal-input] { width: 100%; height: 32px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--background, var(--card)); color: var(--foreground); font-size: 12.5px; outline: none; box-sizing: border-box; }',
+        '[data-ru-col-modal-input]:focus { border-color: var(--primary, #6366f1); }',
+        '[data-ru-col-modal-icons] { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }',
+        '[data-ru-col-modal-icons] [data-ru-col-pick-btn] { width: 100%; height: 30px; border-radius: 7px; border: 1px solid color-mix(in srgb, var(--border) 50%, transparent); }',
+        '[data-ru-col-modal-icons] [data-ru-col-pick-btn][data-selected="1"] { background: var(--secondary); border-color: var(--primary, var(--border)); }',
+        '[data-ru-col-modal-actions] { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 2px; }',
+        '[data-ru-col-modal-btn] { height: 28px; padding: 0 12px; border-radius: 7px; font-size: 12px; font-weight: 500; border: 1px solid var(--border); background: transparent; color: var(--foreground); cursor: pointer; }',
+        '[data-ru-col-modal-btn]:hover { background: color-mix(in srgb, var(--muted) 65%, transparent); }',
+        '[data-ru-col-modal-btn][data-primary="1"] { background: var(--foreground); color: var(--background); border-color: transparent; }',
+        '[data-ru-col-modal-btn][data-primary="1"]:hover { opacity: 0.9; }',
         '[data-ru-col-header] { display: flex; align-items: center; justify-content: space-between; gap: 6px; height: 26px; padding: 0 6px; margin-top: 4px; border-radius: 6px; color: var(--muted-foreground); font-size: 11px; font-weight: 500; user-select: none; }',
         '[data-ru-col-header]:hover { background: color-mix(in srgb, var(--muted) 45%, transparent); color: var(--foreground); }',
         '[data-ru-col-header-main] { display: flex; align-items: center; gap: 5px; min-width: 0; flex: 1 1 auto; background: transparent; border: none; padding: 0; color: inherit; font: inherit; cursor: pointer; text-align: left; }',
@@ -366,19 +378,27 @@
         '[data-ru-home-range-group] { display: inline-flex; align-items: center; gap: 2px; padding: 2px; border-radius: 7px; background: color-mix(in srgb, var(--secondary) 60%, transparent); }',
         '[data-ru-home-range-btn] { border: none; background: transparent; color: var(--muted-foreground); font-size: 10.5px; line-height: 14px; padding: 2px 7px; border-radius: 5px; cursor: pointer; transition: background-color 0.12s ease, color 0.12s ease; }',
         '[data-ru-home-range-btn][data-active="1"] { background: var(--card); color: var(--foreground); font-weight: 500; }',
-        '[data-ru-home-body] { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 12px; padding: 2px 12px 12px; border-top: 1px solid color-mix(in srgb, var(--border) 45%, transparent); }',
+        '[data-ru-home-body] { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 14px; padding: 10px 14px 12px; border-top: 1px solid color-mix(in srgb, var(--border) 45%, transparent); align-items: stretch; }',
         '@media (max-width: 680px) { [data-ru-home-body] { grid-template-columns: minmax(0, 1fr); } }',
-        '[data-ru-home-left] { display: flex; flex-direction: column; gap: 8px; padding-top: 8px; min-width: 0; }',
-        '[data-ru-home-right] { display: flex; flex-direction: column; gap: 4px; padding-top: 6px; min-width: 0; border-left: 1px solid color-mix(in srgb, var(--border) 45%, transparent); padding-left: 12px; }',
-        '@media (max-width: 680px) { [data-ru-home-right] { border-left: none; padding-left: 0; border-top: 1px solid color-mix(in srgb, var(--border) 45%, transparent); padding-top: 8px; } }',
-        '[data-ru-heatmap] { display: grid; grid-template-rows: repeat(7, 10px); grid-auto-flow: column; grid-auto-columns: 10px; gap: 3px; overflow-x: auto; padding-bottom: 2px; }',
-        '[data-ru-heatmap-cell] { width: 10px; height: 10px; border-radius: 2.5px; background: color-mix(in srgb, var(--muted) 75%, transparent); }',
+        '[data-ru-home-left] { display: flex; flex-direction: column; justify-content: space-between; gap: 10px; min-width: 0; }',
+        '[data-ru-home-right] { display: flex; flex-direction: column; gap: 4px; min-width: 0; border-left: 1px solid color-mix(in srgb, var(--border) 45%, transparent); padding-left: 14px; }',
+        '[data-ru-home-right] > div { padding: 0 !important; }',
+        '@media (max-width: 680px) { [data-ru-home-right] { border-left: none; padding-left: 0; border-top: 1px solid color-mix(in srgb, var(--border) 45%, transparent); padding-top: 10px; } }',
+        '[data-ru-heatmap] { width: 100%; display: grid; gap: 3px; }',
+        '[data-ru-heatmap][data-range="90"] { grid-template-rows: repeat(7, 1fr); grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }',
+        '[data-ru-heatmap][data-range="30"] { grid-template-columns: repeat(10, minmax(0, 1fr)); grid-auto-flow: row; gap: 4px; }',
+        '[data-ru-heatmap][data-range="7"] { grid-template-columns: repeat(7, minmax(0, 1fr)); grid-auto-flow: row; gap: 6px; }',
+        '[data-ru-heatmap-cell] { width: 100%; border-radius: 3px; background: color-mix(in srgb, var(--muted) 75%, transparent); }',
+        '[data-ru-heatmap][data-range="90"] [data-ru-heatmap-cell] { aspect-ratio: 1 / 1; min-width: 8px; max-height: 15px; }',
+        '[data-ru-heatmap][data-range="30"] [data-ru-heatmap-cell] { height: 20px; border-radius: 4px; }',
+        '[data-ru-heatmap][data-range="7"] [data-ru-heatmap-cell] { height: 34px; border-radius: 6px; }',
         '[data-ru-heatmap-cell][data-lvl="1"] { background: color-mix(in srgb, var(--primary, #6366f1) 28%, var(--muted)); }',
         '[data-ru-heatmap-cell][data-lvl="2"] { background: color-mix(in srgb, var(--primary, #6366f1) 50%, var(--muted)); }',
         '[data-ru-heatmap-cell][data-lvl="3"] { background: color-mix(in srgb, var(--primary, #6366f1) 75%, var(--muted)); }',
         '[data-ru-heatmap-cell][data-lvl="4"] { background: var(--primary, #6366f1); }',
-        '[data-ru-home-stats] { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 11px; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }',
-        '[data-ru-home-stats] strong { color: var(--foreground); font-weight: 500; }'
+        '[data-ru-home-stats] { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; font-size: 11px; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }',
+        '[data-ru-home-stats] > span { display: flex; align-items: center; justify-content: space-between; gap: 4px; padding: 4px 8px; border-radius: 7px; background: color-mix(in srgb, var(--secondary) 45%, transparent); border: 1px solid color-mix(in srgb, var(--border) 45%, transparent); min-width: 0; }',
+        '[data-ru-home-stats] strong { color: var(--foreground); font-weight: 600; }'
       ].join('\n');
       const existing = document.getElementById('agy-ru-prism-compat');
       if (existing) {
@@ -2680,24 +2700,42 @@
     let version = 0;
     let inlineEditor = null; // { mode: 'create' | 'rename', colId?: string, assignProjectId?: string }
 
+    const ICON_SVGS = {
+      folder: '<path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6z"/>',
+      extension: '<path d="M19 11V9a2 2 0 0 0-2-2h-2V5a2 2 0 0 0-4 0v2H7a2 2 0 0 0-2 2v2h2a2 2 0 0 1 0 4H5v2a2 2 0 0 0 2 2h2v-2a2 2 0 0 1 4 0v2h2a2 2 0 0 0 2-2v-2h-2a2 2 0 0 1 0-4h2z"/>',
+      code: '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',
+      rocket_launch: '<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/>',
+      work: '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>',
+      smart_toy: '<rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 2v4"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/>',
+      palette: '<circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1"/><circle cx="15" cy="10" r="1"/><circle cx="10" cy="15" r="1"/>',
+      terminal: '<polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>',
+      star: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
+      book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>'
+    };
+
     function normalizeIcon(icon) {
       return typeof icon === 'string' && ICON_PALETTE.includes(icon) ? icon : 'folder';
+    }
+
+    function normalizeState(parsed) {
+      if (parsed && Array.isArray(parsed.collections) && parsed.assignments && typeof parsed.assignments === 'object') {
+        return {
+          collections: parsed.collections
+            .filter(c => c && typeof c.id === 'string' && typeof c.name === 'string')
+            .map(c => ({ id: c.id, name: c.name, icon: normalizeIcon(c.icon), collapsed: !!c.collapsed })),
+          assignments: { ...parsed.assignments },
+          activeFilter: typeof parsed.activeFilter === 'string' ? parsed.activeFilter : 'all'
+        };
+      }
+      return null;
     }
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && Array.isArray(parsed.collections) && parsed.assignments && typeof parsed.assignments === 'object') {
-            return {
-              collections: parsed.collections
-                .filter(c => c && typeof c.id === 'string' && typeof c.name === 'string')
-                .map(c => ({ id: c.id, name: c.name, icon: normalizeIcon(c.icon), collapsed: !!c.collapsed })),
-              assignments: { ...parsed.assignments },
-              activeFilter: typeof parsed.activeFilter === 'string' ? parsed.activeFilter : 'all'
-            };
-          }
+          const norm = normalizeState(JSON.parse(raw));
+          if (norm) return norm;
         }
       } catch {}
       return { collections: [], assignments: {}, activeFilter: 'all' };
@@ -2710,14 +2748,44 @@
       listeners.forEach(fn => { try { fn(version); } catch {} });
     }
 
-    function saveState() {
+    function writeLocalCache(st) {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(st));
+      } catch {}
+    }
+
+    function saveState() {
+      writeLocalCache(state);
+      try {
+        if (window.antigravityI18n && typeof window.antigravityI18n.saveCollections === 'function') {
+          Promise.resolve(window.antigravityI18n.saveCollections(state)).catch(() => {});
+        }
       } catch {}
       notify();
     }
 
     try {
+      if (window.antigravityI18n && typeof window.antigravityI18n.getCollections === 'function') {
+        Promise.resolve(window.antigravityI18n.getCollections()).then((remote) => {
+          const norm = normalizeState(remote);
+          if (norm) {
+            state = norm;
+            writeLocalCache(state);
+            notify();
+          } else if (state.collections.length > 0 && typeof window.antigravityI18n.saveCollections === 'function') {
+            Promise.resolve(window.antigravityI18n.saveCollections(state)).catch(() => {});
+          }
+        }).catch(() => {});
+      }
+      if (window.antigravityI18n && typeof window.antigravityI18n.onCollectionsChanged === 'function') {
+        window.antigravityI18n.onCollectionsChanged((remote) => {
+          const norm = normalizeState(remote);
+          if (!norm) return;
+          state = norm;
+          writeLocalCache(state);
+          notify();
+        });
+      }
       window.addEventListener('storage', (e) => {
         if (e && e.key === STORAGE_KEY) {
           state = loadState();
@@ -2725,6 +2793,104 @@
         }
       });
     } catch {}
+
+    function closeCollectionModal() {
+      try {
+        const prev = document.querySelector('[data-ru-col-modal-backdrop]');
+        if (prev) prev.remove();
+      } catch {}
+    }
+
+    function openCollectionModal(opts) {
+      if (typeof document === 'undefined' || !document.body) return;
+      closeCollectionModal();
+      const mode = opts && opts.mode === 'rename' ? 'rename' : 'create';
+      const col = opts && opts.col ? opts.col : null;
+      const assignProjectId = opts && opts.assignProjectId ? opts.assignProjectId : null;
+      let selectedIcon = normalizeIcon(col ? col.icon : 'folder');
+
+      const backdrop = document.createElement('div');
+      backdrop.setAttribute('data-ru-col-modal-backdrop', '1');
+      const modal = document.createElement('div');
+      modal.setAttribute('data-ru-col-modal', '1');
+
+      const titleEl = document.createElement('div');
+      titleEl.setAttribute('data-ru-col-modal-title', '1');
+      titleEl.textContent = mode === 'rename'
+        ? (UI.renameCollection || 'Rename collection')
+        : (UI.newCollection || 'New collection');
+
+      const input = document.createElement('input');
+      input.type = 'text';
+      input.maxLength = 40;
+      input.setAttribute('data-ru-col-modal-input', '1');
+      input.placeholder = UI.collectionNamePlaceholder || 'Collection name...';
+      input.value = mode === 'rename' && col ? col.name : '';
+
+      const iconsWrap = document.createElement('div');
+      iconsWrap.setAttribute('data-ru-col-modal-icons', '1');
+      const iconBtns = [];
+      for (const ic of ICON_PALETTE) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('data-ru-col-pick-btn', ic);
+        btn.setAttribute('data-selected', selectedIcon === ic ? '1' : '0');
+        btn.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + (ICON_SVGS[ic] || ICON_SVGS.folder) + '</svg>';
+        btn.addEventListener('click', () => {
+          selectedIcon = ic;
+          for (const b of iconBtns) {
+            b.setAttribute('data-selected', b.getAttribute('data-ru-col-pick-btn') === ic ? '1' : '0');
+          }
+          input.focus();
+        });
+        iconBtns.push(btn);
+        iconsWrap.appendChild(btn);
+      }
+
+      const actions = document.createElement('div');
+      actions.setAttribute('data-ru-col-modal-actions', '1');
+      const cancelBtn = document.createElement('button');
+      cancelBtn.type = 'button';
+      cancelBtn.setAttribute('data-ru-col-modal-btn', 'cancel');
+      cancelBtn.textContent = UI.cancelBtn || 'Cancel';
+      cancelBtn.addEventListener('click', closeCollectionModal);
+
+      const saveBtn = document.createElement('button');
+      saveBtn.type = 'button';
+      saveBtn.setAttribute('data-ru-col-modal-btn', 'save');
+      saveBtn.setAttribute('data-primary', '1');
+      saveBtn.textContent = UI.saveBtn || 'Save';
+
+      const submit = () => {
+        const trimmed = String(input.value || '').trim();
+        if (!trimmed) { closeCollectionModal(); return; }
+        if (mode === 'rename' && col) {
+          api.renameCollection(col.id, trimmed, selectedIcon);
+        } else {
+          api.createCollection(trimmed, assignProjectId, selectedIcon);
+        }
+        closeCollectionModal();
+      };
+
+      saveBtn.addEventListener('click', submit);
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); submit(); }
+        else if (e.key === 'Escape') { e.preventDefault(); closeCollectionModal(); }
+      });
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) closeCollectionModal();
+      });
+
+      actions.appendChild(cancelBtn);
+      actions.appendChild(saveBtn);
+      modal.appendChild(titleEl);
+      modal.appendChild(input);
+      modal.appendChild(iconsWrap);
+      modal.appendChild(actions);
+      backdrop.appendChild(modal);
+      document.body.appendChild(backdrop);
+      requestAnimationFrame(() => { try { input.focus(); input.select(); } catch {} });
+    }
 
     const api = {
       getState() { return state; },
@@ -2735,17 +2901,16 @@
         return () => listeners.delete(fn);
       },
       openCreate(assignProjectId) {
-        inlineEditor = { mode: 'create', assignProjectId: assignProjectId || null };
-        notify();
+        openCollectionModal({ mode: 'create', assignProjectId: assignProjectId || null });
       },
       openRename(colId) {
-        inlineEditor = { mode: 'rename', colId };
-        notify();
+        const col = state.collections.find(c => c.id === colId);
+        if (!col) return;
+        openCollectionModal({ mode: 'rename', col });
       },
       closeEditor() {
-        if (!inlineEditor) return;
         inlineEditor = null;
-        notify();
+        closeCollectionModal();
       },
       createCollection(name, assignProjectId, icon) {
         const trimmed = String(name || '').trim();
@@ -2969,27 +3134,8 @@
           const [, setVer] = D.useState(() => api.getVersion());
           D.useEffect(() => api.subscribe(setVer), []);
           const st = api.getState();
-          const editor = api.getInlineEditor();
-          const [draft, setDraft] = D.useState('');
-          const [draftIcon, setDraftIcon] = D.useState('folder');
-          const inputRef = D.useRef(null);
-
-          D.useEffect(() => {
-            if (editor && editor.mode === 'create') {
-              setDraft('');
-              setDraftIcon('folder');
-              requestAnimationFrame(() => { try { inputRef.current?.focus(); } catch {} });
-            }
-          }, [editor && editor.mode, editor && editor.assignProjectId]);
-
-          const submitCreate = () => {
-            const val = draft.trim();
-            if (val) api.createCollection(val, editor ? editor.assignProjectId : null, draftIcon);
-            else api.closeEditor();
-          };
 
           const allLabel = UI.collectionsAll || 'All';
-          const placeholder = UI.collectionNamePlaceholder || 'Collection name...';
           const allTitle = typeof totalCount === 'number' ? allLabel + ' (' + totalCount + ')' : allLabel;
 
           return D.createElement('div', { 'data-ru-collections-bar': '1' },
@@ -3022,46 +3168,6 @@
                 'aria-label': UI.newCollection || 'New collection',
                 onClick: () => api.openCreate(null)
               }, D.createElement(Nq, { name: 'add', size: 13 }))
-            ),
-            editor && editor.mode === 'create' && D.createElement('div', { 'data-ru-col-editor': '1' },
-              D.createElement('div', { 'data-ru-col-inline-form': '1' },
-                D.createElement('input', {
-                  ref: inputRef,
-                  type: 'text',
-                  'data-ru-col-input': '1',
-                  value: draft,
-                  maxLength: 40,
-                  placeholder,
-                  onChange: (e) => setDraft(e.target.value),
-                  onKeyDown: (e) => {
-                    if (e.key === 'Enter') { e.preventDefault(); submitCreate(); }
-                    else if (e.key === 'Escape') { e.preventDefault(); api.closeEditor(); }
-                  }
-                }),
-                D.createElement('button', {
-                  type: 'button',
-                  'data-ru-col-icon-btn': '1',
-                  title: UI.saveBtn || 'Save',
-                  onClick: submitCreate
-                }, D.createElement(Nq, { name: 'check', size: 14 })),
-                D.createElement('button', {
-                  type: 'button',
-                  'data-ru-col-icon-btn': '1',
-                  title: UI.cancelBtn || 'Cancel',
-                  onClick: () => api.closeEditor()
-                }, D.createElement(Nq, { name: 'close', size: 14 }))
-              ),
-              D.createElement('div', { 'data-ru-col-picker': '1' },
-                ICON_PALETTE.map(ic =>
-                  D.createElement('button', {
-                    key: ic,
-                    type: 'button',
-                    'data-ru-col-pick-btn': ic,
-                    'data-selected': draftIcon === ic ? '1' : '0',
-                    onClick: () => setDraftIcon(ic)
-                  }, D.createElement(Nq, { name: ic, size: 13 }))
-                )
-              )
             )
           );
         };
@@ -3073,71 +3179,6 @@
     window.__ruRenderCollectionHeader = function renderCollectionHeader(D, Nq, col, count) {
       if (!__CollectionHeaderComp) {
         __CollectionHeaderComp = function CollectionHeader({ D, Nq, col, count }) {
-          const [, setVer] = D.useState(() => api.getVersion());
-          D.useEffect(() => api.subscribe(setVer), []);
-          const editor = api.getInlineEditor();
-          const isRenaming = !!(editor && editor.mode === 'rename' && editor.colId === col.id);
-          const [draft, setDraft] = D.useState(col.name);
-          const [draftIcon, setDraftIcon] = D.useState(() => normalizeIcon(col.icon));
-          const inputRef = D.useRef(null);
-
-          D.useEffect(() => {
-            if (isRenaming) {
-              setDraft(col.name);
-              setDraftIcon(normalizeIcon(col.icon));
-              requestAnimationFrame(() => { try { inputRef.current?.focus(); inputRef.current?.select(); } catch {} });
-            }
-          }, [isRenaming, col.name, col.icon]);
-
-          const submitRename = () => {
-            const val = draft.trim();
-            if (val && (val !== col.name || draftIcon !== normalizeIcon(col.icon))) {
-              api.renameCollection(col.id, val, draftIcon);
-            } else {
-              api.closeEditor();
-            }
-          };
-
-          if (isRenaming) {
-            return D.createElement('div', { 'data-ru-col-editor': '1', style: { marginTop: '4px' } },
-              D.createElement('div', { 'data-ru-col-inline-form': '1' },
-                D.createElement('input', {
-                  ref: inputRef,
-                  type: 'text',
-                  'data-ru-col-input': '1',
-                  value: draft,
-                  maxLength: 40,
-                  onChange: (e) => setDraft(e.target.value),
-                  onKeyDown: (e) => {
-                    if (e.key === 'Enter') { e.preventDefault(); submitRename(); }
-                    else if (e.key === 'Escape') { e.preventDefault(); api.closeEditor(); }
-                  }
-                }),
-                D.createElement('button', {
-                  type: 'button',
-                  'data-ru-col-icon-btn': '1',
-                  onClick: submitRename
-                }, D.createElement(Nq, { name: 'check', size: 14 })),
-                D.createElement('button', {
-                  type: 'button',
-                  'data-ru-col-icon-btn': '1',
-                  onClick: () => api.closeEditor()
-                }, D.createElement(Nq, { name: 'close', size: 14 }))
-              ),
-              D.createElement('div', { 'data-ru-col-picker': '1' },
-                ICON_PALETTE.map(ic =>
-                  D.createElement('button', {
-                    key: ic,
-                    type: 'button',
-                    'data-ru-col-pick-btn': ic,
-                    'data-selected': draftIcon === ic ? '1' : '0',
-                    onClick: () => setDraftIcon(ic)
-                  }, D.createElement(Nq, { name: ic, size: 13 }))
-                )
-              )
-            );
-          }
-
           return D.createElement('div', { 'data-ru-col-header': col.id },
             D.createElement('button', {
               type: 'button',
@@ -3352,8 +3393,8 @@
           const [rangeDays, setRangeDays] = D.useState(() => {
             try {
               const v = Number(localStorage.getItem(RANGE_KEY));
-              return (v === 7 || v === 30 || v === 90) ? v : 30;
-            } catch { return 30; }
+              return (v === 7 || v === 30 || v === 90) ? v : 90;
+            } catch { return 90; }
           });
 
           const summariesState = typeof useSelector === 'function' && typeof selectSummaries === 'function'
@@ -3412,7 +3453,7 @@
             ),
             !collapsed && D.createElement('div', { 'data-ru-home-body': '1' },
               D.createElement('div', { 'data-ru-home-left': '1' },
-                D.createElement('div', { 'data-ru-heatmap': '1' },
+                D.createElement('div', { 'data-ru-heatmap': '1', 'data-range': String(rangeDays) },
                   stats.cells.map(cell =>
                     D.createElement('div', {
                       key: cell.key,
