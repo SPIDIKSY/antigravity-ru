@@ -4042,6 +4042,9 @@ const RULES = [
     "contextStatusOk": "НОРМА",
     "contextStatusWarn": "ПОЛНЫЙ",
     "contextStatusHigh": "КРИТИЧНО",
+    "modeCode": "Код",
+    "modeChats": "Чаты",
+    "featSidebarModeSplit": "Разделение боковой панели на вкладки «Код» и «Чаты»",
     "coreUpdateHint": "Ядро (app.asar / main.js) устарело — выполните установщик в терминале один раз, чтобы включить все функции и дальнейшее автообновление ядра:",
     "copyUpdateCmd": "Скопировать команду",
     "copiedCmd": "Команда скопирована!"

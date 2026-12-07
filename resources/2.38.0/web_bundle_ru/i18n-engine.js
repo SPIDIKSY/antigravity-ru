@@ -284,6 +284,8 @@
       contextIndicator: true,
       quickPrompts: true,
       exportChat: true,
+      sidebarModeSplit: true,
+      sidebarMode: 'code',
       homeActivityCollapsed: false,
       homeActivityTab: 'activity'
     };
@@ -420,6 +422,10 @@
         'h2.text-base[data-ru-appearance-label]::before { font-size: 1rem; line-height: 1.5rem; }',
         '[data-ru-collections-bar] { display: flex; flex-direction: column; gap: 5px; padding: 4px 6px 6px; }',
         '[data-ru-col-icon-row] { display: flex; flex-wrap: nowrap; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; }',
+        '[data-ru-mode-tabs] { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: 2px; margin: 2px 6px 6px; border-radius: 8px; background: color-mix(in srgb, var(--secondary) 65%, transparent); border: 1px solid color-mix(in srgb, var(--border) 50%, transparent); box-sizing: border-box; }',
+        '[data-ru-mode-tab] { display: inline-flex; align-items: center; justify-content: center; gap: 5px; height: 24px; padding: 0 8px; border: none; border-radius: 6px; background: transparent; color: var(--muted-foreground); font-size: 11.5px; font-weight: 500; cursor: pointer; transition: background-color 0.12s ease, color 0.12s ease; }',
+        '[data-ru-mode-tab]:hover { color: var(--foreground); }',
+        '[data-ru-mode-tab][data-active="1"] { background: var(--card); color: var(--foreground); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2); }',
         '[data-ru-col-icon-row]::-webkit-scrollbar { display: none; }',
         '[data-ru-col-chip] { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 24px; padding: 0; border-radius: 7px; border: 1px solid color-mix(in srgb, var(--border) 55%, transparent); background: transparent; color: var(--muted-foreground); cursor: pointer; flex-shrink: 0; transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease; }',
         '[data-ru-col-chip]:hover { background: color-mix(in srgb, var(--muted) 70%, transparent); color: var(--foreground); }',
@@ -1606,6 +1612,7 @@
           const cfg = window.__ruSettings.get();
           const featureRows = [
             { key: 'projectCollections', label: UI.featProjectCollections || 'Project collections & quick filters in sidebar' },
+            { key: 'sidebarModeSplit', label: UI.featSidebarModeSplit || 'Split sidebar into Code & Chats tabs' },
             { key: 'homeActivityCard', label: UI.featHomeActivityCard || 'Activity & model usage statistics card on home screen' },
             { key: 'contextIndicator', label: UI.featContextIndicator || 'Context window usage indicator & /compact in chat' },
             { key: 'quickPrompts', label: UI.featQuickPrompts || 'Quick prompts library & composer button' },
@@ -3168,10 +3175,24 @@
 
     window.__ruTransformSidebarItems = function transformSidebarItems(items, surface, groupBy, pinnedSet, projectIdsSet) {
       if (!Array.isArray(items) || surface !== 'sidebar' || groupBy !== 'project') return items;
-      if (window.__ruSettings && !window.__ruSettings.isEnabled('projectCollections')) return items;
+      const splitEnabled = !window.__ruSettings || window.__ruSettings.isEnabled('sidebarModeSplit');
+      const mode = (window.__ruSettings && window.__ruSettings.get().sidebarMode === 'chats') ? 'chats' : 'code';
+      const modeTabItem = { type: 'section-header', id: 'ru-mode-tabs', _ruModeTabs: true };
+      const standaloneIdx = items.findIndex(it =>
+        it && (it.id === 'section-standalone' || it.sectionId === 'standalone' || it.id === 'header-standalone' || it.id === 'standalone')
+      );
+
+      if (splitEnabled && mode === 'chats') {
+        return [modeTabItem, ...(standaloneIdx !== -1 ? items.slice(standaloneIdx) : [])];
+      }
+
+      const workItems = (splitEnabled && standaloneIdx !== -1) ? items.slice(0, standaloneIdx) : items;
+      if (window.__ruSettings && !window.__ruSettings.isEnabled('projectCollections')) {
+        return splitEnabled ? [modeTabItem, ...workItems] : workItems;
+      }
       const st = api.getState();
 
-      const mainIdx = items.findIndex(it =>
+      const mainIdx = workItems.findIndex(it =>
         it && it.type === 'section-header' && (
           it.id === 'main-section-header' ||
           it.dataTitle === 'Projects' ||
@@ -3180,11 +3201,11 @@
           it.title === 'Workspaces'
         )
       );
-      if (mainIdx === -1) return items;
+      if (mainIdx === -1) return splitEnabled ? [modeTabItem, ...workItems] : workItems;
 
-      let endIdx = items.length;
-      for (let i = mainIdx + 1; i < items.length; i++) {
-        const it = items[i];
+      let endIdx = workItems.length;
+      for (let i = mainIdx + 1; i < workItems.length; i++) {
+        const it = workItems[i];
         if (!it) continue;
         if (it.type === 'section-header') {
           endIdx = i;
@@ -3196,9 +3217,9 @@
         }
       }
 
-      const before = items.slice(0, mainIdx + 1);
-      const middle = items.slice(mainIdx + 1, endIdx);
-      const after = items.slice(endIdx);
+      const before = workItems.slice(0, mainIdx + 1);
+      const middle = workItems.slice(mainIdx + 1, endIdx);
+      const after = workItems.slice(endIdx);
 
       const blocks = [];
       let currentBlock = null;
@@ -3287,7 +3308,41 @@
       }
 
       out.push(...after);
-      return out;
+      return splitEnabled ? [modeTabItem, ...out] : out;
+    };
+
+    let __ModeTabsComp = null;
+    window.__ruRenderSidebarModeTabs = function renderSidebarModeTabs(D, Nq) {
+      if (!__ModeTabsComp) {
+        __ModeTabsComp = function SidebarModeTabs({ D, Nq }) {
+          if (window.__ruSettings) window.__ruSettings.useVersion(D);
+          const mode = (window.__ruSettings && window.__ruSettings.get().sidebarMode === 'chats') ? 'chats' : 'code';
+          const setMode = (next) => {
+            if (window.__ruSettings) window.__ruSettings.set({ sidebarMode: next });
+          };
+          return D.createElement('div', { 'data-ru-mode-tabs': '1' },
+            D.createElement('button', {
+              type: 'button',
+              'data-ru-mode-tab': 'code',
+              'data-active': mode === 'code' ? '1' : '0',
+              onClick: () => setMode('code')
+            },
+              D.createElement(Nq, { name: 'code', size: 13 }),
+              D.createElement('span', null, UI.modeCode || 'Code')
+            ),
+            D.createElement('button', {
+              type: 'button',
+              'data-ru-mode-tab': 'chats',
+              'data-active': mode === 'chats' ? '1' : '0',
+              onClick: () => setMode('chats')
+            },
+              D.createElement(Nq, { name: 'chat', size: 13 }),
+              D.createElement('span', null, UI.modeChats || 'Chats')
+            )
+          );
+        };
+      }
+      return D.createElement(__ModeTabsComp, { D, Nq });
     };
 
     let __AddColBtnComp = null;
@@ -3923,6 +3978,20 @@
           }, [summariesCount]);
 
           const effectiveStats = D.useMemo(() => {
+            const pickBestModels = (rpcList, diskList) => {
+              const rList = Array.isArray(rpcList) ? rpcList : [];
+              const dList = Array.isArray(diskList) ? diskList : [];
+              if (dList.length === 0) return rList;
+              const seen = new Set(dList.map(m => m.model));
+              const merged = dList.slice();
+              for (const rm of rList) {
+                if (!rm || seen.has(rm.model)) continue;
+                if (/^placeholder-m\d+$/i.test(rm.model)) continue;
+                merged.push(rm);
+              }
+              return merged.sort((a, b) => (b.totalTokens || 0) - (a.totalTokens || 0));
+            };
+
             if (rpcStats && rpcStats.totalCalls > 0) {
               const mergedByDay = Object.assign({}, rpcStats.byDay);
               const yearsSet = new Set(rpcStats.years || []);
@@ -3932,10 +4001,16 @@
                   if (!mergedByDay[k]) mergedByDay[k] = v;
                 }
               }
+              const byYearModel = Object.assign({}, rpcStats.byYearModel || {});
+              if (usageStats && usageStats.byYearModel) {
+                for (const [yr, dList] of Object.entries(usageStats.byYearModel)) {
+                  byYearModel[yr] = pickBestModels(byYearModel[yr], dList);
+                }
+              }
               return {
                 byDay: mergedByDay,
-                byModel: rpcStats.byModel,
-                byYearModel: rpcStats.byYearModel,
+                byModel: pickBestModels(rpcStats.byModel, usageStats && usageStats.byModel),
+                byYearModel,
                 years: Array.from(yearsSet).sort((a, b) => b.localeCompare(a)),
                 totalTokens: rpcStats.totalTokens,
                 totalCacheTokens: rpcStats.totalCacheTokens,

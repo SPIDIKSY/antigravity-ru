@@ -3626,6 +3626,9 @@
     "contextStatusOk": "空闲",
     "contextStatusWarn": "较高",
     "contextStatusHigh": "将满",
+    "modeCode": "代码",
+    "modeChats": "对话",
+    "featSidebarModeSplit": "将侧边栏拆分为“代码”和“对话”标签页",
        "coreUpdateHint": "核心包 (app.asar / main.js) 已过期，请在终端运行一次安装命令以启用全部功能并开启自动核心更新：",
     "copyUpdateCmd": "复制命令",
     "copiedCmd": "命令已复制！"

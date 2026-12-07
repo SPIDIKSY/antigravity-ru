@@ -10,7 +10,7 @@
 
 ## 2. Патчи ядра (`resources\<версия>\app.asar`)
 
-Опираться на актуальный `patch.js` в корне репозитория (универсальные патчи, читающие строки из `web_bundle_ru/core.json`):
+Опираться на актуальный `scripts/patch.js` (универсальные патчи, читающие строки из `web_bundle_ru/core.json`):
 
 0. `dist/i18nCore.js` — загрузчик переводов из `web_bundle_ru/core.json` (с откатом на английский).
 1. `dist/languageServer.js` — подключение `web_bundle_ru`.
@@ -34,10 +34,10 @@
   - перевод нативного контекстного меню (`__ruTranslateMenu`);
   - атрибуты цветных упоминаний (`data-scope-kind` / `data-scope-name`, `data-context-item`);
   - вызовы `__ruFormatQuestions`, `__ruFormatEmptySearch`, `__ruFormatEmptyList`, `__ruT` без зашитых русских строк;
-  - закреплённые проекты (`2.32.1`–`2.37.0`: `__ruPinnedProjects`, `__ruRegisterProjects`, `__ruE3cPin`; `2.38.0+`: нативное закрепление + подборки проектов `__ruProjectCollections`, `__ruTransformSidebarItems`, `__ruPushProjectCollectionMenuItems`, `__ruRenderAddCollectionButton`);
-  - окно контекста, квоты и `/compact` (`2.38.0+`: `__ruRenderContextActions`), карточка активности на главном экране (`2.38.0+`: `__ruRenderHomeActivityCard`);
+  - закреплённые проекты (`2.32.1`–`2.37.0`: `__ruPinnedProjects`, `__ruRegisterProjects`, `__ruE3cPin`; `2.38.0+`: нативное закрепление + подборки проектов `__ruProjectCollections`, `__ruTransformSidebarItems`, `__ruPushProjectCollectionMenuItems`, `__ruRenderAddCollectionButton`, вкладки «Код | Чаты» `__ruRenderSidebarModeTabs`);
+  - окно контекста, квоты и `/compact` (`2.38.0+`: `__ruRenderContextPopover`, `__ruRenderContextActions`), карточка активности и моделей на главном экране (`2.38.0+`: `__ruRenderHomeActivityCard`, `__ruLsBridge` для `getAllCascadeTrajectories` / `getCascadeTrajectoryGeneratorMetadata`), настройки в `~/.gemini/antigravity/{user_prompts.json,project_collections.json,ru_settings.json}`;
   - менеджер промптов (`__ruRenderPromptsPage`, `__ruRenderPromptQuickButton`, `__ruInsertIntoActiveEditor`, `/customizations/prompts`).
-- Проверить `main.js`, `i18n-engine.js` и все `langs/<код>/web.js` через `node --check` и `node verify.js <версия>`.
+- Проверить `main.js`, `i18n-engine.js` и все `langs/<код>/web.js` через `node --check` и `node scripts/verify.js <версия>`.
 
 ## 4. Скрипты установки и документация
 
@@ -50,17 +50,17 @@
 После сборки новой версии (и перед любым коммитом/публикацией) **обязательно** запустить:
 
 ```bash
-node verify.js <версия>
+node scripts/verify.js <версия>
 ```
 
-Скрипт проверяет все 7 патчей внутри `resources/<версия>/app.asar`, отсутствие `app.asar.unpacked`, синтаксис `main.js` и `i18n-ru.js`, наличие всех 4 групп кастомных функций (`Закреплённые проекты`, `Мои промпты`, цветные упоминания, склонения и контекстное меню), существование всех используемых иконок в `main.js`, отсутствие дубликатов `DICT`/`RULES`, кодировки `install.ps1` (без BOM), `install.sh` и `install-linux.sh` (LF), а также структуру и Unix-права в `antigravity-ru-<версия>.zip`. Если `verify.js` вернул ненулевой код — релиз публиковать запрещено.
+Скрипт проверяет все 7 патчей внутри `resources/<версия>/app.asar`, отсутствие `app.asar.unpacked`, синтаксис `main.js` и `i18n-ru.js`, наличие всех 4 групп кастомных функций (`Закреплённые проекты`, `Мои промпты`, цветные упоминания, склонения и контекстное меню), существование всех используемых иконок в `main.js`, отсутствие дубликатов `DICT`/`RULES`, кодировки `install.ps1` (без BOM), `install.sh` и `install-linux.sh` (LF), а также структуру и Unix-права в `antigravity-ru-<версия>.zip`. Если `scripts/verify.js` вернул ненулевой код — релиз публиковать запрещено.
 
 ## 6. Публикация на GitHub (оба шага обязательны при релизе версии)
 
 Установщики `install.ps1`, `install.sh` и `install-linux.sh` сначала качают компактный архив нужной версии из **GitHub Releases** (~7–8 МБ), и только при его отсутствии откатываются на полный архив репозитория (`main.zip`, 230+ МБ).
 
 1. Закоммитить и запушить изменения в `main` (`git push origin main`). **Сами архивы `antigravity-ru-*.zip` в `main` не коммитить** (они в `.gitignore` и хранятся только в GitHub Releases).
-2. Собрать ZIP-архив `antigravity-ru-<версия>.zip` со структурой каталогов строго `resources/<версия>/app.asar` и `resources/<версия>/web_bundle_ru/...` (без `langs/` — для `2.37.0+` в релизный архив кладётся только движок, а файлы выбранного языка `langs/<код>/{core.json,web.js}` скачиваются установщиками и менеджером отдельно из ветки `main`) с прямыми слэшами `/` и Unix-правами `0o100644` в именах записей ZIP (для совместимости `Expand-Archive` на Windows и `unzip` на macOS/Linux).
+2. Собрать ZIP-архив через `node scripts/build-release.js <версия>` (структура каталогов строго `resources/<версия>/app.asar` и `resources/<версия>/web_bundle_ru/...` без `langs/` с прямыми слэшами `/` и Unix-правами `0o100644`).
 3. Опубликовать релиз `v<версия>` с прикреплённым архивом и пометкой `--latest`:
    ```bash
    gh release create v<версия> antigravity-ru-<версия>.zip --target main --title "Antigravity <версия> — Русская локализация (RU)" --latest

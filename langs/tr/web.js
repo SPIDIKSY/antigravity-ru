@@ -3623,6 +3623,9 @@
     "contextStatusOk": "NORMAL",
     "contextStatusWarn": "YÜKSEK",
     "contextStatusHigh": "DOLU",
+    "modeCode": "Kod",
+    "modeChats": "Sohbetler",
+    "featSidebarModeSplit": "Kenar çubuğunu Kod ve Sohbetler sekmelerine ayır",
     "coreUpdateHint": "Çekirdek paketi (app.asar / main.js) güncel değil: tüm özellikleri ve otomatik çekirdek güncellemelerini etkinleştirmek için yükleyiciyi terminalde bir kez çalıştırın:",
     "copyUpdateCmd": "Komutu kopyala",
     "copiedCmd": "Komut kopyalandı!"

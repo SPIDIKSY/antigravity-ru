@@ -3623,6 +3623,9 @@
     "contextStatusOk": "OK",
     "contextStatusWarn": "ÉLEVÉ",
     "contextStatusHigh": "PLEIN",
+    "modeCode": "Code",
+    "modeChats": "Chats",
+    "featSidebarModeSplit": "Séparer la barre latérale en onglets Code et Chats",
     "coreUpdateHint": "Le noyau (app.asar / main.js) est obsolète : exécutez l'installateur une fois dans le terminal pour activer toutes les fonctionnalités et les mises à jour automatiques :",
     "copyUpdateCmd": "Copier la commande",
     "copiedCmd": "Commande copiée !"

@@ -11,7 +11,7 @@ const path = require('path');
 const vm = require('vm');
 const { execFileSync } = require('child_process');
 
-const ROOT = __dirname;
+const ROOT = path.resolve(__dirname, '..');
 
 const EXPECTED_LANGS = ['ru', 'zh-CN', 'zh-TW', 'uk', 'be', 'es', 'pt-BR', 'de', 'fr', 'ja', 'ko', 'tr', 'pl'];
 
@@ -583,7 +583,7 @@ function main() {
 
   let hasAnyError = false;
   const patchErrors = [];
-  nodeSyntaxCheck(path.join(ROOT, 'patch.js'), patchErrors);
+  nodeSyntaxCheck(path.join(ROOT, 'scripts', 'patch.js'), patchErrors);
   if (patchErrors.length > 0) {
     hasAnyError = true;
     patchErrors.forEach((e) => console.error('[FAIL]', e));

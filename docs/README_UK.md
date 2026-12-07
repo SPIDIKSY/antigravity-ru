@@ -216,7 +216,7 @@ powershell -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create((Get-Conte
 ./install-linux.sh --uninstall
 ```
 
-Модулі патча ядра знаходяться в `patch.js` (`dist/i18nCore.js`, `dist/i18nManager.js`, `dist/languageServer.js`, `dist/menu.js`, `dist/tray.js`, `dist/main.js`, `dist/updater.js`, `dist/loadingOverlay.js`, `dist/ideInstall/wizardHtml.js`), вебінтерфейс — у `resources/<ver>/web_bundle_ru/`, мовні пакети — в `langs/<code>/`.
+Модулі патча ядра знаходяться в `scripts/patch.js` (`scripts/verify.js`, `scripts/build-release.js`) (`dist/i18nCore.js`, `dist/i18nManager.js`, `dist/languageServer.js`, `dist/menu.js`, `dist/tray.js`, `dist/main.js`, `dist/updater.js`, `dist/loadingOverlay.js`, `dist/ideInstall/wizardHtml.js`), вебінтерфейс — у `resources/<ver>/web_bundle_ru/`, мовні пакети — в `langs/<code>/`.
 
 </details>
 

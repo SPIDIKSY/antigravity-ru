@@ -3626,6 +3626,9 @@
     "contextStatusOk": "НОРМА",
     "contextStatusWarn": "ПОЎНЫ",
     "contextStatusHigh": "КРЫТЫЧНА",
+    "modeCode": "Код",
+    "modeChats": "Чаты",
+    "featSidebarModeSplit": "Падзел бакавой панэлі на ўкладкі «Код» і «Чаты»",
     "coreUpdateHint": "Ядро (app.asar / main.js) састарэла — запусціце ўсталёўшчык у тэрмінале адзін раз, каб уключыць усе функцыі і далейшае аўтаабнаўленне ядра:",
     "copyUpdateCmd": "Скапіраваць каманду",
     "copiedCmd": "Каманда скапіравана!"

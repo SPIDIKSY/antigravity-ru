@@ -216,7 +216,7 @@ powershell -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create((Get-Conte
 ./install-linux.sh --uninstall
 ```
 
-Les modules principaux du patch sont dans `patch.js` (`dist/i18nCore.js`, `dist/i18nManager.js`, `dist/languageServer.js`, `dist/menu.js`, `dist/tray.js`, `dist/main.js`, `dist/updater.js`, `dist/loadingOverlay.js`, `dist/ideInstall/wizardHtml.js`), le moteur web dans `resources/<ver>/web_bundle_ru/` et les packs de langue dans `langs/<code>/`.
+Les modules principaux du patch sont dans `scripts/patch.js` (`scripts/verify.js`, `scripts/build-release.js`) (`dist/i18nCore.js`, `dist/i18nManager.js`, `dist/languageServer.js`, `dist/menu.js`, `dist/tray.js`, `dist/main.js`, `dist/updater.js`, `dist/loadingOverlay.js`, `dist/ideInstall/wizardHtml.js`), le moteur web dans `resources/<ver>/web_bundle_ru/` et les packs de langue dans `langs/<code>/`.
 
 </details>
 

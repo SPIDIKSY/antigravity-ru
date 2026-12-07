@@ -793,6 +793,8 @@ const DEFAULT_RU_SETTINGS = {
   contextIndicator: true,
   quickPrompts: true,
   exportChat: true,
+  sidebarModeSplit: true,
+  sidebarMode: "code",
   homeActivityCollapsed: false,
   homeActivityTab: "activity"
 };

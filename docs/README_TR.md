@@ -216,7 +216,7 @@ powershell -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create((Get-Conte
 ./install-linux.sh --uninstall
 ```
 
-Çekirdek yama modülleri `patch.js` içinde (`dist/i18nCore.js`, `dist/i18nManager.js`, `dist/languageServer.js`, `dist/menu.js`, `dist/tray.js`, `dist/main.js`, `dist/updater.js`, `dist/loadingOverlay.js`, `dist/ideInstall/wizardHtml.js`), web motoru `resources/<ver>/web_bundle_ru/` ve dil paketleri `langs/<code>/` dizinindedir.
+Çekirdek yama modülleri `scripts/patch.js` (`scripts/verify.js`, `scripts/build-release.js`) içinde (`dist/i18nCore.js`, `dist/i18nManager.js`, `dist/languageServer.js`, `dist/menu.js`, `dist/tray.js`, `dist/main.js`, `dist/updater.js`, `dist/loadingOverlay.js`, `dist/ideInstall/wizardHtml.js`), web motoru `resources/<ver>/web_bundle_ru/` ve dil paketleri `langs/<code>/` dizinindedir.
 
 </details>
 

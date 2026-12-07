@@ -3624,6 +3624,9 @@
     "contextStatusOk": "OK",
     "contextStatusWarn": "高",
     "contextStatusHigh": "満杯",
+    "modeCode": "コード",
+    "modeChats": "チャット",
+    "featSidebarModeSplit": "サイドバーを「コード」と「チャット」タブに分割",
        "coreUpdateHint": "コア (app.asar / main.js) が古いため、ターミナルでインストーラーを1回実行して全機能と自動コア更新を有効にしてください：",
     "copyUpdateCmd": "コマンドをコピー",
     "copiedCmd": "コピーしました！"

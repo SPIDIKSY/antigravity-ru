@@ -3624,6 +3624,9 @@
     "contextStatusOk": "OK",
     "contextStatusWarn": "HOCH",
     "contextStatusHigh": "VOLL",
+    "modeCode": "Code",
+    "modeChats": "Chats",
+    "featSidebarModeSplit": "Seitenleiste in „Code“ und „Chats“ aufteilen",
     "coreUpdateHint": "Das Kernpaket (app.asar / main.js) ist veraltet: Führe den Installer einmalig im Terminal aus, um alle Funktionen und automatische Kern-Updates zu aktivieren:",
     "copyUpdateCmd": "Befehl kopieren",
     "copiedCmd": "Befehl kopiert!"

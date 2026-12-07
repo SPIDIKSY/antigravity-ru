@@ -1,0 +1,24 @@
+﻿# Dependencies & caches
+node_modules/
+.cache/
+*.log
+*.tmp
+
+# Release archives & unpacked electron binaries
+antigravity-ru-*.zip
+*.asar.unpacked/
+
+# Legacy IDE version bundles (keep 2.38.0 indexed)
+resources/2.25.0/
+resources/2.26.0/
+resources/2.28.0/
+resources/2.29.0/
+resources/2.29.1/
+resources/2.31.0/
+resources/2.31.2/
+resources/2.32.1/
+resources/2.33.0/
+resources/2.34.0/
+resources/2.35.0/
+resources/2.36.0/
+resources/2.37.0/

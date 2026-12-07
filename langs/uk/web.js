@@ -3628,6 +3628,9 @@
     "contextStatusOk": "НОРМА",
     "contextStatusWarn": "ПОВНИЙ",
     "contextStatusHigh": "КРИТИЧНО",
+    "modeCode": "Код",
+    "modeChats": "Чати",
+    "featSidebarModeSplit": "Поділ бічної панелі на вкладки «Код» і «Чати»",
     "coreUpdateHint": "Ядро (app.asar / main.js) застаріло — запустіть інсталятор у терміналі один раз, щоб увімкнути всі функції та подальше автооновлення ядра:",
     "copyUpdateCmd": "Скопіювати команду",
     "copiedCmd": "Команду скопійовано!"

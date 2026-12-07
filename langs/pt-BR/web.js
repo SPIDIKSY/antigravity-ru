@@ -3625,6 +3625,9 @@
     "contextStatusOk": "OK",
     "contextStatusWarn": "ALTO",
     "contextStatusHigh": "CHEIO",
+    "modeCode": "Código",
+    "modeChats": "Chats",
+    "featSidebarModeSplit": "Dividir a barra lateral em abas Código e Chats",
     "coreUpdateHint": "O núcleo (app.asar / main.js) está desatualizado: execute o instalador uma vez no terminal para ativar todos os recursos e atualizações automáticas:",
     "copyUpdateCmd": "Copiar comando",
     "copiedCmd": "Comando copiado!"

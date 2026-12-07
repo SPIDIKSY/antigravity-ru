@@ -55,14 +55,14 @@ If your Antigravity version is newer than the latest listed above, run with `-Fo
 <summary><b>Built-in Extras (Beyond Translation)</b></summary>
 <br>
 
-- **In-App Language & Update Manager** — switch between 13 languages, toggle automatic startup update checks, toggle extra UI features individually, or restore original English in 1 click from `Help → Localization & Updates…` (Windows/Linux).
+- **In-App Language & Update Manager** — switch between 13 languages, toggle automatic startup update checks, enable or disable individual extra UI features (`~/.gemini/antigravity/ru_settings.json`), or restore original English in 1 click from `Help → Localization & Updates…` (Windows/Linux).
 - **Update Recovery Helper** — lightweight launcher helper outside the app folder: checks on startup if an IDE update wiped localization and offers 1-click update, compatibility carryover, or launching English.
-- **Pinned Projects & Project Collections** — versions `2.32.1`–`2.37.0` provide a separate "Pinned Projects" section. Starting with `2.38.0`, Antigravity's built-in pinning is combined with custom collapsible **Project Collections** and quick filter chips in the sidebar (right-click any project → **Collection**), persisted in `~/.gemini/antigravity/project_collections.json`.
+- **Code | Chats Sidebar Split & Project Collections** — split the sidebar into dedicated **Code** and **Chats** tabs (`2.38.0+`), combine native project pinning with custom collapsible **Project Collections** and quick filter chips (right-click any project → **Collection**, persisted in `~/.gemini/antigravity/project_collections.json`).
 - **Colored Mentions** — color-coded `@` and `/` context chips in chat and the "Add Context" menu (`2.28.0+`).
-- **My Prompts** — built-in prompt manager in Customizations and quick-insert button in the chat input bar (`2.33.0+`).
+- **My Prompts** — built-in prompt manager in Customizations and quick-insert button in the chat input bar (`2.33.0+`, persisted in `~/.gemini/antigravity/user_prompts.json`).
 - **Export Chat to Markdown** — copy or download any conversation as `.md` with selectable detail level and timestamps (`2.37.0+`).
-- **Context Window, Quotas & `/compact`** — live context usage badge in the composer with 5h/weekly model quotas and 1-click `/compact` action when context fills up (`2.38.0+`).
-- **Home Activity & Models Card** — GitHub-style daily activity heatmap (token & call history across years) plus per-model token/cache breakdown and quotas on the new-chat screen (`2.38.0+`).
+- **Context Window Tube, Quotas & `/compact`** — visual context tube indicator in the composer with token breakdown, 5h/weekly model quotas, local trajectory cache size, and 1-click `/compact` action (`2.38.0+`).
+- **Home Activity & Models Card** — GitHub-style daily activity heatmap (scanning built-in `lsClient` RPC metadata and local logs across years) plus per-model token/cache breakdown and quotas on the new-chat screen (`2.38.0+`).
 
 </details>
 
@@ -155,6 +155,31 @@ The installer automatically backs up the original files before patching. Your pr
 ### Customizations & Marketplace
 <img src="screenshots/customizations.png" alt="Customizations & Marketplace" width="90%">
 
+<br><br>
+
+### Localization Settings & Feature Toggles
+<img src="screenshots/localization-settings.png" alt="Localization Settings" width="90%">
+
+<br><br>
+
+### Activity Heatmap & Model Usage
+<img src="screenshots/activity-heatmap.png" alt="Activity Heatmap" width="90%">
+
+<br><br>
+
+### Models Breakdown & Quotas
+<img src="screenshots/models-stats.png" alt="Models Breakdown & Quotas" width="90%">
+
+<br><br>
+
+### Context Window & Sidebar Collections
+<table>
+  <tr>
+    <td align="center" width="55%"><img src="screenshots/context-window.png" alt="Context Window Tube & Quotas" width="100%"></td>
+    <td align="center" width="45%"><img src="screenshots/collections.png" alt="Sidebar Project Collections" width="100%"></td>
+  </tr>
+</table>
+
 </div>
 
 ---
@@ -219,7 +244,7 @@ powershell -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create((Get-Conte
 ./install-linux.sh --uninstall
 ```
 
-Core patch modules are in `patch.js` (`dist/i18nCore.js`, `dist/i18nManager.js`, `dist/languageServer.js`, `dist/menu.js`, `dist/tray.js`, `dist/main.js`, `dist/updater.js`, `dist/loadingOverlay.js`, `dist/ideInstall/wizardHtml.js`), web engine in `resources/<ver>/web_bundle_ru/`, and language packs in `langs/<code>/`.
+Core patch modules are in `scripts/patch.js` (`dist/i18nCore.js`, `dist/i18nManager.js`, `dist/languageServer.js`, `dist/menu.js`, `dist/tray.js`, `dist/main.js`, `dist/updater.js`, `dist/loadingOverlay.js`, `dist/ideInstall/wizardHtml.js`), verification in `scripts/verify.js`, release builder in `scripts/build-release.js`, web engine in `resources/<ver>/web_bundle_ru/`, and language packs in `langs/<code>/`.
 
 </details>
 

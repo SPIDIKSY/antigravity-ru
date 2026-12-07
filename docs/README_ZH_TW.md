@@ -216,7 +216,7 @@ powershell -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create((Get-Conte
 ./install-linux.sh --uninstall
 ```
 
-核心修補模組位於 `patch.js`（`dist/i18nCore.js`、`dist/i18nManager.js`、`dist/languageServer.js`、`dist/menu.js`、`dist/tray.js`、`dist/main.js`、`dist/updater.js`、`dist/loadingOverlay.js`、`dist/ideInstall/wizardHtml.js`），Web 引擎位於 `resources/<ver>/web_bundle_ru/`，語言套件位於 `langs/<code>/`。
+核心修補模組位於 `scripts/patch.js` (`scripts/verify.js`, `scripts/build-release.js`)（`dist/i18nCore.js`、`dist/i18nManager.js`、`dist/languageServer.js`、`dist/menu.js`、`dist/tray.js`、`dist/main.js`、`dist/updater.js`、`dist/loadingOverlay.js`、`dist/ideInstall/wizardHtml.js`），Web 引擎位於 `resources/<ver>/web_bundle_ru/`，語言套件位於 `langs/<code>/`。
 
 </details>
 

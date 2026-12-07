@@ -3624,6 +3624,9 @@
     "contextStatusOk": "정상",
     "contextStatusWarn": "높음",
     "contextStatusHigh": "가득 참",
+    "modeCode": "코드",
+    "modeChats": "채팅",
+    "featSidebarModeSplit": "사이드바를 코드 및 채팅 탭으로 분할",
        "coreUpdateHint": "코어(app.asar / main.js)가 오래되었습니다. 터미널에서 설치 프로그램을 한 번 실행해 모든 기능과 자동 코어 업데이트를 활성화하세요:",
     "copyUpdateCmd": "명령 복사",
     "copiedCmd": "명령이 복사되었습니다!"

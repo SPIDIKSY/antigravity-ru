@@ -216,7 +216,7 @@ powershell -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create((Get-Conte
 ./install-linux.sh --uninstall
 ```
 
-코어 패치 모듈은 `patch.js`(`dist/i18nCore.js`, `dist/i18nManager.js`, `dist/languageServer.js`, `dist/menu.js`, `dist/tray.js`, `dist/main.js`, `dist/updater.js`, `dist/loadingOverlay.js`, `dist/ideInstall/wizardHtml.js`), 웹 엔진은 `resources/<ver>/web_bundle_ru/`, 언어 팩은 `langs/<code>/`에 있습니다.
+코어 패치 모듈은 `scripts/patch.js` (`scripts/verify.js`, `scripts/build-release.js`)(`dist/i18nCore.js`, `dist/i18nManager.js`, `dist/languageServer.js`, `dist/menu.js`, `dist/tray.js`, `dist/main.js`, `dist/updater.js`, `dist/loadingOverlay.js`, `dist/ideInstall/wizardHtml.js`), 웹 엔진은 `resources/<ver>/web_bundle_ru/`, 언어 팩은 `langs/<code>/`에 있습니다.
 
 </details>
 

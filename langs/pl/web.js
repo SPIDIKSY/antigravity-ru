@@ -3626,6 +3626,9 @@
     "contextStatusOk": "OK",
     "contextStatusWarn": "WYSOKIE",
     "contextStatusHigh": "PEŁNE",
+    "modeCode": "Kod",
+    "modeChats": "Czaty",
+    "featSidebarModeSplit": "Podziel panel boczny na zakładki Kod i Czaty",
     "coreUpdateHint": "Rdzeń (app.asar / main.js) jest nieaktualny: uruchom instalator raz w terminalu, aby włączyć wszystkie funkcje i automatyczne aktualizacje rdzenia:",
     "copyUpdateCmd": "Kopiuj polecenie",
     "copiedCmd": "Polecenie skopiowane!"
