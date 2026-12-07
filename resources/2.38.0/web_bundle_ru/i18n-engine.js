@@ -422,10 +422,11 @@
         'h2.text-base[data-ru-appearance-label]::before { font-size: 1rem; line-height: 1.5rem; }',
         '[data-ru-collections-bar] { display: flex; flex-direction: column; gap: 5px; padding: 4px 6px 6px; }',
         '[data-ru-col-icon-row] { display: flex; flex-wrap: nowrap; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; }',
-        '[data-ru-mode-tabs] { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: 2px; margin: 2px 6px 6px; border-radius: 8px; background: color-mix(in srgb, var(--secondary) 65%, transparent); border: 1px solid color-mix(in srgb, var(--border) 50%, transparent); box-sizing: border-box; }',
+        '[data-ru-mode-tabs] { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: 2px; margin: 0 0 4px 0; border-radius: 8px; background: color-mix(in srgb, var(--secondary) 65%, transparent); border: 1px solid color-mix(in srgb, var(--border) 50%, transparent); box-sizing: border-box; }',
         '[data-ru-mode-tab] { display: inline-flex; align-items: center; justify-content: center; gap: 5px; height: 24px; padding: 0 8px; border: none; border-radius: 6px; background: transparent; color: var(--muted-foreground); font-size: 11.5px; font-weight: 500; cursor: pointer; transition: background-color 0.12s ease, color 0.12s ease; }',
         '[data-ru-mode-tab]:hover { color: var(--foreground); }',
         '[data-ru-mode-tab][data-active="1"] { background: var(--card); color: var(--foreground); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2); }',
+        '[data-ru-tooltip] { position: fixed; z-index: 2147483647; pointer-events: none; background: var(--popover, var(--card)); color: var(--popover-foreground, var(--foreground)); border: 1px solid color-mix(in srgb, var(--border) 85%, transparent); border-radius: 6px; padding: 4px 8px; font-size: 11px; line-height: 14px; font-weight: 500; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.42); white-space: nowrap; }',
         '[data-ru-col-icon-row]::-webkit-scrollbar { display: none; }',
         '[data-ru-col-chip] { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 24px; padding: 0; border-radius: 7px; border: 1px solid color-mix(in srgb, var(--border) 55%, transparent); background: transparent; color: var(--muted-foreground); cursor: pointer; flex-shrink: 0; transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease; }',
         '[data-ru-col-chip]:hover { background: color-mix(in srgb, var(--muted) 70%, transparent); color: var(--foreground); }',
@@ -467,26 +468,29 @@
         '[data-ru-ctx-compact-btn]:hover { background: var(--secondary); }',
         '[data-ru-ctx-compact-btn][data-urgent="1"] { background: var(--foreground); color: var(--background); border-color: transparent; }',
         '[data-ru-ctx-compact-btn][data-urgent="1"]:hover { opacity: 0.9; }',
-        '[data-ru-ctx-panel] { display: flex; flex-direction: column; width: 100%; box-sizing: border-box; background: var(--popover, var(--card)); color: var(--foreground); }',
-        '[data-ru-ctx-body] { display: flex; flex-direction: column; gap: 10px; padding: 12px; }',
-        '[data-ru-ctx-head] { display: flex; align-items: center; justify-content: space-between; gap: 8px; }',
-        '[data-ru-ctx-head-left] { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }',
-        '[data-ru-ctx-head-title] { font-size: 12px; font-weight: 600; color: var(--foreground); }',
+        '[data-ru-ctx-panel] { display: flex; flex-direction: column; width: 416px; max-width: calc(100vw - 24px); box-sizing: border-box; background: var(--popover, var(--card)); color: var(--foreground); }',
+        '[data-ru-ctx-main] { display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 12px; padding: 12px; align-items: stretch; }',
+        '[data-ru-ctx-tube-col] { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 8px; padding-right: 12px; border-right: 1px solid color-mix(in srgb, var(--border) 50%, transparent); }',
+        '[data-ru-ctx-tube-top] { width: 100%; display: flex; align-items: baseline; justify-content: space-between; font-size: 10.5px; font-variant-numeric: tabular-nums; color: var(--muted-foreground); }',
         '[data-ru-ctx-pct] { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--foreground); }',
         '[data-ru-ctx-pct][data-tone="warn"] { color: #f59e0b; }',
         '[data-ru-ctx-pct][data-tone="high"] { color: #f43f5e; }',
-        '[data-ru-ctx-status] { font-size: 9.5px; letter-spacing: 0.05em; text-transform: uppercase; font-weight: 600; padding: 1px 6px; border-radius: 999px; color: #38bdf8; background: rgba(56, 189, 248, 0.12); }',
+        '[data-ru-ctx-tube-stage] { display: flex; align-items: center; justify-content: center; gap: 7px; width: 100%; flex: 1 1 auto; min-height: 134px; }',
+        '[data-ru-ctx-tube] { position: relative; width: 34px; height: 132px; border-radius: 999px; padding: 3px; border: 1px solid color-mix(in srgb, var(--border) 85%, rgba(255,255,255,0.16)); background: color-mix(in srgb, var(--secondary) 85%, #000); box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.55); overflow: hidden; display: flex; align-items: flex-end; box-sizing: border-box; }',
+        '[data-ru-ctx-tube]::after { content: ""; position: absolute; top: 6px; bottom: 6px; left: 5px; width: 4px; border-radius: 999px; background: linear-gradient(180deg, rgba(255,255,255,0.24) 0%, rgba(255,255,255,0.03) 100%); pointer-events: none; z-index: 3; }',
+        '[data-ru-ctx-tube-fill] { position: relative; width: 100%; border-radius: 4px 4px 999px 999px; transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1); background: linear-gradient(180deg, #38bdf8 0%, #2563eb 70%, #1d4ed8 100%); box-shadow: 0 0 12px rgba(56, 189, 248, 0.32); }',
+        '[data-ru-ctx-tube-fill][data-tone="warn"] { background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%); box-shadow: 0 0 12px rgba(245, 158, 11, 0.32); }',
+        '[data-ru-ctx-tube-fill][data-tone="high"] { background: linear-gradient(180deg, #fb7185 0%, #e11d48 100%); box-shadow: 0 0 12px rgba(244, 63, 94, 0.35); }',
+        '[data-ru-ctx-meniscus] { position: absolute; top: -2px; left: 0; right: 0; height: 5px; border-radius: 50%; background: rgba(255, 255, 255, 0.58); box-shadow: 0 1px 4px rgba(255, 255, 255, 0.35); pointer-events: none; }',
+        '[data-ru-ctx-ticks] { display: flex; flex-direction: column; justify-content: space-between; height: 114px; font-size: 9px; line-height: 10px; color: var(--muted-foreground); font-variant-numeric: tabular-nums; opacity: 0.78; }',
+        '[data-ru-ctx-status] { font-size: 9.5px; letter-spacing: 0.05em; text-transform: uppercase; font-weight: 600; padding: 2px 7px; border-radius: 999px; color: #38bdf8; background: rgba(56, 189, 248, 0.12); }',
         '[data-ru-ctx-status][data-tone="warn"] { color: #f59e0b; background: rgba(245, 158, 11, 0.14); }',
         '[data-ru-ctx-status][data-tone="high"] { color: #f43f5e; background: rgba(244, 63, 94, 0.14); }',
-        '[data-ru-ctx-bar-section] { display: flex; flex-direction: column; gap: 5px; }',
-        '[data-ru-ctx-bar] { display: flex; align-items: stretch; gap: 2px; width: 100%; height: 8px; padding: 1px; border: 1px solid color-mix(in srgb, var(--border) 60%, transparent); border-radius: 999px; background: color-mix(in srgb, var(--secondary) 92%, transparent); overflow: hidden; box-sizing: border-box; }',
-        '[data-ru-ctx-seg] { height: 100%; transition: width 0.25s ease; border-radius: 999px; }',
-        '[data-ru-ctx-seg="instr"] { background: #38bdf8; }',
-        '[data-ru-ctx-seg="conv"] { background: #60a5fa; }',
-        '[data-ru-ctx-seg="conv"][data-tone="warn"] { background: #f59e0b; }',
-        '[data-ru-ctx-seg="conv"][data-tone="high"] { background: #f43f5e; }',
-        '[data-ru-ctx-sub] { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 10.5px; font-variant-numeric: tabular-nums; color: var(--muted-foreground); }',
-        '[data-ru-ctx-rows] { display: flex; flex-direction: column; gap: 4px; padding-top: 2px; }',
+        '[data-ru-ctx-detail-col] { display: flex; flex-direction: column; gap: 8px; min-width: 0; }',
+        '[data-ru-ctx-head] { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding-bottom: 6px; border-bottom: 1px solid color-mix(in srgb, var(--border) 50%, transparent); }',
+        '[data-ru-ctx-head-title] { font-size: 12px; font-weight: 600; color: var(--foreground); }',
+        '[data-ru-ctx-head-val] { font-size: 10.5px; font-variant-numeric: tabular-nums; color: var(--muted-foreground); }',
+        '[data-ru-ctx-rows] { display: flex; flex-direction: column; gap: 4px; }',
         '[data-ru-ctx-row] { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11px; color: var(--muted-foreground); }',
         '[data-ru-ctx-row-left] { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }',
         '[data-ru-ctx-dot] { width: 6px; height: 6px; border-radius: 999px; flex-shrink: 0; background: #38bdf8; }',
@@ -2963,11 +2967,13 @@
       if (window.antigravityI18n && typeof window.antigravityI18n.getCollections === 'function') {
         Promise.resolve(window.antigravityI18n.getCollections()).then((remote) => {
           const norm = normalizeState(remote);
-          if (norm) {
+          const remoteEmpty = !norm || (norm.collections.length === 0 && Object.keys(norm.assignments).length === 0);
+          const localNonEmpty = state.collections.length > 0 || Object.keys(state.assignments).length > 0;
+          if (norm && !(remoteEmpty && localNonEmpty)) {
             state = norm;
             writeLocalCache(state);
             notify();
-          } else if (state.collections.length > 0 && typeof window.antigravityI18n.saveCollections === 'function') {
+          } else if (localNonEmpty && typeof window.antigravityI18n.saveCollections === 'function') {
             Promise.resolve(window.antigravityI18n.saveCollections(state)).catch(() => {});
           }
         }).catch(() => {});
@@ -3174,22 +3180,63 @@
       return ver + ':' + sVer;
     };
 
+    function hideRuTooltip() {
+      try {
+        const el = document.querySelector('[data-ru-tooltip]');
+        if (el) el.remove();
+      } catch {}
+    }
+
+    function showRuTooltip(target, text) {
+      if (typeof document === 'undefined' || !document.body || !target || !text) return;
+      hideRuTooltip();
+      const tip = document.createElement('div');
+      tip.setAttribute('data-ru-tooltip', '1');
+      tip.textContent = String(text);
+      document.body.appendChild(tip);
+      const rect = target.getBoundingClientRect();
+      const tipRect = tip.getBoundingClientRect();
+      let left = rect.left + (rect.width - tipRect.width) / 2;
+      left = Math.max(8, Math.min(window.innerWidth - tipRect.width - 8, left));
+      let top = rect.top - tipRect.height - 6;
+      if (top < 8) top = rect.bottom + 6;
+      tip.style.left = Math.round(left) + 'px';
+      tip.style.top = Math.round(top) + 'px';
+    }
+
     window.__ruTransformSidebarItems = function transformSidebarItems(items, surface, groupBy, pinnedSet, projectIdsSet) {
       if (!Array.isArray(items) || surface !== 'sidebar' || groupBy !== 'project') return items;
       const splitEnabled = !window.__ruSettings || window.__ruSettings.isEnabled('sidebarModeSplit');
       const mode = (window.__ruSettings && window.__ruSettings.get().sidebarMode === 'chats') ? 'chats' : 'code';
-      const modeTabItem = { type: 'section-header', id: 'ru-mode-tabs', _ruModeTabs: true };
       const standaloneIdx = items.findIndex(it =>
         it && (it.id === 'section-standalone' || it.sectionId === 'standalone' || it.id === 'header-standalone' || it.id === 'standalone')
       );
 
-      if (splitEnabled && mode === 'chats') {
-        return [modeTabItem, ...(standaloneIdx !== -1 ? items.slice(standaloneIdx) : [])];
+      let standaloneEnd = items.length;
+      if (standaloneIdx !== -1) {
+        for (let i = standaloneIdx + 1; i < items.length; i++) {
+          const it = items[i];
+          if (it && it.type === 'section-header') {
+            standaloneEnd = i;
+            break;
+          }
+        }
       }
 
-      const workItems = (splitEnabled && standaloneIdx !== -1) ? items.slice(0, standaloneIdx) : items;
+      if (splitEnabled && mode === 'chats') {
+        return standaloneIdx !== -1 ? items.slice(standaloneIdx, standaloneEnd) : [];
+      }
+
+      let workItems = items;
+      if (splitEnabled && standaloneIdx !== -1) {
+        let removeStart = standaloneIdx;
+        if (removeStart > 0 && items[removeStart - 1] && items[removeStart - 1].type === 'spacer') {
+          removeStart -= 1;
+        }
+        workItems = [...items.slice(0, removeStart), ...items.slice(standaloneEnd)];
+      }
       if (window.__ruSettings && !window.__ruSettings.isEnabled('projectCollections')) {
-        return splitEnabled ? [modeTabItem, ...workItems] : workItems;
+        return workItems;
       }
       const st = api.getState();
 
@@ -3202,7 +3249,8 @@
           it.title === 'Workspaces'
         )
       );
-      if (mainIdx === -1) return splitEnabled ? [modeTabItem, ...workItems] : workItems;
+      if (mainIdx === -1) return workItems;
+      if (workItems[mainIdx] && workItems[mainIdx].isCollapsed) return workItems;
 
       let endIdx = workItems.length;
       for (let i = mainIdx + 1; i < workItems.length; i++) {
@@ -3227,6 +3275,10 @@
       const loosePrefix = [];
 
       for (const it of middle) {
+        if (it && it.type === 'spacer') {
+          currentBlock = null;
+          continue;
+        }
         if (it && it.type === 'header') {
           const pid = typeof it.id === 'string' && it.id.startsWith('header-') ? it.id.slice(7) : it.id;
           const isProject = !projectIdsSet || projectIdsSet.has(pid);
@@ -3309,14 +3361,16 @@
       }
 
       out.push(...after);
-      return splitEnabled ? [modeTabItem, ...out] : out;
+      return out;
     };
 
     let __ModeTabsComp = null;
     window.__ruRenderSidebarModeTabs = function renderSidebarModeTabs(D, Nq) {
+      if (window.__ruSettings && !window.__ruSettings.isEnabled('sidebarModeSplit')) return null;
       if (!__ModeTabsComp) {
         __ModeTabsComp = function SidebarModeTabs({ D, Nq }) {
           if (window.__ruSettings) window.__ruSettings.useVersion(D);
+          if (window.__ruSettings && !window.__ruSettings.isEnabled('sidebarModeSplit')) return null;
           const mode = (window.__ruSettings && window.__ruSettings.get().sidebarMode === 'chats') ? 'chats' : 'code';
           const setMode = (next) => {
             if (window.__ruSettings) window.__ruSettings.set({ sidebarMode: next });
@@ -3388,9 +3442,12 @@
                 type: 'button',
                 'data-ru-col-chip': 'all',
                 'data-active': st.activeFilter === 'all' ? '1' : '0',
-                title: allTitle,
                 'aria-label': allTitle,
-                onClick: () => api.setActiveFilter('all')
+                onMouseEnter: (e) => showRuTooltip(e.currentTarget, allTitle),
+                onMouseLeave: hideRuTooltip,
+                onFocus: (e) => showRuTooltip(e.currentTarget, allTitle),
+                onBlur: hideRuTooltip,
+                onClick: () => { hideRuTooltip(); api.setActiveFilter('all'); }
               }, D.createElement(Nq, { name: 'folder_open', size: 14 })),
               st.collections.map(col => {
                 const cnt = (counts && counts[col.id]) || 0;
@@ -3400,17 +3457,23 @@
                   type: 'button',
                   'data-ru-col-chip': col.id,
                   'data-active': st.activeFilter === col.id ? '1' : '0',
-                  title: tip,
                   'aria-label': tip,
-                  onClick: () => api.setActiveFilter(col.id)
+                  onMouseEnter: (e) => showRuTooltip(e.currentTarget, tip),
+                  onMouseLeave: hideRuTooltip,
+                  onFocus: (e) => showRuTooltip(e.currentTarget, tip),
+                  onBlur: hideRuTooltip,
+                  onClick: () => { hideRuTooltip(); api.setActiveFilter(col.id); }
                 }, D.createElement(Nq, { name: normalizeIcon(col.icon), size: 14 }));
               }),
               D.createElement('button', {
                 type: 'button',
                 'data-ru-col-add-chip': '1',
-                title: UI.newCollection || 'New collection',
                 'aria-label': UI.newCollection || 'New collection',
-                onClick: () => api.openCreate(null)
+                onMouseEnter: (e) => showRuTooltip(e.currentTarget, UI.newCollection || 'New collection'),
+                onMouseLeave: hideRuTooltip,
+                onFocus: (e) => showRuTooltip(e.currentTarget, UI.newCollection || 'New collection'),
+                onBlur: hideRuTooltip,
+                onClick: () => { hideRuTooltip(); api.openCreate(null); }
               }, D.createElement(Nq, { name: 'add', size: 13 }))
             )
           );
@@ -3423,6 +3486,8 @@
     window.__ruRenderCollectionHeader = function renderCollectionHeader(D, Nq, col, count) {
       if (!__CollectionHeaderComp) {
         __CollectionHeaderComp = function CollectionHeader({ D, Nq, col, count }) {
+          const renameTip = UI.renameCollection || 'Rename collection';
+          const deleteTip = UI.deleteCollection || 'Delete collection';
           return D.createElement('div', { 'data-ru-col-header': col.id },
             D.createElement('button', {
               type: 'button',
@@ -3438,14 +3503,18 @@
               D.createElement('button', {
                 type: 'button',
                 'data-ru-col-icon-btn': '1',
-                title: UI.renameCollection || 'Rename collection',
-                onClick: (e) => { e.stopPropagation(); api.openRename(col.id); }
+                'aria-label': renameTip,
+                onMouseEnter: (e) => showRuTooltip(e.currentTarget, renameTip),
+                onMouseLeave: hideRuTooltip,
+                onClick: (e) => { e.stopPropagation(); hideRuTooltip(); api.openRename(col.id); }
               }, D.createElement(Nq, { name: 'edit', size: 13 })),
               D.createElement('button', {
                 type: 'button',
                 'data-ru-col-icon-btn': '1',
-                title: UI.deleteCollection || 'Delete collection',
-                onClick: (e) => { e.stopPropagation(); api.deleteCollection(col.id); }
+                'aria-label': deleteTip,
+                onMouseEnter: (e) => showRuTooltip(e.currentTarget, deleteTip),
+                onMouseLeave: hideRuTooltip,
+                onClick: (e) => { e.stopPropagation(); hideRuTooltip(); api.deleteCollection(col.id); }
               }, D.createElement(Nq, { name: 'delete', size: 13 }))
             )
           );
@@ -3580,13 +3649,7 @@
             : tone === 'warn'
               ? (UI.contextStatusWarn || 'WARN')
               : (UI.contextStatusOk || 'OK');
-          let instrPct = maxTok > 0 ? Math.min(100, Math.max(0, (instrTok / maxTok) * 100)) : 0;
-          if (instrTok > 0 && instrPct < 1.5) instrPct = 1.5;
-          let convPct = maxTok > 0 ? Math.min(Math.max(0, 100 - instrPct), Math.max(0, (convTok / maxTok) * 100)) : Math.min(100, Math.max(0, pct));
-          if (convTok > 0 && convPct < 1.5 && instrPct < 98.5) convPct = Math.min(100 - instrPct, 1.5);
-          const freeCaption = maxTok > 0
-            ? (formatCtxTok(freeTok) + ' ' + String(UI.contextFreeLabel || 'Free').toLowerCase())
-            : '';
+          const fillH = Math.min(100, Math.max(pct, 4));
 
           const handleCompact = (e) => {
             if (e && e.stopPropagation) e.stopPropagation();
@@ -3599,66 +3662,63 @@
           };
 
           return D.createElement('div', { 'data-ru-ctx-panel': '1' },
-            D.createElement('div', { 'data-ru-ctx-body': '1' },
-              D.createElement('div', { 'data-ru-ctx-head': '1' },
-                D.createElement('div', { 'data-ru-ctx-head-left': '1' },
+            D.createElement('div', { 'data-ru-ctx-main': '1' },
+              D.createElement('div', { 'data-ru-ctx-tube-col': '1' },
+                D.createElement('div', { 'data-ru-ctx-tube-top': '1' },
+                  D.createElement('span', null, maxTok > 0 ? formatCtxTok(maxTok) : '—'),
+                  D.createElement('span', { 'data-ru-ctx-pct': '1', 'data-tone': tone }, pct + '%')
+                ),
+                D.createElement('div', { 'data-ru-ctx-tube-stage': '1' },
+                  D.createElement('div', { 'data-ru-ctx-tube': '1' },
+                    D.createElement('div', {
+                      'data-ru-ctx-tube-fill': '1',
+                      'data-tone': tone,
+                      style: { height: fillH + '%' }
+                    },
+                      D.createElement('div', { 'data-ru-ctx-meniscus': '1' })
+                    )
+                  ),
+                  maxTok > 0 && D.createElement('div', { 'data-ru-ctx-ticks': '1' },
+                    D.createElement('span', null, formatCtxTok(maxTok * 0.75)),
+                    D.createElement('span', null, formatCtxTok(maxTok * 0.5)),
+                    D.createElement('span', null, formatCtxTok(maxTok * 0.25))
+                  )
+                ),
+                D.createElement('div', { 'data-ru-ctx-status': '1', 'data-tone': tone }, statusLabel)
+              ),
+              D.createElement('div', { 'data-ru-ctx-detail-col': '1' },
+                D.createElement('div', { 'data-ru-ctx-head': '1' },
                   D.createElement('span', { 'data-ru-ctx-head-title': '1' }, UI.contextWindowTitle || 'Context Window'),
-                  D.createElement('span', { 'data-ru-ctx-status': '1', 'data-tone': tone }, statusLabel)
+                  D.createElement('span', { 'data-ru-ctx-head-val': '1' },
+                    maxTok > 0 ? (formatCtxTok(usedTok) + ' / ' + formatCtxTok(maxTok)) : (pct + '%')
+                  )
                 ),
-                D.createElement('span', { 'data-ru-ctx-pct': '1', 'data-tone': tone }, pct + '%')
-              ),
-              D.createElement('div', { 'data-ru-ctx-bar-section': '1' },
-                D.createElement('div', { 'data-ru-ctx-bar': '1' },
-                  maxTok > 0
-                    ? [
-                        instrPct > 0 && D.createElement('div', {
-                          key: 'instr',
-                          'data-ru-ctx-seg': 'instr',
-                          style: { width: instrPct.toFixed(2) + '%' }
-                        }),
-                        convPct > 0 && D.createElement('div', {
-                          key: 'conv',
-                          'data-ru-ctx-seg': 'conv',
-                          'data-tone': tone,
-                          style: { width: convPct.toFixed(2) + '%' }
-                        })
-                      ]
-                    : D.createElement('div', {
-                        'data-ru-ctx-seg': 'conv',
-                        'data-tone': tone,
-                        style: { width: Math.min(100, Math.max(0, pct)).toFixed(2) + '%' }
-                      })
+                maxTok > 0 && D.createElement('div', { 'data-ru-ctx-rows': '1' },
+                  D.createElement('div', { 'data-ru-ctx-row': '1' },
+                    D.createElement('span', { 'data-ru-ctx-row-left': '1' },
+                      D.createElement('span', { 'data-ru-ctx-dot': 'instr' }),
+                      UI.contextInstrLabel || 'Instructions'
+                    ),
+                    D.createElement('span', { 'data-ru-ctx-row-val': '1' }, formatCtxTok(instrTok))
+                  ),
+                  D.createElement('div', { 'data-ru-ctx-row': '1' },
+                    D.createElement('span', { 'data-ru-ctx-row-left': '1' },
+                      D.createElement('span', { 'data-ru-ctx-dot': 'conv', 'data-tone': tone }),
+                      UI.contextConvLabel || 'Conversation'
+                    ),
+                    D.createElement('span', { 'data-ru-ctx-row-val': '1' }, formatCtxTok(convTok))
+                  ),
+                  D.createElement('div', { 'data-ru-ctx-row': '1' },
+                    D.createElement('span', { 'data-ru-ctx-row-left': '1' },
+                      D.createElement('span', { 'data-ru-ctx-dot': 'free' }),
+                      UI.contextFreeLabel || 'Free'
+                    ),
+                    D.createElement('span', { 'data-ru-ctx-row-val': '1' }, formatCtxTok(freeTok))
+                  )
                 ),
-                D.createElement('div', { 'data-ru-ctx-sub': '1' },
-                  D.createElement('span', null, maxTok > 0 ? (formatCtxTok(usedTok) + ' / ' + formatCtxTok(maxTok)) : (pct + '%')),
-                  freeCaption && D.createElement('span', null, freeCaption)
+                QuotaComp && D.createElement('div', { 'data-ru-ctx-quotas': '1' },
+                  D.createElement(QuotaComp, null)
                 )
-              ),
-              maxTok > 0 && D.createElement('div', { 'data-ru-ctx-rows': '1' },
-                D.createElement('div', { 'data-ru-ctx-row': '1' },
-                  D.createElement('span', { 'data-ru-ctx-row-left': '1' },
-                    D.createElement('span', { 'data-ru-ctx-dot': 'instr' }),
-                    UI.contextInstrLabel || 'Instructions'
-                  ),
-                  D.createElement('span', { 'data-ru-ctx-row-val': '1' }, formatCtxTok(instrTok))
-                ),
-                D.createElement('div', { 'data-ru-ctx-row': '1' },
-                  D.createElement('span', { 'data-ru-ctx-row-left': '1' },
-                    D.createElement('span', { 'data-ru-ctx-dot': 'conv', 'data-tone': tone }),
-                    UI.contextConvLabel || 'Conversation'
-                  ),
-                  D.createElement('span', { 'data-ru-ctx-row-val': '1' }, formatCtxTok(convTok))
-                ),
-                D.createElement('div', { 'data-ru-ctx-row': '1' },
-                  D.createElement('span', { 'data-ru-ctx-row-left': '1' },
-                    D.createElement('span', { 'data-ru-ctx-dot': 'free' }),
-                    UI.contextFreeLabel || 'Free'
-                  ),
-                  D.createElement('span', { 'data-ru-ctx-row-val': '1' }, formatCtxTok(freeTok))
-                )
-              ),
-              QuotaComp && D.createElement('div', { 'data-ru-ctx-quotas': '1' },
-                D.createElement(QuotaComp, null)
               )
             ),
             D.createElement('div', { 'data-ru-ctx-footer': '1' },
