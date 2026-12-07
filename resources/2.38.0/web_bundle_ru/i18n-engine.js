@@ -327,7 +327,58 @@
         'h2[data-ru-appearance-label]::before { content: attr(data-ru-appearance-label); font-size: 1.5rem; line-height: 2rem; font-weight: inherit; color: inherit; }',
         'h2.text-xl[data-ru-appearance-label]::before { font-size: 1.25rem; line-height: 1.75rem; }',
         'h2.text-lg[data-ru-appearance-label]::before { font-size: 1.125rem; line-height: 1.75rem; }',
-        'h2.text-base[data-ru-appearance-label]::before { font-size: 1rem; line-height: 1.5rem; }'
+        'h2.text-base[data-ru-appearance-label]::before { font-size: 1rem; line-height: 1.5rem; }',
+        '[data-ru-collections-bar] { display: flex; flex-direction: column; gap: 5px; padding: 4px 6px 6px; }',
+        '[data-ru-col-icon-row] { display: flex; flex-wrap: nowrap; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; }',
+        '[data-ru-col-icon-row]::-webkit-scrollbar { display: none; }',
+        '[data-ru-col-chip] { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 24px; padding: 0; border-radius: 7px; border: 1px solid color-mix(in srgb, var(--border) 55%, transparent); background: transparent; color: var(--muted-foreground); cursor: pointer; flex-shrink: 0; transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease; }',
+        '[data-ru-col-chip]:hover { background: color-mix(in srgb, var(--muted) 70%, transparent); color: var(--foreground); }',
+        '[data-ru-col-chip][data-active="1"] { background: var(--secondary); color: var(--foreground); border-color: var(--border); }',
+        '[data-ru-col-chip-count] { font-size: 10px; opacity: 0.72; flex-shrink: 0; }',
+        '[data-ru-col-add-chip] { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; padding: 0; border-radius: 7px; border: 1px dashed color-mix(in srgb, var(--border) 75%, transparent); background: transparent; color: var(--muted-foreground); cursor: pointer; flex-shrink: 0; }',
+        '[data-ru-col-add-chip]:hover { color: var(--foreground); border-color: var(--border); background: color-mix(in srgb, var(--muted) 60%, transparent); }',
+        '[data-ru-col-picker] { display: flex; flex-wrap: nowrap; align-items: center; gap: 3px; overflow-x: auto; scrollbar-width: none; padding: 2px 0; }',
+        '[data-ru-col-picker]::-webkit-scrollbar { display: none; }',
+        '[data-ru-col-pick-btn] { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; padding: 0; border-radius: 6px; border: 1px solid transparent; background: transparent; color: var(--muted-foreground); cursor: pointer; flex-shrink: 0; }',
+        '[data-ru-col-pick-btn]:hover { background: color-mix(in srgb, var(--muted) 70%, transparent); color: var(--foreground); }',
+        '[data-ru-col-pick-btn][data-selected="1"] { background: var(--secondary); color: var(--foreground); border-color: var(--border); }',
+        '[data-ru-col-editor] { display: flex; flex-direction: column; gap: 4px; width: 100%; padding: 4px 6px; border-radius: 8px; border: 1px solid color-mix(in srgb, var(--border) 65%, transparent); background: color-mix(in srgb, var(--card) 90%, transparent); box-sizing: border-box; }',
+        '[data-ru-col-header] { display: flex; align-items: center; justify-content: space-between; gap: 6px; height: 26px; padding: 0 6px; margin-top: 4px; border-radius: 6px; color: var(--muted-foreground); font-size: 11px; font-weight: 500; user-select: none; }',
+        '[data-ru-col-header]:hover { background: color-mix(in srgb, var(--muted) 45%, transparent); color: var(--foreground); }',
+        '[data-ru-col-header-main] { display: flex; align-items: center; gap: 5px; min-width: 0; flex: 1 1 auto; background: transparent; border: none; padding: 0; color: inherit; font: inherit; cursor: pointer; text-align: left; }',
+        '[data-ru-col-header-actions] { display: inline-flex; align-items: center; gap: 2px; opacity: 0; transition: opacity 0.12s ease; flex-shrink: 0; }',
+        '[data-ru-col-header]:hover [data-ru-col-header-actions], [data-ru-col-header]:focus-within [data-ru-col-header-actions] { opacity: 1; }',
+        '[data-ru-col-icon-btn] { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; padding: 0; border: none; border-radius: 5px; background: transparent; color: var(--muted-foreground); cursor: pointer; }',
+        '[data-ru-col-icon-btn]:hover { background: color-mix(in srgb, var(--muted) 80%, transparent); color: var(--foreground); }',
+        '[data-ru-col-inline-form] { display: flex; align-items: center; gap: 4px; width: 100%; padding: 2px 0; }',
+        '[data-ru-col-input] { flex: 1 1 auto; min-width: 0; height: 24px; padding: 0 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--foreground); font-size: 11px; outline: none; }',
+        '[data-ru-col-empty] { padding: 8px 10px; font-size: 11px; line-height: 15px; color: var(--muted-foreground); opacity: 0.85; }',
+        '[data-ru-ctx-actions] { padding: 8px 12px; border-top: 1px solid color-mix(in srgb, var(--border) 50%, transparent); display: flex; flex-direction: column; gap: 6px; }',
+        '[data-ru-ctx-warn] { font-size: 11px; line-height: 15px; color: var(--warning, #d4a72c); }',
+        '[data-ru-ctx-compact-btn] { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; height: 28px; padding: 0 10px; border-radius: 7px; font-size: 11.5px; font-weight: 500; border: 1px solid color-mix(in srgb, var(--border) 70%, transparent); background: color-mix(in srgb, var(--secondary) 65%, transparent); color: var(--foreground); cursor: pointer; transition: background-color 0.12s ease, opacity 0.12s ease; }',
+        '[data-ru-ctx-compact-btn]:hover { background: var(--secondary); }',
+        '[data-ru-ctx-compact-btn][data-urgent="1"] { background: var(--foreground); color: var(--background); border-color: transparent; }',
+        '[data-ru-ctx-compact-btn][data-urgent="1"]:hover { opacity: 0.9; }',
+        '[data-ru-home-card] { width: 100%; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--border) 65%, transparent); background: color-mix(in srgb, var(--card) 85%, transparent); color: var(--foreground); overflow: hidden; box-sizing: border-box; }',
+        '[data-ru-home-card-head] { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; }',
+        '[data-ru-home-card-title] { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: var(--foreground); min-width: 0; }',
+        '[data-ru-home-card-controls] { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }',
+        '[data-ru-home-range-group] { display: inline-flex; align-items: center; gap: 2px; padding: 2px; border-radius: 7px; background: color-mix(in srgb, var(--secondary) 60%, transparent); }',
+        '[data-ru-home-range-btn] { border: none; background: transparent; color: var(--muted-foreground); font-size: 10.5px; line-height: 14px; padding: 2px 7px; border-radius: 5px; cursor: pointer; transition: background-color 0.12s ease, color 0.12s ease; }',
+        '[data-ru-home-range-btn][data-active="1"] { background: var(--card); color: var(--foreground); font-weight: 500; }',
+        '[data-ru-home-body] { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 12px; padding: 2px 12px 12px; border-top: 1px solid color-mix(in srgb, var(--border) 45%, transparent); }',
+        '@media (max-width: 680px) { [data-ru-home-body] { grid-template-columns: minmax(0, 1fr); } }',
+        '[data-ru-home-left] { display: flex; flex-direction: column; gap: 8px; padding-top: 8px; min-width: 0; }',
+        '[data-ru-home-right] { display: flex; flex-direction: column; gap: 4px; padding-top: 6px; min-width: 0; border-left: 1px solid color-mix(in srgb, var(--border) 45%, transparent); padding-left: 12px; }',
+        '@media (max-width: 680px) { [data-ru-home-right] { border-left: none; padding-left: 0; border-top: 1px solid color-mix(in srgb, var(--border) 45%, transparent); padding-top: 8px; } }',
+        '[data-ru-heatmap] { display: grid; grid-template-rows: repeat(7, 10px); grid-auto-flow: column; grid-auto-columns: 10px; gap: 3px; overflow-x: auto; padding-bottom: 2px; }',
+        '[data-ru-heatmap-cell] { width: 10px; height: 10px; border-radius: 2.5px; background: color-mix(in srgb, var(--muted) 75%, transparent); }',
+        '[data-ru-heatmap-cell][data-lvl="1"] { background: color-mix(in srgb, var(--primary, #6366f1) 28%, var(--muted)); }',
+        '[data-ru-heatmap-cell][data-lvl="2"] { background: color-mix(in srgb, var(--primary, #6366f1) 50%, var(--muted)); }',
+        '[data-ru-heatmap-cell][data-lvl="3"] { background: color-mix(in srgb, var(--primary, #6366f1) 75%, var(--muted)); }',
+        '[data-ru-heatmap-cell][data-lvl="4"] { background: var(--primary, #6366f1); }',
+        '[data-ru-home-stats] { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 11px; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }',
+        '[data-ru-home-stats] strong { color: var(--foreground); font-weight: 500; }'
       ].join('\n');
       const existing = document.getElementById('agy-ru-prism-compat');
       if (existing) {
@@ -2589,6 +2640,772 @@
         };
       }
       return D.createElement(__ExportBtnComp, { D, Nq, TooltipComp });
+    };
+  })();
+
+  (function initProjectCollectionsModule() {
+    const STORAGE_KEY = 'antigravity_ru_project_collections_v1';
+    const ICON_PALETTE = ['folder', 'extension', 'code', 'rocket_launch', 'work', 'smart_toy', 'palette', 'terminal', 'star', 'book'];
+    const listeners = new Set();
+    let version = 0;
+    let inlineEditor = null; // { mode: 'create' | 'rename', colId?: string, assignProjectId?: string }
+
+    function normalizeIcon(icon) {
+      return typeof icon === 'string' && ICON_PALETTE.includes(icon) ? icon : 'folder';
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.collections) && parsed.assignments && typeof parsed.assignments === 'object') {
+            return {
+              collections: parsed.collections
+                .filter(c => c && typeof c.id === 'string' && typeof c.name === 'string')
+                .map(c => ({ id: c.id, name: c.name, icon: normalizeIcon(c.icon), collapsed: !!c.collapsed })),
+              assignments: { ...parsed.assignments },
+              activeFilter: typeof parsed.activeFilter === 'string' ? parsed.activeFilter : 'all'
+            };
+          }
+        }
+      } catch {}
+      return { collections: [], assignments: {}, activeFilter: 'all' };
+    }
+
+    let state = loadState();
+
+    function notify() {
+      version += 1;
+      listeners.forEach(fn => { try { fn(version); } catch {} });
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {}
+      notify();
+    }
+
+    try {
+      window.addEventListener('storage', (e) => {
+        if (e && e.key === STORAGE_KEY) {
+          state = loadState();
+          notify();
+        }
+      });
+    } catch {}
+
+    const api = {
+      getState() { return state; },
+      getVersion() { return version; },
+      getInlineEditor() { return inlineEditor; },
+      subscribe(fn) {
+        listeners.add(fn);
+        return () => listeners.delete(fn);
+      },
+      openCreate(assignProjectId) {
+        inlineEditor = { mode: 'create', assignProjectId: assignProjectId || null };
+        notify();
+      },
+      openRename(colId) {
+        inlineEditor = { mode: 'rename', colId };
+        notify();
+      },
+      closeEditor() {
+        if (!inlineEditor) return;
+        inlineEditor = null;
+        notify();
+      },
+      createCollection(name, assignProjectId, icon) {
+        const trimmed = String(name || '').trim();
+        if (!trimmed) return null;
+        const id = 'col_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
+        state = {
+          ...state,
+          collections: [...state.collections, { id, name: trimmed, icon: normalizeIcon(icon), collapsed: false }],
+          assignments: assignProjectId ? { ...state.assignments, [assignProjectId]: id } : state.assignments
+        };
+        inlineEditor = null;
+        saveState();
+        return id;
+      },
+      renameCollection(colId, name, icon) {
+        const trimmed = String(name || '').trim();
+        if (!trimmed) return;
+        state = {
+          ...state,
+          collections: state.collections.map(c => c.id === colId ? { ...c, name: trimmed, icon: icon ? normalizeIcon(icon) : normalizeIcon(c.icon) } : c)
+        };
+        inlineEditor = null;
+        saveState();
+      },
+      deleteCollection(colId) {
+        const nextAssignments = {};
+        for (const [pid, cid] of Object.entries(state.assignments)) {
+          if (cid !== colId) nextAssignments[pid] = cid;
+        }
+        state = {
+          collections: state.collections.filter(c => c.id !== colId),
+          assignments: nextAssignments,
+          activeFilter: state.activeFilter === colId ? 'all' : state.activeFilter
+        };
+        if (inlineEditor && inlineEditor.colId === colId) inlineEditor = null;
+        saveState();
+      },
+      toggleCollapse(colId) {
+        state = {
+          ...state,
+          collections: state.collections.map(c => c.id === colId ? { ...c, collapsed: !c.collapsed } : c)
+        };
+        saveState();
+      },
+      assignProject(projectId, colId) {
+        if (!projectId) return;
+        const nextAssignments = { ...state.assignments };
+        if (!colId) delete nextAssignments[projectId];
+        else nextAssignments[projectId] = colId;
+        state = { ...state, assignments: nextAssignments };
+        saveState();
+      },
+      setActiveFilter(filterId) {
+        const next = (!filterId || filterId === 'all' || state.activeFilter === filterId) ? 'all' : filterId;
+        state = { ...state, activeFilter: next };
+        saveState();
+      }
+    };
+
+    window.__ruProjectCollections = api;
+
+    window.__ruUseProjectCollectionsVersion = function useProjectCollectionsVersion(D) {
+      const [ver, setVer] = D.useState(() => api.getVersion());
+      D.useEffect(() => api.subscribe(setVer), []);
+      return ver;
+    };
+
+    window.__ruTransformSidebarItems = function transformSidebarItems(items, surface, groupBy, pinnedSet, projectIdsSet) {
+      if (!Array.isArray(items) || surface !== 'sidebar' || groupBy !== 'project') return items;
+      const st = api.getState();
+      const editor = api.getInlineEditor();
+      if (st.collections.length === 0 && !(editor && editor.mode === 'create')) return items;
+
+      const mainIdx = items.findIndex(it =>
+        it && it.type === 'section-header' && (
+          it.id === 'main-section-header' ||
+          it.dataTitle === 'Projects' ||
+          it.dataTitle === 'Workspaces' ||
+          it.title === 'Projects' ||
+          it.title === 'Workspaces'
+        )
+      );
+      if (mainIdx === -1) return items;
+
+      let endIdx = items.length;
+      for (let i = mainIdx + 1; i < items.length; i++) {
+        const it = items[i];
+        if (!it) continue;
+        if (it.type === 'section-header') {
+          endIdx = i;
+          break;
+        }
+        if (it.type === 'header' && (it.id === 'header-standalone' || it.id === 'standalone')) {
+          endIdx = i;
+          break;
+        }
+      }
+
+      const before = items.slice(0, mainIdx + 1);
+      const middle = items.slice(mainIdx + 1, endIdx);
+      const after = items.slice(endIdx);
+
+      const blocks = [];
+      let currentBlock = null;
+      const loosePrefix = [];
+
+      for (const it of middle) {
+        if (it && it.type === 'header') {
+          const pid = typeof it.id === 'string' && it.id.startsWith('header-') ? it.id.slice(7) : it.id;
+          const isProject = !projectIdsSet || projectIdsSet.has(pid);
+          const isPinned = pinnedSet && pinnedSet.has(pid);
+          if (isProject && !isPinned) {
+            currentBlock = { projectId: pid, items: [it] };
+            blocks.push(currentBlock);
+            continue;
+          }
+          currentBlock = null;
+          loosePrefix.push(it);
+          continue;
+        }
+        if (currentBlock) {
+          const ownerId = it && (it.folderId || it.groupId);
+          if (!ownerId || ownerId === currentBlock.projectId) {
+            currentBlock.items.push(it);
+            continue;
+          }
+        }
+        currentBlock = null;
+        loosePrefix.push(it);
+      }
+
+      const validColIds = new Set(st.collections.map(c => c.id));
+      const counts = {};
+      for (const c of st.collections) counts[c.id] = 0;
+
+      const byCol = new Map();
+      for (const c of st.collections) byCol.set(c.id, []);
+      const unassigned = [];
+
+      for (const blk of blocks) {
+        const cid = st.assignments[blk.projectId];
+        if (cid && validColIds.has(cid)) {
+          byCol.get(cid).push(blk);
+          counts[cid] = (counts[cid] || 0) + 1;
+        } else {
+          unassigned.push(blk);
+        }
+      }
+
+      const activeFilter = st.activeFilter && validColIds.has(st.activeFilter) ? st.activeFilter : 'all';
+      const out = [...before];
+      out.push({
+        type: 'section-header',
+        id: 'ru-collections-bar',
+        _ruCollectionsBar: true,
+        _ruCounts: counts,
+        _ruTotalCount: blocks.length
+      });
+
+      if (activeFilter !== 'all') {
+        const targetCol = st.collections.find(c => c.id === activeFilter);
+        const colBlocks = byCol.get(activeFilter) || [];
+        if (colBlocks.length === 0 && targetCol) {
+          out.push({
+            type: 'section-header',
+            id: 'ru-col-empty-' + targetCol.id,
+            _ruCollectionEmpty: targetCol
+          });
+        } else {
+          for (const blk of colBlocks) out.push(...blk.items);
+        }
+      } else {
+        for (const col of st.collections) {
+          const colBlocks = byCol.get(col.id) || [];
+          out.push({
+            type: 'section-header',
+            id: 'ru-col-' + col.id,
+            _ruCollection: col,
+            _ruCount: colBlocks.length
+          });
+          if (!col.collapsed) {
+            for (const blk of colBlocks) out.push(...blk.items);
+          }
+        }
+        if (loosePrefix.length > 0) out.push(...loosePrefix);
+        for (const blk of unassigned) out.push(...blk.items);
+      }
+
+      out.push(...after);
+      return out;
+    };
+
+    let __AddColBtnComp = null;
+    window.__ruRenderAddCollectionButton = function renderAddCollectionButton(D, Nq, TooltipComp) {
+      if (!__AddColBtnComp) {
+        __AddColBtnComp = function AddCollectionButton({ D, Nq, TooltipComp }) {
+          const tipId = D.useId();
+          const label = UI.newCollection || 'New collection';
+          return D.createElement(D.Fragment, null,
+            D.createElement('button', {
+              type: 'button',
+              'data-tooltip-id': tipId,
+              'aria-label': label,
+              onClick: (e) => {
+                e.stopPropagation();
+                api.openCreate(null);
+              },
+              className: 'flex items-center justify-center w-6 h-6 rounded-full text-muted-foreground hover:bg-sidebar-muted hover:text-foreground transition-colors cursor-pointer'
+            }, D.createElement(Nq, { name: 'create_new_folder', size: 15 })),
+            TooltipComp ? D.createElement(TooltipComp, { id: tipId, place: 'top' }, label) : null
+          );
+        };
+      }
+      return D.createElement(__AddColBtnComp, { D, Nq, TooltipComp });
+    };
+
+    let __CollectionsBarComp = null;
+    window.__ruRenderCollectionsBar = function renderCollectionsBar(D, Nq, counts, totalCount) {
+      if (!__CollectionsBarComp) {
+        __CollectionsBarComp = function CollectionsBar({ D, Nq, counts, totalCount }) {
+          const [, setVer] = D.useState(() => api.getVersion());
+          D.useEffect(() => api.subscribe(setVer), []);
+          const st = api.getState();
+          const editor = api.getInlineEditor();
+          const [draft, setDraft] = D.useState('');
+          const [draftIcon, setDraftIcon] = D.useState('folder');
+          const inputRef = D.useRef(null);
+
+          D.useEffect(() => {
+            if (editor && editor.mode === 'create') {
+              setDraft('');
+              setDraftIcon('folder');
+              requestAnimationFrame(() => { try { inputRef.current?.focus(); } catch {} });
+            }
+          }, [editor && editor.mode, editor && editor.assignProjectId]);
+
+          const submitCreate = () => {
+            const val = draft.trim();
+            if (val) api.createCollection(val, editor ? editor.assignProjectId : null, draftIcon);
+            else api.closeEditor();
+          };
+
+          const allLabel = UI.collectionsAll || 'All';
+          const placeholder = UI.collectionNamePlaceholder || 'Collection name...';
+          const allTitle = typeof totalCount === 'number' ? allLabel + ' (' + totalCount + ')' : allLabel;
+
+          return D.createElement('div', { 'data-ru-collections-bar': '1' },
+            D.createElement('div', { 'data-ru-col-icon-row': '1' },
+              st.collections.length > 0 && D.createElement('button', {
+                type: 'button',
+                'data-ru-col-chip': 'all',
+                'data-active': st.activeFilter === 'all' ? '1' : '0',
+                title: allTitle,
+                'aria-label': allTitle,
+                onClick: () => api.setActiveFilter('all')
+              }, D.createElement(Nq, { name: 'folder_open', size: 14 })),
+              st.collections.map(col => {
+                const cnt = (counts && counts[col.id]) || 0;
+                const tip = col.name + ' (' + cnt + ')';
+                return D.createElement('button', {
+                  key: col.id,
+                  type: 'button',
+                  'data-ru-col-chip': col.id,
+                  'data-active': st.activeFilter === col.id ? '1' : '0',
+                  title: tip,
+                  'aria-label': tip,
+                  onClick: () => api.setActiveFilter(col.id)
+                }, D.createElement(Nq, { name: normalizeIcon(col.icon), size: 14 }));
+              }),
+              D.createElement('button', {
+                type: 'button',
+                'data-ru-col-add-chip': '1',
+                title: UI.newCollection || 'New collection',
+                'aria-label': UI.newCollection || 'New collection',
+                onClick: () => api.openCreate(null)
+              }, D.createElement(Nq, { name: 'add', size: 13 }))
+            ),
+            editor && editor.mode === 'create' && D.createElement('div', { 'data-ru-col-editor': '1' },
+              D.createElement('div', { 'data-ru-col-inline-form': '1' },
+                D.createElement('input', {
+                  ref: inputRef,
+                  type: 'text',
+                  'data-ru-col-input': '1',
+                  value: draft,
+                  maxLength: 40,
+                  placeholder,
+                  onChange: (e) => setDraft(e.target.value),
+                  onKeyDown: (e) => {
+                    if (e.key === 'Enter') { e.preventDefault(); submitCreate(); }
+                    else if (e.key === 'Escape') { e.preventDefault(); api.closeEditor(); }
+                  }
+                }),
+                D.createElement('button', {
+                  type: 'button',
+                  'data-ru-col-icon-btn': '1',
+                  title: UI.saveBtn || 'Save',
+                  onClick: submitCreate
+                }, D.createElement(Nq, { name: 'check', size: 14 })),
+                D.createElement('button', {
+                  type: 'button',
+                  'data-ru-col-icon-btn': '1',
+                  title: UI.cancelBtn || 'Cancel',
+                  onClick: () => api.closeEditor()
+                }, D.createElement(Nq, { name: 'close', size: 14 }))
+              ),
+              D.createElement('div', { 'data-ru-col-picker': '1' },
+                ICON_PALETTE.map(ic =>
+                  D.createElement('button', {
+                    key: ic,
+                    type: 'button',
+                    'data-ru-col-pick-btn': ic,
+                    'data-selected': draftIcon === ic ? '1' : '0',
+                    onClick: () => setDraftIcon(ic)
+                  }, D.createElement(Nq, { name: ic, size: 13 }))
+                )
+              )
+            )
+          );
+        };
+      }
+      return D.createElement(__CollectionsBarComp, { D, Nq, counts, totalCount });
+    };
+
+    let __CollectionHeaderComp = null;
+    window.__ruRenderCollectionHeader = function renderCollectionHeader(D, Nq, col, count) {
+      if (!__CollectionHeaderComp) {
+        __CollectionHeaderComp = function CollectionHeader({ D, Nq, col, count }) {
+          const [, setVer] = D.useState(() => api.getVersion());
+          D.useEffect(() => api.subscribe(setVer), []);
+          const editor = api.getInlineEditor();
+          const isRenaming = !!(editor && editor.mode === 'rename' && editor.colId === col.id);
+          const [draft, setDraft] = D.useState(col.name);
+          const [draftIcon, setDraftIcon] = D.useState(() => normalizeIcon(col.icon));
+          const inputRef = D.useRef(null);
+
+          D.useEffect(() => {
+            if (isRenaming) {
+              setDraft(col.name);
+              setDraftIcon(normalizeIcon(col.icon));
+              requestAnimationFrame(() => { try { inputRef.current?.focus(); inputRef.current?.select(); } catch {} });
+            }
+          }, [isRenaming, col.name, col.icon]);
+
+          const submitRename = () => {
+            const val = draft.trim();
+            if (val && (val !== col.name || draftIcon !== normalizeIcon(col.icon))) {
+              api.renameCollection(col.id, val, draftIcon);
+            } else {
+              api.closeEditor();
+            }
+          };
+
+          if (isRenaming) {
+            return D.createElement('div', { 'data-ru-col-editor': '1', style: { marginTop: '4px' } },
+              D.createElement('div', { 'data-ru-col-inline-form': '1' },
+                D.createElement('input', {
+                  ref: inputRef,
+                  type: 'text',
+                  'data-ru-col-input': '1',
+                  value: draft,
+                  maxLength: 40,
+                  onChange: (e) => setDraft(e.target.value),
+                  onKeyDown: (e) => {
+                    if (e.key === 'Enter') { e.preventDefault(); submitRename(); }
+                    else if (e.key === 'Escape') { e.preventDefault(); api.closeEditor(); }
+                  }
+                }),
+                D.createElement('button', {
+                  type: 'button',
+                  'data-ru-col-icon-btn': '1',
+                  onClick: submitRename
+                }, D.createElement(Nq, { name: 'check', size: 14 })),
+                D.createElement('button', {
+                  type: 'button',
+                  'data-ru-col-icon-btn': '1',
+                  onClick: () => api.closeEditor()
+                }, D.createElement(Nq, { name: 'close', size: 14 }))
+              ),
+              D.createElement('div', { 'data-ru-col-picker': '1' },
+                ICON_PALETTE.map(ic =>
+                  D.createElement('button', {
+                    key: ic,
+                    type: 'button',
+                    'data-ru-col-pick-btn': ic,
+                    'data-selected': draftIcon === ic ? '1' : '0',
+                    onClick: () => setDraftIcon(ic)
+                  }, D.createElement(Nq, { name: ic, size: 13 }))
+                )
+              )
+            );
+          }
+
+          return D.createElement('div', { 'data-ru-col-header': col.id },
+            D.createElement('button', {
+              type: 'button',
+              'data-ru-col-header-main': '1',
+              onClick: () => api.toggleCollapse(col.id)
+            },
+              D.createElement(Nq, { name: col.collapsed ? 'chevron_right' : 'keyboard_arrow_down', size: 14, className: 'shrink-0' }),
+              D.createElement(Nq, { name: normalizeIcon(col.icon), size: 13, className: 'shrink-0' }),
+              D.createElement('span', { className: 'truncate' }, col.name),
+              D.createElement('span', { 'data-ru-col-chip-count': '1' }, count || 0)
+            ),
+            D.createElement('div', { 'data-ru-col-header-actions': '1' },
+              D.createElement('button', {
+                type: 'button',
+                'data-ru-col-icon-btn': '1',
+                title: UI.renameCollection || 'Rename collection',
+                onClick: (e) => { e.stopPropagation(); api.openRename(col.id); }
+              }, D.createElement(Nq, { name: 'edit', size: 13 })),
+              D.createElement('button', {
+                type: 'button',
+                'data-ru-col-icon-btn': '1',
+                title: UI.deleteCollection || 'Delete collection',
+                onClick: (e) => { e.stopPropagation(); api.deleteCollection(col.id); }
+              }, D.createElement(Nq, { name: 'delete', size: 13 }))
+            )
+          );
+        };
+      }
+      return D.createElement(__CollectionHeaderComp, { D, Nq, col, count });
+    };
+
+    window.__ruRenderCollectionEmpty = function renderCollectionEmpty(D) {
+      return D.createElement('div', { 'data-ru-col-empty': '1' },
+        UI.collectionEmptyHint || 'No projects in this collection yet. Right-click a project to add it.'
+      );
+    };
+
+    window.__ruPushProjectCollectionMenuItems = function pushProjectCollectionMenuItems(items, projectId, D, Nq) {
+      if (!Array.isArray(items) || !projectId) return items;
+      const st = api.getState();
+      const currentColId = st.assignments[projectId] || null;
+      const subItems = [];
+      for (const col of st.collections) {
+        subItems.push({
+          id: 'ru-col-assign-' + col.id,
+          label: col.name,
+          checked: currentColId === col.id,
+          icon: D.createElement(Nq, { name: currentColId === col.id ? 'check' : normalizeIcon(col.icon), size: 15 }),
+          onClick: () => api.assignProject(projectId, col.id)
+        });
+      }
+      if (currentColId) {
+        if (subItems.length > 0) subItems.push({ id: 'ru-col-sep-remove', type: 'separator' });
+        subItems.push({
+          id: 'ru-col-unassign',
+          label: UI.removeFromCollection || 'Remove from collection',
+          icon: D.createElement(Nq, { name: 'close', size: 15 }),
+          onClick: () => api.assignProject(projectId, null)
+        });
+      }
+      if (subItems.length > 0) subItems.push({ id: 'ru-col-sep-new', type: 'separator' });
+      subItems.push({
+        id: 'ru-col-create-assign',
+        label: UI.newCollectionAction || 'New collection...',
+        icon: D.createElement(Nq, { name: 'create_new_folder', size: 15 }),
+        onClick: () => api.openCreate(projectId)
+      });
+
+      const next = items.slice();
+      const insertAt = next.findIndex(it => it && it.id === 'pin');
+      const menuEntry = {
+        id: 'ru-project-collection',
+        type: 'submenu',
+        label: UI.collectionMenuLabel || 'Collection',
+        icon: D.createElement(Nq, { name: 'folder', size: 16 }),
+        items: subItems
+      };
+      if (insertAt >= 0) next.splice(insertAt + 1, 0, menuEntry);
+      else next.unshift(menuEntry);
+      return next;
+    };
+  })();
+
+  (function initContextActionsModule() {
+    window.__ruRenderContextActions = function renderContextActions(D, Nq, summary, percent, closePopover) {
+      const pct = typeof percent === 'number' ? percent : Math.round(((summary && summary.usedFraction) || 0) * 100);
+      const isUrgent = pct >= 75;
+      const handleCompact = (e) => {
+        if (e && e.stopPropagation) e.stopPropagation();
+        if (typeof closePopover === 'function') {
+          try { closePopover(); } catch {}
+        }
+        if (typeof window.__ruInsertIntoActiveEditor === 'function') {
+          window.__ruInsertIntoActiveEditor('/compact');
+        }
+      };
+      return D.createElement('div', { 'data-ru-ctx-actions': '1' },
+        isUrgent && D.createElement('div', { 'data-ru-ctx-warn': '1' },
+          UI.contextCompactWarn || 'Context window is nearly full. Compact the chat to keep responses fast and accurate.'
+        ),
+        D.createElement('button', {
+          type: 'button',
+          'data-ru-ctx-compact-btn': '1',
+          'data-urgent': isUrgent ? '1' : '0',
+          onClick: handleCompact
+        },
+          D.createElement(Nq, { name: 'restart_alt', size: 14 }),
+          D.createElement('span', null, UI.contextCompactBtn || 'Compact chat (/compact)')
+        )
+      );
+    };
+  })();
+
+  (function initHomeActivityCardModule() {
+    const COLLAPSE_KEY = 'antigravity_ru_home_card_collapsed_v1';
+    const RANGE_KEY = 'antigravity_ru_home_card_range_v1';
+
+    function parseTimestampMs(ts) {
+      if (!ts) return 0;
+      if (typeof ts === 'number') return ts > 1e12 ? ts : ts * 1000;
+      if (typeof ts === 'string') {
+        const d = Date.parse(ts);
+        return Number.isNaN(d) ? 0 : d;
+      }
+      if (ts instanceof Date) return ts.getTime();
+      if (typeof ts === 'object') {
+        const sec = ts.seconds !== undefined ? Number(ts.seconds) : NaN;
+        if (!Number.isNaN(sec) && sec > 0) return sec * 1000;
+      }
+      return 0;
+    }
+
+    function dayKeyLocal(ms) {
+      const d = new Date(ms);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return y + '-' + m + '-' + day;
+    }
+
+    function computeActivityData(summariesObj, daysCount) {
+      const now = new Date();
+      now.setHours(12, 0, 0, 0);
+      const dayBuckets = new Map();
+      let totalConvos = 0;
+      let totalSteps = 0;
+
+      const list = summariesObj && typeof summariesObj === 'object' ? Object.values(summariesObj) : [];
+      for (const item of list) {
+        if (!item || typeof item !== 'object') continue;
+        const ms =
+          parseTimestampMs(item.lastModifiedTime) ||
+          parseTimestampMs(item.createdTime) ||
+          parseTimestampMs(item.trajectoryMetadata && item.trajectoryMetadata.createdAt);
+        if (!ms) continue;
+        const key = dayKeyLocal(ms);
+        const steps = typeof item.stepCount === 'number' && item.stepCount > 0 ? item.stepCount : 1;
+        const prev = dayBuckets.get(key) || { convos: 0, steps: 0 };
+        prev.convos += 1;
+        prev.steps += steps;
+        dayBuckets.set(key, prev);
+      }
+
+      const cells = [];
+      const dayMs = 86400000;
+      let maxScore = 0;
+      for (let offset = daysCount - 1; offset >= 0; offset--) {
+        const t = now.getTime() - offset * dayMs;
+        const key = dayKeyLocal(t);
+        const b = dayBuckets.get(key) || { convos: 0, steps: 0 };
+        totalConvos += b.convos;
+        totalSteps += b.steps;
+        const score = b.convos * 3 + Math.min(20, b.steps);
+        if (score > maxScore) maxScore = score;
+        cells.push({ key, convos: b.convos, steps: b.steps, score });
+      }
+
+      for (const c of cells) {
+        if (c.convos === 0) c.lvl = 0;
+        else if (maxScore <= 4) c.lvl = 2;
+        else {
+          const r = c.score / maxScore;
+          c.lvl = r >= 0.75 ? 4 : r >= 0.45 ? 3 : r >= 0.2 ? 2 : 1;
+        }
+      }
+
+      let streak = 0;
+      for (let offset = 0; offset < 365; offset++) {
+        const key = dayKeyLocal(now.getTime() - offset * dayMs);
+        const b = dayBuckets.get(key);
+        if (b && b.convos > 0) {
+          streak += 1;
+        } else if (offset === 0) {
+          continue;
+        } else {
+          break;
+        }
+      }
+
+      return { cells, totalConvos, totalSteps, streak };
+    }
+
+    window.__ruComputeActivityData = computeActivityData;
+
+    let __HomeActivityComp = null;
+    window.__ruRenderHomeActivityCard = function renderHomeActivityCard(D, Nq, useSelector, selectSummaries, QuotaComp) {
+      if (!__HomeActivityComp) {
+        __HomeActivityComp = function HomeActivityCard({ D, Nq, useSelector, selectSummaries, QuotaComp }) {
+          const [collapsed, setCollapsed] = D.useState(() => {
+            try { return localStorage.getItem(COLLAPSE_KEY) === '1'; } catch { return false; }
+          });
+          const [rangeDays, setRangeDays] = D.useState(() => {
+            try {
+              const v = Number(localStorage.getItem(RANGE_KEY));
+              return (v === 7 || v === 30 || v === 90) ? v : 30;
+            } catch { return 30; }
+          });
+
+          const summariesState = typeof useSelector === 'function' && typeof selectSummaries === 'function'
+            ? useSelector(selectSummaries)
+            : null;
+          const summaries = (summariesState && summariesState.summaries) || {};
+
+          const stats = D.useMemo(
+            () => computeActivityData(summaries, rangeDays),
+            [summaries, rangeDays]
+          );
+
+          const toggleCollapsed = () => {
+            setCollapsed(prev => {
+              const next = !prev;
+              try { localStorage.setItem(COLLAPSE_KEY, next ? '1' : '0'); } catch {}
+              return next;
+            });
+          };
+
+          const selectRange = (d) => {
+            setRangeDays(d);
+            try { localStorage.setItem(RANGE_KEY, String(d)); } catch {}
+          };
+
+          const rangeOptions = [
+            { d: 7, label: UI.activityRange7d || '7d' },
+            { d: 30, label: UI.activityRange30d || '30d' },
+            { d: 90, label: UI.activityRange90d || '90d' }
+          ];
+
+          return D.createElement('div', { 'data-ru-home-card': '1' },
+            D.createElement('div', { 'data-ru-home-card-head': '1' },
+              D.createElement('button', {
+                type: 'button',
+                onClick: toggleCollapsed,
+                style: { background: 'transparent', border: 'none', padding: 0, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '6px', color: 'inherit' }
+              },
+                D.createElement(Nq, { name: collapsed ? 'chevron_right' : 'keyboard_arrow_down', size: 14, className: 'text-muted-foreground shrink-0' }),
+                D.createElement(Nq, { name: 'speed', size: 14, className: 'text-muted-foreground shrink-0' }),
+                D.createElement('span', { 'data-ru-home-card-title': '1' }, UI.activityTitle || 'Activity & Quotas')
+              ),
+              !collapsed && D.createElement('div', { 'data-ru-home-card-controls': '1' },
+                D.createElement('div', { 'data-ru-home-range-group': '1' },
+                  rangeOptions.map(opt =>
+                    D.createElement('button', {
+                      key: opt.d,
+                      type: 'button',
+                      'data-ru-home-range-btn': String(opt.d),
+                      'data-active': rangeDays === opt.d ? '1' : '0',
+                      onClick: () => selectRange(opt.d)
+                    }, opt.label)
+                  )
+                )
+              )
+            ),
+            !collapsed && D.createElement('div', { 'data-ru-home-body': '1' },
+              D.createElement('div', { 'data-ru-home-left': '1' },
+                D.createElement('div', { 'data-ru-heatmap': '1' },
+                  stats.cells.map(cell =>
+                    D.createElement('div', {
+                      key: cell.key,
+                      'data-ru-heatmap-cell': '1',
+                      'data-lvl': String(cell.lvl),
+                      title: cell.key + ': ' + cell.convos + ' ' + (UI.activityChatsUnit || 'chats') + ', ' + cell.steps + ' ' + (UI.activityStepsUnit || 'steps')
+                    })
+                  )
+                ),
+                D.createElement('div', { 'data-ru-home-stats': '1' },
+                  D.createElement('span', null, (UI.activityChatsLabel || 'Chats') + ': ', D.createElement('strong', null, stats.totalConvos)),
+                  D.createElement('span', null, (UI.activityStepsLabel || 'Steps') + ': ', D.createElement('strong', null, stats.totalSteps)),
+                  D.createElement('span', null, (UI.activityStreakLabel || 'Streak') + ': ', D.createElement('strong', null, stats.streak + ' ' + (UI.activityDaysShort || 'd')))
+                )
+              ),
+              QuotaComp && D.createElement('div', { 'data-ru-home-right': '1' },
+                D.createElement(QuotaComp, null)
+              )
+            )
+          );
+        };
+      }
+      return D.createElement(__HomeActivityComp, { D, Nq, useSelector, selectSummaries, QuotaComp });
     };
   })();
 

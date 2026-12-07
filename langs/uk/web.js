@@ -9,6 +9,9 @@
   }
 
   const DICT = {
+  "Context Window": "Вікно контексту",
+  "Compacted since last response": "Стиснуто після останньої відповіді",
+  "Model Usage": "Використання моделей",
   "Pinned": "Закріплені",
   "Pin Project": "Закріпити проєкт",
   "Unpin Project": "Відкріпити проєкт",
@@ -3578,7 +3581,28 @@
     "exportModeDetailed": "Детальний",
     "exportModeFull": "Повний дамп",
     "localizationTab": "Локалізація",
-    "openReleaseGithub": "Відкрити реліз на GitHub"
+    "openReleaseGithub": "Відкрити реліз на GitHub",
+    "newCollection": "Нова добірка",
+    "collectionsAll": "Усі",
+    "collectionNamePlaceholder": "Назва добірки...",
+    "renameCollection": "Перейменувати добірку",
+    "deleteCollection": "Видалити добірку",
+    "collectionEmptyHint": "У цій добірці ще немає проєктів. Натисніть ПКМ на проєкті → Добірка.",
+    "collectionMenuLabel": "Добірка",
+    "removeFromCollection": "Прибрати з добірки",
+    "newCollectionAction": "Нова добірка…",
+    "contextCompactWarn": "Контекст майже заповнений — стисніть діалог, щоб зберегти швидкість і точність.",
+    "contextCompactBtn": "Стиснути чат (/compact)",
+    "activityTitle": "Активність і квоти",
+    "activityRange7d": "7д",
+    "activityRange30d": "30д",
+    "activityRange90d": "90д",
+    "activityChatsLabel": "Діалоги",
+    "activityStepsLabel": "Кроки",
+    "activityStreakLabel": "Серія",
+    "activityChatsUnit": "чат.",
+    "activityStepsUnit": "крок.",
+    "activityDaysShort": "дн."
 },
     formatQuestions(n) {
       return n + ' ' + plural(n, "питання", "питання", "питань");

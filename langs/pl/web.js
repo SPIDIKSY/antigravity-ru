@@ -9,6 +9,9 @@
   }
 
   const DICT = {
+  "Context Window": "Okno kontekstu",
+  "Compacted since last response": "Skompaktowano od ostatniej odpowiedzi",
+  "Model Usage": "Użycie modeli",
   "Pinned": "Przypięte",
   "Pin Project": "Przypnij projekt",
   "Unpin Project": "Odepnij projekt",
@@ -3576,7 +3579,28 @@
     "exportModeDetailed": "Szczegółowy",
     "exportModeFull": "Pełny zrzut",
     "localizationTab": "Lokalizacja",
-    "openReleaseGithub": "Otwórz wydanie na GitHub"
+    "openReleaseGithub": "Otwórz wydanie na GitHub",
+    "newCollection": "Nowa kolekcja",
+    "collectionsAll": "Wszystkie",
+    "collectionNamePlaceholder": "Nazwa kolekcji...",
+    "renameCollection": "Zmień nazwę kolekcji",
+    "deleteCollection": "Usuń kolekcję",
+    "collectionEmptyHint": "Brak projektów w tej kolekcji. Kliknij PPM na projekt → Kolekcja.",
+    "collectionMenuLabel": "Kolekcja",
+    "removeFromCollection": "Usuń z kolekcji",
+    "newCollectionAction": "Nowa kolekcja…",
+    "contextCompactWarn": "Okno kontekstu jest prawie pełne. Skompaktuj czat, aby zachować szybkość i dokładność.",
+    "contextCompactBtn": "Skompaktuj czat (/compact)",
+    "activityTitle": "Aktywność i limity",
+    "activityRange7d": "7d",
+    "activityRange30d": "30d",
+    "activityRange90d": "90d",
+    "activityChatsLabel": "Czaty",
+    "activityStepsLabel": "Kroki",
+    "activityStreakLabel": "Seria",
+    "activityChatsUnit": "czat.",
+    "activityStepsUnit": "krok.",
+    "activityDaysShort": "d"
 },
     formatQuestions(n) {
       return n + " " + plural(n, "pytanie", "pytania", "pyta\u0144");

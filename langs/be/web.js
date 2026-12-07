@@ -9,6 +9,9 @@
   }
 
   const DICT = {
+  "Context Window": "Акно кантэксту",
+  "Compacted since last response": "Сціснута пасля апошняга адказу",
+  "Model Usage": "Выкарыстанне мадэляў",
   "Pinned": "Замацаваныя",
   "Pin Project": "Замацаваць праект",
   "Unpin Project": "Адмацаваць праект",
@@ -3576,7 +3579,28 @@
     "exportModeDetailed": "Падрабязны",
     "exportModeFull": "Поўны дамп",
     "localizationTab": "Лакалізацыя",
-    "openReleaseGithub": "Адкрыць рэліз на GitHub"
+    "openReleaseGithub": "Адкрыць рэліз на GitHub",
+    "newCollection": "Новая падборка",
+    "collectionsAll": "Усе",
+    "collectionNamePlaceholder": "Назва падборкі...",
+    "renameCollection": "Перайменаваць падборку",
+    "deleteCollection": "Выдаліць падборку",
+    "collectionEmptyHint": "У гэтай падборцы пакуль няма праектаў. Націсніце ПКМ на праекце → Падборка.",
+    "collectionMenuLabel": "Падборка",
+    "removeFromCollection": "Прыбраць з падборкі",
+    "newCollectionAction": "Новая падборка…",
+    "contextCompactWarn": "Кантэкст амаль запоўнены — сцісніце дыялог, каб захаваць хуткасць і дакладнасць.",
+    "contextCompactBtn": "Сціснуць чат (/compact)",
+    "activityTitle": "Актыўнасць і квоты",
+    "activityRange7d": "7д",
+    "activityRange30d": "30д",
+    "activityRange90d": "90д",
+    "activityChatsLabel": "Дыялогі",
+    "activityStepsLabel": "Крокі",
+    "activityStreakLabel": "Серыя",
+    "activityChatsUnit": "чат.",
+    "activityStepsUnit": "крок.",
+    "activityDaysShort": "дн."
 },
     formatQuestions(n) {
       return n + ' ' + plural(n, "пытанне", "пытанні", "пытанняў");

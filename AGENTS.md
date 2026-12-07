@@ -34,7 +34,8 @@
   - перевод нативного контекстного меню (`__ruTranslateMenu`);
   - атрибуты цветных упоминаний (`data-scope-kind` / `data-scope-name`, `data-context-item`);
   - вызовы `__ruFormatQuestions`, `__ruFormatEmptySearch`, `__ruFormatEmptyList`, `__ruT` без зашитых русских строк;
-  - закреплённые проекты (`__ruPinnedProjects`, `__ruRegisterProjects`, `__ruE3cPin`);
+  - закреплённые проекты (`2.32.1`–`2.37.0`: `__ruPinnedProjects`, `__ruRegisterProjects`, `__ruE3cPin`; `2.38.0+`: нативное закрепление + подборки проектов `__ruProjectCollections`, `__ruTransformSidebarItems`, `__ruPushProjectCollectionMenuItems`, `__ruRenderAddCollectionButton`);
+  - окно контекста, квоты и `/compact` (`2.38.0+`: `__ruRenderContextActions`), карточка активности на главном экране (`2.38.0+`: `__ruRenderHomeActivityCard`);
   - менеджер промптов (`__ruRenderPromptsPage`, `__ruRenderPromptQuickButton`, `__ruInsertIntoActiveEditor`, `/customizations/prompts`).
 - Проверить `main.js`, `i18n-engine.js` и все `langs/<код>/web.js` через `node --check` и `node verify.js <версия>`.
 

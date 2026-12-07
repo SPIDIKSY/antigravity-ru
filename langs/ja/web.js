@@ -9,6 +9,9 @@
   }
 
   const DICT = {
+  "Context Window": "コンテキストウィンドウ",
+  "Compacted since last response": "前回の応答後に圧縮済み",
+  "Model Usage": "モデル使用量",
   "Pinned": "ピン留め済み",
   "Pin Project": "プロジェクトをピン留め",
   "Unpin Project": "ピン留めを解除",
@@ -3573,7 +3576,28 @@
     "exportModeDetailed": "詳細版",
     "exportModeFull": "完全ダンプ",
     "localizationTab": "ローカライズ",
-    "openReleaseGithub": "GitHubでリリースを見る"
+    "openReleaseGithub": "GitHubでリリースを見る",
+    "newCollection": "新しいコレクション",
+    "collectionsAll": "すべて",
+    "collectionNamePlaceholder": "コレクション名...",
+    "renameCollection": "コレクション名を変更",
+    "deleteCollection": "コレクションを削除",
+    "collectionEmptyHint": "このコレクションにはプロジェクトがありません。右クリック → コレクションから追加できます。",
+    "collectionMenuLabel": "コレクション",
+    "removeFromCollection": "コレクションから外す",
+    "newCollectionAction": "新しいコレクション…",
+    "contextCompactWarn": "コンテキストがほぼ上限です。チャットを圧縮して速度と精度を維持しましょう。",
+    "contextCompactBtn": "チャットを圧縮 (/compact)",
+    "activityTitle": "アクティビティとクォータ",
+    "activityRange7d": "7日",
+    "activityRange30d": "30日",
+    "activityRange90d": "90日",
+    "activityChatsLabel": "チャット",
+    "activityStepsLabel": "ステップ",
+    "activityStreakLabel": "連続",
+    "activityChatsUnit": "件",
+    "activityStepsUnit": "ステップ",
+    "activityDaysShort": "日"
 },
     formatQuestions(n) {
       return n + " 件の質問";

@@ -9,6 +9,9 @@
   }
 
   const DICT = {
+  "Context Window": "Fenêtre de contexte",
+  "Compacted since last response": "Compacté depuis la dernière réponse",
+  "Model Usage": "Utilisation des modèles",
   "Pinned": "Épinglés",
   "Pin Project": "Épingler le projet",
   "Unpin Project": "Désépingler le projet",
@@ -3573,7 +3576,28 @@
     "exportModeDetailed": "Détaillé",
     "exportModeFull": "Export complet",
     "localizationTab": "Localisation",
-    "openReleaseGithub": "Voir la version sur GitHub"
+    "openReleaseGithub": "Voir la version sur GitHub",
+    "newCollection": "Nouvelle collection",
+    "collectionsAll": "Tous",
+    "collectionNamePlaceholder": "Nom de la collection...",
+    "renameCollection": "Renommer la collection",
+    "deleteCollection": "Supprimer la collection",
+    "collectionEmptyHint": "Aucun projet dans cette collection. Clic droit sur un projet → Collection.",
+    "collectionMenuLabel": "Collection",
+    "removeFromCollection": "Retirer de la collection",
+    "newCollectionAction": "Nouvelle collection…",
+    "contextCompactWarn": "La fenêtre de contexte est presque pleine. Compactez le chat pour rester rapide.",
+    "contextCompactBtn": "Compacter le chat (/compact)",
+    "activityTitle": "Activité et quotas",
+    "activityRange7d": "7j",
+    "activityRange30d": "30j",
+    "activityRange90d": "90j",
+    "activityChatsLabel": "Chats",
+    "activityStepsLabel": "Étapes",
+    "activityStreakLabel": "Série",
+    "activityChatsUnit": "chats",
+    "activityStepsUnit": "étapes",
+    "activityDaysShort": "j"
 },
     formatQuestions(n) {
       return n + " " + plural(n, "question", "questions", "questions");

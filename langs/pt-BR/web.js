@@ -9,6 +9,9 @@
   }
 
   const DICT = {
+  "Context Window": "Janela de contexto",
+  "Compacted since last response": "Compactado desde a última resposta",
+  "Model Usage": "Uso de modelos",
   "Pinned": "Fixados",
   "Pin Project": "Fixar projeto",
   "Unpin Project": "Desafixar projeto",
@@ -3575,7 +3578,28 @@
     "exportModeDetailed": "Detalhado",
     "exportModeFull": "Dump completo",
     "localizationTab": "Localização",
-    "openReleaseGithub": "Ver lançamento no GitHub"
+    "openReleaseGithub": "Ver lançamento no GitHub",
+    "newCollection": "Nova coleção",
+    "collectionsAll": "Todos",
+    "collectionNamePlaceholder": "Nome da coleção...",
+    "renameCollection": "Renomear coleção",
+    "deleteCollection": "Excluir coleção",
+    "collectionEmptyHint": "Nenhum projeto nesta coleção. Clique com o botão direito em um projeto → Coleção.",
+    "collectionMenuLabel": "Coleção",
+    "removeFromCollection": "Remover da coleção",
+    "newCollectionAction": "Nova coleção…",
+    "contextCompactWarn": "O contexto está quase cheio. Compacte o chat para manter velocidade e precisão.",
+    "contextCompactBtn": "Compactar chat (/compact)",
+    "activityTitle": "Atividade e cotas",
+    "activityRange7d": "7d",
+    "activityRange30d": "30d",
+    "activityRange90d": "90d",
+    "activityChatsLabel": "Chats",
+    "activityStepsLabel": "Passos",
+    "activityStreakLabel": "Sequência",
+    "activityChatsUnit": "chats",
+    "activityStepsUnit": "passos",
+    "activityDaysShort": "d"
 },
     formatQuestions(n) {
       return n + ' ' + plural(n, "pergunta", "perguntas", "perguntas");

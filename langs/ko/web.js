@@ -9,6 +9,9 @@
   }
 
   const DICT = {
+  "Context Window": "컨텍스트 창",
+  "Compacted since last response": "마지막 응답 이후 압축됨",
+  "Model Usage": "모델 사용량",
   "Pinned": "고정됨",
   "Pin Project": "프로젝트 고정",
   "Unpin Project": "프로젝트 고정 해제",
@@ -3573,7 +3576,28 @@
     "exportModeDetailed": "상세",
     "exportModeFull": "전체 덤프",
     "localizationTab": "현지화",
-    "openReleaseGithub": "GitHub에서 릴리스 보기"
+    "openReleaseGithub": "GitHub에서 릴리스 보기",
+    "newCollection": "새 컬렉션",
+    "collectionsAll": "전체",
+    "collectionNamePlaceholder": "컬렉션 이름...",
+    "renameCollection": "컬렉션 이름 변경",
+    "deleteCollection": "컬렉션 삭제",
+    "collectionEmptyHint": "이 컬렉션에 프로젝트가 없습니다. 프로젝트 우클릭 → 컬렉션에서 추가하세요.",
+    "collectionMenuLabel": "컬렉션",
+    "removeFromCollection": "컬렉션에서 제거",
+    "newCollectionAction": "새 컬렉션…",
+    "contextCompactWarn": "컨텍스트 창이 거의 가득 찼습니다. 대화를 압축해 속도와 정확도를 유지하세요.",
+    "contextCompactBtn": "대화 압축 (/compact)",
+    "activityTitle": "활동 및 할당량",
+    "activityRange7d": "7일",
+    "activityRange30d": "30일",
+    "activityRange90d": "90일",
+    "activityChatsLabel": "대화",
+    "activityStepsLabel": "단계",
+    "activityStreakLabel": "연속",
+    "activityChatsUnit": "대화",
+    "activityStepsUnit": "단계",
+    "activityDaysShort": "일"
 },
     formatQuestions(n) {
       return "질문 " + n + "개";

@@ -9,6 +9,9 @@
   }
 
   const DICT = {
+  "Context Window": "Bağlam penceresi",
+  "Compacted since last response": "Son yanıttan bu yana sıkıştırıldı",
+  "Model Usage": "Model kullanımı",
   "Pinned": "Sabitlenenler",
   "Pin Project": "Projeyi sabitle",
   "Unpin Project": "Sabitlemeyi kaldır",
@@ -3573,7 +3576,28 @@
     "exportModeDetailed": "Ayrıntılı",
     "exportModeFull": "Tam döküm",
     "localizationTab": "Yerelleştirme",
-    "openReleaseGithub": "GitHub'da sürümü aç"
+    "openReleaseGithub": "GitHub'da sürümü aç",
+    "newCollection": "Yeni koleksiyon",
+    "collectionsAll": "Tümü",
+    "collectionNamePlaceholder": "Koleksiyon adı...",
+    "renameCollection": "Koleksiyonu yeniden adlandır",
+    "deleteCollection": "Koleksiyonu sil",
+    "collectionEmptyHint": "Bu koleksiyonda henüz proje yok. Bir projeye sağ tıklayın → Koleksiyon.",
+    "collectionMenuLabel": "Koleksiyon",
+    "removeFromCollection": "Koleksiyondan çıkar",
+    "newCollectionAction": "Yeni koleksiyon…",
+    "contextCompactWarn": "Bağlam penceresi neredeyse dolu. Hız ve doğruluk için sohbeti sıkıştırın.",
+    "contextCompactBtn": "Sohbeti sıkıştır (/compact)",
+    "activityTitle": "Etkinlik ve kotalar",
+    "activityRange7d": "7g",
+    "activityRange30d": "30g",
+    "activityRange90d": "90g",
+    "activityChatsLabel": "Sohbet",
+    "activityStepsLabel": "Adım",
+    "activityStreakLabel": "Seri",
+    "activityChatsUnit": "sohbet",
+    "activityStepsUnit": "adım",
+    "activityDaysShort": "g"
 },
     formatQuestions(n) {
       return n + " soru";

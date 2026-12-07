@@ -321,6 +321,16 @@ function checkWebBundle(ver, errors) {
     for (const hook of pinHooks) {
       if (main.includes(hook)) errors.push(`В ${ver}/main.js остался собственный хук закрепления: ${hook}`);
     }
+    const extraHooks238 = [
+      { name: 'Подборки проектов (__ruTransformSidebarItems)', needle: '__ruTransformSidebarItems' },
+      { name: 'Подборки проектов (__ruPushProjectCollectionMenuItems)', needle: '__ruPushProjectCollectionMenuItems' },
+      { name: 'Подборки проектов (__ruRenderAddCollectionButton)', needle: '__ruRenderAddCollectionButton' },
+      { name: 'Контекст и /compact (__ruRenderContextActions)', needle: '__ruRenderContextActions' },
+      { name: 'Карточка активности (__ruRenderHomeActivityCard)', needle: '__ruRenderHomeActivityCard' },
+    ];
+    for (const { name, needle } of extraHooks238) {
+      if (!main.includes(needle)) errors.push(`В ${ver}/main.js отсутствует хук: ${name}`);
+    }
   }
   if (multilang && /[а-яА-ЯёЁ]/.test(main)) {
     errors.push(`В универсальном ${ver}/main.js осталась зашитая кириллица`);

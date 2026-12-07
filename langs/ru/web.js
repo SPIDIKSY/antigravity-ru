@@ -9,6 +9,9 @@
   }
 
   const DICT = {
+  "Context Window": "Окно контекста",
+  "Compacted since last response": "Сжато после последнего ответа",
+  "Model Usage": "Использование моделей",
   "Hide snow": "Скрыть снег",
   "Hide Seasonal Touches": "Скрыть сезонные эффекты",
   "Seasonal touches": "Сезонные эффекты",
@@ -3946,7 +3949,28 @@ const RULES = [
     "exportModeDetailed": "Подробный",
     "exportModeFull": "Полный дамп",
     "localizationTab": "Локализация",
-    "openReleaseGithub": "Открыть релиз на GitHub"
+    "openReleaseGithub": "Открыть релиз на GitHub",
+    "newCollection": "Новая подборка",
+    "collectionsAll": "Все",
+    "collectionNamePlaceholder": "Название подборки...",
+    "renameCollection": "Переименовать подборку",
+    "deleteCollection": "Удалить подборку",
+    "collectionEmptyHint": "В этой подборке пока нет проектов. Нажмите ПКМ на проекте → Подборка.",
+    "collectionMenuLabel": "Подборка",
+    "removeFromCollection": "Убрать из подборки",
+    "newCollectionAction": "Новая подборка…",
+    "contextCompactWarn": "Контекст почти заполнен — сожмите диалог, чтобы сохранить скорость и точность.",
+    "contextCompactBtn": "Сжать чат (/compact)",
+    "activityTitle": "Активность и квоты",
+    "activityRange7d": "7д",
+    "activityRange30d": "30д",
+    "activityRange90d": "90д",
+    "activityChatsLabel": "Диалоги",
+    "activityStepsLabel": "Шаги",
+    "activityStreakLabel": "Серия",
+    "activityChatsUnit": "чат.",
+    "activityStepsUnit": "шаг.",
+    "activityDaysShort": "дн."
 },
     formatQuestions(n) {
       return n + ' ' + plural(n, 'вопрос', 'вопроса', 'вопросов');

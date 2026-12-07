@@ -9,6 +9,9 @@
   }
 
   const DICT = {
+  "Context Window": "上下文窗口",
+  "Compacted since last response": "自上次回复以来已压缩",
+  "Model Usage": "模型用量",
   "Pinned": "已固定",
   "Pin Project": "固定项目",
   "Unpin Project": "取消固定项目",
@@ -3575,7 +3578,28 @@
     "exportModeDetailed": "详细版",
     "exportModeFull": "完整转储",
     "localizationTab": "本地化",
-    "openReleaseGithub": "在 GitHub 查看发布"
+    "openReleaseGithub": "在 GitHub 查看发布",
+    "newCollection": "新建分组",
+    "collectionsAll": "全部",
+    "collectionNamePlaceholder": "分组名称...",
+    "renameCollection": "重命名分组",
+    "deleteCollection": "删除分组",
+    "collectionEmptyHint": "此分组暂无项目。右键点击项目 → 分组即可添加。",
+    "collectionMenuLabel": "分组",
+    "removeFromCollection": "移出分组",
+    "newCollectionAction": "新建分组…",
+    "contextCompactWarn": "上下文窗口即将用满，建议压缩对话以保持速度与准确度。",
+    "contextCompactBtn": "压缩对话 (/compact)",
+    "activityTitle": "活跃度与配额",
+    "activityRange7d": "7天",
+    "activityRange30d": "30天",
+    "activityRange90d": "90天",
+    "activityChatsLabel": "对话",
+    "activityStepsLabel": "步骤",
+    "activityStreakLabel": "连续",
+    "activityChatsUnit": "个对话",
+    "activityStepsUnit": "步",
+    "activityDaysShort": "天"
 },
     formatQuestions(n) {
       return "" + n + " 个问题";

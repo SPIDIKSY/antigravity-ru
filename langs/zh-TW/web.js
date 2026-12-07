@@ -9,6 +9,9 @@
   }
 
   const DICT = {
+  "Context Window": "上下文視窗",
+  "Compacted since last response": "自上次回覆以來已壓縮",
+  "Model Usage": "模型用量",
   "Pinned": "已釘選",
   "Pin Project": "釘選專案",
   "Unpin Project": "取消釘選專案",
@@ -3575,7 +3578,28 @@
     "exportModeDetailed": "詳細版",
     "exportModeFull": "完整傾印",
     "localizationTab": "在地化",
-    "openReleaseGithub": "在 GitHub 查看發佈"
+    "openReleaseGithub": "在 GitHub 查看發佈",
+    "newCollection": "新增分組",
+    "collectionsAll": "全部",
+    "collectionNamePlaceholder": "分組名稱...",
+    "renameCollection": "重新命名分組",
+    "deleteCollection": "刪除分組",
+    "collectionEmptyHint": "此分組尚無專案。右鍵點擊專案 → 分組即可加入。",
+    "collectionMenuLabel": "分組",
+    "removeFromCollection": "移出分組",
+    "newCollectionAction": "新增分組…",
+    "contextCompactWarn": "上下文視窗即將用滿，建議壓縮對話以維持速度與準確度。",
+    "contextCompactBtn": "壓縮對話 (/compact)",
+    "activityTitle": "活躍度與配額",
+    "activityRange7d": "7天",
+    "activityRange30d": "30天",
+    "activityRange90d": "90天",
+    "activityChatsLabel": "對話",
+    "activityStepsLabel": "步驟",
+    "activityStreakLabel": "連續",
+    "activityChatsUnit": "個對話",
+    "activityStepsUnit": "步",
+    "activityDaysShort": "天"
 },
     formatQuestions(n) {
       return "" + n + " 個問題";
