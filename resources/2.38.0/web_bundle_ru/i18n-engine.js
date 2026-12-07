@@ -1508,18 +1508,18 @@
               onChange: setSelectedLang
             }),
 
-            D.createElement('button', {
+            (!updateAvail || (state && selectedLang !== state.lang)) ? D.createElement('button', {
               type: 'button',
               disabled: busy,
               onClick: handleApplyLang,
               className: 'agy-button agy-button-sm inline-flex items-center gap-1.5 h-8 px-3 rounded-lg text-xs font-medium cursor-pointer disabled:opacity-50 ' +
-                (hasPendingAction
+                ((state && selectedLang !== state.lang)
                   ? 'bg-foreground text-background hover:opacity-90 transition-opacity'
                   : 'bg-secondary text-foreground hover:bg-secondary/80 border border-border/60 transition-colors')
             },
               D.createElement(Nq, { name: 'check', size: 14 }),
-              updateAvail ? m('btnUpdate', 'Update Now') : m('btnApplyLang', 'Apply Language & Restart')
-            )
+              m('btnApplyLang', 'Apply Language & Restart')
+            ) : null
           ),
 
           D.createElement('div', { className: 'flex flex-wrap items-center gap-2' },
