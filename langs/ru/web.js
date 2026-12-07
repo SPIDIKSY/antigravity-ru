@@ -2979,10 +2979,10 @@ const RULES = [
       replace: function (m) {
         var dur = String(m[2] || "")
           .replace(/<1m/gi, "<1 мин")
-          .replace(/(\d+)\s*d\b/gi, "$1 д")
-          .replace(/(\d+)\s*h\b/gi, "$1 ч")
-          .replace(/(\d+)\s*m\b/gi, "$1 мин")
-          .replace(/(\d+)\s*s\b/gi, "$1 с")
+          .replace(/(\d+)\s*d(?=\s|\d|$)/gi, "$1 д ")
+          .replace(/(\d+)\s*h(?=\s|\d|$)/gi, "$1 ч ")
+          .replace(/(\d+)\s*m(?=\s|\d|$)/gi, "$1 мин ")
+          .replace(/(\d+)\s*s(?=\s|\d|$)/gi, "$1 с ")
           .replace(/\s+/g, " ")
           .trim();
         var prefix = m[1] ? "Лимит использования исчерпан. " : "";
@@ -2998,10 +2998,10 @@ const RULES = [
       replace: function (m) {
         var dur = String(m[1] || "")
           .replace(/<1m/gi, "<1 мин")
-          .replace(/(\d+)\s*d\b/gi, "$1 д")
-          .replace(/(\d+)\s*h\b/gi, "$1 ч")
-          .replace(/(\d+)\s*m\b/gi, "$1 мин")
-          .replace(/(\d+)\s*s\b/gi, "$1 с")
+          .replace(/(\d+)\s*d(?=\s|\d|$)/gi, "$1 д ")
+          .replace(/(\d+)\s*h(?=\s|\d|$)/gi, "$1 ч ")
+          .replace(/(\d+)\s*m(?=\s|\d|$)/gi, "$1 мин ")
+          .replace(/(\d+)\s*s(?=\s|\d|$)/gi, "$1 с ")
           .replace(/\s+/g, " ")
           .trim();
         return "Сброс через " + dur;
