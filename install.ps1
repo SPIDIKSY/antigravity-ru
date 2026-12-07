@@ -585,7 +585,7 @@ try {
         if ($LangCorePath -and (Test-Path $LangCorePath)) {
             Copy-Item -Path $LangCorePath -Destination (Join-Path $TargetBundle "core.json") -Force
         }
-        $packRev = 17
+        $packRev = 18
         $metaFile = Join-Path $TargetBundle "meta.json"
         if (Test-Path $metaFile) {
             try {

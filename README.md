@@ -55,14 +55,14 @@ If your Antigravity version is newer than the latest listed above, run with `-Fo
 <summary><b>Built-in Extras (Beyond Translation)</b></summary>
 <br>
 
-- **In-App Language & Update Manager** — switch between 13 languages, toggle automatic startup update checks, or restore original English in 1 click from `Help → Localization & Updates…` (Windows/Linux).
+- **In-App Language & Update Manager** — switch between 13 languages, toggle automatic startup update checks, toggle extra UI features individually, or restore original English in 1 click from `Help → Localization & Updates…` (Windows/Linux).
 - **Update Recovery Helper** — lightweight launcher helper outside the app folder: checks on startup if an IDE update wiped localization and offers 1-click update, compatibility carryover, or launching English.
-- **Pinned Projects & Project Collections** — versions `2.32.1`–`2.37.0` provide a separate "Pinned Projects" section. Starting with `2.38.0`, Antigravity's built-in pinning is combined with custom collapsible **Project Collections** and quick filter chips in the sidebar (right-click any project → **Collection**).
+- **Pinned Projects & Project Collections** — versions `2.32.1`–`2.37.0` provide a separate "Pinned Projects" section. Starting with `2.38.0`, Antigravity's built-in pinning is combined with custom collapsible **Project Collections** and quick filter chips in the sidebar (right-click any project → **Collection**), persisted in `~/.gemini/antigravity/project_collections.json`.
 - **Colored Mentions** — color-coded `@` and `/` context chips in chat and the "Add Context" menu (`2.28.0+`).
 - **My Prompts** — built-in prompt manager in Customizations and quick-insert button in the chat input bar (`2.33.0+`).
 - **Export Chat to Markdown** — copy or download any conversation as `.md` with selectable detail level and timestamps (`2.37.0+`).
 - **Context Window, Quotas & `/compact`** — live context usage badge in the composer with 5h/weekly model quotas and 1-click `/compact` action when context fills up (`2.38.0+`).
-- **Home Activity Card** — collapsible daily activity heatmap (`7d / 30d / 90d`), chat/step/streak counters, and model quotas on the new-chat screen (`2.38.0+`).
+- **Home Activity & Models Card** — GitHub-style daily activity heatmap (token & call history across years) plus per-model token/cache breakdown and quotas on the new-chat screen (`2.38.0+`).
 
 </details>
 

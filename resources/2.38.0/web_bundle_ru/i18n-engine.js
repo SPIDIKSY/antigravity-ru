@@ -276,6 +276,96 @@
     startObserver();
   }
 
+  (function initRuSettingsStore() {
+    const STORAGE_KEY = 'antigravity_ru_settings_v1';
+    const DEFAULTS = {
+      projectCollections: true,
+      homeActivityCard: true,
+      contextIndicator: true,
+      quickPrompts: true,
+      exportChat: true,
+      homeActivityCollapsed: false,
+      homeActivityTab: 'activity'
+    };
+    const listeners = new Set();
+    let version = 0;
+
+    function normalize(raw) {
+      const out = Object.assign({}, DEFAULTS);
+      if (raw && typeof raw === 'object') {
+        for (const k of Object.keys(DEFAULTS)) {
+          if (Object.prototype.hasOwnProperty.call(raw, k)) {
+            if (typeof DEFAULTS[k] === 'boolean') out[k] = !!raw[k];
+            else if (typeof raw[k] === 'string') out[k] = raw[k];
+          }
+        }
+      }
+      return out;
+    }
+
+    let state = (() => {
+      try {
+        const s = localStorage.getItem(STORAGE_KEY);
+        if (s) return normalize(JSON.parse(s));
+      } catch {}
+      return Object.assign({}, DEFAULTS);
+    })();
+
+    function notify() {
+      version += 1;
+      listeners.forEach(fn => { try { fn(version); } catch {} });
+    }
+
+    function writeCache(st) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(st)); } catch {}
+    }
+
+    try {
+      if (window.antigravityI18n && typeof window.antigravityI18n.getSettings === 'function') {
+        Promise.resolve(window.antigravityI18n.getSettings()).then((remote) => {
+          if (!remote || typeof remote !== 'object') return;
+          state = normalize(remote);
+          writeCache(state);
+          notify();
+        }).catch(() => {});
+      }
+      if (window.antigravityI18n && typeof window.antigravityI18n.onSettingsChanged === 'function') {
+        window.antigravityI18n.onSettingsChanged((remote) => {
+          if (!remote || typeof remote !== 'object') return;
+          state = normalize(remote);
+          writeCache(state);
+          notify();
+        });
+      }
+    } catch {}
+
+    window.__ruSettings = {
+      get() { return state; },
+      getVersion() { return version; },
+      isEnabled(key) { return state[key] !== false; },
+      set(patch) {
+        if (!patch || typeof patch !== 'object') return;
+        state = normalize(Object.assign({}, state, patch));
+        writeCache(state);
+        notify();
+        try {
+          if (window.antigravityI18n && typeof window.antigravityI18n.saveSettings === 'function') {
+            Promise.resolve(window.antigravityI18n.saveSettings(patch)).catch(() => {});
+          }
+        } catch {}
+      },
+      subscribe(fn) {
+        listeners.add(fn);
+        return () => listeners.delete(fn);
+      },
+      useVersion(D) {
+        const [v, setV] = D.useState(() => version);
+        D.useEffect(() => this.subscribe(setV), []);
+        return v;
+      }
+    };
+  })();
+
   function ensureCompatStyles() {
     if (
       typeof document === 'undefined' ||
@@ -371,34 +461,49 @@
         '[data-ru-ctx-compact-btn]:hover { background: var(--secondary); }',
         '[data-ru-ctx-compact-btn][data-urgent="1"] { background: var(--foreground); color: var(--background); border-color: transparent; }',
         '[data-ru-ctx-compact-btn][data-urgent="1"]:hover { opacity: 0.9; }',
-        '[data-ru-home-card] { width: 100%; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--border) 65%, transparent); background: color-mix(in srgb, var(--card) 85%, transparent); color: var(--foreground); overflow: hidden; box-sizing: border-box; }',
-        '[data-ru-home-card-head] { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; }',
+        '[data-ru-home-card] { width: 100%; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--border) 70%, transparent); background: color-mix(in srgb, var(--card) 92%, transparent); color: var(--foreground); overflow: hidden; box-sizing: border-box; }',
+        '[data-ru-home-card-head] { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; }',
         '[data-ru-home-card-title] { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: var(--foreground); min-width: 0; }',
-        '[data-ru-home-card-controls] { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }',
-        '[data-ru-home-range-group] { display: inline-flex; align-items: center; gap: 2px; padding: 2px; border-radius: 7px; background: color-mix(in srgb, var(--secondary) 60%, transparent); }',
-        '[data-ru-home-range-btn] { border: none; background: transparent; color: var(--muted-foreground); font-size: 10.5px; line-height: 14px; padding: 2px 7px; border-radius: 5px; cursor: pointer; transition: background-color 0.12s ease, color 0.12s ease; }',
-        '[data-ru-home-range-btn][data-active="1"] { background: var(--card); color: var(--foreground); font-weight: 500; }',
-        '[data-ru-home-body] { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 14px; padding: 10px 14px 12px; border-top: 1px solid color-mix(in srgb, var(--border) 45%, transparent); align-items: stretch; }',
-        '@media (max-width: 680px) { [data-ru-home-body] { grid-template-columns: minmax(0, 1fr); } }',
-        '[data-ru-home-left] { display: flex; flex-direction: column; justify-content: space-between; gap: 10px; min-width: 0; }',
-        '[data-ru-home-right] { display: flex; flex-direction: column; gap: 4px; min-width: 0; border-left: 1px solid color-mix(in srgb, var(--border) 45%, transparent); padding-left: 14px; }',
-        '[data-ru-home-right] > div { padding: 0 !important; }',
-        '@media (max-width: 680px) { [data-ru-home-right] { border-left: none; padding-left: 0; border-top: 1px solid color-mix(in srgb, var(--border) 45%, transparent); padding-top: 10px; } }',
-        '[data-ru-heatmap] { width: 100%; display: grid; gap: 3px; }',
-        '[data-ru-heatmap][data-range="90"] { grid-template-rows: repeat(7, 1fr); grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }',
-        '[data-ru-heatmap][data-range="30"] { grid-template-columns: repeat(10, minmax(0, 1fr)); grid-auto-flow: row; gap: 4px; }',
-        '[data-ru-heatmap][data-range="7"] { grid-template-columns: repeat(7, minmax(0, 1fr)); grid-auto-flow: row; gap: 6px; }',
-        '[data-ru-heatmap-cell] { width: 100%; border-radius: 3px; background: color-mix(in srgb, var(--muted) 75%, transparent); }',
-        '[data-ru-heatmap][data-range="90"] [data-ru-heatmap-cell] { aspect-ratio: 1 / 1; min-width: 8px; max-height: 15px; }',
-        '[data-ru-heatmap][data-range="30"] [data-ru-heatmap-cell] { height: 20px; border-radius: 4px; }',
-        '[data-ru-heatmap][data-range="7"] [data-ru-heatmap-cell] { height: 34px; border-radius: 6px; }',
-        '[data-ru-heatmap-cell][data-lvl="1"] { background: color-mix(in srgb, var(--primary, #6366f1) 28%, var(--muted)); }',
-        '[data-ru-heatmap-cell][data-lvl="2"] { background: color-mix(in srgb, var(--primary, #6366f1) 50%, var(--muted)); }',
-        '[data-ru-heatmap-cell][data-lvl="3"] { background: color-mix(in srgb, var(--primary, #6366f1) 75%, var(--muted)); }',
-        '[data-ru-heatmap-cell][data-lvl="4"] { background: var(--primary, #6366f1); }',
-        '[data-ru-home-stats] { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; font-size: 11px; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }',
-        '[data-ru-home-stats] > span { display: flex; align-items: center; justify-content: space-between; gap: 4px; padding: 4px 8px; border-radius: 7px; background: color-mix(in srgb, var(--secondary) 45%, transparent); border: 1px solid color-mix(in srgb, var(--border) 45%, transparent); min-width: 0; }',
-        '[data-ru-home-stats] strong { color: var(--foreground); font-weight: 600; }'
+        '[data-ru-home-card-controls] { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; flex-shrink: 0; }',
+        '[data-ru-home-tabs] { display: inline-flex; align-items: center; gap: 2px; padding: 2px; border-radius: 7px; background: color-mix(in srgb, var(--secondary) 65%, transparent); border: 1px solid color-mix(in srgb, var(--border) 45%, transparent); }',
+        '[data-ru-home-tab] { border: none; background: transparent; color: var(--muted-foreground); font-size: 11px; line-height: 15px; padding: 3px 9px; border-radius: 5px; cursor: pointer; transition: background-color 0.12s ease, color 0.12s ease; }',
+        '[data-ru-home-tab]:hover { color: var(--foreground); }',
+        '[data-ru-home-tab][data-active="1"] { background: var(--card); color: var(--foreground); font-weight: 500; box-shadow: 0 1px 2px rgba(0,0,0,0.18); }',
+        '[data-ru-home-years] { display: inline-flex; align-items: center; gap: 3px; }',
+        '[data-ru-home-year-btn] { border: 1px solid transparent; background: transparent; color: var(--muted-foreground); font-size: 11px; line-height: 14px; padding: 3px 8px; border-radius: 6px; cursor: pointer; font-variant-numeric: tabular-nums; transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease; }',
+        '[data-ru-home-year-btn]:hover { color: var(--foreground); background: color-mix(in srgb, var(--muted) 50%, transparent); }',
+        '[data-ru-home-year-btn][data-active="1"] { background: var(--secondary); color: var(--foreground); border-color: var(--border); font-weight: 500; }',
+        '[data-ru-home-body] { display: flex; flex-direction: column; gap: 10px; padding: 10px 12px 12px; border-top: 1px solid color-mix(in srgb, var(--border) 45%, transparent); }',
+        '[data-ru-gh-summary] { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 11.5px; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }',
+        '[data-ru-gh-summary] strong { color: var(--foreground); font-weight: 600; }',
+        '[data-ru-gh-wrap] { display: flex; align-items: flex-start; gap: 6px; overflow-x: auto; padding-bottom: 2px; }',
+        '[data-ru-gh-days] { display: grid; grid-template-rows: repeat(7, 10px); gap: 3px; padding-top: 16px; font-size: 9.5px; line-height: 10px; color: var(--muted-foreground); flex-shrink: 0; user-select: none; }',
+        '[data-ru-gh-days] > span { height: 10px; display: flex; align-items: center; }',
+        '[data-ru-gh-main] { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1 1 auto; }',
+        '[data-ru-gh-months] { display: grid; grid-auto-flow: column; grid-auto-columns: 13px; gap: 0; height: 12px; font-size: 9.5px; line-height: 12px; color: var(--muted-foreground); user-select: none; }',
+        '[data-ru-gh-months] > span { white-space: nowrap; overflow: visible; }',
+        '[data-ru-gh-grid] { display: grid; grid-template-rows: repeat(7, 10px); grid-auto-flow: column; grid-auto-columns: 10px; gap: 3px; }',
+        '[data-ru-heatmap-cell] { width: 10px; height: 10px; border-radius: 2px; background: color-mix(in srgb, var(--muted) 65%, transparent); border: 1px solid color-mix(in srgb, var(--border) 35%, transparent); box-sizing: border-box; }',
+        '[data-ru-heatmap-cell][data-empty="1"] { opacity: 0; pointer-events: none; }',
+        '[data-ru-heatmap-cell][data-lvl="1"] { background: #0e4429; border-color: rgba(255,255,255,0.06); }',
+        '[data-ru-heatmap-cell][data-lvl="2"] { background: #006d32; border-color: rgba(255,255,255,0.06); }',
+        '[data-ru-heatmap-cell][data-lvl="3"] { background: #26a641; border-color: rgba(255,255,255,0.08); }',
+        '[data-ru-heatmap-cell][data-lvl="4"] { background: #39d353; border-color: rgba(255,255,255,0.12); }',
+        '[data-ru-gh-footer] { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 11px; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }',
+        '[data-ru-gh-legend] { display: inline-flex; align-items: center; gap: 4px; font-size: 10px; color: var(--muted-foreground); }',
+        '[data-ru-gh-legend] [data-ru-heatmap-cell] { width: 10px; height: 10px; }',
+        '[data-ru-models-layout] { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 14px; align-items: start; }',
+        '@media (max-width: 720px) { [data-ru-models-layout] { grid-template-columns: minmax(0, 1fr); } }',
+        '[data-ru-models-list] { display: flex; flex-direction: column; gap: 8px; min-width: 0; }',
+        '[data-ru-model-row] { display: flex; flex-direction: column; gap: 4px; padding: 7px 9px; border-radius: 8px; border: 1px solid color-mix(in srgb, var(--border) 50%, transparent); background: color-mix(in srgb, var(--secondary) 35%, transparent); }',
+        '[data-ru-model-top] { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11.5px; }',
+        '[data-ru-model-name] { font-weight: 500; color: var(--foreground); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }',
+        '[data-ru-model-meta] { font-size: 10.5px; color: var(--muted-foreground); font-variant-numeric: tabular-nums; flex-shrink: 0; }',
+        '[data-ru-model-bar] { width: 100%; height: 4px; border-radius: 999px; background: color-mix(in srgb, var(--muted) 75%, transparent); overflow: hidden; }',
+        '[data-ru-model-bar-fill] { height: 100%; border-radius: 999px; background: #26a641; }',
+        '[data-ru-models-quotas] { border-left: 1px solid color-mix(in srgb, var(--border) 45%, transparent); padding-left: 12px; min-width: 0; }',
+        '[data-ru-models-quotas] > div { padding: 0 !important; }',
+        '@media (max-width: 720px) { [data-ru-models-quotas] { border-left: none; padding-left: 0; border-top: 1px solid color-mix(in srgb, var(--border) 45%, transparent); padding-top: 10px; } }'
       ].join('\n');
       const existing = document.getElementById('agy-ru-prism-compat');
       if (existing) {
@@ -1461,6 +1566,45 @@
           )
         ),
 
+        (() => {
+          if (!window.__ruSettings) return null;
+          window.__ruSettings.useVersion(D);
+          const cfg = window.__ruSettings.get();
+          const featureRows = [
+            { key: 'projectCollections', label: m('featProjectCollections', 'Project collections & quick filters in sidebar') },
+            { key: 'homeActivityCard', label: m('featHomeActivityCard', 'Activity & model usage statistics card on home screen') },
+            { key: 'contextIndicator', label: m('featContextIndicator', 'Context window usage indicator & /compact in chat') },
+            { key: 'quickPrompts', label: m('featQuickPrompts', 'Quick prompts library & composer button') },
+            { key: 'exportChat', label: m('featExportChat', 'Export conversation to Markdown') }
+          ];
+          return D.createElement('div', { className: 'flex flex-col gap-2.5 pt-3 border-t border-border/50' },
+            D.createElement('div', { className: 'text-xs font-medium text-foreground' }, m('featuresTitle', 'Extra features')),
+            featureRows.map(row => {
+              const enabled = cfg[row.key] !== false;
+              return D.createElement('div', { key: row.key, className: 'flex items-center justify-between gap-4' },
+                D.createElement('span', {
+                  onClick: () => window.__ruSettings.set({ [row.key]: !enabled }),
+                  className: 'text-xs text-secondary-foreground select-none cursor-pointer'
+                }, row.label),
+                D.createElement('button', {
+                  type: 'button',
+                  role: 'switch',
+                  'aria-checked': enabled,
+                  onClick: () => window.__ruSettings.set({ [row.key]: !enabled }),
+                  className: 'relative inline-flex items-center h-5 w-9 rounded-full transition-colors duration-200 shrink-0 cursor-pointer outline-none focus-visible:ring-1 focus-visible:ring-primary ' +
+                    (enabled ? 'bg-foreground' : 'bg-secondary border border-border')
+                },
+                  D.createElement('span', {
+                    className: 'inline-block h-3.5 w-3.5 rounded-full transition-transform duration-200 shadow-sm ' +
+                      (enabled ? 'bg-background' : 'bg-muted-foreground'),
+                    style: { transform: enabled ? 'translateX(19px)' : 'translateX(3px)' }
+                  })
+                )
+              );
+            })
+          );
+        })(),
+
         statusText && (!updateAvail || busy) ? D.createElement('div', { className: 'text-xs px-3 py-2 rounded-lg bg-secondary/50 border border-border/60 text-foreground' }, statusText) : null,
         errorText ? D.createElement('div', { className: 'text-xs px-3 py-2 rounded-lg bg-error/10 border border-error/30 text-error' }, errorText) : null
       );
@@ -1576,8 +1720,11 @@
     };
     let __PromptQuickButtonComp = null;
     window.__ruRenderPromptQuickButton = function renderPromptQuickButton(D, Nq, _lexicalRef, SI, TooltipComp) {
+      if (window.__ruSettings && !window.__ruSettings.isEnabled('quickPrompts')) return null;
       if (!__PromptQuickButtonComp) {
         __PromptQuickButtonComp = function PromptQuickButton({ D, Nq, SI, TooltipComp }) {
+          if (window.__ruSettings) window.__ruSettings.useVersion(D);
+          if (window.__ruSettings && !window.__ruSettings.isEnabled('quickPrompts')) return null;
           const [isOpen, setIsOpen] = D.useState(false);
       const [query, setQuery] = D.useState('');
       const [prompts, setPrompts] = D.useState(() => window.__ruPrompts.getPrompts());
@@ -2474,8 +2621,11 @@
 
     let __SidebarExportBtnComp = null;
     window.__ruRenderSidebarExportButton = function renderSidebarExportButton(D, Nq, BtnComp, cascadeId, title, TooltipComp) {
+      if (window.__ruSettings && !window.__ruSettings.isEnabled('exportChat')) return null;
       if (!__SidebarExportBtnComp) {
         __SidebarExportBtnComp = function SidebarExportButton({ D, Nq, BtnComp, cascadeId, title, TooltipComp }) {
+          if (window.__ruSettings) window.__ruSettings.useVersion(D);
+          if (window.__ruSettings && !window.__ruSettings.isEnabled('exportChat')) return null;
           const [busy, setBusy] = D.useState(false);
           const [done, setDone] = D.useState(false);
           const tooltipId = D.useId();
@@ -2515,8 +2665,11 @@
 
     let __ExportBtnComp = null;
     window.__ruRenderExportChatButton = function renderExportChatButton(D, Nq, TooltipComp) {
+      if (window.__ruSettings && !window.__ruSettings.isEnabled('exportChat')) return null;
       if (!__ExportBtnComp) {
         __ExportBtnComp = function ExportChatButton({ D, Nq, TooltipComp }) {
+          if (window.__ruSettings) window.__ruSettings.useVersion(D);
+          if (window.__ruSettings && !window.__ruSettings.isEnabled('exportChat')) return null;
           const [isOpen, setIsOpen] = D.useState(false);
           const [copied, setCopied] = D.useState(false);
           const [busy, setBusy] = D.useState(false);
@@ -2975,14 +3128,14 @@
     window.__ruUseProjectCollectionsVersion = function useProjectCollectionsVersion(D) {
       const [ver, setVer] = D.useState(() => api.getVersion());
       D.useEffect(() => api.subscribe(setVer), []);
-      return ver;
+      const sVer = window.__ruSettings ? window.__ruSettings.useVersion(D) : 0;
+      return ver + ':' + sVer;
     };
 
     window.__ruTransformSidebarItems = function transformSidebarItems(items, surface, groupBy, pinnedSet, projectIdsSet) {
       if (!Array.isArray(items) || surface !== 'sidebar' || groupBy !== 'project') return items;
+      if (window.__ruSettings && !window.__ruSettings.isEnabled('projectCollections')) return items;
       const st = api.getState();
-      const editor = api.getInlineEditor();
-      if (st.collections.length === 0 && !(editor && editor.mode === 'create')) return items;
 
       const mainIdx = items.findIndex(it =>
         it && it.type === 'section-header' && (
@@ -3105,6 +3258,7 @@
 
     let __AddColBtnComp = null;
     window.__ruRenderAddCollectionButton = function renderAddCollectionButton(D, Nq, TooltipComp) {
+      if (window.__ruSettings && !window.__ruSettings.isEnabled('projectCollections')) return null;
       if (!__AddColBtnComp) {
         __AddColBtnComp = function AddCollectionButton({ D, Nq, TooltipComp }) {
           const tipId = D.useId();
@@ -3218,6 +3372,7 @@
 
     window.__ruPushProjectCollectionMenuItems = function pushProjectCollectionMenuItems(items, projectId, D, Nq) {
       if (!Array.isArray(items) || !projectId) return items;
+      if (window.__ruSettings && !window.__ruSettings.isEnabled('projectCollections')) return items;
       const st = api.getState();
       const currentColId = st.assignments[projectId] || null;
       const subItems = [];
@@ -3293,22 +3448,15 @@
   })();
 
   (function initHomeActivityCardModule() {
-    const COLLAPSE_KEY = 'antigravity_ru_home_card_collapsed_v1';
-    const RANGE_KEY = 'antigravity_ru_home_card_range_v1';
+    const DEFAULT_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const DEFAULT_WEEKDAYS = ['Mon', 'Wed', 'Fri'];
 
-    function parseTimestampMs(ts) {
-      if (!ts) return 0;
-      if (typeof ts === 'number') return ts > 1e12 ? ts : ts * 1000;
-      if (typeof ts === 'string') {
-        const d = Date.parse(ts);
-        return Number.isNaN(d) ? 0 : d;
-      }
-      if (ts instanceof Date) return ts.getTime();
-      if (typeof ts === 'object') {
-        const sec = ts.seconds !== undefined ? Number(ts.seconds) : NaN;
-        if (!Number.isNaN(sec) && sec > 0) return sec * 1000;
-      }
-      return 0;
+    function formatTokensCompact(n) {
+      const num = Number(n) || 0;
+      if (num >= 1e9) return (num / 1e9).toFixed(2).replace(/\.00$/, '') + 'B';
+      if (num >= 1e6) return (num / 1e6).toFixed(1).replace(/\.0$/, '') + 'M';
+      if (num >= 1e3) return (num / 1e3).toFixed(1).replace(/\.0$/, '') + 'K';
+      return String(Math.round(num));
     }
 
     function dayKeyLocal(ms) {
@@ -3319,158 +3467,288 @@
       return y + '-' + m + '-' + day;
     }
 
-    function computeActivityData(summariesObj, daysCount) {
+    function computeGithubHeatmap(usageStats, selectedYear, monthNames) {
+      const months = Array.isArray(monthNames) && monthNames.length === 12 ? monthNames : DEFAULT_MONTHS;
+      const byDay = (usageStats && usageStats.byDay) || {};
       const now = new Date();
       now.setHours(12, 0, 0, 0);
-      const dayBuckets = new Map();
-      let totalConvos = 0;
-      let totalSteps = 0;
 
-      const list = summariesObj && typeof summariesObj === 'object' ? Object.values(summariesObj) : [];
-      for (const item of list) {
-        if (!item || typeof item !== 'object') continue;
-        const ms =
-          parseTimestampMs(item.lastModifiedTime) ||
-          parseTimestampMs(item.createdTime) ||
-          parseTimestampMs(item.trajectoryMetadata && item.trajectoryMetadata.createdAt);
-        if (!ms) continue;
-        const key = dayKeyLocal(ms);
-        const steps = typeof item.stepCount === 'number' && item.stepCount > 0 ? item.stepCount : 1;
-        const prev = dayBuckets.get(key) || { convos: 0, steps: 0 };
-        prev.convos += 1;
-        prev.steps += steps;
-        dayBuckets.set(key, prev);
+      let rangeStart;
+      let rangeEnd;
+      if (selectedYear && selectedYear !== 'last') {
+        const y = Number(selectedYear);
+        rangeStart = new Date(y, 0, 1, 12, 0, 0, 0);
+        rangeEnd = new Date(y, 11, 31, 12, 0, 0, 0);
+        if (rangeEnd > now) rangeEnd = new Date(now.getTime());
+      } else {
+        rangeEnd = new Date(now.getTime());
+        rangeStart = new Date(now.getTime());
+        rangeStart.setDate(rangeStart.getDate() - 364);
       }
 
-      const cells = [];
-      const dayMs = 86400000;
-      let maxScore = 0;
-      for (let offset = daysCount - 1; offset >= 0; offset--) {
-        const t = now.getTime() - offset * dayMs;
-        const key = dayKeyLocal(t);
-        const b = dayBuckets.get(key) || { convos: 0, steps: 0 };
-        totalConvos += b.convos;
-        totalSteps += b.steps;
-        const score = b.convos * 3 + Math.min(20, b.steps);
-        if (score > maxScore) maxScore = score;
-        cells.push({ key, convos: b.convos, steps: b.steps, score });
+      const gridStart = new Date(rangeStart.getTime());
+      gridStart.setDate(gridStart.getDate() - gridStart.getDay()); // Sunday
+      const gridEnd = new Date(rangeEnd.getTime());
+      gridEnd.setDate(gridEnd.getDate() + (6 - gridEnd.getDay())); // Saturday
+
+      const weeks = [];
+      const monthLabels = [];
+      let lastMonth = -1;
+      let totalTokens = 0;
+      let totalCache = 0;
+      let totalCalls = 0;
+      let maxTokens = 0;
+
+      const cur = new Date(gridStart.getTime());
+      let weekIdx = 0;
+      while (cur <= gridEnd) {
+        const weekCells = [];
+        let weekMonth = -1;
+        for (let dow = 0; dow < 7; dow++) {
+          const inRange = cur >= rangeStart && cur <= rangeEnd;
+          const key = dayKeyLocal(cur.getTime());
+          const rec = inRange ? byDay[key] : null;
+          const tokens = rec ? (Number(rec.tokens) || 0) : 0;
+          const calls = rec ? (Number(rec.calls) || 0) : 0;
+          const cache = rec ? (Number(rec.cacheReadTokens) || 0) : 0;
+          if (inRange) {
+            totalTokens += tokens;
+            totalCache += cache;
+            totalCalls += calls;
+            if (tokens > maxTokens) maxTokens = tokens;
+            if (cur.getDate() <= 7 && weekMonth === -1) weekMonth = cur.getMonth();
+          }
+          weekCells.push({ key, inRange, tokens, calls, cache, lvl: 0 });
+          cur.setDate(cur.getDate() + 1);
+        }
+        const firstInRange = weekCells.find(c => c.inRange);
+        const mIdx = weekMonth !== -1 ? weekMonth : (firstInRange ? Number(firstInRange.key.slice(5, 7)) - 1 : -1);
+        if (mIdx !== -1 && mIdx !== lastMonth) {
+          monthLabels.push({ weekIdx, label: months[mIdx] || '' });
+          lastMonth = mIdx;
+        } else {
+          monthLabels.push({ weekIdx, label: '' });
+        }
+        weeks.push(weekCells);
+        weekIdx += 1;
       }
 
-      for (const c of cells) {
-        if (c.convos === 0) c.lvl = 0;
-        else if (maxScore <= 4) c.lvl = 2;
-        else {
-          const r = c.score / maxScore;
-          c.lvl = r >= 0.75 ? 4 : r >= 0.45 ? 3 : r >= 0.2 ? 2 : 1;
+      for (const w of weeks) {
+        for (const c of w) {
+          if (!c.inRange || (c.tokens <= 0 && c.calls <= 0)) {
+            c.lvl = 0;
+          } else if (maxTokens <= 0) {
+            c.lvl = c.calls >= 8 ? 4 : c.calls >= 4 ? 3 : c.calls >= 2 ? 2 : 1;
+          } else {
+            const ratio = c.tokens / maxTokens;
+            c.lvl = ratio >= 0.72 ? 4 : ratio >= 0.42 ? 3 : ratio >= 0.16 ? 2 : 1;
+          }
         }
       }
 
       let streak = 0;
+      const dayMs = 86400000;
       for (let offset = 0; offset < 365; offset++) {
         const key = dayKeyLocal(now.getTime() - offset * dayMs);
-        const b = dayBuckets.get(key);
-        if (b && b.convos > 0) {
-          streak += 1;
-        } else if (offset === 0) {
-          continue;
-        } else {
-          break;
-        }
+        const rec = byDay[key];
+        if (rec && (rec.calls > 0 || rec.tokens > 0)) streak += 1;
+        else if (offset === 0) continue;
+        else break;
       }
 
-      return { cells, totalConvos, totalSteps, streak };
+      return { weeks, monthLabels, totalTokens, totalCache, totalCalls, streak };
     }
 
-    window.__ruComputeActivityData = computeActivityData;
+    window.__ruComputeActivityData = computeGithubHeatmap;
 
     let __HomeActivityComp = null;
     window.__ruRenderHomeActivityCard = function renderHomeActivityCard(D, Nq, useSelector, selectSummaries, QuotaComp) {
+      if (window.__ruSettings && !window.__ruSettings.isEnabled('homeActivityCard')) return null;
       if (!__HomeActivityComp) {
         __HomeActivityComp = function HomeActivityCard({ D, Nq, useSelector, selectSummaries, QuotaComp }) {
-          const [collapsed, setCollapsed] = D.useState(() => {
-            try { return localStorage.getItem(COLLAPSE_KEY) === '1'; } catch { return false; }
-          });
-          const [rangeDays, setRangeDays] = D.useState(() => {
-            try {
-              const v = Number(localStorage.getItem(RANGE_KEY));
-              return (v === 7 || v === 30 || v === 90) ? v : 90;
-            } catch { return 90; }
-          });
+          if (window.__ruSettings) window.__ruSettings.useVersion(D);
+          if (window.__ruSettings && !window.__ruSettings.isEnabled('homeActivityCard')) return null;
+
+          const cfg = window.__ruSettings ? window.__ruSettings.get() : {};
+          const collapsed = !!cfg.homeActivityCollapsed;
+          const activeTab = cfg.homeActivityTab === 'models' ? 'models' : 'activity';
+          const [selectedYear, setSelectedYear] = D.useState('last');
+          const [usageStats, setUsageStats] = D.useState(null);
 
           const summariesState = typeof useSelector === 'function' && typeof selectSummaries === 'function'
             ? useSelector(selectSummaries)
             : null;
-          const summaries = (summariesState && summariesState.summaries) || {};
+          const summariesCount = summariesState && summariesState.summaries ? Object.keys(summariesState.summaries).length : 0;
 
-          const stats = D.useMemo(
-            () => computeActivityData(summaries, rangeDays),
-            [summaries, rangeDays]
+          D.useEffect(() => {
+            let alive = true;
+            if (window.antigravityI18n && typeof window.antigravityI18n.getUsageStats === 'function') {
+              Promise.resolve(window.antigravityI18n.getUsageStats()).then((res) => {
+                if (alive && res && typeof res === 'object') setUsageStats(res);
+              }).catch(() => {});
+            }
+            return () => { alive = false; };
+          }, [summariesCount]);
+
+          const years = (usageStats && Array.isArray(usageStats.years) && usageStats.years.length > 0)
+            ? usageStats.years
+            : [String(new Date().getFullYear())];
+
+          const heatmap = D.useMemo(
+            () => computeGithubHeatmap(usageStats, selectedYear, UI.activityMonths),
+            [usageStats, selectedYear]
           );
 
-          const toggleCollapsed = () => {
-            setCollapsed(prev => {
-              const next = !prev;
-              try { localStorage.setItem(COLLAPSE_KEY, next ? '1' : '0'); } catch {}
-              return next;
-            });
-          };
+          const modelsList = D.useMemo(() => {
+            if (!usageStats) return [];
+            if (selectedYear !== 'last' && usageStats.byYearModel && Array.isArray(usageStats.byYearModel[selectedYear])) {
+              return usageStats.byYearModel[selectedYear];
+            }
+            return Array.isArray(usageStats.byModel) ? usageStats.byModel : [];
+          }, [usageStats, selectedYear]);
 
-          const selectRange = (d) => {
-            setRangeDays(d);
-            try { localStorage.setItem(RANGE_KEY, String(d)); } catch {}
-          };
+          const maxModelTokens = modelsList.length > 0 ? (modelsList[0].totalTokens || 1) : 1;
+          const weekdays = Array.isArray(UI.activityWeekdays) && UI.activityWeekdays.length === 3 ? UI.activityWeekdays : DEFAULT_WEEKDAYS;
 
-          const rangeOptions = [
-            { d: 7, label: UI.activityRange7d || '7d' },
-            { d: 30, label: UI.activityRange30d || '30d' },
-            { d: 90, label: UI.activityRange90d || '90d' }
-          ];
+          const setCollapsed = (next) => {
+            if (window.__ruSettings) window.__ruSettings.set({ homeActivityCollapsed: !!next });
+          };
+          const setTab = (tab) => {
+            if (window.__ruSettings) window.__ruSettings.set({ homeActivityTab: tab });
+          };
 
           return D.createElement('div', { 'data-ru-home-card': '1' },
             D.createElement('div', { 'data-ru-home-card-head': '1' },
               D.createElement('button', {
                 type: 'button',
-                onClick: toggleCollapsed,
+                onClick: () => setCollapsed(!collapsed),
                 style: { background: 'transparent', border: 'none', padding: 0, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '6px', color: 'inherit' }
               },
                 D.createElement(Nq, { name: collapsed ? 'chevron_right' : 'keyboard_arrow_down', size: 14, className: 'text-muted-foreground shrink-0' }),
                 D.createElement(Nq, { name: 'speed', size: 14, className: 'text-muted-foreground shrink-0' }),
-                D.createElement('span', { 'data-ru-home-card-title': '1' }, UI.activityTitle || 'Activity & Quotas')
+                D.createElement('span', { 'data-ru-home-card-title': '1' }, UI.activityTitle || 'Activity & Models')
               ),
               !collapsed && D.createElement('div', { 'data-ru-home-card-controls': '1' },
-                D.createElement('div', { 'data-ru-home-range-group': '1' },
-                  rangeOptions.map(opt =>
+                D.createElement('div', { 'data-ru-home-tabs': '1' },
+                  D.createElement('button', {
+                    type: 'button',
+                    'data-ru-home-tab': 'activity',
+                    'data-active': activeTab === 'activity' ? '1' : '0',
+                    onClick: () => setTab('activity')
+                  }, UI.activityTabActivity || 'Activity'),
+                  D.createElement('button', {
+                    type: 'button',
+                    'data-ru-home-tab': 'models',
+                    'data-active': activeTab === 'models' ? '1' : '0',
+                    onClick: () => setTab('models')
+                  }, UI.activityTabModels || 'Models')
+                ),
+                D.createElement('div', { 'data-ru-home-years': '1' },
+                  D.createElement('button', {
+                    type: 'button',
+                    'data-ru-home-year-btn': 'last',
+                    'data-active': selectedYear === 'last' ? '1' : '0',
+                    onClick: () => setSelectedYear('last')
+                  }, UI.activityLastYear || 'Last year'),
+                  years.slice(0, 3).map(yr =>
                     D.createElement('button', {
-                      key: opt.d,
+                      key: yr,
                       type: 'button',
-                      'data-ru-home-range-btn': String(opt.d),
-                      'data-active': rangeDays === opt.d ? '1' : '0',
-                      onClick: () => selectRange(opt.d)
-                    }, opt.label)
+                      'data-ru-home-year-btn': yr,
+                      'data-active': selectedYear === yr ? '1' : '0',
+                      onClick: () => setSelectedYear(yr)
+                    }, yr)
                   )
                 )
               )
             ),
-            !collapsed && D.createElement('div', { 'data-ru-home-body': '1' },
-              D.createElement('div', { 'data-ru-home-left': '1' },
-                D.createElement('div', { 'data-ru-heatmap': '1', 'data-range': String(rangeDays) },
-                  stats.cells.map(cell =>
-                    D.createElement('div', {
-                      key: cell.key,
-                      'data-ru-heatmap-cell': '1',
-                      'data-lvl': String(cell.lvl),
-                      title: cell.key + ': ' + cell.convos + ' ' + (UI.activityChatsUnit || 'chats') + ', ' + cell.steps + ' ' + (UI.activityStepsUnit || 'steps')
-                    })
-                  )
+            !collapsed && activeTab === 'activity' && D.createElement('div', { 'data-ru-home-body': '1' },
+              D.createElement('div', { 'data-ru-gh-summary': '1' },
+                D.createElement('span', null,
+                  D.createElement('strong', null, formatTokensCompact(heatmap.totalTokens)),
+                  ' ' + (UI.activityTokensLabel || 'tokens') + ' · ',
+                  D.createElement('strong', null, heatmap.totalCalls),
+                  ' ' + (UI.activityCallsLabel || 'calls')
                 ),
-                D.createElement('div', { 'data-ru-home-stats': '1' },
-                  D.createElement('span', null, (UI.activityChatsLabel || 'Chats') + ': ', D.createElement('strong', null, stats.totalConvos)),
-                  D.createElement('span', null, (UI.activityStepsLabel || 'Steps') + ': ', D.createElement('strong', null, stats.totalSteps)),
-                  D.createElement('span', null, (UI.activityStreakLabel || 'Streak') + ': ', D.createElement('strong', null, stats.streak + ' ' + (UI.activityDaysShort || 'd')))
+                D.createElement('span', null,
+                  (UI.activityStreakLabel || 'Streak') + ': ',
+                  D.createElement('strong', null, heatmap.streak + ' ' + (UI.activityDaysShort || 'd'))
                 )
               ),
-              QuotaComp && D.createElement('div', { 'data-ru-home-right': '1' },
-                D.createElement(QuotaComp, null)
+              D.createElement('div', { 'data-ru-gh-wrap': '1' },
+                D.createElement('div', { 'data-ru-gh-days': '1' },
+                  D.createElement('span', null, ''),
+                  D.createElement('span', null, weekdays[0]),
+                  D.createElement('span', null, ''),
+                  D.createElement('span', null, weekdays[1]),
+                  D.createElement('span', null, ''),
+                  D.createElement('span', null, weekdays[2]),
+                  D.createElement('span', null, '')
+                ),
+                D.createElement('div', { 'data-ru-gh-main': '1' },
+                  D.createElement('div', { 'data-ru-gh-months': '1' },
+                    heatmap.monthLabels.map(m =>
+                      D.createElement('span', { key: m.weekIdx }, m.label)
+                    )
+                  ),
+                  D.createElement('div', { 'data-ru-gh-grid': '1' },
+                    heatmap.weeks.flatMap((week, wi) =>
+                      week.map((cell, di) =>
+                        D.createElement('div', {
+                          key: wi + '-' + di,
+                          'data-ru-heatmap-cell': '1',
+                          'data-empty': cell.inRange ? '0' : '1',
+                          'data-lvl': String(cell.lvl),
+                          title: cell.inRange
+                            ? (cell.key + ': ' + formatTokensCompact(cell.tokens) + ' ' + (UI.activityTokensLabel || 'tokens') + ' · ' + cell.calls + ' ' + (UI.activityCallsLabel || 'calls'))
+                            : ''
+                        })
+                      )
+                    )
+                  )
+                )
+              ),
+              D.createElement('div', { 'data-ru-gh-footer': '1' },
+                D.createElement('span', null,
+                  (UI.activityChatsLabel || 'Chats') + ': ',
+                  D.createElement('strong', null, (usageStats && usageStats.totalConvos) || summariesCount),
+                  ' · ',
+                  (UI.activityCacheLabel || 'Cache') + ': ',
+                  D.createElement('strong', null, formatTokensCompact(heatmap.totalCache))
+                ),
+                D.createElement('div', { 'data-ru-gh-legend': '1' },
+                  D.createElement('span', null, UI.activityLess || 'Less'),
+                  [0, 1, 2, 3, 4].map(lvl =>
+                    D.createElement('div', { key: lvl, 'data-ru-heatmap-cell': '1', 'data-lvl': String(lvl) })
+                  ),
+                  D.createElement('span', null, UI.activityMore || 'More')
+                )
+              )
+            ),
+            !collapsed && activeTab === 'models' && D.createElement('div', { 'data-ru-home-body': '1' },
+              D.createElement('div', { 'data-ru-models-layout': '1' },
+                D.createElement('div', { 'data-ru-models-list': '1' },
+                  modelsList.length === 0
+                    ? D.createElement('div', { className: 'text-xs text-muted-foreground py-2' }, UI.activityNoModels || 'No model usage recorded yet')
+                    : modelsList.slice(0, 6).map(item => {
+                        const pct = Math.max(4, Math.round((item.totalTokens / maxModelTokens) * 100));
+                        const cachePct = item.totalTokens > 0 ? Math.round((item.cacheReadTokens / item.totalTokens) * 100) : 0;
+                        return D.createElement('div', { key: item.model, 'data-ru-model-row': '1' },
+                          D.createElement('div', { 'data-ru-model-top': '1' },
+                            D.createElement('span', { 'data-ru-model-name': '1', title: item.model }, item.model),
+                            D.createElement('span', { 'data-ru-model-meta': '1' },
+                              formatTokensCompact(item.totalTokens) + ' · ' + item.calls + ' ' + (UI.activityCallsLabel || 'calls') + ' · ' + cachePct + '% ' + (UI.activityCacheLabel || 'cache')
+                            )
+                          ),
+                          D.createElement('div', { 'data-ru-model-bar': '1' },
+                            D.createElement('div', { 'data-ru-model-bar-fill': '1', style: { width: pct + '%' } })
+                          )
+                        );
+                      })
+                ),
+                QuotaComp && D.createElement('div', { 'data-ru-models-quotas': '1' },
+                  D.createElement(QuotaComp, null)
+                )
               )
             )
           );

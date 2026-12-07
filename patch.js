@@ -765,6 +765,248 @@ function writeSharedCollections(payload) {
   return { ok: true };
 }
 
+const DEFAULT_RU_SETTINGS = {
+  projectCollections: true,
+  homeActivityCard: true,
+  contextIndicator: true,
+  quickPrompts: true,
+  exportChat: true,
+  homeActivityCollapsed: false,
+  homeActivityTab: "activity"
+};
+
+function resolveSharedSettingsPath() {
+  return path.join(os.homedir(), ".gemini", "antigravity", "ru_settings.json");
+}
+
+function readSharedSettings() {
+  const out = Object.assign({}, DEFAULT_RU_SETTINGS);
+  try {
+    const filePath = resolveSharedSettingsPath();
+    if (fs.existsSync(filePath)) {
+      const parsed = JSON.parse(fs.readFileSync(filePath, "utf8"));
+      if (parsed && typeof parsed === "object") {
+        for (const k of Object.keys(DEFAULT_RU_SETTINGS)) {
+          if (Object.prototype.hasOwnProperty.call(parsed, k)) {
+            if (typeof DEFAULT_RU_SETTINGS[k] === "boolean") out[k] = !!parsed[k];
+            else if (typeof parsed[k] === "string") out[k] = parsed[k];
+          }
+        }
+      }
+    }
+  } catch {}
+  return out;
+}
+
+function writeSharedSettings(patch) {
+  const next = readSharedSettings();
+  if (patch && typeof patch === "object") {
+    for (const k of Object.keys(DEFAULT_RU_SETTINGS)) {
+      if (Object.prototype.hasOwnProperty.call(patch, k)) {
+        if (typeof DEFAULT_RU_SETTINGS[k] === "boolean") next[k] = !!patch[k];
+        else if (typeof patch[k] === "string") next[k] = patch[k];
+      }
+    }
+  }
+  const filePath = resolveSharedSettingsPath();
+  const dir = path.dirname(filePath);
+  if (!fs.existsSync(dir)) {
+    fs.mkdirSync(dir, { recursive: true });
+  }
+  const data = JSON.stringify(next, null, 2) + "\\n";
+  try {
+    atomicWrite(filePath, data);
+  } catch (e) {
+    const code = e && e.code;
+    if (code === "EPERM" || code === "EACCES" || code === "EBUSY") {
+      fs.writeFileSync(filePath, data, "utf8");
+    } else {
+      throw e;
+    }
+  }
+  try {
+    for (const win of electron_1.BrowserWindow.getAllWindows()) {
+      if (win && !win.isDestroyed() && win.webContents && !win.webContents.isDestroyed()) {
+        win.webContents.send("i18n:settings-changed", next);
+      }
+    }
+  } catch {}
+  return { ok: true, settings: next };
+}
+
+const usageFileCache = new Map();
+
+function formatLocalDateKey(isoStr) {
+  const ts = Date.parse(isoStr);
+  if (!Number.isFinite(ts)) return null;
+  const d = new Date(ts);
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return { dateKey: y + "-" + m + "-" + day, year: String(y) };
+}
+
+function parseTranscriptStats(filePath, sig) {
+  const cached = usageFileCache.get(filePath);
+  if (cached && cached.sig === sig) return cached.stats;
+
+  const byDay = {};
+  const byModel = {};
+  const byYearModel = {};
+  let hasActivity = false;
+
+  try {
+    const raw = fs.readFileSync(filePath, "utf8");
+    const lines = raw.split(/\\r?\\n/);
+    for (let i = 0; i < lines.length; i++) {
+      const ln = lines[i];
+      if (!ln || ln[0] !== "{") continue;
+      let obj;
+      try { obj = JSON.parse(ln); } catch { continue; }
+      if (!obj || typeof obj !== "object") continue;
+      const hasTokens = obj.type === "PLANNER_RESPONSE" || obj.input_tokens !== undefined || obj.output_tokens !== undefined;
+      if (!hasTokens) continue;
+      const dt = formatLocalDateKey(obj.created_at);
+      if (!dt) continue;
+      hasActivity = true;
+
+      const inp = Number(obj.input_tokens) || 0;
+      const out = Number(obj.output_tokens) || 0;
+      const cache = Number(obj.cache_read_tokens) || 0;
+      const total = inp + out + cache;
+      const modelName = (typeof obj.model === "string" && obj.model.trim()) ? obj.model.trim() : "unknown";
+
+      if (!byDay[dt.dateKey]) {
+        byDay[dt.dateKey] = { tokens: 0, inputTokens: 0, outputTokens: 0, cacheReadTokens: 0, calls: 0 };
+      }
+      const dRec = byDay[dt.dateKey];
+      dRec.tokens += total;
+      dRec.inputTokens += inp;
+      dRec.outputTokens += out;
+      dRec.cacheReadTokens += cache;
+      dRec.calls += 1;
+
+      if (!byModel[modelName]) {
+        byModel[modelName] = { model: modelName, calls: 0, inputTokens: 0, outputTokens: 0, cacheReadTokens: 0, totalTokens: 0 };
+      }
+      const mRec = byModel[modelName];
+      mRec.calls += 1;
+      mRec.inputTokens += inp;
+      mRec.outputTokens += out;
+      mRec.cacheReadTokens += cache;
+      mRec.totalTokens += total;
+
+      if (!byYearModel[dt.year]) byYearModel[dt.year] = {};
+      if (!byYearModel[dt.year][modelName]) {
+        byYearModel[dt.year][modelName] = { model: modelName, calls: 0, inputTokens: 0, outputTokens: 0, cacheReadTokens: 0, totalTokens: 0 };
+      }
+      const ymRec = byYearModel[dt.year][modelName];
+      ymRec.calls += 1;
+      ymRec.inputTokens += inp;
+      ymRec.outputTokens += out;
+      ymRec.cacheReadTokens += cache;
+      ymRec.totalTokens += total;
+    }
+  } catch {}
+
+  const stats = { byDay, byModel, byYearModel, hasActivity };
+  usageFileCache.set(filePath, { sig, stats });
+  return stats;
+}
+
+function readUsageStats() {
+  const brainDir = path.join(os.homedir(), ".gemini", "antigravity", "brain");
+  const byDay = {};
+  const byModelMap = {};
+  const byYearModelMap = {};
+  const yearsSet = new Set();
+  let totalTokens = 0;
+  let totalCacheTokens = 0;
+  let totalCalls = 0;
+  let totalConvos = 0;
+
+  try {
+    if (fs.existsSync(brainDir)) {
+      const entries = fs.readdirSync(brainDir, { withFileTypes: true });
+      for (const ent of entries) {
+        if (!ent || !ent.isDirectory()) continue;
+        const tp = path.join(brainDir, ent.name, ".system_generated", "logs", "transcript.jsonl");
+        let st;
+        try {
+          if (!fs.existsSync(tp)) continue;
+          st = fs.statSync(tp);
+        } catch { continue; }
+        const sig = String(st.mtimeMs) + ":" + String(st.size);
+        const parsed = parseTranscriptStats(tp, sig);
+        if (parsed.hasActivity) totalConvos += 1;
+
+        for (const [dateKey, rec] of Object.entries(parsed.byDay)) {
+          yearsSet.add(dateKey.slice(0, 4));
+          if (!byDay[dateKey]) {
+            byDay[dateKey] = { tokens: 0, inputTokens: 0, outputTokens: 0, cacheReadTokens: 0, calls: 0 };
+          }
+          const dTarget = byDay[dateKey];
+          dTarget.tokens += rec.tokens;
+          dTarget.inputTokens += rec.inputTokens;
+          dTarget.outputTokens += rec.outputTokens;
+          dTarget.cacheReadTokens += rec.cacheReadTokens;
+          dTarget.calls += rec.calls;
+          totalTokens += rec.tokens;
+          totalCacheTokens += rec.cacheReadTokens;
+          totalCalls += rec.calls;
+        }
+
+        for (const [modelName, mRec] of Object.entries(parsed.byModel)) {
+          if (!byModelMap[modelName]) {
+            byModelMap[modelName] = { model: modelName, calls: 0, inputTokens: 0, outputTokens: 0, cacheReadTokens: 0, totalTokens: 0 };
+          }
+          const t = byModelMap[modelName];
+          t.calls += mRec.calls;
+          t.inputTokens += mRec.inputTokens;
+          t.outputTokens += mRec.outputTokens;
+          t.cacheReadTokens += mRec.cacheReadTokens;
+          t.totalTokens += mRec.totalTokens;
+        }
+
+        for (const [yr, mMap] of Object.entries(parsed.byYearModel)) {
+          if (!byYearModelMap[yr]) byYearModelMap[yr] = {};
+          for (const [modelName, mRec] of Object.entries(mMap)) {
+            if (!byYearModelMap[yr][modelName]) {
+              byYearModelMap[yr][modelName] = { model: modelName, calls: 0, inputTokens: 0, outputTokens: 0, cacheReadTokens: 0, totalTokens: 0 };
+            }
+            const t = byYearModelMap[yr][modelName];
+            t.calls += mRec.calls;
+            t.inputTokens += mRec.inputTokens;
+            t.outputTokens += mRec.outputTokens;
+            t.cacheReadTokens += mRec.cacheReadTokens;
+            t.totalTokens += mRec.totalTokens;
+          }
+        }
+      }
+    }
+  } catch {}
+
+  const byModel = Object.values(byModelMap).sort((a, b) => b.totalTokens - a.totalTokens);
+  const byYearModel = {};
+  for (const [yr, mMap] of Object.entries(byYearModelMap)) {
+    byYearModel[yr] = Object.values(mMap).sort((a, b) => b.totalTokens - a.totalTokens);
+  }
+  const curYear = String(new Date().getFullYear());
+  yearsSet.add(curYear);
+  const years = Array.from(yearsSet).sort((a, b) => b.localeCompare(a));
+
+  return {
+    byDay,
+    byModel,
+    byYearModel,
+    years,
+    totalTokens,
+    totalCacheTokens,
+    totalCalls,
+    totalConvos
+  };
+}
+
 function registerIpcHandlers() {
   if (ipcRegistered) return;
   ipcRegistered = true;
@@ -887,6 +1129,30 @@ function registerIpcHandlers() {
       return writeSharedCollections(payload);
     } catch (e) {
       return { ok: false, error: (e && e.message) || String(e) };
+    }
+  });
+
+  ipc.handle("i18n:get-settings", () => {
+    try {
+      return readSharedSettings();
+    } catch {
+      return Object.assign({}, DEFAULT_RU_SETTINGS);
+    }
+  });
+
+  ipc.handle("i18n:save-settings", (_event, patch) => {
+    try {
+      return writeSharedSettings(patch);
+    } catch (e) {
+      return { ok: false, error: (e && e.message) || String(e) };
+    }
+  });
+
+  ipc.handle("i18n:get-usage-stats", () => {
+    try {
+      return readUsageStats();
+    } catch {
+      return { byDay: {}, byModel: [], byYearModel: {}, years: [String(new Date().getFullYear())], totalTokens: 0, totalCacheTokens: 0, totalCalls: 0, totalConvos: 0 };
     }
   });
 }
@@ -1068,6 +1334,14 @@ electron_1.contextBridge.exposeInMainWorld('antigravityI18n', {
         electron_1.ipcRenderer.on('i18n:collections-changed', handler);
         return () => electron_1.ipcRenderer.removeListener('i18n:collections-changed', handler);
     },
+    getSettings: () => electron_1.ipcRenderer.invoke('i18n:get-settings'),
+    saveSettings: (patch) => electron_1.ipcRenderer.invoke('i18n:save-settings', patch),
+    onSettingsChanged: (cb) => {
+        const handler = (_e, st) => { try { cb(st); } catch {} };
+        electron_1.ipcRenderer.on('i18n:settings-changed', handler);
+        return () => electron_1.ipcRenderer.removeListener('i18n:settings-changed', handler);
+    },
+    getUsageStats: () => electron_1.ipcRenderer.invoke('i18n:get-usage-stats'),
     openRelease: (url) => electron_1.ipcRenderer.invoke('i18n:open-release', url),
     onUpdateStatus: (cb) => {
         const handler = (_e, st) => { try { cb(st); } catch {} };
