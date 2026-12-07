@@ -3579,7 +3579,13 @@
             : tone === 'warn'
               ? (UI.contextStatusWarn || 'WARN')
               : (UI.contextStatusOk || 'OK');
-          const fillH = Math.min(100, Math.max(pct, 3));
+          let instrPct = maxTok > 0 ? Math.min(100, Math.max(0, (instrTok / maxTok) * 100)) : 0;
+          if (instrTok > 0 && instrPct < 1.5) instrPct = 1.5;
+          let convPct = maxTok > 0 ? Math.min(Math.max(0, 100 - instrPct), Math.max(0, (convTok / maxTok) * 100)) : Math.min(100, Math.max(0, pct));
+          if (convTok > 0 && convPct < 1.5 && instrPct < 98.5) convPct = Math.min(100 - instrPct, 1.5);
+          const freeCaption = maxTok > 0
+            ? (formatCtxTok(freeTok) + ' ' + String(UI.contextFreeLabel || 'Free').toLowerCase())
+            : '';
 
           const handleCompact = (e) => {
             if (e && e.stopPropagation) e.stopPropagation();
@@ -3592,61 +3598,66 @@
           };
 
           return D.createElement('div', { 'data-ru-ctx-panel': '1' },
-            D.createElement('div', { 'data-ru-ctx-main': '1' },
-              D.createElement('div', { 'data-ru-ctx-tube-col': '1' },
-                D.createElement('div', { 'data-ru-ctx-tube-top': '1' },
-                  D.createElement('span', null, maxTok > 0 ? formatCtxTok(maxTok) : '—'),
-                  D.createElement('strong', null, pct + '%')
-                ),
-                D.createElement('div', { 'data-ru-ctx-tube-stage': '1' },
-                  D.createElement('div', { 'data-ru-ctx-tube': '1' },
-                    D.createElement('div', {
-                      'data-ru-ctx-tube-fill': '1',
-                      'data-tone': tone,
-                      style: { height: fillH + '%' }
-                    })
-                  ),
-                  maxTok > 0 && D.createElement('div', { 'data-ru-ctx-ticks': '1' },
-                    D.createElement('span', null, formatCtxTok(maxTok * 0.75)),
-                    D.createElement('span', null, formatCtxTok(maxTok * 0.5)),
-                    D.createElement('span', null, formatCtxTok(maxTok * 0.25))
-                  )
-                ),
-                D.createElement('div', { 'data-ru-ctx-status': '1', 'data-tone': tone }, statusLabel)
-              ),
-              D.createElement('div', { 'data-ru-ctx-detail-col': '1' },
-                D.createElement('div', { 'data-ru-ctx-head': '1' },
+            D.createElement('div', { 'data-ru-ctx-body': '1' },
+              D.createElement('div', { 'data-ru-ctx-head': '1' },
+                D.createElement('div', { 'data-ru-ctx-head-left': '1' },
                   D.createElement('span', { 'data-ru-ctx-head-title': '1' }, UI.contextWindowTitle || 'Context Window'),
-                  D.createElement('span', { 'data-ru-ctx-head-val': '1' },
-                    maxTok > 0 ? (formatCtxTok(usedTok) + ' / ' + formatCtxTok(maxTok)) : (pct + '%')
-                  )
+                  D.createElement('span', { 'data-ru-ctx-status': '1', 'data-tone': tone }, statusLabel)
                 ),
-                maxTok > 0 && D.createElement('div', { 'data-ru-ctx-rows': '1' },
-                  D.createElement('div', { 'data-ru-ctx-row': '1' },
-                    D.createElement('span', { 'data-ru-ctx-row-left': '1' },
-                      D.createElement('span', { 'data-ru-ctx-dot': 'instr' }),
-                      UI.contextInstrLabel || 'Instructions'
-                    ),
-                    D.createElement('span', { 'data-ru-ctx-row-val': '1' }, formatCtxTok(instrTok))
-                  ),
-                  D.createElement('div', { 'data-ru-ctx-row': '1' },
-                    D.createElement('span', { 'data-ru-ctx-row-left': '1' },
-                      D.createElement('span', { 'data-ru-ctx-dot': 'conv' }),
-                      UI.contextConvLabel || 'Conversation'
-                    ),
-                    D.createElement('span', { 'data-ru-ctx-row-val': '1' }, formatCtxTok(convTok))
-                  ),
-                  D.createElement('div', { 'data-ru-ctx-row': '1' },
-                    D.createElement('span', { 'data-ru-ctx-row-left': '1' },
-                      D.createElement('span', { 'data-ru-ctx-dot': 'free' }),
-                      UI.contextFreeLabel || 'Free'
-                    ),
-                    D.createElement('span', { 'data-ru-ctx-row-val': '1' }, formatCtxTok(freeTok))
-                  )
+                D.createElement('span', { 'data-ru-ctx-pct': '1', 'data-tone': tone }, pct + '%')
+              ),
+              D.createElement('div', { 'data-ru-ctx-bar-section': '1' },
+                D.createElement('div', { 'data-ru-ctx-bar': '1' },
+                  maxTok > 0
+                    ? [
+                        instrPct > 0 && D.createElement('div', {
+                          key: 'instr',
+                          'data-ru-ctx-seg': 'instr',
+                          style: { width: instrPct.toFixed(2) + '%' }
+                        }),
+                        convPct > 0 && D.createElement('div', {
+                          key: 'conv',
+                          'data-ru-ctx-seg': 'conv',
+                          'data-tone': tone,
+                          style: { width: convPct.toFixed(2) + '%' }
+                        })
+                      ]
+                    : D.createElement('div', {
+                        'data-ru-ctx-seg': 'conv',
+                        'data-tone': tone,
+                        style: { width: Math.min(100, Math.max(0, pct)).toFixed(2) + '%' }
+                      })
                 ),
-                QuotaComp && D.createElement('div', { 'data-ru-ctx-quotas': '1' },
-                  D.createElement(QuotaComp, null)
+                D.createElement('div', { 'data-ru-ctx-sub': '1' },
+                  D.createElement('span', null, maxTok > 0 ? (formatCtxTok(usedTok) + ' / ' + formatCtxTok(maxTok)) : (pct + '%')),
+                  freeCaption && D.createElement('span', null, freeCaption)
                 )
+              ),
+              maxTok > 0 && D.createElement('div', { 'data-ru-ctx-rows': '1' },
+                D.createElement('div', { 'data-ru-ctx-row': '1' },
+                  D.createElement('span', { 'data-ru-ctx-row-left': '1' },
+                    D.createElement('span', { 'data-ru-ctx-dot': 'instr' }),
+                    UI.contextInstrLabel || 'Instructions'
+                  ),
+                  D.createElement('span', { 'data-ru-ctx-row-val': '1' }, formatCtxTok(instrTok))
+                ),
+                D.createElement('div', { 'data-ru-ctx-row': '1' },
+                  D.createElement('span', { 'data-ru-ctx-row-left': '1' },
+                    D.createElement('span', { 'data-ru-ctx-dot': 'conv', 'data-tone': tone }),
+                    UI.contextConvLabel || 'Conversation'
+                  ),
+                  D.createElement('span', { 'data-ru-ctx-row-val': '1' }, formatCtxTok(convTok))
+                ),
+                D.createElement('div', { 'data-ru-ctx-row': '1' },
+                  D.createElement('span', { 'data-ru-ctx-row-left': '1' },
+                    D.createElement('span', { 'data-ru-ctx-dot': 'free' }),
+                    UI.contextFreeLabel || 'Free'
+                  ),
+                  D.createElement('span', { 'data-ru-ctx-row-val': '1' }, formatCtxTok(freeTok))
+                )
+              ),
+              QuotaComp && D.createElement('div', { 'data-ru-ctx-quotas': '1' },
+                D.createElement(QuotaComp, null)
               )
             ),
             D.createElement('div', { 'data-ru-ctx-footer': '1' },
