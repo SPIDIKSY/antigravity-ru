@@ -3730,6 +3730,164 @@
 
     window.__ruComputeActivityData = computeGithubHeatmap;
 
+    let __rpcCacheData = null;
+    let __rpcCacheAt = 0;
+    let __rpcInFlight = null;
+
+    function parseRpcTs(ts) {
+      if (!ts) return 0;
+      if (typeof ts === 'number') return ts > 1e12 ? ts : ts * 1000;
+      if (typeof ts === 'string') {
+        const d = Date.parse(ts);
+        return Number.isNaN(d) ? 0 : d;
+      }
+      if (typeof ts === 'object') {
+        const sec = ts.seconds !== undefined ? Number(ts.seconds) : NaN;
+        if (!Number.isNaN(sec) && sec > 0) return sec * 1000;
+      }
+      return 0;
+    }
+
+    function normalizeRpcModelName(raw) {
+      if (!raw || typeof raw !== 'string') return 'unknown';
+      return raw.replace(/^MODEL_PLACEHOLDER_/i, '').replace(/^MODEL_/i, '').toLowerCase().replace(/_/g, '-');
+    }
+
+    async function fetchRpcUsageStats(force) {
+      const bridge = window.__ruLsBridge;
+      if (!bridge || typeof bridge.getAllTrajectories !== 'function' || typeof bridge.getGenMeta !== 'function') {
+        return null;
+      }
+      const now = Date.now();
+      if (!force && __rpcCacheData && (now - __rpcCacheAt) < 60000) {
+        return __rpcCacheData;
+      }
+      if (__rpcInFlight) return __rpcInFlight;
+
+      __rpcInFlight = (async () => {
+        try {
+          const allRes = await bridge.getAllTrajectories();
+          const summaries = (allRes && allRes.trajectorySummaries) || {};
+          const entries = Object.entries(summaries);
+          entries.sort((a, b) => {
+            const ta = parseRpcTs(a[1] && (a[1].lastModifiedTime || a[1].createdTime));
+            const tb = parseRpcTs(b[1] && (b[1].lastModifiedTime || b[1].createdTime));
+            return tb - ta;
+          });
+          const limited = entries.slice(0, 100);
+
+          const byDay = {};
+          const byModelMap = {};
+          const byYearModelMap = {};
+          const yearsSet = new Set([String(new Date().getFullYear())]);
+          let totalTokens = 0;
+          let totalCacheTokens = 0;
+          let totalCalls = 0;
+          let totalConvos = 0;
+
+          const BATCH = 4;
+          for (let i = 0; i < limited.length; i += BATCH) {
+            const chunk = limited.slice(i, i + BATCH);
+            await Promise.all(chunk.map(async ([cid, sum]) => {
+              const fallbackMs = parseRpcTs(sum && (sum.lastModifiedTime || sum.createdTime));
+              let offset = 0;
+              let pages = 0;
+              let convoHas = false;
+              while (pages < 20) {
+                pages += 1;
+                let res;
+                try {
+                  res = await bridge.getGenMeta(cid, offset);
+                } catch { break; }
+                const list = res && Array.isArray(res.generatorMetadata) ? res.generatorMetadata : [];
+                if (list.length === 0) break;
+
+                for (const gm of list) {
+                  if (!gm || typeof gm !== 'object') continue;
+                  const cm = gm.metadata && gm.metadata.case === 'chatModel' ? gm.metadata.value : null;
+                  const u = (cm && cm.usage) || gm.usage || null;
+                  if (!u && !cm) continue;
+
+                  const inp = Number(u && (u.inputTokens ?? u.promptTokens) || 0) || 0;
+                  const out = Number(u && (u.outputTokens ?? u.responseTokens ?? u.completionTokens) || 0) || 0;
+                  const cache = Number(u && (u.cacheReadTokens ?? u.cachedContentTokenCount) || 0) || 0;
+                  const total = inp + out + cache;
+
+                  const ms = parseRpcTs(cm && cm.createdAt) || parseRpcTs(gm.createdAt) || fallbackMs;
+                  if (!ms) continue;
+                  convoHas = true;
+
+                  const dateKey = dayKeyLocal(ms);
+                  const yr = dateKey.slice(0, 4);
+                  yearsSet.add(yr);
+
+                  const rawModel = (gm.plannerConfig && gm.plannerConfig.modelName) ||
+                    (typeof bridge.resolveModel === 'function' ? bridge.resolveModel((cm && cm.model) || (gm.plannerConfig && gm.plannerConfig.planModel)) : 'unknown');
+                  const modelName = normalizeRpcModelName(rawModel);
+
+                  if (!byDay[dateKey]) {
+                    byDay[dateKey] = { tokens: 0, inputTokens: 0, outputTokens: 0, cacheReadTokens: 0, calls: 0 };
+                  }
+                  const dRec = byDay[dateKey];
+                  dRec.tokens += total;
+                  dRec.inputTokens += inp;
+                  dRec.outputTokens += out;
+                  dRec.cacheReadTokens += cache;
+                  dRec.calls += 1;
+                  totalTokens += total;
+                  totalCacheTokens += cache;
+                  totalCalls += 1;
+
+                  if (!byModelMap[modelName]) {
+                    byModelMap[modelName] = { model: modelName, calls: 0, inputTokens: 0, outputTokens: 0, cacheReadTokens: 0, totalTokens: 0 };
+                  }
+                  const mRec = byModelMap[modelName];
+                  mRec.calls += 1;
+                  mRec.inputTokens += inp;
+                  mRec.outputTokens += out;
+                  mRec.cacheReadTokens += cache;
+                  mRec.totalTokens += total;
+
+                  if (!byYearModelMap[yr]) byYearModelMap[yr] = {};
+                  if (!byYearModelMap[yr][modelName]) {
+                    byYearModelMap[yr][modelName] = { model: modelName, calls: 0, inputTokens: 0, outputTokens: 0, cacheReadTokens: 0, totalTokens: 0 };
+                  }
+                  const ymRec = byYearModelMap[yr][modelName];
+                  ymRec.calls += 1;
+                  ymRec.inputTokens += inp;
+                  ymRec.outputTokens += out;
+                  ymRec.cacheReadTokens += cache;
+                  ymRec.totalTokens += total;
+                }
+
+                offset += list.length;
+                if (list.length < 20) break;
+              }
+              if (convoHas) totalConvos += 1;
+            }));
+          }
+
+          const byModel = Object.values(byModelMap).sort((a, b) => b.totalTokens - a.totalTokens);
+          const byYearModel = {};
+          for (const [yr, mMap] of Object.entries(byYearModelMap)) {
+            byYearModel[yr] = Object.values(mMap).sort((a, b) => b.totalTokens - a.totalTokens);
+          }
+          const years = Array.from(yearsSet).sort((a, b) => b.localeCompare(a));
+
+          __rpcCacheData = { byDay, byModel, byYearModel, years, totalTokens, totalCacheTokens, totalCalls, totalConvos };
+          __rpcCacheAt = Date.now();
+          return __rpcCacheData;
+        } catch {
+          return null;
+        } finally {
+          __rpcInFlight = null;
+        }
+      })();
+      return __rpcInFlight;
+    }
+
+    window.__ruFetchRpcUsageStats = fetchRpcUsageStats;
+
     let __HomeActivityComp = null;
     window.__ruRenderHomeActivityCard = function renderHomeActivityCard(D, Nq, useSelector, selectSummaries, QuotaComp) {
       if (window.__ruSettings && !window.__ruSettings.isEnabled('homeActivityCard')) return null;
@@ -3743,6 +3901,7 @@
           const activeTab = cfg.homeActivityTab === 'models' ? 'models' : 'activity';
           const [selectedYear, setSelectedYear] = D.useState('last');
           const [usageStats, setUsageStats] = D.useState(null);
+          const [rpcStats, setRpcStats] = D.useState(__rpcCacheData);
 
           const summariesState = typeof useSelector === 'function' && typeof selectSummaries === 'function'
             ? useSelector(selectSummaries)
@@ -3757,10 +3916,34 @@
                 if (alive && res && typeof res === 'object') setUsageStats(res);
               }).catch(() => {});
             }
+            fetchRpcUsageStats(false).then((res) => {
+              if (alive && res && typeof res === 'object') setRpcStats(res);
+            }).catch(() => {});
             return () => { alive = false; };
           }, [summariesCount]);
 
           const effectiveStats = D.useMemo(() => {
+            if (rpcStats && rpcStats.totalCalls > 0) {
+              const mergedByDay = Object.assign({}, rpcStats.byDay);
+              const yearsSet = new Set(rpcStats.years || []);
+              if (usageStats && usageStats.byDay) {
+                for (const [k, v] of Object.entries(usageStats.byDay)) {
+                  yearsSet.add(k.slice(0, 4));
+                  if (!mergedByDay[k]) mergedByDay[k] = v;
+                }
+              }
+              return {
+                byDay: mergedByDay,
+                byModel: rpcStats.byModel,
+                byYearModel: rpcStats.byYearModel,
+                years: Array.from(yearsSet).sort((a, b) => b.localeCompare(a)),
+                totalTokens: rpcStats.totalTokens,
+                totalCacheTokens: rpcStats.totalCacheTokens,
+                totalCalls: rpcStats.totalCalls,
+                totalConvos: Math.max(rpcStats.totalConvos || 0, (usageStats && usageStats.totalConvos) || 0, summariesCount),
+                cacheSizeBytes: (usageStats && usageStats.cacheSizeBytes) || 0
+              };
+            }
             if (usageStats && usageStats.totalCalls > 0) return usageStats;
             const byDay = {};
             const yearsSet = new Set([String(new Date().getFullYear())]);
@@ -3787,7 +3970,7 @@
               totalCalls: 0,
               totalConvos: summariesCount
             };
-          }, [usageStats, summariesMap, summariesCount]);
+          }, [rpcStats, usageStats, summariesMap, summariesCount]);
 
           const years = (effectiveStats && Array.isArray(effectiveStats.years) && effectiveStats.years.length > 0)
             ? effectiveStats.years
@@ -3799,12 +3982,12 @@
           );
 
           const modelsList = D.useMemo(() => {
-            if (!usageStats) return [];
-            if (selectedYear !== 'last' && usageStats.byYearModel && Array.isArray(usageStats.byYearModel[selectedYear])) {
-              return usageStats.byYearModel[selectedYear];
+            if (!effectiveStats) return [];
+            if (selectedYear !== 'last' && effectiveStats.byYearModel && Array.isArray(effectiveStats.byYearModel[selectedYear])) {
+              return effectiveStats.byYearModel[selectedYear];
             }
-            return Array.isArray(usageStats.byModel) ? usageStats.byModel : [];
-          }, [usageStats, selectedYear]);
+            return Array.isArray(effectiveStats.byModel) ? effectiveStats.byModel : [];
+          }, [effectiveStats, selectedYear]);
 
           const maxModelTokens = modelsList.length > 0 ? (modelsList[0].totalTokens || 1) : 1;
           const weekdays = Array.isArray(UI.activityWeekdays) && UI.activityWeekdays.length === 3 ? UI.activityWeekdays : DEFAULT_WEEKDAYS;
