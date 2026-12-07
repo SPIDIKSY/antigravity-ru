@@ -56,7 +56,15 @@
       ) {
         return true;
       }
-      if (el.getAttribute && el.getAttribute('data-notranslate') !== null) {
+      if (
+        el.getAttribute &&
+        (el.getAttribute('data-notranslate') !== null ||
+         el.getAttribute('data-no-translate') !== null ||
+         el.getAttribute('data-ag-no-i18n') !== null ||
+         el.getAttribute('data-agy-no-translate') !== null ||
+         el.getAttribute('data-ag-localization-skip') !== null ||
+         el.getAttribute('data-ag-owned') === '1')
+      ) {
         return true;
       }
       el = el.parentElement;
@@ -220,6 +228,7 @@
       attributeFilter: ['placeholder', 'title', 'aria-label', 'data-tooltip', 'data-title', 'data-tip']
     });
 
+    ensureCompatStyles();
     translateNode(document.body || document.documentElement);
   }
 
@@ -227,6 +236,124 @@
     document.addEventListener('DOMContentLoaded', startObserver);
   } else {
     startObserver();
+  }
+
+  function ensureCompatStyles() {
+    if (
+      typeof document === 'undefined' ||
+      !document.head ||
+      typeof document.getElementById !== 'function' ||
+      typeof document.createElement !== 'function'
+    ) {
+      return;
+    }
+    if (document.getElementById('agy-ru-prism-compat')) return;
+    try {
+      const style = document.createElement('style');
+      style.id = 'agy-ru-prism-compat';
+      style.textContent = [
+        '[data-ru-popover] { margin: 0; inset: auto; padding: 0; }',
+        '[data-ru-popover]::backdrop { background: transparent; pointer-events: none; }',
+        'html[data-ag-cs-style][data-ag-cs-composer="on"] #root .agy-composer-footer [data-ru-composer-btn] { width: 28px !important; height: 28px !important; min-width: 28px !important; min-height: 28px !important; padding: 0 !important; border-radius: 999px !important; color: var(--secondary-foreground); }',
+        'html[data-ag-cs-style] #root [data-ru-popover].agy-overlay { padding: 0 !important; margin: 0 !important; overflow: hidden !important; }',
+        'html[data-ag-cs-style] #root [data-ru-popover].agy-overlay button[role="switch"] { min-height: 16px !important; height: 16px !important; width: 28px !important; padding: 0 !important; border-radius: 9999px !important; gap: 0 !important; }',
+        'html[data-ag-cs-style] #root [data-ru-popover].agy-overlay button[data-ru-clear-btn] { min-height: 20px !important; height: 20px !important; width: 20px !important; padding: 0 !important; border-radius: 6px !important; gap: 0 !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; }',
+        'html[data-ag-cs-style] #root [data-ru-popover].agy-overlay button[data-ru-export-mode] { font-size: 11px !important; line-height: 15px !important; min-height: 28px !important; padding: 5px 8px !important; gap: 6px !important; }',
+        'html[data-ag-cs-style] #root [data-ru-popover].agy-overlay button[data-ru-export-action] { font-size: 12px !important; line-height: 16px !important; min-height: 32px !important; height: 32px !important; padding: 0 12px !important; gap: 8px !important; }',
+        'html[data-ag-cs-style] #root [data-ru-popover].agy-overlay button[data-ru-prompt-item] { min-height: 0 !important; padding: 7px 10px !important; gap: 2px !important; }',
+        'html[data-ag-cs-style] #root [data-ru-popover].agy-overlay button[data-ru-popover-footer-btn] { font-size: 12px !important; line-height: 16px !important; min-height: 30px !important; padding: 6px 10px !important; gap: 8px !important; }'
+      ].join('\n');
+      document.head.appendChild(style);
+    } catch {}
+  }
+  ensureCompatStyles();
+
+  function useFloatingComposerPopover(D, isOpen, anchorRef, popoverRef, fallbackWidth, maxHeight) {
+    const useIsoLayoutEffect = D.useLayoutEffect || D.useEffect;
+    useIsoLayoutEffect(() => {
+      if (!isOpen) return;
+      const popEl = popoverRef.current;
+      const anchorEl = anchorRef.current;
+      if (!popEl || !anchorEl) return;
+
+      let openedViaTopLayer = false;
+      try {
+        if (typeof popEl.showPopover === 'function') {
+          if (popEl.getAttribute('popover') !== 'manual') {
+            popEl.setAttribute('popover', 'manual');
+          }
+          if (!popEl.matches || !popEl.matches(':popover-open')) {
+            popEl.showPopover();
+          }
+          openedViaTopLayer = true;
+        }
+      } catch {
+        openedViaTopLayer = false;
+      }
+
+      const updatePosition = () => {
+        if (!popEl || !anchorEl) return;
+        const rect = anchorEl.getBoundingClientRect();
+        if (!rect || (rect.width === 0 && rect.height === 0)) return;
+        const vw = window.innerWidth || document.documentElement.clientWidth || 1024;
+        const vh = window.innerHeight || document.documentElement.clientHeight || 768;
+        const popW = popEl.offsetWidth || fallbackWidth || 300;
+        const gap = 8;
+
+        const left = Math.max(gap, Math.min(rect.left, vw - popW - gap));
+        const spaceAbove = rect.top - gap;
+        const spaceBelow = vh - rect.bottom - gap;
+        const openAbove = spaceAbove >= 160 || spaceAbove >= spaceBelow;
+        const availH = Math.max(140, (openAbove ? spaceAbove : spaceBelow) - gap);
+        const clampedH = Math.min(maxHeight || 400, availH);
+
+        popEl.style.position = 'fixed';
+        popEl.style.margin = '0';
+        popEl.style.right = 'auto';
+        popEl.style.left = Math.round(left) + 'px';
+        popEl.style.maxHeight = Math.round(clampedH) + 'px';
+        if (!openedViaTopLayer) {
+          popEl.style.zIndex = '9999';
+        } else {
+          popEl.style.zIndex = '';
+        }
+
+        if (openAbove) {
+          popEl.style.top = 'auto';
+          popEl.style.bottom = Math.round(Math.max(gap, vh - rect.top + gap)) + 'px';
+        } else {
+          popEl.style.bottom = 'auto';
+          popEl.style.top = Math.round(Math.max(gap, Math.min(vh - gap - 140, rect.bottom + gap))) + 'px';
+        }
+
+        const anchorCenterX = rect.left + rect.width / 2 - left;
+        const originX = Math.max(12, Math.min(popW - 12, anchorCenterX));
+        popEl.style.setProperty('--ag-origin-x', Math.round(originX) + 'px');
+        popEl.style.setProperty('--ag-origin-y', openAbove ? '100%' : '0%');
+      };
+
+      updatePosition();
+      let rafId = 0;
+      if (typeof requestAnimationFrame === 'function') {
+        rafId = requestAnimationFrame(updatePosition);
+      }
+
+      window.addEventListener('resize', updatePosition);
+      window.addEventListener('scroll', updatePosition, true);
+
+      return () => {
+        if (rafId && typeof cancelAnimationFrame === 'function') {
+          cancelAnimationFrame(rafId);
+        }
+        window.removeEventListener('resize', updatePosition);
+        window.removeEventListener('scroll', updatePosition, true);
+        try {
+          if (typeof popEl.hidePopover === 'function' && (!popEl.matches || popEl.matches(':popover-open'))) {
+            popEl.hidePopover();
+          }
+        } catch {}
+      };
+    }, [isOpen]);
   }
 
   // =========================================================================
@@ -1301,9 +1428,16 @@
         };
       }, []);
 
+      useFloatingComposerPopover(D, isOpen, buttonRef, popoverRef, 320, 384);
+
       D.useEffect(() => {
         if (!isOpen) return;
         window.__ruPrompts.hydrate();
+        const focusRaf = typeof requestAnimationFrame === 'function'
+          ? requestAnimationFrame(() => {
+              try { popoverRef.current?.querySelector('input')?.focus(); } catch {}
+            })
+          : 0;
         function onPointerDown(e) {
           if (popoverRef.current && !popoverRef.current.contains(e.target) && !buttonRef.current?.contains(e.target)) {
             setIsOpen(false);
@@ -1315,6 +1449,9 @@
         document.addEventListener('pointerdown', onPointerDown);
         window.addEventListener('keydown', onKeyDown);
         return () => {
+          if (focusRaf && typeof cancelAnimationFrame === 'function') {
+            cancelAnimationFrame(focusRaf);
+          }
           document.removeEventListener('pointerdown', onPointerDown);
           window.removeEventListener('keydown', onKeyDown);
         };
@@ -1355,6 +1492,7 @@
         D.createElement('button', {
           ref: buttonRef,
           type: 'button',
+          'data-ru-composer-btn': 'prompts',
           'data-tooltip-id': tooltipId,
           'aria-label': UI.myPrompts || 'My Prompts',
           onClick: () => setIsOpen(!isOpen),
@@ -1366,7 +1504,8 @@
         // Quick prompts popover
         isOpen && D.createElement('div', {
           ref: popoverRef,
-          className: 'agy-overlay surface-glass absolute bottom-full mb-2 left-0 z-50 w-80 max-h-96 rounded-xl border border-border bg-card text-foreground shadow-lg flex flex-col overflow-hidden',
+          'data-ru-popover': 'prompts',
+          className: 'agy-overlay surface-glass fixed z-50 w-80 max-h-96 rounded-xl border border-border bg-card text-foreground shadow-lg flex flex-col overflow-hidden',
           style: { backgroundColor: 'var(--card)', color: 'var(--foreground)' }
         },
           // Popover header
@@ -1392,6 +1531,7 @@
               }),
               query && D.createElement('button', {
                 type: 'button',
+                'data-ru-clear-btn': '1',
                 onClick: () => setQuery(''),
                 className: 'text-muted-foreground hover:text-foreground cursor-pointer'
               }, D.createElement(Nq, { name: 'close', size: 13 }))
@@ -1406,6 +1546,7 @@
                   return D.createElement('button', {
                     key: p.id,
                     type: 'button',
+                    'data-ru-prompt-item': '1',
                     onClick: () => handleSelectPrompt(p),
                     className: 'agy-overlay-item w-full flex flex-col gap-0.5 px-2.5 py-2 rounded-lg hover:bg-muted/70 cursor-pointer transition-colors text-left outline-none focus-visible:ring-1 focus-visible:ring-primary'
                   },
@@ -1423,6 +1564,7 @@
           D.createElement('div', { className: 'p-1.5 border-t border-border/50' },
             D.createElement('button', {
               type: 'button',
+              'data-ru-popover-footer-btn': '1',
               onClick: handleGoToManager,
               className: 'agy-overlay-item w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-xs text-secondary-foreground hover:text-foreground hover:bg-muted/70 transition-colors cursor-pointer'
             },
@@ -1447,7 +1589,17 @@
       '[data-testid*="floating"]',
       '[data-testid*="hover-actions"]',
       '[data-testid="markdown-table-menu"]',
-      '[data-testid="session-message-hover-actions"]'
+      '[data-testid="session-message-hover-actions"]',
+      '[data-ag-owned="1"]',
+      '.ag-prism-thought-overlay',
+      '.ag-cs-nav-outline-popover',
+      '.ag-cs-nav-outline-trigger',
+      '.ag-cs-crab',
+      '.ag-cs-dual-stage',
+      '.ag-cs-ripple-host',
+      '.ag-cs-conv-aura-host',
+      '.ag-cs-prism-rim-cv',
+      '.ag-cs-smooth-caret'
     ].join(',');
 
     function shouldSkipNode(el) {
@@ -2201,6 +2353,8 @@
           const btnRef = D.useRef(null);
           const popRef = D.useRef(null);
 
+          useFloatingComposerPopover(D, isOpen, btnRef, popRef, 288, 420);
+
           D.useEffect(() => {
             if (!isOpen) return;
             setEmptyErr(false);
@@ -2263,6 +2417,7 @@
             D.createElement('button', {
               ref: btnRef,
               type: 'button',
+              'data-ru-composer-btn': 'export',
               'data-tooltip-id': tooltipId,
               'aria-label': labelTitle,
               onClick: () => setIsOpen(!isOpen),
@@ -2273,7 +2428,8 @@
 
             isOpen && D.createElement('div', {
               ref: popRef,
-              className: 'agy-overlay surface-glass absolute bottom-full mb-2 left-0 z-50 w-72 rounded-xl border border-border bg-card text-foreground shadow-lg flex flex-col overflow-hidden',
+              'data-ru-popover': 'export',
+              className: 'agy-overlay surface-glass fixed z-50 w-72 rounded-xl border border-border bg-card text-foreground shadow-lg flex flex-col overflow-hidden',
               style: { backgroundColor: 'var(--card)', color: 'var(--foreground)' }
             },
               D.createElement('div', { className: 'px-3 py-2.5 border-b border-border/50 flex items-center justify-between gap-2' },
@@ -2293,6 +2449,7 @@
                     return D.createElement('button', {
                       key: opt.id,
                       type: 'button',
+                      'data-ru-export-mode': opt.id,
                       onClick: () => onSelectMode(opt.id),
                       className: 'agy-overlay-item flex items-center justify-between gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] text-left transition-colors cursor-pointer border ' +
                         (isSelected
@@ -2308,6 +2465,7 @@
                   D.createElement('button', {
                     type: 'button',
                     disabled: busy,
+                    'data-ru-export-action': 'copy',
                     onClick: () => runAction('copy'),
                     className: 'agy-button agy-button-sm w-full flex items-center justify-center gap-2 h-8 px-3 rounded-lg text-xs font-medium cursor-pointer transition-opacity disabled:opacity-50 ' +
                       (copied ? 'bg-success/10 text-success border border-border/50' : 'bg-foreground text-background hover:opacity-90')
@@ -2318,6 +2476,7 @@
                   D.createElement('button', {
                     type: 'button',
                     disabled: busy,
+                    'data-ru-export-action': 'download',
                     onClick: () => runAction('download'),
                     className: 'agy-button agy-button-sm w-full flex items-center justify-center gap-2 h-8 px-3 rounded-lg text-xs font-medium bg-secondary text-foreground hover:bg-secondary/80 border border-border/60 transition-colors cursor-pointer disabled:opacity-50'
                   },

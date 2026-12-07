@@ -131,6 +131,77 @@
       bdi[data-scope-kind="browserPage"], bdi[data-scope-kind="browserPage"] *, span[data-scope-kind="browserPage"], span[data-scope-kind="browserPage"] *, bdi[data-scope-kind="link"], bdi[data-scope-kind="link"] *, span[data-scope-kind="link"], span[data-scope-kind="link"] *, bdi[data-scope-kind="browserText"], bdi[data-scope-kind="browserText"] *, span[data-scope-kind="browserText"], span[data-scope-kind="browserText"] *, bdi[data-scope-kind="domElement"], bdi[data-scope-kind="domElement"] *, span[data-scope-kind="domElement"], span[data-scope-kind="domElement"] *, bdi[data-scope-kind="consoleLog"], bdi[data-scope-kind="consoleLog"] *, span[data-scope-kind="consoleLog"], span[data-scope-kind="consoleLog"] *, bdi[data-scope-kind="slashCommand"][data-scope-name="browser"], bdi[data-scope-kind="slashCommand"][data-scope-name="browser"] *, span[data-scope-kind="slashCommand"][data-scope-name="browser"], span[data-scope-kind="slashCommand"][data-scope-name="browser"] *, [data-context-item="Browser"], [data-context-item="Browser"] * { color: #22b8cf !important; }
       bdi[data-scope-kind="terminal"], bdi[data-scope-kind="terminal"] *, span[data-scope-kind="terminal"], span[data-scope-kind="terminal"] * { color: #f0883e !important; }
     </style>
+    <style id="agy-ru-prism-compat">
+      [data-ru-popover] {
+        margin: 0;
+        inset: auto;
+        padding: 0;
+      }
+      [data-ru-popover]::backdrop {
+        background: transparent;
+        pointer-events: none;
+      }
+      html[data-ag-cs-style][data-ag-cs-composer="on"] #root .agy-composer-footer [data-ru-composer-btn] {
+        width: 28px !important;
+        height: 28px !important;
+        min-width: 28px !important;
+        min-height: 28px !important;
+        padding: 0 !important;
+        border-radius: 999px !important;
+        color: var(--secondary-foreground);
+      }
+      html[data-ag-cs-style] #root [data-ru-popover].agy-overlay {
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow: hidden !important;
+      }
+      html[data-ag-cs-style] #root [data-ru-popover].agy-overlay button[role="switch"] {
+        min-height: 16px !important;
+        height: 16px !important;
+        width: 28px !important;
+        padding: 0 !important;
+        border-radius: 9999px !important;
+        gap: 0 !important;
+      }
+      html[data-ag-cs-style] #root [data-ru-popover].agy-overlay button[data-ru-clear-btn] {
+        min-height: 20px !important;
+        height: 20px !important;
+        width: 20px !important;
+        padding: 0 !important;
+        border-radius: 6px !important;
+        gap: 0 !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+      }
+      html[data-ag-cs-style] #root [data-ru-popover].agy-overlay button[data-ru-export-mode] {
+        font-size: 11px !important;
+        line-height: 15px !important;
+        min-height: 28px !important;
+        padding: 5px 8px !important;
+        gap: 6px !important;
+      }
+      html[data-ag-cs-style] #root [data-ru-popover].agy-overlay button[data-ru-export-action] {
+        font-size: 12px !important;
+        line-height: 16px !important;
+        min-height: 32px !important;
+        height: 32px !important;
+        padding: 0 12px !important;
+        gap: 8px !important;
+      }
+      html[data-ag-cs-style] #root [data-ru-popover].agy-overlay button[data-ru-prompt-item] {
+        min-height: 0 !important;
+        padding: 7px 10px !important;
+        gap: 2px !important;
+      }
+      html[data-ag-cs-style] #root [data-ru-popover].agy-overlay button[data-ru-popover-footer-btn] {
+        font-size: 12px !important;
+        line-height: 16px !important;
+        min-height: 30px !important;
+        padding: 6px 10px !important;
+        gap: 8px !important;
+      }
+    </style>
   </head>
   <body>
     <div id="root"></div>
