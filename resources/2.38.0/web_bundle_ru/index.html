@@ -224,6 +224,12 @@
         line-height: 16px;
         color: var(--foreground);
       }
+      #root [data-ru-popover] [data-ru-search-box] input:focus,
+      #root [data-ru-popover] [data-ru-search-box] input:focus-visible {
+        border: none !important;
+        outline: none !important;
+        box-shadow: none !important;
+      }
       #root [data-ru-popover] [data-ru-prompt-list] {
         display: flex;
         flex-direction: column;
