@@ -44,6 +44,7 @@
   function isIgnored(node) {
     if (!node) return true;
     let el = node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
+    const inPrismSettings = Boolean(el && el.closest && el.closest('#ag-cs-settings-sec'));
     while (el) {
       if (IGNORE_TAGS.has(el.tagName)) return true;
       if (
@@ -52,18 +53,25 @@
          el.classList.contains('prism') ||
          el.classList.contains('monaco-editor') ||
          el.classList.contains('cm-editor') ||
-         el.classList.contains('xterm'))
+         el.classList.contains('xterm') ||
+         (inPrismSettings &&
+          (el.classList.contains('ag-cs-settings-ver') ||
+           el.classList.contains('ag-cs-repo-chip') ||
+           el.classList.contains('ag-cs-credit-repo') ||
+           el.classList.contains('ag-cs-thought-cache-badge'))))
       ) {
         return true;
       }
       if (
         el.getAttribute &&
         (el.getAttribute('data-notranslate') !== null ||
-         el.getAttribute('data-no-translate') !== null ||
-         el.getAttribute('data-ag-no-i18n') !== null ||
-         el.getAttribute('data-agy-no-translate') !== null ||
-         el.getAttribute('data-ag-localization-skip') !== null ||
-         el.getAttribute('data-ag-owned') === '1')
+         (inPrismSettings && el.getAttribute('data-ag-cs-repo-status') !== null) ||
+         (!inPrismSettings &&
+          (el.getAttribute('data-no-translate') !== null ||
+           el.getAttribute('data-ag-no-i18n') !== null ||
+           el.getAttribute('data-agy-no-translate') !== null ||
+           el.getAttribute('data-ag-localization-skip') !== null ||
+           el.getAttribute('data-ag-owned') === '1')))
       ) {
         return true;
       }

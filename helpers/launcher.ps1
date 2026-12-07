@@ -1,6 +1,8 @@
 param(
     [string]$AppDir = "",
-    [string]$Lang = "ru"
+    [string]$Lang = "ru",
+    [Parameter(ValueFromRemainingArguments = $true)]
+    [string[]]$ExtraArgs = @()
 )
 
 if (-not $AppDir -or -not (Test-Path -LiteralPath (Join-Path $AppDir "Antigravity.exe"))) {
@@ -11,6 +13,42 @@ if (-not $AppDir) { return }
 
 $exePath = Join-Path $AppDir "Antigravity.exe"
 $asarPath = Join-Path $AppDir "resources\app.asar"
+
+function Get-LaunchArgs {
+    $list = New-Object System.Collections.Generic.List[string]
+    foreach ($a in $ExtraArgs) {
+        if ($null -ne $a -and $a -ne "") { $list.Add($a) }
+    }
+    $prismDir = Join-Path $env:USERPROFILE ".gemini\config\plugins\obsidian-prism"
+    $hasPrism = (Test-Path -LiteralPath (Join-Path $prismDir "plugin.json")) -or (Test-Path -LiteralPath (Join-Path $prismDir "config.json"))
+    $hasPort = $false
+    foreach ($a in $list) {
+        if ($a -like "--remote-debugging-port=*") { $hasPort = $true; break }
+    }
+    if ($hasPrism -and -not $hasPort) {
+        $list.Add("--remote-debugging-port=0")
+    }
+    return ,$list.ToArray()
+}
+
+function Start-AntigravityApp([bool]$UseShellExecute) {
+    $launchArgs = Get-LaunchArgs
+    if ($UseShellExecute) {
+        $argStr = ($launchArgs | ForEach-Object {
+            if ($_ -match '\s') { '"' + ($_ -replace '"', '\"') + '"' } else { $_ }
+        }) -join " "
+        try {
+            (New-Object -ComObject Shell.Application).ShellExecute($exePath, $argStr, $AppDir, "open", 1)
+            return
+        } catch {}
+    }
+    if ($launchArgs.Count -gt 0) {
+        Start-Process -FilePath $exePath -ArgumentList $launchArgs
+    } else {
+        Start-Process -FilePath $exePath
+    }
+}
+
 $hasBundle = $false
 if (Test-Path -LiteralPath $asarPath) {
     try {
@@ -19,11 +57,7 @@ if (Test-Path -LiteralPath $asarPath) {
 }
 
 if ($hasBundle) {
-    try {
-        (New-Object -ComObject Shell.Application).ShellExecute($exePath, "", $AppDir, "open", 1)
-    } catch {
-        Start-Process -FilePath $exePath
-    }
+    Start-AntigravityApp $true
     return
 }
 
@@ -107,4 +141,4 @@ if ($script:Action -eq "github" -or $script:Action -eq "compat") {
     Start-Process powershell.exe -ArgumentList @("-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", $cmd) -Wait
 }
 
-Start-Process -FilePath $exePath
+Start-AntigravityApp $false

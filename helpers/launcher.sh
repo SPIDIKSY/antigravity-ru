@@ -6,6 +6,11 @@ set -u
 
 APP_PATH="${1:-}"
 TARGET_LANG="${2:-ru}"
+if [ $# -ge 2 ]; then
+    shift 2
+else
+    shift $#
+fi
 OS_NAME="$(uname -s)"
 RAW_BASE="https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main"
 
@@ -25,13 +30,32 @@ find_app() {
 
 launch_app() {
     local target="$1"
+    shift || true
+    local has_prism=0
+    local has_port=0
+    local arg=""
+    if [ -f "$HOME/.gemini/config/plugins/obsidian-prism/plugin.json" ] || [ -f "$HOME/.gemini/config/plugins/obsidian-prism/config.json" ]; then
+        has_prism=1
+    fi
+    for arg in "$@"; do
+        case "$arg" in
+            --remote-debugging-port=*) has_port=1 ;;
+        esac
+    done
+    if [ "$has_prism" -eq 1 ] && [ "$has_port" -eq 0 ]; then
+        set -- "$@" "--remote-debugging-port=0"
+    fi
     if [ "$OS_NAME" = "Darwin" ]; then
-        open "$target" >/dev/null 2>&1 || true
+        if [ $# -gt 0 ]; then
+            open -a "$target" --args "$@" >/dev/null 2>&1 || true
+        else
+            open "$target" >/dev/null 2>&1 || true
+        fi
     else
         if command -v setsid >/dev/null 2>&1; then
-            setsid "$target/antigravity" >/dev/null 2>&1 </dev/null &
+            setsid "$target/antigravity" "$@" >/dev/null 2>&1 </dev/null &
         else
-            nohup "$target/antigravity" >/dev/null 2>&1 </dev/null &
+            nohup "$target/antigravity" "$@" >/dev/null 2>&1 </dev/null &
         fi
     fi
 }
@@ -51,7 +75,7 @@ fi
 
 # If localization is present inside app.asar, launch app and exit immediately.
 if [ -f "$ASAR_FILE" ] && LC_ALL=C grep -F -q "web_bundle_ru" "$ASAR_FILE" 2>/dev/null; then
-    launch_app "$APP_TARGET"
+    launch_app "$APP_TARGET" "$@"
     exit 0
 fi
 
@@ -106,5 +130,5 @@ if [ "$ACTION" = "update" ]; then
     rm -f "$TMP_SH"
 fi
 
-launch_app "$APP_TARGET"
+launch_app "$APP_TARGET" "$@"
 exit 0
