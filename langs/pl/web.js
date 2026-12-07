@@ -3600,7 +3600,10 @@
     "activityStreakLabel": "Seria",
     "activityChatsUnit": "czat.",
     "activityStepsUnit": "krok.",
-    "activityDaysShort": "d"
+    "activityDaysShort": "d",
+    "coreUpdateHint": "Rdzeń (app.asar / main.js) jest nieaktualny: uruchom instalator raz w terminalu, aby włączyć wszystkie funkcje i automatyczne aktualizacje rdzenia:",
+    "copyUpdateCmd": "Kopiuj polecenie",
+    "copiedCmd": "Polecenie skopiowane!"
 },
     formatQuestions(n) {
       return n + " " + plural(n, "pytanie", "pytania", "pyta\u0144");

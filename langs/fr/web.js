@@ -3597,7 +3597,10 @@
     "activityStreakLabel": "Série",
     "activityChatsUnit": "chats",
     "activityStepsUnit": "étapes",
-    "activityDaysShort": "j"
+    "activityDaysShort": "j",
+    "coreUpdateHint": "Le noyau (app.asar / main.js) est obsolète : exécutez l'installateur une fois dans le terminal pour activer toutes les fonctionnalités et les mises à jour automatiques :",
+    "copyUpdateCmd": "Copier la commande",
+    "copiedCmd": "Commande copiée !"
 },
     formatQuestions(n) {
       return n + " " + plural(n, "question", "questions", "questions");

@@ -3970,7 +3970,10 @@ const RULES = [
     "activityStreakLabel": "Серия",
     "activityChatsUnit": "чат.",
     "activityStepsUnit": "шаг.",
-    "activityDaysShort": "дн."
+    "activityDaysShort": "дн.",
+    "coreUpdateHint": "Ядро (app.asar / main.js) устарело — выполните установщик в терминале один раз, чтобы включить все функции и дальнейшее автообновление ядра:",
+    "copyUpdateCmd": "Скопировать команду",
+    "copiedCmd": "Команда скопирована!"
 },
     formatQuestions(n) {
       return n + ' ' + plural(n, 'вопрос', 'вопроса', 'вопросов');

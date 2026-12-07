@@ -3597,7 +3597,10 @@
     "activityStreakLabel": "Seri",
     "activityChatsUnit": "sohbet",
     "activityStepsUnit": "adım",
-    "activityDaysShort": "g"
+    "activityDaysShort": "g",
+    "coreUpdateHint": "Çekirdek paketi (app.asar / main.js) güncel değil: tüm özellikleri ve otomatik çekirdek güncellemelerini etkinleştirmek için yükleyiciyi terminalde bir kez çalıştırın:",
+    "copyUpdateCmd": "Komutu kopyala",
+    "copiedCmd": "Komut kopyalandı!"
 },
     formatQuestions(n) {
       return n + " soru";

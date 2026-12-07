@@ -3599,7 +3599,10 @@
     "activityStreakLabel": "连续",
     "activityChatsUnit": "个对话",
     "activityStepsUnit": "步",
-    "activityDaysShort": "天"
+    "activityDaysShort": "天",
+    "coreUpdateHint": "核心包 (app.asar / main.js) 已过期，请在终端运行一次安装命令以启用全部功能并开启自动核心更新：",
+    "copyUpdateCmd": "复制命令",
+    "copiedCmd": "命令已复制！"
 },
     formatQuestions(n) {
       return "" + n + " 个问题";

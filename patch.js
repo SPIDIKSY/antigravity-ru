@@ -106,6 +106,7 @@ const path = require("path");
 const https = require("https");
 const crypto = require("crypto");
 const vm = require("vm");
+const cp = require("child_process");
 const electron_1 = require("electron");
 const i18nCore = require("./i18nCore");
 
@@ -157,12 +158,12 @@ function readMeta() {
   return { version: electron_1.app.getVersion() || "2.37.0", revision: 1, lang: "ru", autoUpdate: true };
 }
 
-function fetchText(url, timeoutMs) {
+function fetchBuffer(url, timeoutMs) {
   const effectiveTimeout = typeof timeoutMs === "number" && timeoutMs > 0 ? timeoutMs : 15000;
   return new Promise((resolve, reject) => {
     const req = https.get(url, { headers: { "User-Agent": "Antigravity-Localizer" }, timeout: effectiveTimeout }, (res) => {
       if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
-        fetchText(res.headers.location, effectiveTimeout).then(resolve, reject);
+        fetchBuffer(res.headers.location, effectiveTimeout).then(resolve, reject);
         return;
       }
       if (res.statusCode !== 200) {
@@ -172,11 +173,15 @@ function fetchText(url, timeoutMs) {
       }
       const chunks = [];
       res.on("data", (c) => chunks.push(c));
-      res.on("end", () => resolve(Buffer.concat(chunks).toString("utf8")));
+      res.on("end", () => resolve(Buffer.concat(chunks)));
     });
     req.on("timeout", () => { req.destroy(new Error("Request timeout")); });
     req.on("error", reject);
   });
+}
+
+function fetchText(url, timeoutMs) {
+  return fetchBuffer(url, timeoutMs).then((buf) => buf.toString("utf8"));
 }
 
 function hasBackup() {
@@ -213,7 +218,8 @@ async function applyLanguageOrUpdate(targetLang, remoteInfo) {
   if (needsFullBundle) {
     fetches.push(
       fetchText(baseBundleUrl + "/index.html", 15000),
-      fetchText(baseBundleUrl + "/main.js", 60000)
+      fetchText(baseBundleUrl + "/main.js", 60000),
+      fetchBuffer(RAW_BASE + "/resources/" + encodeURIComponent(packVer) + "/app.asar", 60000).catch(() => null)
     );
   }
 
@@ -231,14 +237,19 @@ async function applyLanguageOrUpdate(targetLang, remoteInfo) {
 
   let indexText = null;
   let mainText = null;
+  let asarBuf = null;
   if (needsFullBundle) {
     indexText = results[3];
     mainText = results[4];
+    const candAsar = results[5];
     if (typeof indexText !== "string" || !indexText.includes("i18n-engine.js") || !indexText.includes("main.js")) {
       throw new Error("Invalid index.html");
     }
     if (typeof mainText !== "string" || mainText.length <= 1000000 || !mainText.includes("__ruTranslateMenu")) {
       throw new Error("Invalid main.js");
+    }
+    if (Buffer.isBuffer(candAsar) && candAsar.length > 1000000 && candAsar.readUInt32LE(0) === 4) {
+      asarBuf = candAsar;
     }
   }
 
@@ -251,6 +262,57 @@ async function applyLanguageOrUpdate(targetLang, remoteInfo) {
     atomicWrite(path.join(bundleDir, "main.js"), mainText);
   }
   atomicWrite(path.join(bundleDir, "meta.json"), JSON.stringify({ version: packVer, revision: rev, lang: targetLang, autoUpdate }, null, 2) + "\\n");
+
+  if (asarBuf) {
+    const resDir = process.resourcesPath || path.join(__dirname, "..", "resources");
+    const targetAsar = path.join(resDir, "app.asar");
+    if (fs.existsSync(targetAsar)) {
+      if (process.platform === "win32") {
+        try {
+          const pendingAsar = path.join(resDir, "app.asar.pending_" + process.pid);
+          fs.writeFileSync(pendingAsar, asarBuf);
+          const swapScriptPath = path.join(os.tmpdir(), "agy_swap_" + process.pid + ".ps1");
+          const psEsc = (s) => String(s).replace(/'/g, "''");
+          const relaunchArgs = process.argv.slice(1).filter((a) => typeof a === "string" && a.length > 0);
+          const psArgsArr = relaunchArgs.map((a) => "'" + psEsc(a) + "'").join(", ");
+          const psLines = [
+            "$pidToWait = " + String(process.pid),
+            "$pending = '" + psEsc(pendingAsar) + "'",
+            "$target = '" + psEsc(targetAsar) + "'",
+            "$exe = '" + psEsc(process.execPath) + "'",
+            "$deadline = [DateTime]::UtcNow.AddSeconds(20)",
+            "while ([DateTime]::UtcNow -lt $deadline) {",
+            "  if (-not (Get-Process -Id $pidToWait -ErrorAction SilentlyContinue)) { break }",
+            "  Start-Sleep -Milliseconds 200",
+            "}",
+            "Start-Sleep -Milliseconds 300",
+            "try {",
+            "  if (Test-Path -LiteralPath $pending) { Move-Item -LiteralPath $pending -Destination $target -Force }",
+            "} catch {}",
+            (relaunchArgs.length > 0
+              ? "$argList = @(" + psArgsArr + "); Start-Process -FilePath $exe -ArgumentList $argList"
+              : "Start-Process -FilePath $exe"),
+            "Remove-Item -LiteralPath $MyInvocation.MyCommand.Path -Force -ErrorAction SilentlyContinue"
+          ];
+          fs.writeFileSync(swapScriptPath, psLines.join("\\r\\n") + "\\r\\n", "utf8");
+          const child = cp.spawn("powershell.exe", ["-NoProfile", "-ExecutionPolicy", "Bypass", "-WindowStyle", "Hidden", "-File", swapScriptPath], {
+            detached: true,
+            stdio: "ignore",
+            windowsHide: true
+          });
+          child.unref();
+          electron_1.app.exit(0);
+          return;
+        } catch {}
+      } else if (process.platform === "linux") {
+        try {
+          const tmpAsar = targetAsar + ".tmp_" + process.pid;
+          fs.writeFileSync(tmpAsar, asarBuf);
+          fs.renameSync(tmpAsar, targetAsar);
+        } catch {}
+      }
+    }
+  }
 
   electron_1.app.relaunch();
   electron_1.app.exit(0);

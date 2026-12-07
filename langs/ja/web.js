@@ -3597,7 +3597,10 @@
     "activityStreakLabel": "連続",
     "activityChatsUnit": "件",
     "activityStepsUnit": "ステップ",
-    "activityDaysShort": "日"
+    "activityDaysShort": "日",
+    "coreUpdateHint": "コア (app.asar / main.js) が古いため、ターミナルでインストーラーを1回実行して全機能と自動コア更新を有効にしてください：",
+    "copyUpdateCmd": "コマンドをコピー",
+    "copiedCmd": "コピーしました！"
 },
     formatQuestions(n) {
       return n + " 件の質問";

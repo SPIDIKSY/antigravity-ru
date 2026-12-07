@@ -3597,7 +3597,10 @@
     "activityStreakLabel": "연속",
     "activityChatsUnit": "대화",
     "activityStepsUnit": "단계",
-    "activityDaysShort": "일"
+    "activityDaysShort": "일",
+    "coreUpdateHint": "코어(app.asar / main.js)가 오래되었습니다. 터미널에서 설치 프로그램을 한 번 실행해 모든 기능과 자동 코어 업데이트를 활성화하세요:",
+    "copyUpdateCmd": "명령 복사",
+    "copiedCmd": "명령이 복사되었습니다!"
 },
     formatQuestions(n) {
       return "질문 " + n + "개";

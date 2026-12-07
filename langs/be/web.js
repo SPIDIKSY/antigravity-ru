@@ -3600,7 +3600,10 @@
     "activityStreakLabel": "Серыя",
     "activityChatsUnit": "чат.",
     "activityStepsUnit": "крок.",
-    "activityDaysShort": "дн."
+    "activityDaysShort": "дн.",
+    "coreUpdateHint": "Ядро (app.asar / main.js) састарэла — запусціце ўсталёўшчык у тэрмінале адзін раз, каб уключыць усе функцыі і далейшае аўтаабнаўленне ядра:",
+    "copyUpdateCmd": "Скапіраваць каманду",
+    "copiedCmd": "Каманда скапіравана!"
 },
     formatQuestions(n) {
       return n + ' ' + plural(n, "пытанне", "пытанні", "пытанняў");

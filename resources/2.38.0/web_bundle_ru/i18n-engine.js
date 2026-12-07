@@ -1342,6 +1342,36 @@
           )
         ) : null,
 
+        (state && state.version === '2.38.0' && !window.__ruMainBundleRev) ? D.createElement('div', {
+          'data-testid': 'localization-core-hint',
+          className: 'rounded-xl border border-border bg-secondary/40 p-3 flex flex-col gap-2'
+        },
+          D.createElement('span', { className: 'text-xs text-foreground' },
+            UI.coreUpdateHint || 'Core bundle (app.asar / main.js) is outdated. Run the installer once to enable full features and automatic core updates:'
+          ),
+          D.createElement('div', { className: 'flex flex-wrap items-center gap-2' },
+            D.createElement('code', { className: 'text-[11px] font-mono bg-muted px-2 py-1 rounded-md text-foreground select-all' },
+              (typeof process !== 'undefined' && process.platform === 'win32')
+                ? 'irm https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.ps1 | iex'
+                : 'curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.sh | bash'
+            ),
+            D.createElement('button', {
+              type: 'button',
+              onClick: () => {
+                const cmd = (typeof process !== 'undefined' && process.platform === 'win32')
+                  ? 'irm https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.ps1 | iex'
+                  : 'curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.sh | bash';
+                try { navigator.clipboard.writeText(cmd); } catch {}
+                setStatusText(UI.copiedCmd || 'Command copied!');
+              },
+              className: 'agy-button agy-button-sm inline-flex items-center gap-1.5 h-7 px-2.5 rounded-lg text-xs font-medium bg-foreground text-background hover:opacity-90 transition-opacity cursor-pointer'
+            },
+              D.createElement(Nq, { name: 'content_copy', size: 13 }),
+              UI.copyUpdateCmd || 'Copy command'
+            )
+          )
+        ) : null,
+
         D.createElement('div', { className: 'flex flex-wrap items-center justify-between gap-2.5' },
           D.createElement('div', { className: 'flex flex-wrap items-center gap-2' },
             D.createElement(ThemeLanguageSelect, {

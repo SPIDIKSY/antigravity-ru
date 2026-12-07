@@ -3597,7 +3597,10 @@
     "activityStreakLabel": "Serie",
     "activityChatsUnit": "Chats",
     "activityStepsUnit": "Schritte",
-    "activityDaysShort": "T"
+    "activityDaysShort": "T",
+    "coreUpdateHint": "Das Kernpaket (app.asar / main.js) ist veraltet: Führe den Installer einmalig im Terminal aus, um alle Funktionen und automatische Kern-Updates zu aktivieren:",
+    "copyUpdateCmd": "Befehl kopieren",
+    "copiedCmd": "Befehl kopiert!"
 },
     formatQuestions(n) {
       return n + " " + plural(n, "Frage", "Fragen", "Fragen");

@@ -3599,7 +3599,10 @@
     "activityStreakLabel": "Racha",
     "activityChatsUnit": "chats",
     "activityStepsUnit": "pasos",
-    "activityDaysShort": "d"
+    "activityDaysShort": "d",
+    "coreUpdateHint": "El núcleo (app.asar / main.js) está desactualizado: ejecuta el instalador una vez en la terminal para activar todas las funciones y las actualizaciones automáticas:",
+    "copyUpdateCmd": "Copiar comando",
+    "copiedCmd": "¡Comando copiado!"
 },
     formatQuestions(n) {
       return n + ' ' + plural(n, "pregunta", "preguntas", "preguntas");
