@@ -157,11 +157,12 @@ function readMeta() {
   return { version: electron_1.app.getVersion() || "2.37.0", revision: 1, lang: "ru", autoUpdate: true };
 }
 
-function fetchText(url) {
+function fetchText(url, timeoutMs) {
+  const effectiveTimeout = typeof timeoutMs === "number" && timeoutMs > 0 ? timeoutMs : 15000;
   return new Promise((resolve, reject) => {
-    const req = https.get(url, { headers: { "User-Agent": "Antigravity-Localizer" }, timeout: 6000 }, (res) => {
+    const req = https.get(url, { headers: { "User-Agent": "Antigravity-Localizer" }, timeout: effectiveTimeout }, (res) => {
       if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
-        fetchText(res.headers.location).then(resolve, reject);
+        fetchText(res.headers.location, effectiveTimeout).then(resolve, reject);
         return;
       }
       if (res.statusCode !== 200) {
@@ -194,14 +195,32 @@ function atomicWrite(targetPath, content) {
 
 async function applyLanguageOrUpdate(targetLang, remoteInfo) {
   const bundleDir = i18nCore.resolveBundleDir();
-  const packVer = (remoteInfo && remoteInfo.latestVersion) || readMeta().version || "2.37.0";
-  const rev = (remoteInfo && remoteInfo.latestRevision) || readMeta().revision || 2;
+  const prevMeta = readMeta();
+  const packVer = (remoteInfo && remoteInfo.latestVersion) || prevMeta.version || "2.37.0";
+  const rev = (remoteInfo && remoteInfo.latestRevision) || prevMeta.revision || 2;
+  const needsFullBundle =
+    (Number(rev) !== Number(prevMeta.revision || 0)) ||
+    (String(packVer) !== String(prevMeta.version || "")) ||
+    !fs.existsSync(path.join(bundleDir, "main.js")) ||
+    !fs.existsSync(path.join(bundleDir, "index.html"));
 
-  const [coreText, webText, engineText] = await Promise.all([
-    fetchText(RAW_BASE + "/langs/" + encodeURIComponent(targetLang) + "/core.json"),
-    fetchText(RAW_BASE + "/langs/" + encodeURIComponent(targetLang) + "/web.js"),
-    fetchText(RAW_BASE + "/resources/" + encodeURIComponent(packVer) + "/web_bundle_ru/i18n-engine.js")
-  ]);
+  const baseBundleUrl = RAW_BASE + "/resources/" + encodeURIComponent(packVer) + "/web_bundle_ru";
+  const fetches = [
+    fetchText(RAW_BASE + "/langs/" + encodeURIComponent(targetLang) + "/core.json", 15000),
+    fetchText(RAW_BASE + "/langs/" + encodeURIComponent(targetLang) + "/web.js", 15000),
+    fetchText(baseBundleUrl + "/i18n-engine.js", 15000)
+  ];
+  if (needsFullBundle) {
+    fetches.push(
+      fetchText(baseBundleUrl + "/index.html", 15000),
+      fetchText(baseBundleUrl + "/main.js", 60000)
+    );
+  }
+
+  const results = await Promise.all(fetches);
+  const coreText = results[0];
+  const webText = results[1];
+  const engineText = results[2];
 
   const parsedCore = JSON.parse(coreText);
   if (!parsedCore || !parsedCore.menu || !parsedCore.menu.items) {
@@ -210,11 +229,27 @@ async function applyLanguageOrUpdate(targetLang, remoteInfo) {
   new vm.Script(webText);
   new vm.Script(engineText);
 
-  const prevMeta = readMeta();
+  let indexText = null;
+  let mainText = null;
+  if (needsFullBundle) {
+    indexText = results[3];
+    mainText = results[4];
+    if (typeof indexText !== "string" || !indexText.includes("i18n-engine.js") || !indexText.includes("main.js")) {
+      throw new Error("Invalid index.html");
+    }
+    if (typeof mainText !== "string" || mainText.length <= 1000000 || !mainText.includes("__ruTranslateMenu")) {
+      throw new Error("Invalid main.js");
+    }
+  }
+
   const autoUpdate = prevMeta.autoUpdate !== false;
   atomicWrite(path.join(bundleDir, "core.json"), coreText);
   atomicWrite(path.join(bundleDir, "lang.js"), webText);
   atomicWrite(path.join(bundleDir, "i18n-engine.js"), engineText);
+  if (needsFullBundle) {
+    atomicWrite(path.join(bundleDir, "index.html"), indexText);
+    atomicWrite(path.join(bundleDir, "main.js"), mainText);
+  }
   atomicWrite(path.join(bundleDir, "meta.json"), JSON.stringify({ version: packVer, revision: rev, lang: targetLang, autoUpdate }, null, 2) + "\\n");
 
   electron_1.app.relaunch();
