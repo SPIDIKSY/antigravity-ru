@@ -2974,6 +2974,39 @@ const RULES = [
       regex: /^([0-9.,]+[KMB]?)\s+of\s+([0-9.,]+[KMB]?)$/i,
       replace: function (m) { return m[1] + " из " + m[2]; }
     },
+    {
+      regex: /^(?:(You have reached your (?:quota|usage) limit[^.]*)\.\s*)?Upgrade your subscription to increase your limits\.\s*Resets in\s+(.+?)\.?$/i,
+      replace: function (m) {
+        var dur = String(m[2] || "")
+          .replace(/<1m/gi, "<1 мин")
+          .replace(/(\d+)\s*d\b/gi, "$1 д")
+          .replace(/(\d+)\s*h\b/gi, "$1 ч")
+          .replace(/(\d+)\s*m\b/gi, "$1 мин")
+          .replace(/(\d+)\s*s\b/gi, "$1 с")
+          .replace(/\s+/g, " ")
+          .trim();
+        var prefix = m[1] ? "Лимит использования исчерпан. " : "";
+        return prefix + "Обновите подписку, чтобы увеличить лимиты. Сброс через " + dur + ".";
+      }
+    },
+    {
+      regex: /^Upgrade your subscription to increase your limits\.?$/i,
+      replace: function () { return "Обновите подписку, чтобы увеличить лимиты."; }
+    },
+    {
+      regex: /^Resets in\s+((?:\d+d\s*)?(?:\d+h\s*)?(?:\d+m\s*)?(?:\d+s)?|<1m)\.?$/i,
+      replace: function (m) {
+        var dur = String(m[1] || "")
+          .replace(/<1m/gi, "<1 мин")
+          .replace(/(\d+)\s*d\b/gi, "$1 д")
+          .replace(/(\d+)\s*h\b/gi, "$1 ч")
+          .replace(/(\d+)\s*m\b/gi, "$1 мин")
+          .replace(/(\d+)\s*s\b/gi, "$1 с")
+          .replace(/\s+/g, " ")
+          .trim();
+        return "Сброс через " + dur;
+      }
+    },
     // Настройки Obsidian Prism (#ag-cs-settings-sec)
     {
       regex: /^Up to date v(.+)$/,
