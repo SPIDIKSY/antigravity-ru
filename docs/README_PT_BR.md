@@ -14,7 +14,7 @@
 
 <br>
 
-[![Antigravity](https://img.shields.io/badge/Antigravity-2.37.0-6366f1?style=for-the-badge&logo=google&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
+[![Antigravity](https://img.shields.io/badge/Antigravity-2.38.0-6366f1?style=for-the-badge&logo=google&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
 [![Languages](https://img.shields.io/badge/Languages-13%20(Auto--Detect)-10b981?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru)
 [![Platform](https://img.shields.io/badge/Windows%20%7C%20macOS%20%7C%20Linux-0078D6?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
 [![License](https://img.shields.io/badge/MIT-License-f59e0b?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru/blob/main/LICENSE)
@@ -30,11 +30,11 @@
 <summary><b>Versões suportadas, idiomas e modo de compatibilidade</b></summary>
 <br>
 
-Versões suportadas: `2.37.0`, `2.36.0`, `2.35.0`, `2.34.0`, `2.33.0`, `2.32.1`, `2.31.2`, `2.31.0`, `2.29.1`, `2.29.0`, `2.28.0`, `2.26.0`, `2.25.0`.
+Versões suportadas: `2.38.0`, `2.37.0`, `2.36.0`, `2.35.0`, `2.34.0`, `2.33.0`, `2.32.1`, `2.31.2`, `2.31.0`, `2.29.1`, `2.29.0`, `2.28.0`, `2.26.0`, `2.25.0`.
 
 A partir da versão `2.37.0`, há suporte a **13 idiomas** (`ru`, `zh-CN`, `zh-TW`, `uk`, `es`, `pt-BR`, `de`, `fr`, `ja`, `ko`, `tr`, `pl`) com detecção automática do idioma do sistema e menu interativo (além de `--lang <código>` / `-Lang <código>`). Apenas o motor e o idioma escolhido são baixados. Versões abaixo da `2.37.0` suportam apenas `ru`.
 
-Se a sua versão do Antigravity for mais recente que a última listada acima, execute com `-Force` / `--force` para instalar o pacote mais recente (`2.37.0`, tradução parcial de novos elementos possível):
+Se a sua versão do Antigravity for mais recente que a última listada acima, execute com `-Force` / `--force` para instalar o pacote mais recente (`2.38.0`, tradução parcial de novos elementos possível):
 
 - **Windows (PowerShell):**
   ```powershell
@@ -55,11 +55,14 @@ Se a sua versão do Antigravity for mais recente que a última listada acima, ex
 <summary><b>Recursos integrados (além da tradução)</b></summary>
 <br>
 
-- **Gerenciador integrado de idiomas e atualizações** — alterne entre 13 idiomas, verifique atualizações no GitHub ou restaure o inglês original em 1 clique via `Ajuda → Localização e atualizações…` (Windows/Linux).
-- **Assistente de recuperação pós-atualização** — auxiliar leve fora da pasta do app: verifica ao iniciar se uma atualização da IDE removeu a localização e oferece atualização em 1 clique, modo de compatibilidade ou abertura em inglês.
-- **Projetos fixados** — fixe pastas importantes em uma seção separada usando `⋮` ou o botão direito do mouse (`2.32.1+`).
-- **Menções coloridas** — destaque por cor para marcadores `@` e `/` no chat e no menu «Adicionar contexto» (`2.28.0+`).
-- **Meus prompts** — gerenciador de prompts integrado em Personalizações e botão de inserção rápida na barra do chat (`2.33.0+`).
+- **Gerenciador integrado de idiomas e atualizações** — alterne entre 13 idiomas, ative/desative recursos extras (`~/.gemini/antigravity/ru_settings.json`) ou restaure o inglês em 1 clique.
+- **Assistente de recuperação** — detecta se uma atualização da IDE sobrescreveu a tradução e oferece restauração em 1 clique.
+- **Abas Código | Chats e Coleções** — separa a barra lateral em **Código** e **Chats** (`2.38.0+`), com coleções recolhíveis (`~/.gemini/antigravity/project_collections.json`).
+- **Menções coloridas** — destaque colorido para chips `@` e `/` (`2.28.0+`).
+- **Meus Prompts** — gerenciador de prompts e inserção rápida no chat (`2.33.0+`).
+- **Exportar chat para Markdown** — copie ou baixe conversas em `.md` (`2.37.0+`).
+- **Tubo de contexto, cotas e `/compact`** — medidor visual de contexto, cotas de modelos, tamanho do cache e botão `/compact` (`2.38.0+`).
+- **Cartão de atividade e modelos** — mapa de calor estilo GitHub (`lsClient` RPC + logs) e estatísticas por modelo (`2.38.0+`).
 
 </details>
 
@@ -139,18 +142,31 @@ O instalador faz backup automático dos arquivos originais antes de aplicar o pa
 
 <div align="center">
 
-### Janela principal
-<img src="../screenshots/main-window.png" alt="Main Window" width="90%">
+<table>
+  <tr>
+    <td align="center" width="50%"><b>Janela principal</b><br><img src="../screenshots/main-window.png" alt="Janela principal" width="100%"></td>
+    <td align="center" width="50%"><b>Localização e seletores de recursos</b><br><img src="../screenshots/localization-settings.png" alt="Localização e seletores de recursos" width="100%"></td>
+  </tr>
+</table>
 
-<br><br>
-
-### Configurações
-<img src="../screenshots/settings-general.png" alt="Settings" width="90%">
-
-<br><br>
-
-### Personalizações e Marketplace
-<img src="../screenshots/customizations.png" alt="Customizations & Marketplace" width="90%">
+<details>
+<summary><b>Mais capturas (Atividade, Modelos, Contexto, Coleções, Configurações)</b></summary>
+<br>
+<table>
+  <tr>
+    <td align="center" width="50%"><b>Mapa de atividade</b><br><img src="../screenshots/activity-heatmap.png" alt="Mapa de atividade" width="100%"></td>
+    <td align="center" width="50%"><b>Uso de modelos e cotas</b><br><img src="../screenshots/models-stats.png" alt="Uso de modelos e cotas" width="100%"></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><b>Janela de contexto e /compact</b><br><img src="../screenshots/context-window.png" alt="Janela de contexto e /compact" width="100%"></td>
+    <td align="center" width="50%"><b>Coleções de projetos</b><br><img src="../screenshots/collections.png" alt="Coleções de projetos" width="100%"></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><b>Configurações</b><br><img src="../screenshots/settings-general.png" alt="Configurações" width="100%"></td>
+    <td align="center" width="50%"><b>Personalizações e Marketplace</b><br><img src="../screenshots/customizations.png" alt="Personalizações e Marketplace" width="100%"></td>
+  </tr>
+</table>
+</details>
 
 </div>
 

@@ -14,7 +14,7 @@
 
 <br>
 
-[![Antigravity](https://img.shields.io/badge/Antigravity-2.37.0-6366f1?style=for-the-badge&logo=google&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
+[![Antigravity](https://img.shields.io/badge/Antigravity-2.38.0-6366f1?style=for-the-badge&logo=google&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
 [![Languages](https://img.shields.io/badge/Languages-13%20(Auto--Detect)-10b981?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru)
 [![Platform](https://img.shields.io/badge/Windows%20%7C%20macOS%20%7C%20Linux-0078D6?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
 [![License](https://img.shields.io/badge/MIT-License-f59e0b?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru/blob/main/LICENSE)
@@ -30,11 +30,11 @@
 <summary><b>Підтримувані версії, мови та режим сумісності</b></summary>
 <br>
 
-Підтримувані версії: `2.37.0`, `2.36.0`, `2.35.0`, `2.34.0`, `2.33.0`, `2.32.1`, `2.31.2`, `2.31.0`, `2.29.1`, `2.29.0`, `2.28.0`, `2.26.0`, `2.25.0`.
+Підтримувані версії: `2.38.0`, `2.37.0`, `2.36.0`, `2.35.0`, `2.34.0`, `2.33.0`, `2.32.1`, `2.31.2`, `2.31.0`, `2.29.1`, `2.29.0`, `2.28.0`, `2.26.0`, `2.25.0`.
 
 Починаючи з `2.37.0` підтримуються **13 мов** (`ru`, `zh-CN`, `zh-TW`, `uk`, `es`, `pt-BR`, `de`, `fr`, `ja`, `ko`, `tr`, `pl`) з автовизначенням мови ОС та інтерактивним меню (або `--lang <код>` / `-Lang <код>`). Завантажується лише рушій і вибрана мова. Версії нижче `2.37.0` підтримують лише `ru`.
 
-Якщо ваша версія Antigravity новіша за вказані вище, запустіть інсталятор із прапорцем `-Force` / `--force`, щоб встановити актуальний пакет (`2.37.0`, можливий частковий переклад нових елементів):
+Якщо ваша версія Antigravity новіша за вказані вище, запустіть інсталятор із прапорцем `-Force` / `--force`, щоб встановити актуальний пакет (`2.38.0`, можливий частковий переклад нових елементів):
 
 - **Windows (PowerShell):**
   ```powershell
@@ -55,11 +55,14 @@
 <summary><b>Вбудовані можливості (окрім перекладу)</b></summary>
 <br>
 
-- **Вбудований менеджер мов і оновлень** — перемикайте 13 мов, перевіряйте оновлення на GitHub або повертайте оригінальну англійську в 1 клік через `Довідка → Локалізація та оновлення…` (Windows/Linux).
-- **Помічник відновлення після оновлень** — легкий скрипт поза папкою програми: під час запуску перевіряє, чи не стерло оновлення IDE локалізацію, та пропонує оновлення в 1 клік, перенесення за сумісністю або запуск англійської версії.
-- **Закріплені проєкти** — закріплюйте важливі папки в окремий розділ «Закріплені проєкти» через `⋮` або праву кнопку миші (`2.32.1+`).
-- **Кольорові згадки** — кольорове підсвічування `@` та `/` тегів контексту в чаті й меню додавання контексту (`2.28.0+`).
-- **Мої промпти** — вбудований менеджер промптів у Налаштуваннях та кнопка швидкого вставлення в полі вводу чату (`2.33.0+`).
+- **Вбудований менеджер мов і оновлень** — перемикайте 13 мов, вмикайте/вимикайте окремі додаткові функції (`~/.gemini/antigravity/ru_settings.json`), перевіряйте оновлення або повертайте англійську в 1 клік через `Довідка → Локалізація та оновлення…`.
+- **Помічник відновлення після оновлень** — легкий скрипт поза текою програми, що виявляє стирання перекладу після оновлення IDE і пропонує відновлення в 1 клік.
+- **Поділ «Код | Чати» і добірки проєктів** — окремі вкладки **Код** і **Чати** у бічній панелі (`2.38.0+`), закріплення та згортані **добірки проєктів** (`~/.gemini/antigravity/project_collections.json`).
+- **Кольорові згадки** — кольорове підсвічування `@` та `/` тегів контексту в чаті (`2.28.0+`).
+- **Мої промпти** — менеджер промптів і кнопка швидкої вставки (`2.33.0+`, `~/.gemini/antigravity/user_prompts.json`).
+- **Експорт чату в Markdown** — копіювання або завантаження діалогу як `.md` (`2.37.0+`).
+- **Колба контексту, квоти та `/compact`** — індикатор контексту зі шкалою, квотами моделей, розміром кешу та кнопкою `/compact` (`2.38.0+`).
+- **Картка активності та моделей** — GitHub-сітка активності за днями (`lsClient` RPC + логи) та статистика моделей (`2.38.0+`).
 
 </details>
 
@@ -139,18 +142,31 @@ Report the output and let me know when I can restart Antigravity.
 
 <div align="center">
 
-### Головне вікно
-<img src="../screenshots/main-window.png" alt="Main Window" width="90%">
+<table>
+  <tr>
+    <td align="center" width="50%"><b>Головне вікно</b><br><img src="../screenshots/main-window.png" alt="Головне вікно" width="100%"></td>
+    <td align="center" width="50%"><b>Налаштування локалізації та перемикачі функцій</b><br><img src="../screenshots/localization-settings.png" alt="Налаштування локалізації та перемикачі функцій" width="100%"></td>
+  </tr>
+</table>
 
-<br><br>
-
-### Налаштування
-<img src="../screenshots/settings-general.png" alt="Settings" width="90%">
-
-<br><br>
-
-### Налаштування ШІ та Маркетплейс
-<img src="../screenshots/customizations.png" alt="Customizations & Marketplace" width="90%">
+<details>
+<summary><b>Більше скриншотів (Активність, Моделі, Контекст, Добірки, Налаштування)</b></summary>
+<br>
+<table>
+  <tr>
+    <td align="center" width="50%"><b>Графік активності</b><br><img src="../screenshots/activity-heatmap.png" alt="Графік активності" width="100%"></td>
+    <td align="center" width="50%"><b>Статистика моделей і квоти</b><br><img src="../screenshots/models-stats.png" alt="Статистика моделей і квоти" width="100%"></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><b>Вікно контексту та /compact</b><br><img src="../screenshots/context-window.png" alt="Вікно контексту та /compact" width="100%"></td>
+    <td align="center" width="50%"><b>Добірки проєктів</b><br><img src="../screenshots/collections.png" alt="Добірки проєктів" width="100%"></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><b>Налаштування</b><br><img src="../screenshots/settings-general.png" alt="Налаштування" width="100%"></td>
+    <td align="center" width="50%"><b>Налаштування ШІ та Маркетплейс</b><br><img src="../screenshots/customizations.png" alt="Налаштування ШІ та Маркетплейс" width="100%"></td>
+  </tr>
+</table>
+</details>
 
 </div>
 

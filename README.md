@@ -142,43 +142,31 @@ The installer automatically backs up the original files before patching. Your pr
 
 <div align="center">
 
-### Main Window
-<img src="screenshots/main-window.png" alt="Main Window" width="90%">
-
-<br><br>
-
-### Settings
-<img src="screenshots/settings-general.png" alt="Settings" width="90%">
-
-<br><br>
-
-### Customizations & Marketplace
-<img src="screenshots/customizations.png" alt="Customizations & Marketplace" width="90%">
-
-<br><br>
-
-### Localization Settings & Feature Toggles
-<img src="screenshots/localization-settings.png" alt="Localization Settings" width="90%">
-
-<br><br>
-
-### Activity Heatmap & Model Usage
-<img src="screenshots/activity-heatmap.png" alt="Activity Heatmap" width="90%">
-
-<br><br>
-
-### Models Breakdown & Quotas
-<img src="screenshots/models-stats.png" alt="Models Breakdown & Quotas" width="90%">
-
-<br><br>
-
-### Context Window & Sidebar Collections
 <table>
   <tr>
-    <td align="center" width="55%"><img src="screenshots/context-window.png" alt="Context Window Tube & Quotas" width="100%"></td>
-    <td align="center" width="45%"><img src="screenshots/collections.png" alt="Sidebar Project Collections" width="100%"></td>
+    <td align="center" width="50%"><b>Main Window</b><br><img src="screenshots/main-window.png" alt="Main Window" width="100%"></td>
+    <td align="center" width="50%"><b>Localization & Feature Toggles</b><br><img src="screenshots/localization-settings.png" alt="Localization & Feature Toggles" width="100%"></td>
   </tr>
 </table>
+
+<details>
+<summary><b>More screenshots (Activity, Models, Context Tube, Collections, Settings)</b></summary>
+<br>
+<table>
+  <tr>
+    <td align="center" width="50%"><b>Activity Heatmap</b><br><img src="screenshots/activity-heatmap.png" alt="Activity Heatmap" width="100%"></td>
+    <td align="center" width="50%"><b>Models & Quotas</b><br><img src="screenshots/models-stats.png" alt="Models & Quotas" width="100%"></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><b>Context Window Tube & /compact</b><br><img src="screenshots/context-window.png" alt="Context Window Tube & /compact" width="100%"></td>
+    <td align="center" width="50%"><b>Project Collections</b><br><img src="screenshots/collections.png" alt="Project Collections" width="100%"></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><b>Settings</b><br><img src="screenshots/settings-general.png" alt="Settings" width="100%"></td>
+    <td align="center" width="50%"><b>Customizations & Marketplace</b><br><img src="screenshots/customizations.png" alt="Customizations & Marketplace" width="100%"></td>
+  </tr>
+</table>
+</details>
 
 </div>
 

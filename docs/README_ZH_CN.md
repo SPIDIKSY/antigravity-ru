@@ -14,7 +14,7 @@
 
 <br>
 
-[![Antigravity](https://img.shields.io/badge/Antigravity-2.37.0-6366f1?style=for-the-badge&logo=google&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
+[![Antigravity](https://img.shields.io/badge/Antigravity-2.38.0-6366f1?style=for-the-badge&logo=google&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
 [![Languages](https://img.shields.io/badge/Languages-13%20(Auto--Detect)-10b981?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru)
 [![Platform](https://img.shields.io/badge/Windows%20%7C%20macOS%20%7C%20Linux-0078D6?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
 [![License](https://img.shields.io/badge/MIT-License-f59e0b?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru/blob/main/LICENSE)
@@ -55,11 +55,14 @@
 <summary><b>内置增强功能（不止于翻译）</b></summary>
 <br>
 
-- **内置语言与更新管理器** — 通过 `帮助 → 本地化与更新…`（Windows/Linux）一键切换 13 种语言、检查 GitHub 更新或恢复原版英文。
-- **更新恢复助手** — 位于应用目录外的轻量启动助手：启动时检测 IDE 更新是否覆盖了汉化，并提供一键更新、兼容迁移或启动原版英文。
-- **置顶项目** — 通过 `⋮` 或右键将常用文件夹固定到单独的“置顶项目”分组（`2.32.1+`）。
-- **彩色上下文标签** — 在聊天输入框与“添加上下文”菜单中为 `@` 和 `/` 标签着色（`2.28.0+`）。
-- **我的提示词** — 自定义设置中的内置提示词管理器及聊天输入栏快捷插入按钮（`2.33.0+`）。
+- **内置语言与更新管理器** — 切换 13 种语言、单独开关各项增强功能（`~/.gemini/antigravity/ru_settings.json`）或一键恢复英文原版。
+- **IDE 更新恢复助手** — 位于应用目录外的轻量启动助手，可在 IDE 更新覆盖翻译后一键恢复。
+- **“代码 | 对话”侧边栏拆分与项目合集** — 顶部提供 **代码** 和 **对话** 标签页（`2.38.0+`），支持可折叠项目合集与快速筛选（`~/.gemini/antigravity/project_collections.json`）。
+- **彩色提及标签** — `@` 和 `/` 上下文标签彩色高亮（`2.28.0+`）。
+- **我的提示词** — 内置提示词管理器与输入框快捷插入按钮（`2.33.0+`）。
+- **导出对话为 Markdown** — 将对话复制或下载为 `.md` 文件（`2.37.0+`）。
+- **上下文用量管、配额与 `/compact`** — 实时上下文容量管、模型 5 小时/每周配额、本地缓存大小及一键 `/compact`（`2.38.0+`）。
+- **主屏幕活动热力图与模型统计** — GitHub 风格每日活动热图（通过内置 `lsClient` RPC 与本地日志）及各模型 Token/缓存统计（`2.38.0+`）。
 
 </details>
 
@@ -139,18 +142,31 @@ Report the output and let me know when I can restart Antigravity.
 
 <div align="center">
 
-### 主窗口
-<img src="../screenshots/main-window.png" alt="Main Window" width="90%">
+<table>
+  <tr>
+    <td align="center" width="50%"><b>主窗口</b><br><img src="../screenshots/main-window.png" alt="主窗口" width="100%"></td>
+    <td align="center" width="50%"><b>本地化设置与功能开关</b><br><img src="../screenshots/localization-settings.png" alt="本地化设置与功能开关" width="100%"></td>
+  </tr>
+</table>
 
-<br><br>
-
-### 设置
-<img src="../screenshots/settings-general.png" alt="Settings" width="90%">
-
-<br><br>
-
-### 自定义与扩展市场
-<img src="../screenshots/customizations.png" alt="Customizations & Marketplace" width="90%">
+<details>
+<summary><b>更多截图（活动热图、模型统计、上下文窗口、项目合集、设置）</b></summary>
+<br>
+<table>
+  <tr>
+    <td align="center" width="50%"><b>活动热力图</b><br><img src="../screenshots/activity-heatmap.png" alt="活动热力图" width="100%"></td>
+    <td align="center" width="50%"><b>模型统计与配额</b><br><img src="../screenshots/models-stats.png" alt="模型统计与配额" width="100%"></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><b>上下文窗口与 /compact</b><br><img src="../screenshots/context-window.png" alt="上下文窗口与 /compact" width="100%"></td>
+    <td align="center" width="50%"><b>项目合集</b><br><img src="../screenshots/collections.png" alt="项目合集" width="100%"></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><b>通用设置</b><br><img src="../screenshots/settings-general.png" alt="通用设置" width="100%"></td>
+    <td align="center" width="50%"><b>自定义与插件市场</b><br><img src="../screenshots/customizations.png" alt="自定义与插件市场" width="100%"></td>
+  </tr>
+</table>
+</details>
 
 </div>
 

@@ -14,7 +14,7 @@
 
 <br>
 
-[![Antigravity](https://img.shields.io/badge/Antigravity-2.37.0-6366f1?style=for-the-badge&logo=google&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
+[![Antigravity](https://img.shields.io/badge/Antigravity-2.38.0-6366f1?style=for-the-badge&logo=google&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
 [![Languages](https://img.shields.io/badge/Languages-13%20(Auto--Detect)-10b981?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru)
 [![Platform](https://img.shields.io/badge/Windows%20%7C%20macOS%20%7C%20Linux-0078D6?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
 [![License](https://img.shields.io/badge/MIT-License-f59e0b?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru/blob/main/LICENSE)
@@ -30,11 +30,11 @@
 <summary><b>Obsługiwane wersje, języki i tryb zgodności</b></summary>
 <br>
 
-Obsługiwane wersje: `2.37.0`, `2.36.0`, `2.35.0`, `2.34.0`, `2.33.0`, `2.32.1`, `2.31.2`, `2.31.0`, `2.29.1`, `2.29.0`, `2.28.0`, `2.26.0`, `2.25.0`.
+Obsługiwane wersje: `2.38.0`, `2.37.0`, `2.36.0`, `2.35.0`, `2.34.0`, `2.33.0`, `2.32.1`, `2.31.2`, `2.31.0`, `2.29.1`, `2.29.0`, `2.28.0`, `2.26.0`, `2.25.0`.
 
 Od wersji `2.37.0` obsługiwanych jest **13 języków** (`ru`, `zh-CN`, `zh-TW`, `uk`, `es`, `pt-BR`, `de`, `fr`, `ja`, `ko`, `tr`, `pl`) z automatycznym wykrywaniem języka systemu i menu interaktywnym (oraz `--lang <kod>` / `-Lang <kod>`). Pobierany jest wyłącznie silnik i wybrany język. Wersje poniżej `2.37.0` obsługują tylko `ru`.
 
-Jeśli Twoja wersja Antigravity jest nowsza niż wymienione powyżej, uruchom instalator z flagą `-Force` / `--force`, aby zastosować najnowszy pakiet (`2.37.0`, możliwe częściowe tłumaczenie nowych elementów):
+Jeśli Twoja wersja Antigravity jest nowsza niż wymienione powyżej, uruchom instalator z flagą `-Force` / `--force`, aby zastosować najnowszy pakiet (`2.38.0`, możliwe częściowe tłumaczenie nowych elementów):
 
 - **Windows (PowerShell):**
   ```powershell
@@ -55,11 +55,14 @@ Jeśli Twoja wersja Antigravity jest nowsza niż wymienione powyżej, uruchom in
 <summary><b>Wbudowane dodatki (poza tłumaczeniem)</b></summary>
 <br>
 
-- **Wbudowany menedżer języków i aktualizacji** — przełączaj między 13 językami, sprawdzaj aktualizacje na GitHub lub przywróć oryginalny angielski jednym kliknięciem w `Pomoc → Lokalizacja i aktualizacje…` (Windows/Linux).
-- **Asystent odzyskiwania po aktualizacji** — lekki skrypt uruchamiający poza folderem aplikacji: przy starcie sprawdza, czy aktualizacja IDE nie nadpisała tłumaczenia, i proponuje aktualizację jednym kliknięciem, przeniesienie zgodności lub uruchomienie wersji angielskiej.
-- **Przypięte projekty** — przypinaj ważne foldery do osobnej sekcji za pomocą `⋮` lub prawego przycisku myszy (`2.32.1+`).
-- **Kolorowe wzmianki** — oznaczone kolorami tagi kontekstu `@` i `/` w czacie oraz menu „Dodaj kontekst” (`2.28.0+`).
-- **Moje prompty** — wbudowany menedżer promptów w Dostosowaniach i przycisk szybkiego wstawiania w pasku wprowadzania czatu (`2.33.0+`).
+- **Wbudowany menedżer języków i aktualizacji** — przełączaj 13 języków, włączaj/wyłączaj dodatkowe funkcje (`~/.gemini/antigravity/ru_settings.json`) lub przywróć angielski 1 kliknięciem.
+- **Asystent odzyskiwania po aktualizacjach** — wykrywa nadpisanie tłumaczenia po aktualizacji IDE i przywraca je 1 kliknięciem.
+- **Podział Kod | Czaty i kolekcje projektów** — oddzielne zakładki **Kod** i **Czaty** w panelu bocznym (`2.38.0+`) oraz zwijane kolekcje (`~/.gemini/antigravity/project_collections.json`).
+- **Kolorowe wzmianki** — kolorowe podświetlenie znaczników `@` i `/` (`2.28.0+`).
+- **Moje prompty** — wbudowany menedżer promptów i przycisk szybkiego wstawiania (`2.33.0+`).
+- **Eksport czatu do Markdown** — kopiuj lub pobieraj rozmowy jako `.md` (`2.37.0+`).
+- **Kontekst, limity i `/compact`** — wizualny wskaźnik kontekstu, limity modeli, rozmiar pamięci podręcznej i `/compact` 1 kliknięciem (`2.38.0+`).
+- **Karta aktywności i modeli** — mapa aktywności w stylu GitHub (`lsClient` RPC + logi) i statystyki modeli (`2.38.0+`).
 
 </details>
 
@@ -139,18 +142,31 @@ Instalator automatycznie tworzy kopie zapasowe oryginalnych plików przed nało�
 
 <div align="center">
 
-### Okno główne
-<img src="../screenshots/main-window.png" alt="Main Window" width="90%">
+<table>
+  <tr>
+    <td align="center" width="50%"><b>Okno główne</b><br><img src="../screenshots/main-window.png" alt="Okno główne" width="100%"></td>
+    <td align="center" width="50%"><b>Ustawienia lokalizacji i przełączniki funkcji</b><br><img src="../screenshots/localization-settings.png" alt="Ustawienia lokalizacji i przełączniki funkcji" width="100%"></td>
+  </tr>
+</table>
 
-<br><br>
-
-### Ustawienia
-<img src="../screenshots/settings-general.png" alt="Settings" width="90%">
-
-<br><br>
-
-### Dostosowania i Rynek
-<img src="../screenshots/customizations.png" alt="Customizations & Marketplace" width="90%">
+<details>
+<summary><b>Więcej zrzutów ekranu (Aktywność, Modele, Kontekst, Kolekcje, Ustawienia)</b></summary>
+<br>
+<table>
+  <tr>
+    <td align="center" width="50%"><b>Mapa aktywności</b><br><img src="../screenshots/activity-heatmap.png" alt="Mapa aktywności" width="100%"></td>
+    <td align="center" width="50%"><b>Statystyki modeli i limity</b><br><img src="../screenshots/models-stats.png" alt="Statystyki modeli i limity" width="100%"></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><b>Wskaźnik kontekstu i /compact</b><br><img src="../screenshots/context-window.png" alt="Wskaźnik kontekstu i /compact" width="100%"></td>
+    <td align="center" width="50%"><b>Kolekcje projektów</b><br><img src="../screenshots/collections.png" alt="Kolekcje projektów" width="100%"></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><b>Ustawienia</b><br><img src="../screenshots/settings-general.png" alt="Ustawienia" width="100%"></td>
+    <td align="center" width="50%"><b>Personalizacja i Marketplace</b><br><img src="../screenshots/customizations.png" alt="Personalizacja i Marketplace" width="100%"></td>
+  </tr>
+</table>
+</details>
 
 </div>
 

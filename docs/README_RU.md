@@ -14,7 +14,7 @@
 
 <br>
 
-[![Antigravity](https://img.shields.io/badge/Antigravity-2.37.0-6366f1?style=for-the-badge&logo=google&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
+[![Antigravity](https://img.shields.io/badge/Antigravity-2.38.0-6366f1?style=for-the-badge&logo=google&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
 [![Languages](https://img.shields.io/badge/Languages-13%20(Auto--Detect)-10b981?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru)
 [![Platform](https://img.shields.io/badge/Windows%20%7C%20macOS%20%7C%20Linux-0078D6?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
 [![License](https://img.shields.io/badge/MIT-License-f59e0b?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru/blob/main/LICENSE)
@@ -30,11 +30,11 @@
 <summary><b>Поддерживаемые версии, языки и режим совместимости</b></summary>
 <br>
 
-Поддерживаемые версии: `2.37.0`, `2.36.0`, `2.35.0`, `2.34.0`, `2.33.0`, `2.32.1`, `2.31.2`, `2.31.0`, `2.29.1`, `2.29.0`, `2.28.0`, `2.26.0`, `2.25.0`.
+Поддерживаемые версии: `2.38.0`, `2.37.0`, `2.36.0`, `2.35.0`, `2.34.0`, `2.33.0`, `2.32.1`, `2.31.2`, `2.31.0`, `2.29.1`, `2.29.0`, `2.28.0`, `2.26.0`, `2.25.0`.
 
 Начиная с `2.37.0` поддерживаются **13 языков** (`ru`, `zh-CN`, `zh-TW`, `uk`, `es`, `pt-BR`, `de`, `fr`, `ja`, `ko`, `tr`, `pl`) с автоопределением языка системы и интерактивным меню (а также `--lang <код>` / `-Lang <код>`). Скачивается только движок и выбранный язык. Версии ниже `2.37.0` поддерживают только `ru`.
 
-Если ваша версия Antigravity новее указанных выше, запустите установщик с флагом `-Force` / `--force`, чтобы накатить актуальный пакет (`2.37.0`, возможен частичный перевод новых элементов):
+Если ваша версия Antigravity новее указанных выше, запустите установщик с флагом `-Force` / `--force`, чтобы накатить актуальный пакет (`2.38.0`, возможен частичный перевод новых элементов):
 
 - **Windows (PowerShell):**
   ```powershell
@@ -142,43 +142,31 @@ Report the output and let me know when I can restart Antigravity.
 
 <div align="center">
 
-### Главное окно
-<img src="../screenshots/main-window.png" alt="Main Window" width="90%">
-
-<br><br>
-
-### Настройки
-<img src="../screenshots/settings-general.png" alt="Settings" width="90%">
-
-<br><br>
-
-### Настройки ИИ и Маркетплейс
-<img src="../screenshots/customizations.png" alt="Customizations & Marketplace" width="90%">
-
-<br><br>
-
-### Настройки локализации и переключатели функций
-<img src="../screenshots/localization-settings.png" alt="Localization Settings" width="90%">
-
-<br><br>
-
-### График активности и расход токенов
-<img src="../screenshots/activity-heatmap.png" alt="Activity Heatmap" width="90%">
-
-<br><br>
-
-### Статистика по моделям и квоты
-<img src="../screenshots/models-stats.png" alt="Models Breakdown & Quotas" width="90%">
-
-<br><br>
-
-### Окно контекста и подборки проектов
 <table>
   <tr>
-    <td align="center" width="55%"><img src="../screenshots/context-window.png" alt="Context Window Tube & Quotas" width="100%"></td>
-    <td align="center" width="45%"><img src="../screenshots/collections.png" alt="Sidebar Project Collections" width="100%"></td>
+    <td align="center" width="50%"><b>Главное окно</b><br><img src="../screenshots/main-window.png" alt="Главное окно" width="100%"></td>
+    <td align="center" width="50%"><b>Настройки локализации и переключатели функций</b><br><img src="../screenshots/localization-settings.png" alt="Настройки локализации и переключатели функций" width="100%"></td>
   </tr>
 </table>
+
+<details>
+<summary><b>Ещё скриншоты (Активность, Модели, Колба контекста, Подборки, Настройки)</b></summary>
+<br>
+<table>
+  <tr>
+    <td align="center" width="50%"><b>График активности</b><br><img src="../screenshots/activity-heatmap.png" alt="График активности" width="100%"></td>
+    <td align="center" width="50%"><b>Статистика моделей и квоты</b><br><img src="../screenshots/models-stats.png" alt="Статистика моделей и квоты" width="100%"></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><b>Окно контекста и /compact</b><br><img src="../screenshots/context-window.png" alt="Окно контекста и /compact" width="100%"></td>
+    <td align="center" width="50%"><b>Подборки проектов</b><br><img src="../screenshots/collections.png" alt="Подборки проектов" width="100%"></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><b>Настройки</b><br><img src="../screenshots/settings-general.png" alt="Настройки" width="100%"></td>
+    <td align="center" width="50%"><b>Настройки ИИ и Маркетплейс</b><br><img src="../screenshots/customizations.png" alt="Настройки ИИ и Маркетплейс" width="100%"></td>
+  </tr>
+</table>
+</details>
 
 </div>
 

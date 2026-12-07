@@ -14,7 +14,7 @@
 
 <br>
 
-[![Antigravity](https://img.shields.io/badge/Antigravity-2.37.0-6366f1?style=for-the-badge&logo=google&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
+[![Antigravity](https://img.shields.io/badge/Antigravity-2.38.0-6366f1?style=for-the-badge&logo=google&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
 [![Languages](https://img.shields.io/badge/Languages-13%20(Auto--Detect)-10b981?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru)
 [![Platform](https://img.shields.io/badge/Windows%20%7C%20macOS%20%7C%20Linux-0078D6?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
 [![License](https://img.shields.io/badge/MIT-License-f59e0b?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru/blob/main/LICENSE)
@@ -55,11 +55,14 @@
 <summary><b>內建增強功能（不僅止於翻譯）</b></summary>
 <br>
 
-- **內建語言與更新管理員** — 透過 `說明 → 在地化與更新…`（Windows/Linux）一鍵切換 13 種語言、檢查 GitHub 更新或還原英文原版。
-- **更新復原小幫手** — 位於應用程式資料夾外的輕量啟動程式：啟動時偵測 IDE 更新是否覆寫在地化，並提供一鍵更新、相容模式沿用或啟動英文原版。
-- **釘選專案** — 透過 `⋮` 或右鍵選單將重要資料夾固定至獨立的「已釘選專案」區塊（`2.32.1+`）。
-- **彩色上下文標籤** — 在對話與「新增上下文」選單中為 `@` 與 `/` 標籤加上色彩區分（`2.28.0+`）。
-- **我的提示詞** — 自訂設定中的內建提示詞管理員與對話輸入框快捷插入按鈕（`2.33.0+`）。
+- **內建語言與更新管理員** — 切換 13 種語言、單獨開關各項增強功能（`~/.gemini/antigravity/ru_settings.json`）或一鍵恢復英文原版。
+- **IDE 更新恢復助手** — 位於應用目錄外的輕量啟動助手，可在 IDE 更新覆蓋翻譯後一鍵恢復。
+- **「程式碼 | 對話」側邊欄拆分與專案合集** — 頂部提供 **程式碼** 與 **對話** 分頁（`2.38.0+`），支援可折疊專案合集與快速篩選（`~/.gemini/antigravity/project_collections.json`）。
+- **彩色提及標籤** — `@` 與 `/` 上下文標籤彩色高亮（`2.28.0+`）。
+- **我的提示詞** — 內建提示詞管理員與輸入框快捷插入按鈕（`2.33.0+`）。
+- **匯出對話為 Markdown** — 將對話複製或下載為 `.md` 檔案（`2.37.0+`）。
+- **上下文用量管、配額與 `/compact`** — 即時上下文容量管、模型配額、本地快取大小及一鍵 `/compact`（`2.38.0+`）。
+- **主畫面活動熱力圖與模型統計** — GitHub 風格每日活動熱圖（透過內建 `lsClient` RPC 與本地日誌）及各模型 Token/快取統計（`2.38.0+`）。
 
 </details>
 
@@ -139,18 +142,31 @@ Report the output and let me know when I can restart Antigravity.
 
 <div align="center">
 
-### 主視窗
-<img src="../screenshots/main-window.png" alt="Main Window" width="90%">
+<table>
+  <tr>
+    <td align="center" width="50%"><b>主視窗</b><br><img src="../screenshots/main-window.png" alt="主視窗" width="100%"></td>
+    <td align="center" width="50%"><b>本地化設定與功能開關</b><br><img src="../screenshots/localization-settings.png" alt="本地化設定與功能開關" width="100%"></td>
+  </tr>
+</table>
 
-<br><br>
-
-### 設定
-<img src="../screenshots/settings-general.png" alt="Settings" width="90%">
-
-<br><br>
-
-### 自訂項目與市集
-<img src="../screenshots/customizations.png" alt="Customizations & Marketplace" width="90%">
+<details>
+<summary><b>更多截圖（活動熱圖、模型統計、上下文視窗、專案合集、設定）</b></summary>
+<br>
+<table>
+  <tr>
+    <td align="center" width="50%"><b>活動熱力圖</b><br><img src="../screenshots/activity-heatmap.png" alt="活動熱力圖" width="100%"></td>
+    <td align="center" width="50%"><b>模型統計與配額</b><br><img src="../screenshots/models-stats.png" alt="模型統計與配額" width="100%"></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><b>上下文視窗與 /compact</b><br><img src="../screenshots/context-window.png" alt="上下文視窗與 /compact" width="100%"></td>
+    <td align="center" width="50%"><b>專案合集</b><br><img src="../screenshots/collections.png" alt="專案合集" width="100%"></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><b>一般設定</b><br><img src="../screenshots/settings-general.png" alt="一般設定" width="100%"></td>
+    <td align="center" width="50%"><b>自訂與市集</b><br><img src="../screenshots/customizations.png" alt="自訂與市集" width="100%"></td>
+  </tr>
+</table>
+</details>
 
 </div>
 

@@ -14,7 +14,7 @@
 
 <br>
 
-[![Antigravity](https://img.shields.io/badge/Antigravity-2.37.0-6366f1?style=for-the-badge&logo=google&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
+[![Antigravity](https://img.shields.io/badge/Antigravity-2.38.0-6366f1?style=for-the-badge&logo=google&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
 [![Languages](https://img.shields.io/badge/Languages-13%20(Auto--Detect)-10b981?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru)
 [![Platform](https://img.shields.io/badge/Windows%20%7C%20macOS%20%7C%20Linux-0078D6?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
 [![License](https://img.shields.io/badge/MIT-License-f59e0b?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru/blob/main/LICENSE)
@@ -30,11 +30,11 @@
 <summary><b>지원 버전, 언어 및 호환 모드</b></summary>
 <br>
 
-지원 버전: `2.37.0`, `2.36.0`, `2.35.0`, `2.34.0`, `2.33.0`, `2.32.1`, `2.31.2`, `2.31.0`, `2.29.1`, `2.29.0`, `2.28.0`, `2.26.0`, `2.25.0`.
+지원 버전: `2.38.0`, `2.37.0`, `2.36.0`, `2.35.0`, `2.34.0`, `2.33.0`, `2.32.1`, `2.31.2`, `2.31.0`, `2.29.1`, `2.29.0`, `2.28.0`, `2.26.0`, `2.25.0`.
 
 `2.37.0`부터 **13개 언어**(`ru`, `zh-CN`, `zh-TW`, `uk`, `es`, `pt-BR`, `de`, `fr`, `ja`, `ko`, `tr`, `pl`)를 지원하며 OS 언어 자동 감지 및 대화형 메뉴(또는 `--lang <코드>` / `-Lang <코드>`)를 제공합니다. 엔진과 선택한 언어 팩만 다운로드됩니다. `2.37.0` 미만 버전은 `ru`만 지원합니다.
 
-사용 중인 Antigravity 버전이 위 목록보다 최신이면 `-Force` / `--force` 플래그로 최신 팩(`2.37.0`, 새 UI 일부만 번역될 수 있음)을 적용하세요:
+사용 중인 Antigravity 버전이 위 목록보다 최신이면 `-Force` / `--force` 플래그로 최신 팩(`2.38.0`, 새 UI 일부만 번역될 수 있음)을 적용하세요:
 
 - **Windows (PowerShell):**
   ```powershell
@@ -55,11 +55,14 @@
 <summary><b>내장 편의 기능 (번역 외 추가 기능)</b></summary>
 <br>
 
-- **내장 언어 및 업데이트 관리자** — `도움말 → 현지화 및 업데이트…`(Windows/Linux)에서 13개 언어 전환, GitHub 업데이트 확인 또는 원클릭 영어 복원을 실행할 수 있습니다.
-- **업데이트 복구 도우미** — 앱 폴더 외부에 설치되는 경량 실행 도우미로, 시작 시 IDE 업데이트로 현지화가 덮어씌워졌는지 확인해 원클릭 업데이트, 호환 유지 또는 영어 실행을 제안합니다.
-- **고정된 프로젝트** — `⋮` 메뉴나 우클릭으로 주요 폴더를 별도 '고정된 프로젝트' 섹션에 고정합니다(`2.32.1+`).
-- **컬러 멘션** — 채팅 및 '컨텍스트 추가' 메뉴의 `@` / `/` 컨텍스트 칩을 색상별로 구분합니다(`2.28.0+`).
-- **내 프롬프트** — 사용자 지정 메뉴 내 프롬프트 관리자 및 채팅 입력창 빠른 삽입 버튼을 제공합니다(`2.33.0+`).
+- **내장 언어 및 업데이트 관리자** — 13개 언어 전환, 추가 기능 개별 켜기/끄기(`~/.gemini/antigravity/ru_settings.json`), 원클릭 영어 복원 지원.
+- **업데이트 복구 도우미** — IDE 업데이트 후 번역이 덮어쓰여지면 감지하여 원클릭으로 복구합니다.
+- **코드 | 채팅 분리 및 프로젝트 컬렉션** — 사이드바를 **코드** 및 **채팅** 탭으로 나누고(`2.38.0+`) 접을 수 있는 프로젝트 컬렉션을 제공합니다(`~/.gemini/antigravity/project_collections.json`).
+- **컬러 멘션** — `@` 및 `/` 컨텍스트 칩 색상 강조(`2.28.0+`).
+- **내 프롬프트** — 프롬프트 라이브러리 및 빠른 삽입 버튼(`2.33.0+`).
+- **Markdown 내보내기** — 대화를 `.md`로 복사하거나 다운로드(`2.37.0+`).
+- **컨텍스트 튜브, 할당량 및 `/compact`** — 시각적 컨텍스트 게이지, 모델 할당량, 캐시 크기 및 원클릭 `/compact`(`2.38.0+`).
+- **활동 및 모델 카드** — GitHub 스타일 일일 히트맵(`lsClient` RPC + 로그) 및 모델별 토큰/캐시 통계(`2.38.0+`).
 
 </details>
 
@@ -139,18 +142,31 @@ Report the output and let me know when I can restart Antigravity.
 
 <div align="center">
 
-### 메인 창
-<img src="../screenshots/main-window.png" alt="Main Window" width="90%">
+<table>
+  <tr>
+    <td align="center" width="50%"><b>메인 창</b><br><img src="../screenshots/main-window.png" alt="메인 창" width="100%"></td>
+    <td align="center" width="50%"><b>현지화 설정 및 기능 토글</b><br><img src="../screenshots/localization-settings.png" alt="현지화 설정 및 기능 토글" width="100%"></td>
+  </tr>
+</table>
 
-<br><br>
-
-### 설정
-<img src="../screenshots/settings-general.png" alt="Settings" width="90%">
-
-<br><br>
-
-### 사용자 지정 및 마켓플레이스
-<img src="../screenshots/customizations.png" alt="Customizations & Marketplace" width="90%">
+<details>
+<summary><b>스크린샷 더 보기 (활동, 모델, 컨텍스트, 컬렉션, 설정)</b></summary>
+<br>
+<table>
+  <tr>
+    <td align="center" width="50%"><b>활동 히트맵</b><br><img src="../screenshots/activity-heatmap.png" alt="활동 히트맵" width="100%"></td>
+    <td align="center" width="50%"><b>모델 통계 및 할당량</b><br><img src="../screenshots/models-stats.png" alt="모델 통계 및 할당량" width="100%"></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><b>컨텍스트 튜브 및 /compact</b><br><img src="../screenshots/context-window.png" alt="컨텍스트 튜브 및 /compact" width="100%"></td>
+    <td align="center" width="50%"><b>프로젝트 컬렉션</b><br><img src="../screenshots/collections.png" alt="프로젝트 컬렉션" width="100%"></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><b>설정</b><br><img src="../screenshots/settings-general.png" alt="설정" width="100%"></td>
+    <td align="center" width="50%"><b>사용자 지정 및 마켓플레이스</b><br><img src="../screenshots/customizations.png" alt="사용자 지정 및 마켓플레이스" width="100%"></td>
+  </tr>
+</table>
+</details>
 
 </div>
 

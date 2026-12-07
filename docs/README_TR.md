@@ -14,7 +14,7 @@
 
 <br>
 
-[![Antigravity](https://img.shields.io/badge/Antigravity-2.37.0-6366f1?style=for-the-badge&logo=google&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
+[![Antigravity](https://img.shields.io/badge/Antigravity-2.38.0-6366f1?style=for-the-badge&logo=google&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
 [![Languages](https://img.shields.io/badge/Languages-13%20(Auto--Detect)-10b981?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru)
 [![Platform](https://img.shields.io/badge/Windows%20%7C%20macOS%20%7C%20Linux-0078D6?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
 [![License](https://img.shields.io/badge/MIT-License-f59e0b?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru/blob/main/LICENSE)
@@ -30,11 +30,11 @@
 <summary><b>Desteklenen Sürümler, Diller ve Uyumluluk Modu</b></summary>
 <br>
 
-Desteklenen sürümler: `2.37.0`, `2.36.0`, `2.35.0`, `2.34.0`, `2.33.0`, `2.32.1`, `2.31.2`, `2.31.0`, `2.29.1`, `2.29.0`, `2.28.0`, `2.26.0`, `2.25.0`.
+Desteklenen sürümler: `2.38.0`, `2.37.0`, `2.36.0`, `2.35.0`, `2.34.0`, `2.33.0`, `2.32.1`, `2.31.2`, `2.31.0`, `2.29.1`, `2.29.0`, `2.28.0`, `2.26.0`, `2.25.0`.
 
 `2.37.0` sürümünden itibaren otomatik sistem dili algılama ve etkileşimli menü (veya `--lang <kod>` / `-Lang <kod>`) ile **13 dil** (`ru`, `zh-CN`, `zh-TW`, `uk`, `es`, `pt-BR`, `de`, `fr`, `ja`, `ko`, `tr`, `pl`) desteklenir. Yalnızca motor ve seçilen dil indirilir. `2.37.0` altı sürümler yalnızca `ru` destekler.
 
-Antigravity sürümünüz yukarıdakilerden yeniyse en güncel paketi (`2.37.0`, yeni öğelerin kısmi çevirisi olabilir) kurmak için `-Force` / `--force` ile çalıştırın:
+Antigravity sürümünüz yukarıdakilerden yeniyse en güncel paketi (`2.38.0`, yeni öğelerin kısmi çevirisi olabilir) kurmak için `-Force` / `--force` ile çalıştırın:
 
 - **Windows (PowerShell):**
   ```powershell
@@ -55,11 +55,14 @@ Antigravity sürümünüz yukarıdakilerden yeniyse en güncel paketi (`2.37.0`,
 <summary><b>Yerleşik Ek Özellikler (Çeviri Dışında)</b></summary>
 <br>
 
-- **Uygulama İçi Dil ve Güncelleme Yöneticisi** — `Yardım → Yerelleştirme ve Güncellemeler…` (Windows/Linux) üzerinden 13 dil arasında geçiş yapın, GitHub güncellemelerini kontrol edin veya tek tıkla orijinal İngilizceye dönün.
-- **Güncelleme Kurtarma Yardımcısı** — uygulama klasörü dışında hafif başlatıcı yardımcısı: başlangıçta IDE güncellemesinin yerelleştirmeyi silip silmediğini kontrol eder; tek tıkla güncelleme, uyumluluk aktarımı veya İngilizce başlatma sunar.
-- **Sabitlenen Projeler** — önemli klasörleri `⋮` veya sağ tık ile ayrı bir «Sabitlenen Projeler» bölümüne sabitleyin (`2.32.1+`).
-- **Renkli Bahsetmeler** — sohbette ve «Bağlam Ekle» menüsünde renk kodlu `@` ve `/` bağlam etiketleri (`2.28.0+`).
-- **İstemlerim** — Özelleştirmeler bölümünde yerleşik istem yöneticisi ve sohbet giriş çubuğunda hızlı ekleme düğmesi (`2.33.0+`).
+- **Dahili Dil ve Güncelleme Yöneticisi** — 13 dil arasında geçiş yapın, ek özellikleri tek tek açıp kapatın (`~/.gemini/antigravity/ru_settings.json`) veya tek tıkla İngilizceye dönün.
+- **Güncelleme Kurtarma Yardımcısı** — IDE güncellemesi çeviriyi sildiğinde algılar ve tek tıkla geri yükleme sunar.
+- **Kod | Sohbetler Sekmeleri ve Koleksiyonlar** — kenar çubuğunu **Kod** ve **Sohbetler** olarak ayırır (`2.38.0+`), daraltılabilir proje koleksiyonları sunar (`~/.gemini/antigravity/project_collections.json`).
+- **Renkli Bahsetmeler** — `@` ve `/` bağlam etiketlerini renklendirir (`2.28.0+`).
+- **İstemlerim** — dahili istem yöneticisi ve hızlı ekleme düğmesi (`2.33.0+`).
+- **Markdown Olarak Dışa Aktar** — sohbetleri `.md` olarak kopyalayın veya indirin (`2.37.0+`).
+- **Bağlam Tüpü, Kotalar ve `/compact`** — görsel bağlam göstergesi, model kotaları, önbellek boyutu ve tek tıkla `/compact` (`2.38.0+`).
+- **Etkinlik ve Modeller Kartı** — GitHub tarzı ısı haritası (`lsClient` RPC + günlükler) ve model bazlı token dökümü (`2.38.0+`).
 
 </details>
 
@@ -139,18 +142,31 @@ Kurulum aracı yama öncesi orijinal dosyaları otomatik yedekler. Projelerinize
 
 <div align="center">
 
-### Ana Pencere
-<img src="../screenshots/main-window.png" alt="Main Window" width="90%">
+<table>
+  <tr>
+    <td align="center" width="50%"><b>Ana Pencere</b><br><img src="../screenshots/main-window.png" alt="Ana Pencere" width="100%"></td>
+    <td align="center" width="50%"><b>Yerelleştirme ve Özellik Anahtarları</b><br><img src="../screenshots/localization-settings.png" alt="Yerelleştirme ve Özellik Anahtarları" width="100%"></td>
+  </tr>
+</table>
 
-<br><br>
-
-### Ayarlar
-<img src="../screenshots/settings-general.png" alt="Settings" width="90%">
-
-<br><br>
-
-### Özelleştirmeler ve Pazar Yeri
-<img src="../screenshots/customizations.png" alt="Customizations & Marketplace" width="90%">
+<details>
+<summary><b>Diğer ekran görüntüleri (Etkinlik, Modeller, Bağlam, Koleksiyonlar, Ayarlar)</b></summary>
+<br>
+<table>
+  <tr>
+    <td align="center" width="50%"><b>Etkinlik Isı Haritası</b><br><img src="../screenshots/activity-heatmap.png" alt="Etkinlik Isı Haritası" width="100%"></td>
+    <td align="center" width="50%"><b>Model İstatistikleri ve Kotalar</b><br><img src="../screenshots/models-stats.png" alt="Model İstatistikleri ve Kotalar" width="100%"></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><b>Bağlam Tüpü ve /compact</b><br><img src="../screenshots/context-window.png" alt="Bağlam Tüpü ve /compact" width="100%"></td>
+    <td align="center" width="50%"><b>Proje Koleksiyonları</b><br><img src="../screenshots/collections.png" alt="Proje Koleksiyonları" width="100%"></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><b>Ayarlar</b><br><img src="../screenshots/settings-general.png" alt="Ayarlar" width="100%"></td>
+    <td align="center" width="50%"><b>Özelleştirmeler ve Pazar</b><br><img src="../screenshots/customizations.png" alt="Özelleştirmeler ve Pazar" width="100%"></td>
+  </tr>
+</table>
+</details>
 
 </div>
 

@@ -14,7 +14,7 @@
 
 <br>
 
-[![Antigravity](https://img.shields.io/badge/Antigravity-2.37.0-6366f1?style=for-the-badge&logo=google&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
+[![Antigravity](https://img.shields.io/badge/Antigravity-2.38.0-6366f1?style=for-the-badge&logo=google&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
 [![Languages](https://img.shields.io/badge/Languages-13%20(Auto--Detect)-10b981?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru)
 [![Platform](https://img.shields.io/badge/Windows%20%7C%20macOS%20%7C%20Linux-0078D6?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
 [![License](https://img.shields.io/badge/MIT-License-f59e0b?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru/blob/main/LICENSE)
@@ -30,11 +30,11 @@
 <summary><b>Unterstützte Versionen, Sprachen & Kompatibilitätsmodus</b></summary>
 <br>
 
-Unterstützte Versionen: `2.37.0`, `2.36.0`, `2.35.0`, `2.34.0`, `2.33.0`, `2.32.1`, `2.31.2`, `2.31.0`, `2.29.1`, `2.29.0`, `2.28.0`, `2.26.0`, `2.25.0`.
+Unterstützte Versionen: `2.38.0`, `2.37.0`, `2.36.0`, `2.35.0`, `2.34.0`, `2.33.0`, `2.32.1`, `2.31.2`, `2.31.0`, `2.29.1`, `2.29.0`, `2.28.0`, `2.26.0`, `2.25.0`.
 
 Ab `2.37.0` werden **13 Sprachen** unterstützt (`ru`, `zh-CN`, `zh-TW`, `uk`, `es`, `pt-BR`, `de`, `fr`, `ja`, `ko`, `tr`, `pl`), inklusive automatischer Erkennung der Systemsprache und interaktivem Menü (sowie `--lang <Code>` / `-Lang <Code>`). Es werden nur die Engine und die gewählte Sprache heruntergeladen. Versionen unter `2.37.0` unterstützen nur `ru`.
 
-Falls Ihre Antigravity-Version neuer ist als oben angegeben, starten Sie mit `-Force` / `--force`, um das aktuelle Paket (`2.37.0`) anzuwenden (teilweise Übersetzung neuer Elemente möglich):
+Falls Ihre Antigravity-Version neuer ist als oben angegeben, starten Sie mit `-Force` / `--force`, um das aktuelle Paket (`2.38.0`) anzuwenden (teilweise Übersetzung neuer Elemente möglich):
 
 - **Windows (PowerShell):**
   ```powershell
@@ -55,11 +55,14 @@ Falls Ihre Antigravity-Version neuer ist als oben angegeben, starten Sie mit `-F
 <summary><b>Integrierte Extras (über die Übersetzung hinaus)</b></summary>
 <br>
 
-- **Integrierter Sprach- und Update-Manager** — zwischen 13 Sprachen wechseln, GitHub-Updates prüfen oder per 1-Klick über `Hilfe → Lokalisierung & Updates…` (Windows/Linux) das englische Original wiederherstellen.
-- **Update-Wiederherstellungs-Helfer** — schlanker Launcher-Helfer außerhalb des App-Ordners: prüft beim Start, ob ein IDE-Update die Lokalisierung überschrieben hat, und bietet 1-Klick-Update, Kompatibilitätsübernahme oder Start auf Englisch.
-- **Angepinnte Projekte** — wichtige Ordner über `⋮` oder Rechtsklick in einem eigenen Bereich anpinnen (`2.32.1+`).
-- **Farbige Erwähnungen** — farblich markierte `@`- und `/`-Kontext-Chips im Chat und im Menü „Kontext hinzufügen“ (`2.28.0+`).
-- **Meine Prompts** — integrierter Prompt-Manager unter Anpassungen und Schnell-Einfügen-Button in der Chat-Eingabeleiste (`2.33.0+`).
+- **Integrierter Sprach- und Update-Manager** — zwischen 13 Sprachen wechseln, Zusatzfunktionen einzeln umschalten (`~/.gemini/antigravity/ru_settings.json`) oder Englisch per 1-Klick wiederherstellen.
+- **Update-Wiederherstellungs-Helfer** — erkennt IDE-Updates, die die Übersetzung überschreiben, und stellt sie per 1-Klick wieder her.
+- **Code | Chats-Teilung & Projektsammlungen** — teilt die Seitenleiste in **Code** und **Chats** (`2.38.0+`) plus einklappbare Projektsammlungen (`~/.gemini/antigravity/project_collections.json`).
+- **Farbige Erwähnungen** — farblich markierte `@`- und `/`-Kontext-Chips (`2.28.0+`).
+- **Meine Prompts** — integrierter Prompt-Manager und Schnell-Einfügen-Button (`2.33.0+`).
+- **Chat als Markdown exportieren** — Unterhaltungen als `.md` kopieren oder herunterladen (`2.37.0+`).
+- **Kontext-Röhre, Kontingente & `/compact`** — visuelle Kontextanzeige mit Modellkontingenten, Cache-Größe und 1-Klick-`/compact` (`2.38.0+`).
+- **Aktivitäts- & Modellkarte** — GitHub-Aktivitäts-Heatmap (`lsClient` RPC + Logs) und Token-/Cache-Statistik pro Modell (`2.38.0+`).
 
 </details>
 
@@ -139,18 +142,31 @@ Der Installer sichert die Originaldateien vor dem Patchen automatisch. Ihre Proj
 
 <div align="center">
 
-### Hauptfenster
-<img src="../screenshots/main-window.png" alt="Main Window" width="90%">
+<table>
+  <tr>
+    <td align="center" width="50%"><b>Hauptfenster</b><br><img src="../screenshots/main-window.png" alt="Hauptfenster" width="100%"></td>
+    <td align="center" width="50%"><b>Lokalisierung & Funktionsschalter</b><br><img src="../screenshots/localization-settings.png" alt="Lokalisierung & Funktionsschalter" width="100%"></td>
+  </tr>
+</table>
 
-<br><br>
-
-### Einstellungen
-<img src="../screenshots/settings-general.png" alt="Settings" width="90%">
-
-<br><br>
-
-### Anpassungen & Marktplatz
-<img src="../screenshots/customizations.png" alt="Customizations & Marketplace" width="90%">
+<details>
+<summary><b>Weitere Screenshots (Aktivität, Modelle, Kontext, Sammlungen, Einstellungen)</b></summary>
+<br>
+<table>
+  <tr>
+    <td align="center" width="50%"><b>Aktivitäts-Heatmap</b><br><img src="../screenshots/activity-heatmap.png" alt="Aktivitäts-Heatmap" width="100%"></td>
+    <td align="center" width="50%"><b>Modellnutzung & Kontingente</b><br><img src="../screenshots/models-stats.png" alt="Modellnutzung & Kontingente" width="100%"></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><b>Kontextfenster-Röhre & /compact</b><br><img src="../screenshots/context-window.png" alt="Kontextfenster-Röhre & /compact" width="100%"></td>
+    <td align="center" width="50%"><b>Projektsammlungen</b><br><img src="../screenshots/collections.png" alt="Projektsammlungen" width="100%"></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><b>Einstellungen</b><br><img src="../screenshots/settings-general.png" alt="Einstellungen" width="100%"></td>
+    <td align="center" width="50%"><b>Anpassungen & Marktplatz</b><br><img src="../screenshots/customizations.png" alt="Anpassungen & Marktplatz" width="100%"></td>
+  </tr>
+</table>
+</details>
 
 </div>
 

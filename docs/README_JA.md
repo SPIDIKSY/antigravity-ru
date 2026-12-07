@@ -14,7 +14,7 @@
 
 <br>
 
-[![Antigravity](https://img.shields.io/badge/Antigravity-2.37.0-6366f1?style=for-the-badge&logo=google&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
+[![Antigravity](https://img.shields.io/badge/Antigravity-2.38.0-6366f1?style=for-the-badge&logo=google&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
 [![Languages](https://img.shields.io/badge/Languages-13%20(Auto--Detect)-10b981?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru)
 [![Platform](https://img.shields.io/badge/Windows%20%7C%20macOS%20%7C%20Linux-0078D6?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
 [![License](https://img.shields.io/badge/MIT-License-f59e0b?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru/blob/main/LICENSE)
@@ -30,7 +30,7 @@
 <summary><b>対応バージョン・言語・互換モード</b></summary>
 <br>
 
-対応バージョン: `2.37.0`, `2.36.0`, `2.35.0`, `2.34.0`, `2.33.0`, `2.32.1`, `2.31.2`, `2.31.0`, `2.29.1`, `2.29.0`, `2.28.0`, `2.26.0`, `2.25.0`.
+対応バージョン: `2.38.0`, `2.37.0`, `2.36.0`, `2.35.0`, `2.34.0`, `2.33.0`, `2.32.1`, `2.31.2`, `2.31.0`, `2.29.1`, `2.29.0`, `2.28.0`, `2.26.0`, `2.25.0`.
 
 `2.37.0` 以降では **13言語**（`ru`, `zh-CN`, `zh-TW`, `uk`, `es`, `pt-BR`, `de`, `fr`, `ja`, `ko`, `tr`, `pl`）に対応し、OS言語の自動検出と対話型メニュー（または `--lang <コード>` / `-Lang <コード>`）を備えています。ダウンロードされるのはエンジンと選択した言語のみです。`2.37.0` 未満は `ru` のみ対応です。
 
@@ -55,11 +55,14 @@
 <summary><b>内蔵機能（翻訳以外の便利機能）</b></summary>
 <br>
 
-- **内蔵の言語・更新マネージャー** — `ヘルプ → ローカライズと更新…`（Windows/Linux）から13言語の切り替え、GitHub の更新確認、またはワンクリックでの英語復元ができます。
-- **更新復旧ヘルパー** — アプリフォルダ外の軽量起動ヘルパー：起動時に IDE 更新でローカライズが上書きされたかを確認し、ワンクリック更新・互換引き継ぎ・英語版の起動を提案します。
-- **ピン留めプロジェクト** — `⋮` または右クリックで重要なフォルダを専用セクションに固定します（`2.32.1+`）。
-- **カラーメンション** — チャットおよび「コンテキストを追加」メニュー内の `@` と `/` タグを色分け表示します（`2.28.0+`）。
-- **マイプロンプト** — カスタマイズ画面に内蔵のプロンプト管理機能と、チャット入力欄のクイック挿入ボタンを追加します（`2.33.0+`）。
+- **内蔵言語＆アップデートマネージャー** — 13言語の切り替え、追加機能の個別オン/オフ（`~/.gemini/antigravity/ru_settings.json`）、ワンクリックでの英語復元に対応。
+- **アップデート復旧ヘルパー** — IDE更新で翻訳が上書きされた際に自動検知し、ワンクリックで復元します。
+- **「コード | チャット」分割とコレクション** — サイドバーを **コード** と **チャット** に分割し（`2.38.0+`）、折りたたみ可能なプロジェクトコレクションを提供（`~/.gemini/antigravity/project_collections.json`）。
+- **カラーメンション** — チャット内の `@` / `/` チップを色分け表示（`2.28.0+`）。
+- **マイプロンプト** — プロンプト管理と入力欄へのクイック挿入ボタン（`2.33.0+`）。
+- **Markdown エクスポート** — 会話を `.md` としてコピーまたはダウンロード（`2.37.0+`）。
+- **コンテキストチューブ、クォータ、`/compact`** — 視覚的なコンテキスト使用量、モデルクォータ、キャッシュサイズ、ワンクリック `/compact`（`2.38.0+`）。
+- **アクティビティ＆モデルカード** — GitHub 風の日別ヒートマップ（`lsClient` RPC + ログ）とモデル別トークン統計（`2.38.0+`）。
 
 </details>
 
@@ -139,18 +142,31 @@ Report the output and let me know when I can restart Antigravity.
 
 <div align="center">
 
-### メインウィンドウ
-<img src="../screenshots/main-window.png" alt="Main Window" width="90%">
+<table>
+  <tr>
+    <td align="center" width="50%"><b>メインウィンドウ</b><br><img src="../screenshots/main-window.png" alt="メインウィンドウ" width="100%"></td>
+    <td align="center" width="50%"><b>ローカライズ設定と機能トグル</b><br><img src="../screenshots/localization-settings.png" alt="ローカライズ設定と機能トグル" width="100%"></td>
+  </tr>
+</table>
 
-<br><br>
-
-### 設定
-<img src="../screenshots/settings-general.png" alt="Settings" width="90%">
-
-<br><br>
-
-### カスタマイズとマーケットプレイス
-<img src="../screenshots/customizations.png" alt="Customizations & Marketplace" width="90%">
+<details>
+<summary><b>その他のスクリーンショット（アクティビティ、モデル、コンテキスト、コレクション、設定）</b></summary>
+<br>
+<table>
+  <tr>
+    <td align="center" width="50%"><b>アクティビティヒートマップ</b><br><img src="../screenshots/activity-heatmap.png" alt="アクティビティヒートマップ" width="100%"></td>
+    <td align="center" width="50%"><b>モデル統計とクォータ</b><br><img src="../screenshots/models-stats.png" alt="モデル統計とクォータ" width="100%"></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><b>コンテキストゲージと /compact</b><br><img src="../screenshots/context-window.png" alt="コンテキストゲージと /compact" width="100%"></td>
+    <td align="center" width="50%"><b>プロジェクトコレクション</b><br><img src="../screenshots/collections.png" alt="プロジェクトコレクション" width="100%"></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><b>設定</b><br><img src="../screenshots/settings-general.png" alt="設定" width="100%"></td>
+    <td align="center" width="50%"><b>カスタマイズとマーケットプレイス</b><br><img src="../screenshots/customizations.png" alt="カスタマイズとマーケットプレイス" width="100%"></td>
+  </tr>
+</table>
+</details>
 
 </div>
 

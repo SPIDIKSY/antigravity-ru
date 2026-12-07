@@ -14,7 +14,7 @@
 
 <br>
 
-[![Antigravity](https://img.shields.io/badge/Antigravity-2.37.0-6366f1?style=for-the-badge&logo=google&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
+[![Antigravity](https://img.shields.io/badge/Antigravity-2.38.0-6366f1?style=for-the-badge&logo=google&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
 [![Languages](https://img.shields.io/badge/Languages-13%20(Auto--Detect)-10b981?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru)
 [![Platform](https://img.shields.io/badge/Windows%20%7C%20macOS%20%7C%20Linux-0078D6?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
 [![License](https://img.shields.io/badge/MIT-License-f59e0b?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru/blob/main/LICENSE)
@@ -30,11 +30,11 @@
 <summary><b>Падтрымліваемыя версіі, мовы і рэжым сумяшчальнасці</b></summary>
 <br>
 
-Падтрымліваемыя версіі: `2.37.0`, `2.36.0`, `2.35.0`, `2.34.0`, `2.33.0`, `2.32.1`, `2.31.2`, `2.31.0`, `2.29.1`, `2.29.0`, `2.28.0`, `2.26.0`, `2.25.0`.
+Падтрымліваемыя версіі: `2.38.0`, `2.37.0`, `2.36.0`, `2.35.0`, `2.34.0`, `2.33.0`, `2.32.1`, `2.31.2`, `2.31.0`, `2.29.1`, `2.29.0`, `2.28.0`, `2.26.0`, `2.25.0`.
 
 Пачынаючы з `2.37.0` падтрымліваюцца **13 моў** (`ru`, `zh-CN`, `zh-TW`, `uk`, `be`, `es`, `pt-BR`, `de`, `fr`, `ja`, `ko`, `tr`, `pl`) з аўтавызначэннем мовы АС і інтэрактыўным меню (або `--lang <код>` / `-Lang <код>`). Спампоўваецца толькі рухавік і выбраная мова. Версіі ніжэй за `2.37.0` падтрымліваюць толькі `ru`.
 
-Калі ваша версія Antigravity навейшая за пазначаныя вышэй, запусціце ўсталёўшчык са сцягам `-Force` / `--force`, каб усталяваць актуальны пакет (`2.37.0`, магчымы частковы пераклад новых элементаў):
+Калі ваша версія Antigravity навейшая за пазначаныя вышэй, запусціце ўсталёўшчык са сцягам `-Force` / `--force`, каб усталяваць актуальны пакет (`2.38.0`, магчымы частковы пераклад новых элементаў):
 
 - **Windows (PowerShell):**
   ```powershell
@@ -55,11 +55,14 @@
 <summary><b>Убудаваныя магчымасці (акрамя перакладу)</b></summary>
 <br>
 
-- **Убудаваны менеджэр моў і абнаўленняў** — пераключайце 13 моў, адключайце або ўключайце аўтаправерку абнаўленняў, або вяртайце арыгінальную англійскую ў 1 клік праз `Даведка → Лакалізацыя і абнаўленні…` (Windows/Linux).
-- **Памочнік аднаўлення пасля абнаўленняў** — лёгкі скрыпт па-за папкай праграмы: пры запуску правярае, ці не сцерла абнаўленне IDE лакалізацыю, і прапануе абнаўленне ў 1 клік, перанос па сумяшчальнасці або запуск англійскай версіі.
-- **Замацаваныя праекты** — замацоўвайце важныя папкі ў асобны раздзел «Замацаваныя праекты» праз `⋮` або правую кнопку мышы (`2.32.1+`).
-- **Каляровыя згадванні** — каляровая падсветка `@` і `/` тэгаў кантэксту ў чаце і меню дадання кантэксту (`2.28.0+`).
-- **Мае промпты** — убудаваны менеджэр промптаў у Наладах ШІ і кнопка хуткай устаўкі ў полі ўводу чата (`2.33.0+`).
+- **Убудаваны менеджар моў і абнаўленняў** — пераключайце 13 моў, кіруйце асобнымі дадатковымі функцыямі (`~/.gemini/antigravity/ru_settings.json`) або вяртайце англійскую ў 1 клік праз `Даведка → Лакалізацыя і абнаўленні…`.
+- **Памочнік аднаўлення пасля абнаўленняў** — лёгкі скрыпт па-за папкай праграмы, які выяўляе скід перакладу пасля абнаўлення IDE.
+- **Падзел «Код | Чаты» і падборкі праектаў** — асобныя ўкладкі **Код** і **Чаты** ў бакавой панэлі (`2.38.0+`) і згортваныя **падборкі праектаў** (`~/.gemini/antigravity/project_collections.json`).
+- **Каляровыя згадкі** — каляровая падсветка `@` і `/` тэгаў кантэксту (`2.28.0+`).
+- **Мае промпты** — бібліятэка промптаў і кнопка хуткай устаўкі (`2.33.0+`, `~/.gemini/antigravity/user_prompts.json`).
+- **Экспарт чата ў Markdown** — капіраванне або спампоўка дыялогу ў `.md` (`2.37.0+`).
+- **Колба кантэксту, квоты і `/compact`** — індыкатар кантэксту са шкалой, квотамі мадэляў, памерам кэшу і кнопкай `/compact` (`2.38.0+`).
+- **Картка актыўнасці і мадэляў** — GitHub-сетка актыўнасці па днях (`lsClient` RPC + логі) і статыстыка мадэляў (`2.38.0+`).
 
 </details>
 
@@ -139,18 +142,31 @@ Report the output and let me know when I can restart Antigravity.
 
 <div align="center">
 
-### Галоўнае акно
-<img src="../screenshots/main-window.png" alt="Main Window" width="90%">
+<table>
+  <tr>
+    <td align="center" width="50%"><b>Галоўнае акно</b><br><img src="../screenshots/main-window.png" alt="Галоўнае акно" width="100%"></td>
+    <td align="center" width="50%"><b>Налады лакалізацыі і пераключальнікі функцый</b><br><img src="../screenshots/localization-settings.png" alt="Налады лакалізацыі і пераключальнікі функцый" width="100%"></td>
+  </tr>
+</table>
 
-<br><br>
-
-### Налады
-<img src="../screenshots/settings-general.png" alt="Settings" width="90%">
-
-<br><br>
-
-### Налады ШІ і Маркетплэйс
-<img src="../screenshots/customizations.png" alt="Customizations & Marketplace" width="90%">
+<details>
+<summary><b>Яшчэ скрыншоты (Актыўнасць, Мадэлі, Кантэкст, Падборкі, Налады)</b></summary>
+<br>
+<table>
+  <tr>
+    <td align="center" width="50%"><b>Графік актыўнасці</b><br><img src="../screenshots/activity-heatmap.png" alt="Графік актыўнасці" width="100%"></td>
+    <td align="center" width="50%"><b>Статыстыка мадэляў і квоты</b><br><img src="../screenshots/models-stats.png" alt="Статыстыка мадэляў і квоты" width="100%"></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><b>Акно кантэксту і /compact</b><br><img src="../screenshots/context-window.png" alt="Акно кантэксту і /compact" width="100%"></td>
+    <td align="center" width="50%"><b>Падборкі праектаў</b><br><img src="../screenshots/collections.png" alt="Падборкі праектаў" width="100%"></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><b>Налады</b><br><img src="../screenshots/settings-general.png" alt="Налады" width="100%"></td>
+    <td align="center" width="50%"><b>Налады ШІ і Маркетплэйс</b><br><img src="../screenshots/customizations.png" alt="Налады ШІ і Маркетплэйс" width="100%"></td>
+  </tr>
+</table>
+</details>
 
 </div>
 

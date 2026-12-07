@@ -14,7 +14,7 @@
 
 <br>
 
-[![Antigravity](https://img.shields.io/badge/Antigravity-2.37.0-6366f1?style=for-the-badge&logo=google&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
+[![Antigravity](https://img.shields.io/badge/Antigravity-2.38.0-6366f1?style=for-the-badge&logo=google&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
 [![Languages](https://img.shields.io/badge/Languages-13%20(Auto--Detect)-10b981?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru)
 [![Platform](https://img.shields.io/badge/Windows%20%7C%20macOS%20%7C%20Linux-0078D6?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
 [![License](https://img.shields.io/badge/MIT-License-f59e0b?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru/blob/main/LICENSE)
@@ -30,11 +30,11 @@
 <summary><b>Versiones compatibles, idiomas y modo de compatibilidad</b></summary>
 <br>
 
-Versiones compatibles: `2.37.0`, `2.36.0`, `2.35.0`, `2.34.0`, `2.33.0`, `2.32.1`, `2.31.2`, `2.31.0`, `2.29.1`, `2.29.0`, `2.28.0`, `2.26.0`, `2.25.0`.
+Versiones compatibles: `2.38.0`, `2.37.0`, `2.36.0`, `2.35.0`, `2.34.0`, `2.33.0`, `2.32.1`, `2.31.2`, `2.31.0`, `2.29.1`, `2.29.0`, `2.28.0`, `2.26.0`, `2.25.0`.
 
 Desde `2.37.0` se admiten **13 idiomas** (`ru`, `zh-CN`, `zh-TW`, `uk`, `es`, `pt-BR`, `de`, `fr`, `ja`, `ko`, `tr`, `pl`) con detección automática del idioma del sistema y menú interactivo (o `--lang <código>` / `-Lang <código>`). Solo se descargan el motor y el idioma elegido. Las versiones anteriores a `2.37.0` solo admiten `ru`.
 
-Si su versión de Antigravity es más reciente que la última listada arriba, ejecute el instalador con `-Force` / `--force` para aplicar el paquete actual (`2.37.0`, es posible una traducción parcial de nuevos elementos):
+Si su versión de Antigravity es más reciente que la última listada arriba, ejecute el instalador con `-Force` / `--force` para aplicar el paquete actual (`2.38.0`, es posible una traducción parcial de nuevos elementos):
 
 - **Windows (PowerShell):**
   ```powershell
@@ -55,11 +55,14 @@ Si su versión de Antigravity es más reciente que la última listada arriba, ej
 <summary><b>Funciones integradas (más allá de la traducción)</b></summary>
 <br>
 
-- **Gestor integrado de idiomas y actualizaciones** — cambie entre 13 idiomas, busque actualizaciones en GitHub o restaure el inglés original en 1 clic desde `Ayuda → Localización y actualizaciones…` (Windows/Linux).
-- **Asistente de recuperación tras actualizaciones** — lanzador ligero fuera de la carpeta de la app: comprueba al iniciar si una actualización del IDE borró la localización y ofrece actualizar en 1 clic, migrar por compatibilidad o abrir en inglés.
-- **Proyectos fijados** — fije carpetas importantes en una sección dedicada mediante `⋮` o clic derecho (`2.32.1+`).
-- **Menciones con color** — etiquetas `@` y `/` codificadas por color en el chat y en el menú «Añadir contexto» (`2.28.0+`).
-- **Mis prompts** — gestor de prompts en Personalizaciones y botón de inserción rápida en la barra de entrada del chat (`2.33.0+`).
+- **Gestor integrado de idioma y actualizaciones** — cambia entre 13 idiomas, activa o desactiva funciones extra (`~/.gemini/antigravity/ru_settings.json`) o restaura el inglés en 1 clic.
+- **Asistente de recuperación ante actualizaciones** — detecta si una actualización del IDE sobrescribió la localización y ofrece restaurarla en 1 clic.
+- **Pestañas Código | Chats y Colecciones** — divide la barra lateral en **Código** y **Chats** (`2.38.0+`), con colecciones plegables (`~/.gemini/antigravity/project_collections.json`).
+- **Menciones con color** — chips `@` y `/` resaltados por color (`2.28.0+`).
+- **Mis Prompts** — gestor de prompts e inserción rápida en el chat (`2.33.0+`).
+- **Exportar chat a Markdown** — copia o descarga conversaciones en `.md` (`2.37.0+`).
+- **Tubo de contexto, cuotas y `/compact`** — indicador visual de contexto, cuotas de modelos, tamaño de caché y botón `/compact` (`2.38.0+`).
+- **Tarjeta de actividad y modelos** — mapa de calor estilo GitHub (`lsClient` RPC + registros) y desglose por modelo (`2.38.0+`).
 
 </details>
 
@@ -139,18 +142,31 @@ El instalador crea copias de seguridad automáticas de los archivos originales a
 
 <div align="center">
 
-### Ventana principal
-<img src="../screenshots/main-window.png" alt="Main Window" width="90%">
+<table>
+  <tr>
+    <td align="center" width="50%"><b>Ventana principal</b><br><img src="../screenshots/main-window.png" alt="Ventana principal" width="100%"></td>
+    <td align="center" width="50%"><b>Ajustes de localización e interruptores</b><br><img src="../screenshots/localization-settings.png" alt="Ajustes de localización e interruptores" width="100%"></td>
+  </tr>
+</table>
 
-<br><br>
-
-### Ajustes
-<img src="../screenshots/settings-general.png" alt="Settings" width="90%">
-
-<br><br>
-
-### Personalizaciones y Mercado
-<img src="../screenshots/customizations.png" alt="Customizations & Marketplace" width="90%">
+<details>
+<summary><b>Más capturas (Actividad, Modelos, Contexto, Colecciones, Ajustes)</b></summary>
+<br>
+<table>
+  <tr>
+    <td align="center" width="50%"><b>Mapa de actividad</b><br><img src="../screenshots/activity-heatmap.png" alt="Mapa de actividad" width="100%"></td>
+    <td align="center" width="50%"><b>Uso de modelos y cuotas</b><br><img src="../screenshots/models-stats.png" alt="Uso de modelos y cuotas" width="100%"></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><b>Ventana de contexto y /compact</b><br><img src="../screenshots/context-window.png" alt="Ventana de contexto y /compact" width="100%"></td>
+    <td align="center" width="50%"><b>Colecciones de proyectos</b><br><img src="../screenshots/collections.png" alt="Colecciones de proyectos" width="100%"></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><b>Ajustes</b><br><img src="../screenshots/settings-general.png" alt="Ajustes" width="100%"></td>
+    <td align="center" width="50%"><b>Personalización y Marketplace</b><br><img src="../screenshots/customizations.png" alt="Personalización y Marketplace" width="100%"></td>
+  </tr>
+</table>
+</details>
 
 </div>
 

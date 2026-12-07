@@ -14,7 +14,7 @@
 
 <br>
 
-[![Antigravity](https://img.shields.io/badge/Antigravity-2.37.0-6366f1?style=for-the-badge&logo=google&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
+[![Antigravity](https://img.shields.io/badge/Antigravity-2.38.0-6366f1?style=for-the-badge&logo=google&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
 [![Languages](https://img.shields.io/badge/Languages-13%20(Auto--Detect)-10b981?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru)
 [![Platform](https://img.shields.io/badge/Windows%20%7C%20macOS%20%7C%20Linux-0078D6?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
 [![License](https://img.shields.io/badge/MIT-License-f59e0b?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru/blob/main/LICENSE)
@@ -30,11 +30,11 @@
 <summary><b>Versions prises en charge, langues et mode de compatibilité</b></summary>
 <br>
 
-Versions prises en charge : `2.37.0`, `2.36.0`, `2.35.0`, `2.34.0`, `2.33.0`, `2.32.1`, `2.31.2`, `2.31.0`, `2.29.1`, `2.29.0`, `2.28.0`, `2.26.0`, `2.25.0`.
+Versions prises en charge : `2.38.0`, `2.37.0`, `2.36.0`, `2.35.0`, `2.34.0`, `2.33.0`, `2.32.1`, `2.31.2`, `2.31.0`, `2.29.1`, `2.29.0`, `2.28.0`, `2.26.0`, `2.25.0`.
 
 À partir de la `2.37.0`, **13 langues** sont prises en charge (`ru`, `zh-CN`, `zh-TW`, `uk`, `es`, `pt-BR`, `de`, `fr`, `ja`, `ko`, `tr`, `pl`) avec détection automatique de la langue système et menu interactif (ou `--lang <code>` / `-Lang <code>`). Seuls le moteur et la langue choisie sont téléchargés. Les versions antérieures à `2.37.0` ne prennent en charge que `ru`.
 
-Si votre version d'Antigravity est plus récente que la dernière listée ci-dessus, lancez avec `-Force` / `--force` pour appliquer le dernier pack (`2.37.0`, traduction partielle possible des nouveaux éléments) :
+Si votre version d'Antigravity est plus récente que la dernière listée ci-dessus, lancez avec `-Force` / `--force` pour appliquer le dernier pack (`2.38.0`, traduction partielle possible des nouveaux éléments) :
 
 - **Windows (PowerShell):**
   ```powershell
@@ -55,11 +55,14 @@ Si votre version d'Antigravity est plus récente que la dernière listée ci-des
 <summary><b>Fonctionnalités intégrées (au-delà de la traduction)</b></summary>
 <br>
 
-- **Gestionnaire intégré de langues et de mises à jour** — basculez entre 13 langues, vérifiez les mises à jour sur GitHub ou restaurez l'anglais d'origine en 1 clic depuis `Aide → Localisation et mises à jour…` (Windows/Linux).
-- **Assistant de récupération après mise à jour** — utilitaire léger hors du dossier de l'application : vérifie au démarrage si une mise à jour de l'IDE a écrasé la traduction et propose la mise à jour en 1 clic, la compatibilité ou le lancement en anglais.
-- **Projets épinglés** — épinglez vos dossiers importants dans une section dédiée via `⋮` ou le clic droit (`2.32.1+`).
-- **Mentions colorées** — puces de contexte `@` et `/` colorées dans le chat et le menu « Ajouter un contexte » (`2.28.0+`).
-- **Mes prompts** — gestionnaire de prompts intégré dans Personnalisations et bouton d'insertion rapide dans la barre de saisie du chat (`2.33.0+`).
+- **Gestionnaire intégré de langues et mises à jour** — basculez entre 13 langues, activez/désactivez chaque fonction bonus (`~/.gemini/antigravity/ru_settings.json`) ou restaurez l’anglais en 1 clic.
+- **Assistant de récupération** — détecte les mises à jour de l’IDE et restaure la localisation en 1 clic.
+- **Onglets Code | Chats & Collections** — sépare la barre latérale en **Code** et **Chats** (`2.38.0+`) avec collections repliables (`~/.gemini/antigravity/project_collections.json`).
+- **Mentions colorées** — puces `@` et `/` colorées dans le chat (`2.28.0+`).
+- **Mes Prompts** — gestionnaire de prompts et bouton d’insertion rapide (`2.33.0+`).
+- **Exporter en Markdown** — copiez ou téléchargez vos conversations en `.md` (`2.37.0+`).
+- **Tube de contexte, quotas & `/compact`** — jauge de contexte visuelle, quotas des modèles, taille du cache et `/compact` en 1 clic (`2.38.0+`).
+- **Carte d’activité et modèles** — heatmap style GitHub (`lsClient` RPC + journaux) et stats par modèle (`2.38.0+`).
 
 </details>
 
@@ -139,18 +142,31 @@ L'installateur sauvegarde automatiquement les fichiers d'origine avant d'appliqu
 
 <div align="center">
 
-### Fenêtre principale
-<img src="../screenshots/main-window.png" alt="Main Window" width="90%">
+<table>
+  <tr>
+    <td align="center" width="50%"><b>Fenêtre principale</b><br><img src="../screenshots/main-window.png" alt="Fenêtre principale" width="100%"></td>
+    <td align="center" width="50%"><b>Localisation & options des modules</b><br><img src="../screenshots/localization-settings.png" alt="Localisation & options des modules" width="100%"></td>
+  </tr>
+</table>
 
-<br><br>
-
-### Paramètres
-<img src="../screenshots/settings-general.png" alt="Settings" width="90%">
-
-<br><br>
-
-### Personnalisations et Marketplace
-<img src="../screenshots/customizations.png" alt="Customizations & Marketplace" width="90%">
+<details>
+<summary><b>Plus de captures (Activité, Modèles, Contexte, Collections, Paramètres)</b></summary>
+<br>
+<table>
+  <tr>
+    <td align="center" width="50%"><b>Carte d’activité</b><br><img src="../screenshots/activity-heatmap.png" alt="Carte d’activité" width="100%"></td>
+    <td align="center" width="50%"><b>Modèles et quotas</b><br><img src="../screenshots/models-stats.png" alt="Modèles et quotas" width="100%"></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><b>Tube de contexte & /compact</b><br><img src="../screenshots/context-window.png" alt="Tube de contexte & /compact" width="100%"></td>
+    <td align="center" width="50%"><b>Collections de projets</b><br><img src="../screenshots/collections.png" alt="Collections de projets" width="100%"></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><b>Paramètres</b><br><img src="../screenshots/settings-general.png" alt="Paramètres" width="100%"></td>
+    <td align="center" width="50%"><b>Personnalisations & Marketplace</b><br><img src="../screenshots/customizations.png" alt="Personnalisations & Marketplace" width="100%"></td>
+  </tr>
+</table>
+</details>
 
 </div>
 
