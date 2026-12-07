@@ -101,12 +101,38 @@
 
   window.__agyTranslateString = translateString;
 
+  function syncAppearanceHeading(el, val) {
+    if (!el || el.nodeType !== Node.ELEMENT_NODE || el.tagName !== 'H2') return false;
+    if (typeof val === 'string' && val.trim() === 'Appearance') {
+      const trans = translateString(val);
+      if (trans && trans.trim() !== 'Appearance') {
+        const label = trans.trim();
+        if (el.getAttribute('data-ru-appearance-label') !== label) {
+          el.setAttribute('data-ru-appearance-label', label);
+        }
+        if (el.getAttribute('aria-label') !== label) {
+          el.setAttribute('aria-label', label);
+        }
+        return true;
+      }
+    }
+    if (el.hasAttribute && el.hasAttribute('data-ru-appearance-label')) {
+      el.removeAttribute('data-ru-appearance-label');
+      el.removeAttribute('aria-label');
+    }
+    return false;
+  }
+
   function translateNode(node) {
     if (!node) return;
     if (node.nodeType === Node.TEXT_NODE) {
       const cur = node.nodeValue;
       if (!cur || seenTextNodes.get(node) === cur) return;
       if (isIgnored(node)) {
+        seenTextNodes.set(node, cur);
+        return;
+      }
+      if (syncAppearanceHeading(node.parentElement, cur)) {
         seenTextNodes.set(node, cur);
         return;
       }
@@ -165,8 +191,10 @@
         get: origNodeValueDesc.get,
         set: function (val) {
           if (this.nodeType === Node.TEXT_NODE && typeof val === 'string' && !isIgnored(this)) {
-            const trans = translateString(val);
-            if (trans) val = trans;
+            if (!syncAppearanceHeading(this.parentElement, val)) {
+              const trans = translateString(val);
+              if (trans) val = trans;
+            }
           }
           return origSet.call(this, val);
         },
@@ -182,8 +210,10 @@
         get: origTextContentDesc.get,
         set: function (val) {
           if (typeof val === 'string' && !isIgnored(this)) {
-            const trans = translateString(val);
-            if (trans) val = trans;
+            if (!syncAppearanceHeading(this, val)) {
+              const trans = translateString(val);
+              if (trans) val = trans;
+            }
           }
           return origTextSet.call(this, val);
         },
@@ -261,7 +291,12 @@
         'html[data-ag-cs-style] #root [data-ru-popover].agy-overlay button[data-ru-export-mode] { font-size: 11px !important; line-height: 15px !important; min-height: 28px !important; padding: 5px 8px !important; gap: 6px !important; }',
         'html[data-ag-cs-style] #root [data-ru-popover].agy-overlay button[data-ru-export-action] { font-size: 12px !important; line-height: 16px !important; min-height: 32px !important; height: 32px !important; padding: 0 12px !important; gap: 8px !important; }',
         'html[data-ag-cs-style] #root [data-ru-popover].agy-overlay button[data-ru-prompt-item] { min-height: 0 !important; padding: 7px 10px !important; gap: 2px !important; }',
-        'html[data-ag-cs-style] #root [data-ru-popover].agy-overlay button[data-ru-popover-footer-btn] { font-size: 12px !important; line-height: 16px !important; min-height: 30px !important; padding: 6px 10px !important; gap: 8px !important; }'
+        'html[data-ag-cs-style] #root [data-ru-popover].agy-overlay button[data-ru-popover-footer-btn] { font-size: 12px !important; line-height: 16px !important; min-height: 30px !important; padding: 6px 10px !important; gap: 8px !important; }',
+        'h2[data-ru-appearance-label] { font-size: 0 !important; line-height: 0 !important; }',
+        'h2[data-ru-appearance-label]::before { content: attr(data-ru-appearance-label); font-size: 1.5rem; line-height: 2rem; font-weight: inherit; color: inherit; }',
+        'h2.text-xl[data-ru-appearance-label]::before { font-size: 1.25rem; line-height: 1.75rem; }',
+        'h2.text-lg[data-ru-appearance-label]::before { font-size: 1.125rem; line-height: 1.75rem; }',
+        'h2.text-base[data-ru-appearance-label]::before { font-size: 1rem; line-height: 1.5rem; }'
       ].join('\n');
       document.head.appendChild(style);
     } catch {}

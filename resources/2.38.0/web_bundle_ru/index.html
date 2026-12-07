@@ -201,6 +201,11 @@
         padding: 6px 10px !important;
         gap: 8px !important;
       }
+      h2[data-ru-appearance-label] { font-size: 0 !important; line-height: 0 !important; }
+      h2[data-ru-appearance-label]::before { content: attr(data-ru-appearance-label); font-size: 1.5rem; line-height: 2rem; font-weight: inherit; color: inherit; }
+      h2.text-xl[data-ru-appearance-label]::before { font-size: 1.25rem; line-height: 1.75rem; }
+      h2.text-lg[data-ru-appearance-label]::before { font-size: 1.125rem; line-height: 1.75rem; }
+      h2.text-base[data-ru-appearance-label]::before { font-size: 1rem; line-height: 1.5rem; }
     </style>
   </head>
   <body>

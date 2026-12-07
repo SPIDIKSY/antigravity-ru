@@ -2529,7 +2529,46 @@
   "Pull requests": "提取要求 (Pull Request)",
   "Remote branches": "遠端分支",
   "Grant create, update, or delete access to specific branches.": "授與特定分支的建立、更新或刪除權限。",
-  "Workflow runs": "工作流程執行"
+  "Workflow runs": "工作流程執行",
+  "Configure global network secrets and environment variables for your remote environments.": "為遠端環境設定全域網路金鑰與環境變數。",
+  "Configure global network secrets for your remote environments.": "為遠端環境設定全域網路金鑰。",
+  "Network secrets": "網路金鑰",
+  "+ Add secret": "+ 新增金鑰",
+  "Never exposed inside your environment. Injected by the proxy only on requests to allowed hosts.": "絕不會在環境內部暴露，僅於向允許的主機發送請求時由代理注入。",
+  "No global network secrets saved yet.": "尚未儲存全域網路金鑰。",
+  "No network secrets saved for this project yet.": "此專案尚未儲存網路金鑰。",
+  "Environment variables": "環境變數",
+  "+ Add variable": "+ 新增變數",
+  "Available directly inside your environment. Code running in the environment can read these values.": "在環境內部立即可用，環境中執行的程式碼可讀取這些值。",
+  "No global environment variables saved yet.": "尚未儲存全域環境變數。",
+  "No environment variables saved for this project yet.": "此專案尚未儲存環境變數。",
+  "New secret value": "新金鑰值",
+  "Secret value": "金鑰值",
+  "Paste secret key (hidden after saving)": "貼上金鑰（儲存後隱藏）",
+  "Allowed hosts": "允許的主機",
+  "At least one host is required (comma-separated). Leaving this empty does not allow all hosts.": "至少需要一個主機（逗號分隔）。留空不會允許所有主機。",
+  "Auth format": "驗證格式",
+  "Header prefix (optional)": "標頭前綴（選填）",
+  "Username (optional)": "使用者名稱（選填）",
+  "Placeholder env var": "預留位置環境變數",
+  "Your environment gets a fake placeholder value under this name. The proxy swaps in the real secret only on requests to allowed hosts.": "環境會以此名稱取得預留位置值，僅在請求允許的主機時由代理替換為真實金鑰。",
+  "Scope": "範圍",
+  "Global (all projects)": "全域（所有專案）",
+  "Replace Variable": "取代變數",
+  "Replace Secret": "取代金鑰",
+  "Save Variable": "儲存變數",
+  "Save Secret": "儲存金鑰",
+  "Failed to save credential.": "儲存憑證失敗。",
+  "Failed to delete credential.": "刪除憑證失敗。",
+  "Applies to /btw and messages sent after this turn": "適用於 /btw 及本輪之後傳送的訊息",
+  "Applies to messages sent after this turn": "適用於本輪之後傳送的訊息",
+  "Record Audio": "錄製語音",
+  "Stop Recording": "停止錄製",
+  "Stop Recording and Send": "停止錄製並傳送",
+  "Send Message": "傳送訊息",
+  "Voice recording is unavailable while the Chief of Staff mic is on": "幕僚長麥克風開啟時無法錄製語音",
+  "Select Model to Send Message": "選擇模型以傳送訊息",
+  "Select a model using the model selector in the input box": "請在輸入框的模型選擇器中選擇模型"
 };
 
   function formatTime(str) {
@@ -3165,11 +3204,33 @@
       }
     },
     {
-      regex: /^You have hit your 5-hour limit, it will refresh in (.+?)\. If on a supported paid plan, you can use AI credits in the interim\.?$/i,
+      regex: /^You have hit your 5-hour limit, it (?:will )?refresh(?:es)? in (.+?)\. If on a supported paid plan, you can use AI credits in the interim( or upgrade to a higher tier)?\.?$/i,
       replace: function (m) {
         const t = formatTime(m[1]);
-        return "您已達到 5 小時限制，該限制將在 " + t + (t.endsWith(".") ? "" : ".") + " 在受支援的付費方案中，您仍然可以使用 AI 積分。";
+        return ("您已達到 5 小時限制，該限制將在 " + t + (t.endsWith(".") ? "" : ".") + " 在受支援的付費方案中，您仍然可以使用 AI 積分。") + (m[2] ? "或升級至更高方案。" : "");
       }
+    },
+    {
+      regex: /^You have hit your weekly limit, (?:so )?the 5-hour limit does not currently apply\. Your weekly limit will (?:fully )?refresh in (.+?)\.?$/i,
+      replace: function (m) {
+        const t = formatTime(m[1]);
+        return "您已達到每週限額，因此目前不適用 5 小時限額。每週限額將於 " + t + " 後完全重設。";
+      }
+    },
+    {
+      regex: /^You have hit your weekly limit, it (?:will )?refresh(?:es)? in (.+?)\. If on a supported paid plan, you can use AI credits in the interim( or upgrade to a higher tier)?\.?$/i,
+      replace: function (m) {
+        const t = formatTime(m[1]);
+        return "您已達到每週限額，將於 " + t + " 後重設。在支援的付費方案下，您可暫時使用 AI 點數" + (m[2] ? "或升級至更高方案。" : ".");
+      }
+    },
+    {
+      regex: /^Send Message\s+(.+)$/,
+      replace: function (m) { return "傳送訊息 " + m[1]; }
+    },
+    {
+      regex: /^Queue Message\s+(.+)$/,
+      replace: function (m) { return "加入佇列 " + m[1]; }
     },
     
     {

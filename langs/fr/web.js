@@ -2529,7 +2529,46 @@
   "Pull requests": "Pull requests",
   "Remote branches": "Branches distantes",
   "Grant create, update, or delete access to specific branches.": "Accorder un accès en création, mise à jour ou suppression à des branches spécifiques.",
-  "Workflow runs": "Exécutions de workflows"
+  "Workflow runs": "Exécutions de workflows",
+  "Configure global network secrets and environment variables for your remote environments.": "Configurez les secrets réseau globaux et les variables d'environnement pour vos environnements distants.",
+  "Configure global network secrets for your remote environments.": "Configurez les secrets réseau globaux pour vos environnements distants.",
+  "Network secrets": "Secrets réseau",
+  "+ Add secret": "+ Ajouter un secret",
+  "Never exposed inside your environment. Injected by the proxy only on requests to allowed hosts.": "Jamais exposés dans votre environnement. Injectés par le proxy uniquement pour les hôtes autorisés.",
+  "No global network secrets saved yet.": "Aucun secret réseau global enregistré pour le moment.",
+  "No network secrets saved for this project yet.": "Aucun secret réseau enregistré pour ce projet pour le moment.",
+  "Environment variables": "Variables d'environnement",
+  "+ Add variable": "+ Ajouter une variable",
+  "Available directly inside your environment. Code running in the environment can read these values.": "Disponibles directement dans votre environnement. Le code exécuté peut lire ces valeurs.",
+  "No global environment variables saved yet.": "Aucune variable d'environnement globale enregistrée pour le moment.",
+  "No environment variables saved for this project yet.": "Aucune variable d'environnement enregistrée pour ce projet pour le moment.",
+  "New secret value": "Nouvelle valeur du secret",
+  "Secret value": "Valeur du secret",
+  "Paste secret key (hidden after saving)": "Collez la clé secrète (masquée après enregistrement)",
+  "Allowed hosts": "Hôtes autorisés",
+  "At least one host is required (comma-separated). Leaving this empty does not allow all hosts.": "Au moins un hôte est requis (séparé par des virgules). Laisser vide n'autorise pas tous les hôtes.",
+  "Auth format": "Format d'authentification",
+  "Header prefix (optional)": "Préfixe d'en-tête (optionnel)",
+  "Username (optional)": "Nom d'utilisateur (optionnel)",
+  "Placeholder env var": "Variable fictive",
+  "Your environment gets a fake placeholder value under this name. The proxy swaps in the real secret only on requests to allowed hosts.": "Votre environnement reçoit une valeur factice sous ce nom. Le proxy injecte le vrai secret uniquement vers les hôtes autorisés.",
+  "Scope": "Portée",
+  "Global (all projects)": "Global (tous les projets)",
+  "Replace Variable": "Remplacer la variable",
+  "Replace Secret": "Remplacer le secret",
+  "Save Variable": "Enregistrer la variable",
+  "Save Secret": "Enregistrer le secret",
+  "Failed to save credential.": "Échec de l'enregistrement de l'identifiant.",
+  "Failed to delete credential.": "Échec de la suppression de l'identifiant.",
+  "Applies to /btw and messages sent after this turn": "S'applique à /btw et aux messages envoyés après ce tour",
+  "Applies to messages sent after this turn": "S'applique aux messages envoyés après ce tour",
+  "Record Audio": "Enregistrer l'audio",
+  "Stop Recording": "Arrêter l'enregistrement",
+  "Stop Recording and Send": "Arrêter et envoyer",
+  "Send Message": "Envoyer le message",
+  "Voice recording is unavailable while the Chief of Staff mic is on": "L'enregistrement vocal est indisponible lorsque le micro de l'assistant est activé",
+  "Select Model to Send Message": "Sélectionnez un modèle pour envoyer le message",
+  "Select a model using the model selector in the input box": "Sélectionnez un modèle via le sélecteur dans la zone de saisie"
 };
 
   function formatTime(str) {
@@ -3163,11 +3202,33 @@
       }
     },
     {
-      regex: /^You have hit your 5-hour limit, it will refresh in (.+?)\. If on a supported paid plan, you can use AI credits in the interim\.?$/i,
+      regex: /^You have hit your 5-hour limit, it (?:will )?refresh(?:es)? in (.+?)\. If on a supported paid plan, you can use AI credits in the interim( or upgrade to a higher tier)?\.?$/i,
       replace: function (m) {
         const t = formatTime(m[1]);
-        return "Vous avez atteint votre quota de 5 heures, il sera réinitialisé dans " + t + (t.endsWith(".") ? "" : ".") + " Avec un forfait payant compatible, vous pouvez utiliser des crédits IA en attendant.";
+        return ("Vous avez atteint votre quota de 5 heures, il sera réinitialisé dans " + t + (t.endsWith(".") ? "" : ".") + " Avec un forfait payant compatible, vous pouvez utiliser des crédits IA en attendant.") + (m[2] ? " ou passer à un forfait supérieur." : "");
       }
+    },
+    {
+      regex: /^You have hit your weekly limit, (?:so )?the 5-hour limit does not currently apply\. Your weekly limit will (?:fully )?refresh in (.+?)\.?$/i,
+      replace: function (m) {
+        const t = formatTime(m[1]);
+        return "Vous avez atteint votre limite hebdomadaire, la limite de 5 heures ne s'applique donc pas actuellement. Votre limite hebdomadaire sera entièrement réinitialisée dans " + t + (t.endsWith(".") ? "" : ".");
+      }
+    },
+    {
+      regex: /^You have hit your weekly limit, it (?:will )?refresh(?:es)? in (.+?)\. If on a supported paid plan, you can use AI credits in the interim( or upgrade to a higher tier)?\.?$/i,
+      replace: function (m) {
+        const t = formatTime(m[1]);
+        return "Vous avez atteint votre limite hebdomadaire ; elle sera réinitialisée dans " + t + (t.endsWith(".") ? "" : ".") + " Avec un forfait payant compatible, vous pouvez utiliser des crédits IA en attendant" + (m[2] ? " ou passer à un forfait supérieur." : ".");
+      }
+    },
+    {
+      regex: /^Send Message\s+(.+)$/,
+      replace: function (m) { return "Envoyer le message " + m[1]; }
+    },
+    {
+      regex: /^Queue Message\s+(.+)$/,
+      replace: function (m) { return "Mettre en file " + m[1]; }
     },
     
     {

@@ -2529,7 +2529,46 @@
   "Pull requests": "Pull Request",
   "Remote branches": "원격 브랜치",
   "Grant create, update, or delete access to specific branches.": "특정 브랜치에 대한 생성, 업데이트 또는 삭제 액세스 권한을 부여합니다.",
-  "Workflow runs": "워크플로 실행"
+  "Workflow runs": "워크플로 실행",
+  "Configure global network secrets and environment variables for your remote environments.": "원격 환경용 전역 네트워크 시크릿과 환경 변수를 구성합니다.",
+  "Configure global network secrets for your remote environments.": "원격 환경용 전역 네트워크 시크릿을 구성합니다.",
+  "Network secrets": "네트워크 시크릿",
+  "+ Add secret": "+ 시크릿 추가",
+  "Never exposed inside your environment. Injected by the proxy only on requests to allowed hosts.": "환경 내부에 노출되지 않으며 허용된 호스트로의 요청에만 프록시가 주입합니다.",
+  "No global network secrets saved yet.": "저장된 전역 네트워크 시크릿이 아직 없습니다.",
+  "No network secrets saved for this project yet.": "이 프로젝트에 저장된 네트워크 시크릿이 아직 없습니다.",
+  "Environment variables": "환경 변수",
+  "+ Add variable": "+ 변수 추가",
+  "Available directly inside your environment. Code running in the environment can read these values.": "환경 내부에서 바로 사용할 수 있으며 실행 중인 코드가 이 값을 읽을 수 있습니다.",
+  "No global environment variables saved yet.": "저장된 전역 환경 변수가 아직 없습니다.",
+  "No environment variables saved for this project yet.": "이 프로젝트에 저장된 환경 변수가 아직 없습니다.",
+  "New secret value": "새 시크릿 값",
+  "Secret value": "시크릿 값",
+  "Paste secret key (hidden after saving)": "시크릿 키 붙여넣기 (저장 후 숨김)",
+  "Allowed hosts": "허용된 호스트",
+  "At least one host is required (comma-separated). Leaving this empty does not allow all hosts.": "최소 하나의 호스트가 필요합니다(쉼표로 구분). 비워 두어도 모든 호스트가 허용되지 않습니다.",
+  "Auth format": "인증 형식",
+  "Header prefix (optional)": "헤더 접두사 (선택 사항)",
+  "Username (optional)": "사용자 이름 (선택 사항)",
+  "Placeholder env var": "자리 표시자 환경 변수",
+  "Your environment gets a fake placeholder value under this name. The proxy swaps in the real secret only on requests to allowed hosts.": "환경에는 이 이름으로 가짜 자리 표시자 값이 전달되며 허용된 호스트 요청 시에만 프록시가 실제 시크릿으로 교체합니다.",
+  "Scope": "범위",
+  "Global (all projects)": "전역 (모든 프로젝트)",
+  "Replace Variable": "변수 교체",
+  "Replace Secret": "시크릿 교체",
+  "Save Variable": "변수 저장",
+  "Save Secret": "시크릿 저장",
+  "Failed to save credential.": "자격 증명을 저장하지 못했습니다.",
+  "Failed to delete credential.": "자격 증명을 삭제하지 못했습니다.",
+  "Applies to /btw and messages sent after this turn": "/btw 및 이 턴 이후 전송되는 메시지에 적용됩니다",
+  "Applies to messages sent after this turn": "이 턴 이후 전송되는 메시지에 적용됩니다",
+  "Record Audio": "오디오 녹음",
+  "Stop Recording": "녹음 중지",
+  "Stop Recording and Send": "녹음 중지 후 전송",
+  "Send Message": "메시지 보내기",
+  "Voice recording is unavailable while the Chief of Staff mic is on": "어시스턴트 마이크가 켜져 있는 동안에는 음성 녹음을 사용할 수 없습니다",
+  "Select Model to Send Message": "메시지를 보낼 모델 선택",
+  "Select a model using the model selector in the input box": "입력 상자의 모델 선택기에서 모델을 선택하세요"
 };
 
   function formatTime(str) {
@@ -3163,11 +3202,33 @@
       }
     },
     {
-      regex: /^You have hit your 5-hour limit, it will refresh in (.+?)\. If on a supported paid plan, you can use AI credits in the interim\.?$/i,
+      regex: /^You have hit your 5-hour limit, it (?:will )?refresh(?:es)? in (.+?)\. If on a supported paid plan, you can use AI credits in the interim( or upgrade to a higher tier)?\.?$/i,
       replace: function (m) {
         const t = formatTime(m[1]);
-        return "5시간 할당량에 도달했습니다. 초기화까지 남은 시간: " + t + (t.endsWith(".") ? "" : ".") + " 지원되는 유료 요금제를 사용 중인 경우 그 동안 AI 크레딧을 사용할 수 있습니다.";
+        return ("5시간 할당량에 도달했습니다. 초기화까지 남은 시간: " + t + (t.endsWith(".") ? "" : ".") + " 지원되는 유료 요금제를 사용 중인 경우 그 동안 AI 크레딧을 사용할 수 있습니다.") + (m[2] ? " 또는 상위 요금제로 업그레이드할 수 있습니다." : "");
       }
+    },
+    {
+      regex: /^You have hit your weekly limit, (?:so )?the 5-hour limit does not currently apply\. Your weekly limit will (?:fully )?refresh in (.+?)\.?$/i,
+      replace: function (m) {
+        const t = formatTime(m[1]);
+        return "주간 한도에 도달하여 현재 5시간 한도가 적용되지 않습니다. 주간 한도는 " + t + " 후에 완전히 초기화됩니다.";
+      }
+    },
+    {
+      regex: /^You have hit your weekly limit, it (?:will )?refresh(?:es)? in (.+?)\. If on a supported paid plan, you can use AI credits in the interim( or upgrade to a higher tier)?\.?$/i,
+      replace: function (m) {
+        const t = formatTime(m[1]);
+        return "주간 한도에 도달했으며 " + t + " 후에 초기화됩니다. 지원되는 유료 요금제에서는 그동안 AI 크레딧을 사용할 수 있습니다" + (m[2] ? " 또는 상위 요금제로 업그레이드할 수 있습니다." : ".");
+      }
+    },
+    {
+      regex: /^Send Message\s+(.+)$/,
+      replace: function (m) { return "메시지 보내기 " + m[1]; }
+    },
+    {
+      regex: /^Queue Message\s+(.+)$/,
+      replace: function (m) { return "대기열에 추가 " + m[1]; }
     },
     
     {

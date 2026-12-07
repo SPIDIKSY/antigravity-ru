@@ -2529,7 +2529,46 @@
   "Pull requests": "Pull Request",
   "Remote branches": "リモートブランチ",
   "Grant create, update, or delete access to specific branches.": "特定のブランチに対する作成、更新、削除のアクセス権を付与します。",
-  "Workflow runs": "ワークフロー実行"
+  "Workflow runs": "ワークフロー実行",
+  "Configure global network secrets and environment variables for your remote environments.": "リモート環境向けのグローバルなネットワークシークレットと環境変数を設定します。",
+  "Configure global network secrets for your remote environments.": "リモート環境向けのグローバルなネットワークシークレットを設定します。",
+  "Network secrets": "ネットワークシークレット",
+  "+ Add secret": "+ シークレットを追加",
+  "Never exposed inside your environment. Injected by the proxy only on requests to allowed hosts.": "環境内部には公開されません。許可されたホストへのリクエスト時のみプロキシが挿入します。",
+  "No global network secrets saved yet.": "グローバルなネットワークシークレットはまだ保存されていません。",
+  "No network secrets saved for this project yet.": "このプロジェクトのネットワークシークレットはまだ保存されていません。",
+  "Environment variables": "環境変数",
+  "+ Add variable": "+ 変数を追加",
+  "Available directly inside your environment. Code running in the environment can read these values.": "環境内で直接利用できます。環境内で実行されるコードからこれらの値を読み取れます。",
+  "No global environment variables saved yet.": "グローバルな環境変数はまだ保存されていません。",
+  "No environment variables saved for this project yet.": "このプロジェクトの環境変数はまだ保存されていません。",
+  "New secret value": "新しいシークレット値",
+  "Secret value": "シークレット値",
+  "Paste secret key (hidden after saving)": "シークレットキーを貼り付け（保存後は非表示）",
+  "Allowed hosts": "許可されたホスト",
+  "At least one host is required (comma-separated). Leaving this empty does not allow all hosts.": "少なくとも1つのホストが必要です（カンマ区切り）。空欄にしても全ホストは許可されません。",
+  "Auth format": "認証形式",
+  "Header prefix (optional)": "ヘッダープレフィックス（任意）",
+  "Username (optional)": "ユーザー名（任意）",
+  "Placeholder env var": "プレースホルダー環境変数",
+  "Your environment gets a fake placeholder value under this name. The proxy swaps in the real secret only on requests to allowed hosts.": "環境にはこの名前でダミー値が渡され、許可されたホストへのリクエスト時のみプロキシが本物のシークレットに差し替えます。",
+  "Scope": "スコープ",
+  "Global (all projects)": "グローバル（全プロジェクト）",
+  "Replace Variable": "変数を置き換える",
+  "Replace Secret": "シークレットを置き換える",
+  "Save Variable": "変数を保存",
+  "Save Secret": "シークレットを保存",
+  "Failed to save credential.": "認証情報の保存に失敗しました。",
+  "Failed to delete credential.": "認証情報の削除に失敗しました。",
+  "Applies to /btw and messages sent after this turn": "/btw およびこのターン以降に送信されるメッセージに適用されます",
+  "Applies to messages sent after this turn": "このターン以降に送信されるメッセージに適用されます",
+  "Record Audio": "音声を録音",
+  "Stop Recording": "録音を停止",
+  "Stop Recording and Send": "録音を停止して送信",
+  "Send Message": "メッセージを送信",
+  "Voice recording is unavailable while the Chief of Staff mic is on": "アシスタントのマイクがオンの間は音声録音を利用できません",
+  "Select Model to Send Message": "メッセージを送信するモデルを選択",
+  "Select a model using the model selector in the input box": "入力欄のモデルセレクターからモデルを選択してください"
 };
 
   function formatTime(str) {
@@ -3163,11 +3202,33 @@
       }
     },
     {
-      regex: /^You have hit your 5-hour limit, it will refresh in (.+?)\. If on a supported paid plan, you can use AI credits in the interim\.?$/i,
+      regex: /^You have hit your 5-hour limit, it (?:will )?refresh(?:es)? in (.+?)\. If on a supported paid plan, you can use AI credits in the interim( or upgrade to a higher tier)?\.?$/i,
       replace: function (m) {
         const t = formatTime(m[1]);
-        return "5時間上限に達しました。リセットまで: " + t + (t.endsWith(".") ? "" : ".") + " 対応する有料プランをご利用の場合は、その間 AI クレジットを使用できます。";
+        return ("5時間上限に達しました。リセットまで: " + t + (t.endsWith(".") ? "" : ".") + " 対応する有料プランをご利用の場合は、その間 AI クレジットを使用できます。") + (m[2] ? "または上位プランへアップグレードできます。" : "");
       }
+    },
+    {
+      regex: /^You have hit your weekly limit, (?:so )?the 5-hour limit does not currently apply\. Your weekly limit will (?:fully )?refresh in (.+?)\.?$/i,
+      replace: function (m) {
+        const t = formatTime(m[1]);
+        return "週間上限に達したため、現在 5 時間上限は適用されません。週間上限は " + t + " 後に完全にリセットされます。";
+      }
+    },
+    {
+      regex: /^You have hit your weekly limit, it (?:will )?refresh(?:es)? in (.+?)\. If on a supported paid plan, you can use AI credits in the interim( or upgrade to a higher tier)?\.?$/i,
+      replace: function (m) {
+        const t = formatTime(m[1]);
+        return "週間上限に達しました。" + t + " 後にリセットされます。対応する有料プランではその間 AI クレジットを利用できます" + (m[2] ? "または上位プランへアップグレードできます。" : ".");
+      }
+    },
+    {
+      regex: /^Send Message\s+(.+)$/,
+      replace: function (m) { return "メッセージを送信 " + m[1]; }
+    },
+    {
+      regex: /^Queue Message\s+(.+)$/,
+      replace: function (m) { return "キューに追加 " + m[1]; }
     },
     
     {

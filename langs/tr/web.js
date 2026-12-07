@@ -2529,7 +2529,46 @@
   "Pull requests": "Çekme istekleri",
   "Remote branches": "Uzak dallar",
   "Grant create, update, or delete access to specific branches.": "Belirli dallar için oluşturma, güncelleme veya silme erişimi verin.",
-  "Workflow runs": "İş akışı çalıştırmaları"
+  "Workflow runs": "İş akışı çalıştırmaları",
+  "Configure global network secrets and environment variables for your remote environments.": "Uzak ortamlarınız için genel ağ gizli anahtarlarını ve ortam değişkenlerini yapılandırın.",
+  "Configure global network secrets for your remote environments.": "Uzak ortamlarınız için genel ağ gizli anahtarlarını yapılandırın.",
+  "Network secrets": "Ağ gizli anahtarları",
+  "+ Add secret": "+ Gizli anahtar ekle",
+  "Never exposed inside your environment. Injected by the proxy only on requests to allowed hosts.": "Ortamınızın içinde asla açığa çıkmaz. Proxy tarafından yalnızca izin verilen ana bilgisayarlara giden isteklere eklenir.",
+  "No global network secrets saved yet.": "Henüz kayıtlı genel ağ gizli anahtarı yok.",
+  "No network secrets saved for this project yet.": "Bu proje için henüz kayıtlı ağ gizli anahtarı yok.",
+  "Environment variables": "Ortam değişkenleri",
+  "+ Add variable": "+ Değişken ekle",
+  "Available directly inside your environment. Code running in the environment can read these values.": "Ortamınızın içinde doğrudan kullanılabilir. Ortamda çalışan kod bu değerleri okuyabilir.",
+  "No global environment variables saved yet.": "Henüz kayıtlı genel ortam değişkeni yok.",
+  "No environment variables saved for this project yet.": "Bu proje için henüz kayıtlı ortam değişkeni yok.",
+  "New secret value": "Yeni gizli değer",
+  "Secret value": "Gizli değer",
+  "Paste secret key (hidden after saving)": "Gizli anahtarı yapıştırın (kaydedildikten sonra gizlenir)",
+  "Allowed hosts": "İzin verilen ana bilgisayarlar",
+  "At least one host is required (comma-separated). Leaving this empty does not allow all hosts.": "En az bir ana bilgisayar gereklidir (virgülle ayrılmış). Boş bırakmak tüm ana bilgisayarlara izin vermez.",
+  "Auth format": "Kimlik doğrulama biçimi",
+  "Header prefix (optional)": "Üstbilgi öneki (isteğe bağlı)",
+  "Username (optional)": "Kullanıcı adı (isteğe bağlı)",
+  "Placeholder env var": "Yer tutucu ortam değişkeni",
+  "Your environment gets a fake placeholder value under this name. The proxy swaps in the real secret only on requests to allowed hosts.": "Ortamınız bu ad altında sahte bir yer tutucu değer alır. Proxy yalnızca izin verilen ana bilgisayarlara giden isteklerde gerçek gizli değeri yerleştirir.",
+  "Scope": "Kapsam",
+  "Global (all projects)": "Genel (tüm projeler)",
+  "Replace Variable": "Değişkeni değiştir",
+  "Replace Secret": "Gizli anahtarı değiştir",
+  "Save Variable": "Değişkeni kaydet",
+  "Save Secret": "Gizli anahtarı kaydet",
+  "Failed to save credential.": "Kimlik bilgisi kaydedilemedi.",
+  "Failed to delete credential.": "Kimlik bilgisi silinemedi.",
+  "Applies to /btw and messages sent after this turn": "/btw ve bu turdan sonra gönderilen mesajlar için geçerlidir",
+  "Applies to messages sent after this turn": "Bu turdan sonra gönderilen mesajlar için geçerlidir",
+  "Record Audio": "Ses kaydet",
+  "Stop Recording": "Kaydı durdur",
+  "Stop Recording and Send": "Kaydı durdur ve gönder",
+  "Send Message": "Mesaj gönder",
+  "Voice recording is unavailable while the Chief of Staff mic is on": "Asistan mikrofonu açıkken ses kaydı kullanılamaz",
+  "Select Model to Send Message": "Mesaj göndermek için model seçin",
+  "Select a model using the model selector in the input box": "Giriş kutusundaki model seçiciden bir model seçin"
 };
 
   function formatTime(str) {
@@ -3163,11 +3202,33 @@
       }
     },
     {
-      regex: /^You have hit your 5-hour limit, it will refresh in (.+?)\. If on a supported paid plan, you can use AI credits in the interim\.?$/i,
+      regex: /^You have hit your 5-hour limit, it (?:will )?refresh(?:es)? in (.+?)\. If on a supported paid plan, you can use AI credits in the interim( or upgrade to a higher tier)?\.?$/i,
       replace: function (m) {
         const t = formatTime(m[1]);
-        return "5 saatlik limite ulaştınız, yenilenmesine kalan süre: " + t + (t.endsWith(".") ? "" : ".") + " Desteklenen bir ücretli planda şimdilik AI kredilerini kullanabilirsiniz.";
+        return ("5 saatlik limite ulaştınız, yenilenmesine kalan süre: " + t + (t.endsWith(".") ? "" : ".") + " Desteklenen bir ücretli planda şimdilik AI kredilerini kullanabilirsiniz.") + (m[2] ? " veya daha üst bir plana geçebilirsiniz." : "");
       }
+    },
+    {
+      regex: /^You have hit your weekly limit, (?:so )?the 5-hour limit does not currently apply\. Your weekly limit will (?:fully )?refresh in (.+?)\.?$/i,
+      replace: function (m) {
+        const t = formatTime(m[1]);
+        return "Haftalık limitinize ulaştınız, bu nedenle 5 saatlik limit şu anda geçerli değil. Haftalık limitiniz " + t + " içinde tamamen yenilenecek.";
+      }
+    },
+    {
+      regex: /^You have hit your weekly limit, it (?:will )?refresh(?:es)? in (.+?)\. If on a supported paid plan, you can use AI credits in the interim( or upgrade to a higher tier)?\.?$/i,
+      replace: function (m) {
+        const t = formatTime(m[1]);
+        return "Haftalık limitinize ulaştınız, " + t + " içinde yenilenecek. Desteklenen ücretli bir plandaysanız bu arada AI kredilerini kullanabilirsiniz" + (m[2] ? " veya daha üst bir plana geçebilirsiniz." : ".");
+      }
+    },
+    {
+      regex: /^Send Message\s+(.+)$/,
+      replace: function (m) { return "Mesaj gönder " + m[1]; }
+    },
+    {
+      regex: /^Queue Message\s+(.+)$/,
+      replace: function (m) { return "Kuyruğa ekle " + m[1]; }
     },
     
     {

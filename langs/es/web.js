@@ -2529,7 +2529,46 @@
   "Pull requests": "Pull requests",
   "Remote branches": "Ramas remotas",
   "Grant create, update, or delete access to specific branches.": "Concede acceso para crear, actualizar o eliminar ramas específicas.",
-  "Workflow runs": "Ejecuciones de flujos de trabajo"
+  "Workflow runs": "Ejecuciones de flujos de trabajo",
+  "Configure global network secrets and environment variables for your remote environments.": "Configura secretos de red globales y variables de entorno para tus entornos remotos.",
+  "Configure global network secrets for your remote environments.": "Configura secretos de red globales para tus entornos remotos.",
+  "Network secrets": "Secretos de red",
+  "+ Add secret": "+ Añadir secreto",
+  "Never exposed inside your environment. Injected by the proxy only on requests to allowed hosts.": "Nunca se exponen dentro del entorno. El proxy los inyecta solo en solicitudes a hosts permitidos.",
+  "No global network secrets saved yet.": "Aún no hay secretos de red globales guardados.",
+  "No network secrets saved for this project yet.": "Aún no hay secretos de red guardados para este proyecto.",
+  "Environment variables": "Variables de entorno",
+  "+ Add variable": "+ Añadir variable",
+  "Available directly inside your environment. Code running in the environment can read these values.": "Disponibles directamente dentro del entorno. El código en ejecución puede leer estos valores.",
+  "No global environment variables saved yet.": "Aún no hay variables de entorno globales guardadas.",
+  "No environment variables saved for this project yet.": "Aún no hay variables de entorno guardadas para este proyecto.",
+  "New secret value": "Nuevo valor del secreto",
+  "Secret value": "Valor del secreto",
+  "Paste secret key (hidden after saving)": "Pega la clave secreta (se ocultará al guardar)",
+  "Allowed hosts": "Hosts permitidos",
+  "At least one host is required (comma-separated). Leaving this empty does not allow all hosts.": "Se requiere al menos un host (separado por comas). Dejarlo vacío no permite todos los hosts.",
+  "Auth format": "Formato de autenticación",
+  "Header prefix (optional)": "Prefijo de encabezado (opcional)",
+  "Username (optional)": "Nombre de usuario (opcional)",
+  "Placeholder env var": "Variable de marcador",
+  "Your environment gets a fake placeholder value under this name. The proxy swaps in the real secret only on requests to allowed hosts.": "Tu entorno recibe un valor ficticio bajo este nombre. El proxy lo reemplaza por el secreto real solo en solicitudes a hosts permitidos.",
+  "Scope": "Ámbito",
+  "Global (all projects)": "Global (todos los proyectos)",
+  "Replace Variable": "Reemplazar variable",
+  "Replace Secret": "Reemplazar secreto",
+  "Save Variable": "Guardar variable",
+  "Save Secret": "Guardar secreto",
+  "Failed to save credential.": "No se pudo guardar la credencial.",
+  "Failed to delete credential.": "No se pudo eliminar la credencial.",
+  "Applies to /btw and messages sent after this turn": "Se aplica a /btw y a los mensajes enviados después de este turno",
+  "Applies to messages sent after this turn": "Se aplica a los mensajes enviados después de este turno",
+  "Record Audio": "Grabar audio",
+  "Stop Recording": "Detener grabación",
+  "Stop Recording and Send": "Detener grabación y enviar",
+  "Send Message": "Enviar mensaje",
+  "Voice recording is unavailable while the Chief of Staff mic is on": "La grabación de voz no está disponible mientras el micrófono del asistente está activo",
+  "Select Model to Send Message": "Selecciona un modelo para enviar el mensaje",
+  "Select a model using the model selector in the input box": "Selecciona un modelo usando el selector del cuadro de entrada"
 };
 
   function formatTime(str) {
@@ -3165,11 +3204,33 @@
       }
     },
     {
-      regex: /^You have hit your 5-hour limit, it will refresh in (.+?)\. If on a supported paid plan, you can use AI credits in the interim\.?$/i,
+      regex: /^You have hit your 5-hour limit, it (?:will )?refresh(?:es)? in (.+?)\. If on a supported paid plan, you can use AI credits in the interim( or upgrade to a higher tier)?\.?$/i,
       replace: function (m) {
         const t = formatTime(m[1]);
-        return "Has alcanzado el límite de 5 horas, se actualizará en " + t + (t.endsWith(".") ? "" : ".") + " En un plan pago compatible, aún puedes usar créditos de IA.";
+        return ("Has alcanzado el límite de 5 horas, se actualizará en " + t + (t.endsWith(".") ? "" : ".") + " En un plan pago compatible, aún puedes usar créditos de IA.") + (m[2] ? " o actualizar a un plan superior." : "");
       }
+    },
+    {
+      regex: /^You have hit your weekly limit, (?:so )?the 5-hour limit does not currently apply\. Your weekly limit will (?:fully )?refresh in (.+?)\.?$/i,
+      replace: function (m) {
+        const t = formatTime(m[1]);
+        return "Has alcanzado tu límite semanal, por lo que el límite de 5 horas no se aplica ahora. Tu límite semanal se restablecerá por completo en " + t + (t.endsWith(".") ? "" : ".");
+      }
+    },
+    {
+      regex: /^You have hit your weekly limit, it (?:will )?refresh(?:es)? in (.+?)\. If on a supported paid plan, you can use AI credits in the interim( or upgrade to a higher tier)?\.?$/i,
+      replace: function (m) {
+        const t = formatTime(m[1]);
+        return "Has alcanzado tu límite semanal; se restablecerá en " + t + (t.endsWith(".") ? "" : ".") + " Si tienes un plan de pago compatible, puedes usar créditos de IA mientras tanto" + (m[2] ? " o actualizar a un plan superior." : ".");
+      }
+    },
+    {
+      regex: /^Send Message\s+(.+)$/,
+      replace: function (m) { return "Enviar mensaje " + m[1]; }
+    },
+    {
+      regex: /^Queue Message\s+(.+)$/,
+      replace: function (m) { return "Encolar mensaje " + m[1]; }
     },
     
     {

@@ -2529,7 +2529,46 @@
   "Pull requests": "拉取请求",
   "Remote branches": "远程分支",
   "Grant create, update, or delete access to specific branches.": "授予对特定分支的创建、更新或删除权限。",
-  "Workflow runs": "工作流运行"
+  "Workflow runs": "工作流运行",
+  "Configure global network secrets and environment variables for your remote environments.": "为远程环境配置全局网络密钥和环境变量。",
+  "Configure global network secrets for your remote environments.": "为远程环境配置全局网络密钥。",
+  "Network secrets": "网络密钥",
+  "+ Add secret": "+ 添加密钥",
+  "Never exposed inside your environment. Injected by the proxy only on requests to allowed hosts.": "不会在环境内部暴露，仅在向允许的主机发送请求时由代理注入。",
+  "No global network secrets saved yet.": "尚未保存全局网络密钥。",
+  "No network secrets saved for this project yet.": "此项目尚未保存网络密钥。",
+  "Environment variables": "环境变量",
+  "+ Add variable": "+ 添加变量",
+  "Available directly inside your environment. Code running in the environment can read these values.": "在环境内部直接可用，环境中运行的代码可读取这些值。",
+  "No global environment variables saved yet.": "尚未保存全局环境变量。",
+  "No environment variables saved for this project yet.": "此项目尚未保存环境变量。",
+  "New secret value": "新密钥值",
+  "Secret value": "密钥值",
+  "Paste secret key (hidden after saving)": "粘贴密钥（保存后隐藏）",
+  "Allowed hosts": "允许的主机",
+  "At least one host is required (comma-separated). Leaving this empty does not allow all hosts.": "至少需要一个主机（逗号分隔）。留空不会允许所有主机。",
+  "Auth format": "认证格式",
+  "Header prefix (optional)": "请求头前缀（可选）",
+  "Username (optional)": "用户名（可选）",
+  "Placeholder env var": "占位环境变量",
+  "Your environment gets a fake placeholder value under this name. The proxy swaps in the real secret only on requests to allowed hosts.": "环境会以此名称获取占位值，仅在请求允许的主机时由代理替换为真实密钥。",
+  "Scope": "作用域",
+  "Global (all projects)": "全局（所有项目）",
+  "Replace Variable": "替换变量",
+  "Replace Secret": "替换密钥",
+  "Save Variable": "保存变量",
+  "Save Secret": "保存密钥",
+  "Failed to save credential.": "保存凭据失败。",
+  "Failed to delete credential.": "删除凭据失败。",
+  "Applies to /btw and messages sent after this turn": "适用于 /btw 及本轮之后发送的消息",
+  "Applies to messages sent after this turn": "适用于本轮之后发送的消息",
+  "Record Audio": "录制语音",
+  "Stop Recording": "停止录制",
+  "Stop Recording and Send": "停止录制并发送",
+  "Send Message": "发送消息",
+  "Voice recording is unavailable while the Chief of Staff mic is on": "当幕僚长麦克风开启时无法录制语音",
+  "Select Model to Send Message": "选择模型以发送消息",
+  "Select a model using the model selector in the input box": "在输入框的模型选择器中选择一个模型"
 };
 
   function formatTime(str) {
@@ -3165,11 +3204,33 @@
       }
     },
     {
-      regex: /^You have hit your 5-hour limit, it will refresh in (.+?)\. If on a supported paid plan, you can use AI credits in the interim\.?$/i,
+      regex: /^You have hit your 5-hour limit, it (?:will )?refresh(?:es)? in (.+?)\. If on a supported paid plan, you can use AI credits in the interim( or upgrade to a higher tier)?\.?$/i,
       replace: function (m) {
         const t = formatTime(m[1]);
-        return "您已达到 5 小时限制，该限制将在 " + t + (t.endsWith(".") ? "" : ".") + " 在受支持的付费计划中，您仍然可以使用 AI 积分。";
+        return ("您已达到 5 小时限制，该限制将在 " + t + (t.endsWith(".") ? "" : ".") + " 在受支持的付费计划中，您仍然可以使用 AI 积分。") + (m[2] ? "或升级到更高套餐。" : "");
       }
+    },
+    {
+      regex: /^You have hit your weekly limit, (?:so )?the 5-hour limit does not currently apply\. Your weekly limit will (?:fully )?refresh in (.+?)\.?$/i,
+      replace: function (m) {
+        const t = formatTime(m[1]);
+        return "您已达到每周限额，因此当前不适用 5 小时限额。每周限额将在 " + t + " 后完全重置。";
+      }
+    },
+    {
+      regex: /^You have hit your weekly limit, it (?:will )?refresh(?:es)? in (.+?)\. If on a supported paid plan, you can use AI credits in the interim( or upgrade to a higher tier)?\.?$/i,
+      replace: function (m) {
+        const t = formatTime(m[1]);
+        return "您已达到每周限额，将在 " + t + " 后重置。在支持的付费方案下，您可暂用 AI 额度" + (m[2] ? "或升级到更高套餐。" : ".");
+      }
+    },
+    {
+      regex: /^Send Message\s+(.+)$/,
+      replace: function (m) { return "发送消息 " + m[1]; }
+    },
+    {
+      regex: /^Queue Message\s+(.+)$/,
+      replace: function (m) { return "加入队列 " + m[1]; }
     },
     
     {

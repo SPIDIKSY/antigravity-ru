@@ -2529,7 +2529,46 @@
   "Pull requests": "Pull-запросы",
   "Remote branches": "Удалённые ветки",
   "Grant create, update, or delete access to specific branches.": "Предоставить доступ на создание, обновление или удаление определённых веток.",
-  "Workflow runs": "Запуски рабочих процессов"
+  "Workflow runs": "Запуски рабочих процессов",
+  "Configure global network secrets and environment variables for your remote environments.": "Настройте глобальные сетевые секреты и переменные окружения для удалённых окружений.",
+  "Configure global network secrets for your remote environments.": "Настройте глобальные сетевые секреты для удалённых окружений.",
+  "Network secrets": "Сетевые секреты",
+  "+ Add secret": "+ Добавить секрет",
+  "Never exposed inside your environment. Injected by the proxy only on requests to allowed hosts.": "Никогда не раскрываются внутри окружения. Подставляются прокси только в запросы к разрешённым хостам.",
+  "No global network secrets saved yet.": "Глобальные сетевые секреты пока не сохранены.",
+  "No network secrets saved for this project yet.": "Сетевые секреты для этого проекта пока не сохранены.",
+  "Environment variables": "Переменные окружения",
+  "+ Add variable": "+ Добавить переменную",
+  "Available directly inside your environment. Code running in the environment can read these values.": "Доступны напрямую внутри окружения. Код в окружении может читать эти значения.",
+  "No global environment variables saved yet.": "Глобальные переменные окружения пока не сохранены.",
+  "No environment variables saved for this project yet.": "Переменные окружения для этого проекта пока не сохранены.",
+  "New secret value": "Новое значение секрета",
+  "Secret value": "Значение секрета",
+  "Paste secret key (hidden after saving)": "Вставьте секретный ключ (скроется после сохранения)",
+  "Allowed hosts": "Разрешённые хосты",
+  "At least one host is required (comma-separated). Leaving this empty does not allow all hosts.": "Нужен хотя бы один хост (через запятую). Пустое поле не разрешает все хосты.",
+  "Auth format": "Формат авторизации",
+  "Header prefix (optional)": "Префикс заголовка (необязательно)",
+  "Username (optional)": "Имя пользователя (необязательно)",
+  "Placeholder env var": "Переменная-заглушка",
+  "Your environment gets a fake placeholder value under this name. The proxy swaps in the real secret only on requests to allowed hosts.": "Внутри окружения под этим именем подставляется фиктивная заглушка. Прокси заменяет её на настоящий секрет только при запросах к разрешённым хостам.",
+  "Scope": "Область действия",
+  "Global (all projects)": "Глобально (все проекты)",
+  "Replace Variable": "Заменить переменную",
+  "Replace Secret": "Заменить секрет",
+  "Save Variable": "Сохранить переменную",
+  "Save Secret": "Сохранить секрет",
+  "Failed to save credential.": "Не удалось сохранить учётные данные.",
+  "Failed to delete credential.": "Не удалось удалить учётные данные.",
+  "Applies to /btw and messages sent after this turn": "Применяется к /btw и сообщениям после этого хода",
+  "Applies to messages sent after this turn": "Применяется к сообщениям после этого хода",
+  "Record Audio": "Записать голос",
+  "Stop Recording": "Остановить запись",
+  "Stop Recording and Send": "Остановить запись и отправить",
+  "Send Message": "Отправить сообщение",
+  "Voice recording is unavailable while the Chief of Staff mic is on": "Запись голоса недоступна, пока включён микрофон ассистента",
+  "Select Model to Send Message": "Выберите модель для отправки сообщения",
+  "Select a model using the model selector in the input box": "Выберите модель в списке моделей поля ввода"
 };
 
   function formatTime(str) {
@@ -3168,11 +3207,33 @@ const RULES = [
       }
     },
     {
-      regex: /^You have hit your 5-hour limit, it will refresh in (.+?)\. If on a supported paid plan, you can use AI credits in the interim\.?$/i,
+      regex: /^You have hit your 5-hour limit, it (?:will )?refresh(?:es)? in (.+?)\. If on a supported paid plan, you can use AI credits in the interim( or upgrade to a higher tier)?\.?$/i,
       replace: function (m) {
         const t = formatTime(m[1]);
-        return "Вы достигли 5-часового лимита, он обновится через " + t + (t.endsWith(".") ? "" : ".") + " На поддерживаемом платном тарифе вы можете пока использовать кредиты AI.";
+        return ("Вы достигли 5-часового лимита, он обновится через " + t + (t.endsWith(".") ? "" : ".") + " На поддерживаемом платном тарифе вы можете пока использовать кредиты AI.") + (m[2] ? " или перейти на более высокий тариф." : "");
       }
+    },
+    {
+      regex: /^You have hit your weekly limit, (?:so )?the 5-hour limit does not currently apply\. Your weekly limit will (?:fully )?refresh in (.+?)\.?$/i,
+      replace: function (m) {
+        const t = formatTime(m[1]);
+        return "Вы достигли недельного лимита, поэтому 5-часовой лимит сейчас не применяется. Недельный лимит полностью обновится через " + t + (t.endsWith(".") ? "" : ".");
+      }
+    },
+    {
+      regex: /^You have hit your weekly limit, it (?:will )?refresh(?:es)? in (.+?)\. If on a supported paid plan, you can use AI credits in the interim( or upgrade to a higher tier)?\.?$/i,
+      replace: function (m) {
+        const t = formatTime(m[1]);
+        return "Вы достигли недельного лимита, он обновится через " + t + (t.endsWith(".") ? "" : ".") + " На поддерживаемом платном тарифе можно пока использовать кредиты AI" + (m[2] ? " или перейти на более высокий тариф." : ".");
+      }
+    },
+    {
+      regex: /^Send Message\s+(.+)$/,
+      replace: function (m) { return "Отправить сообщение " + m[1]; }
+    },
+    {
+      regex: /^Queue Message\s+(.+)$/,
+      replace: function (m) { return "В очередь " + m[1]; }
     },
     // Разрешения и уведомления macOS
     {
