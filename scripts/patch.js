@@ -279,7 +279,9 @@ async function applyLanguageOrUpdate(targetLang, remoteInfo) {
           const pendingAsar = path.join(resDir, "app.asar.pending_" + process.pid);
           fs.writeFileSync(pendingAsar, asarBuf);
           const swapScriptPath = path.join(os.tmpdir(), "agy_swap_" + process.pid + ".ps1");
+          const vbsPath = path.join(os.tmpdir(), "agy_swap_" + process.pid + ".vbs");
           const psEsc = (s) => String(s).replace(/'/g, "''");
+          const vbsEsc = (s) => String(s).replace(/"/g, '""');
           const relaunchArgs = process.argv.slice(1).filter((a) => typeof a === "string" && a.length > 0);
           const psArgsArr = relaunchArgs.map((a) => "'" + psEsc(a) + "'").join(", ");
           const psLines = [
@@ -288,7 +290,8 @@ async function applyLanguageOrUpdate(targetLang, remoteInfo) {
             "$target = '" + psEsc(targetAsar) + "'",
             "$resDir = '" + psEsc(resDir) + "'",
             "$exe = '" + psEsc(process.execPath) + "'",
-            "$deadline = [DateTime]::UtcNow.AddSeconds(20)",
+            "$vbs = '" + psEsc(vbsPath) + "'",
+            "$deadline = [DateTime]::UtcNow.AddSeconds(15)",
             "while ([DateTime]::UtcNow -lt $deadline) {",
             "  $alive = Get-Process -Id $pidToWait -ErrorAction SilentlyContinue",
             "  $sameExe = @(Get-Process -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $exe })",
@@ -310,21 +313,26 @@ async function applyLanguageOrUpdate(targetLang, remoteInfo) {
             "if ($moved) {",
             "  Get-ChildItem -LiteralPath $resDir -Filter 'app.asar.pending_*' -ErrorAction SilentlyContinue | Remove-Item -Force -ErrorAction SilentlyContinue",
             "}",
+            "$workDir = Split-Path -Parent $exe",
             (relaunchArgs.length > 0
-              ? "$argList = @(" + psArgsArr + "); Start-Process -FilePath $exe -ArgumentList $argList"
-              : "Start-Process -FilePath $exe"),
+              ? "$argList = @(" + psArgsArr + "); Start-Process -FilePath $exe -ArgumentList $argList -WorkingDirectory $workDir"
+              : "Start-Process -FilePath $exe -WorkingDirectory $workDir"),
+            "Remove-Item -LiteralPath $vbs -Force -ErrorAction SilentlyContinue",
             "Remove-Item -LiteralPath $MyInvocation.MyCommand.Path -Force -ErrorAction SilentlyContinue"
           ];
           fs.writeFileSync(swapScriptPath, psLines.join("\\r\\n") + "\\r\\n", "utf8");
           const psExe = path.join(process.env.SystemRoot || "C:\\\\Windows", "System32", "WindowsPowerShell", "v1.0", "powershell.exe");
-          const cmdExe = process.env.ComSpec || "cmd.exe";
-          const child = cp.spawn(cmdExe, ["/d", "/c", "start", "", "/b", psExe, "-NoProfile", "-ExecutionPolicy", "Bypass", "-WindowStyle", "Hidden", "-File", swapScriptPath], {
+          const vbsContent = 'Set sh = CreateObject("WScript.Shell")\\r\\n' +
+            'sh.Run """' + vbsEsc(psExe) + '"" -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File ""' + vbsEsc(swapScriptPath) + '""", 0, False\\r\\n';
+          fs.writeFileSync(vbsPath, vbsContent, "utf8");
+          const wscriptExe = path.join(process.env.SystemRoot || "C:\\\\Windows", "System32", "wscript.exe");
+          const child = cp.spawn(wscriptExe, ["//B", "//Nologo", vbsPath], {
             detached: true,
             stdio: "ignore",
             windowsHide: true
           });
           child.unref();
-          setTimeout(() => { electron_1.app.exit(0); }, 400);
+          setTimeout(() => { electron_1.app.exit(0); }, 350);
           return;
         } catch {}
       } else if (process.platform === "linux") {

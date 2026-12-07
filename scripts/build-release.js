@@ -5,7 +5,7 @@ const ROOT = path.resolve(__dirname, '..');
 const ver = process.argv[2] || '2.38.0';
 
 const pyScript = [
-  'import os, sys, zipfile',
+  'import os, sys, time, zipfile',
   'root_dir = sys.argv[1]',
   'version = sys.argv[2]',
   'os.chdir(root_dir)',
@@ -15,7 +15,7 @@ const pyScript = [
   'if os.path.exists(out_zip): os.remove(out_zip)',
   'with zipfile.ZipFile(out_zip, "w", compression=zipfile.ZIP_DEFLATED) as zf:',
   '    asar_path = os.path.join(base_dir, "app.asar")',
-  '    zi = zipfile.ZipInfo(f"resources/{version}/app.asar")',
+  '    zi = zipfile.ZipInfo(f"resources/{version}/app.asar", date_time=time.localtime(os.path.getmtime(asar_path))[:6])',
   '    zi.create_system = 3',
   '    zi.external_attr = 0o100644 << 16',
   '    zi.compress_type = zipfile.ZIP_DEFLATED',
@@ -28,7 +28,7 @@ const pyScript = [
   '        for fn in files:',
   '            full = os.path.join(root, fn)',
   '            rel = os.path.relpath(full, ".").replace("\\\\", "/")',
-  '            zi = zipfile.ZipInfo(rel)',
+  '            zi = zipfile.ZipInfo(rel, date_time=time.localtime(os.path.getmtime(full))[:6])',
   '            zi.create_system = 3',
   '            zi.external_attr = 0o100644 << 16',
   '            zi.compress_type = zipfile.ZIP_DEFLATED',
