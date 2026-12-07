@@ -1467,7 +1467,7 @@
           )
         ) : null,
 
-        (state && state.version === '2.38.0' && !window.__ruMainBundleRev) ? D.createElement('div', {
+        (state && state.version === '2.38.0' && (!window.__ruMainBundleRev || !window.antigravityI18n || typeof window.antigravityI18n.getUsageStats !== 'function')) ? D.createElement('div', {
           'data-testid': 'localization-core-hint',
           className: 'rounded-xl border border-border bg-secondary/40 p-3 flex flex-col gap-2'
         },
@@ -1571,14 +1571,14 @@
           window.__ruSettings.useVersion(D);
           const cfg = window.__ruSettings.get();
           const featureRows = [
-            { key: 'projectCollections', label: m('featProjectCollections', 'Project collections & quick filters in sidebar') },
-            { key: 'homeActivityCard', label: m('featHomeActivityCard', 'Activity & model usage statistics card on home screen') },
-            { key: 'contextIndicator', label: m('featContextIndicator', 'Context window usage indicator & /compact in chat') },
-            { key: 'quickPrompts', label: m('featQuickPrompts', 'Quick prompts library & composer button') },
-            { key: 'exportChat', label: m('featExportChat', 'Export conversation to Markdown') }
+            { key: 'projectCollections', label: UI.featProjectCollections || 'Project collections & quick filters in sidebar' },
+            { key: 'homeActivityCard', label: UI.featHomeActivityCard || 'Activity & model usage statistics card on home screen' },
+            { key: 'contextIndicator', label: UI.featContextIndicator || 'Context window usage indicator & /compact in chat' },
+            { key: 'quickPrompts', label: UI.featQuickPrompts || 'Quick prompts library & composer button' },
+            { key: 'exportChat', label: UI.featExportChat || 'Export conversation to Markdown' }
           ];
           return D.createElement('div', { className: 'flex flex-col gap-2.5 pt-3 border-t border-border/50' },
-            D.createElement('div', { className: 'text-xs font-medium text-foreground' }, m('featuresTitle', 'Extra features')),
+            D.createElement('div', { className: 'text-xs font-medium text-foreground' }, UI.featuresTitle || 'Extra features'),
             featureRows.map(row => {
               const enabled = cfg[row.key] !== false;
               return D.createElement('div', { key: row.key, className: 'flex items-center justify-between gap-4' },
@@ -3578,7 +3578,8 @@
           const summariesState = typeof useSelector === 'function' && typeof selectSummaries === 'function'
             ? useSelector(selectSummaries)
             : null;
-          const summariesCount = summariesState && summariesState.summaries ? Object.keys(summariesState.summaries).length : 0;
+          const summariesMap = (summariesState && summariesState.summaries) || {};
+          const summariesCount = Object.keys(summariesMap).length;
 
           D.useEffect(() => {
             let alive = true;
@@ -3590,13 +3591,42 @@
             return () => { alive = false; };
           }, [summariesCount]);
 
-          const years = (usageStats && Array.isArray(usageStats.years) && usageStats.years.length > 0)
-            ? usageStats.years
+          const effectiveStats = D.useMemo(() => {
+            if (usageStats && usageStats.totalCalls > 0) return usageStats;
+            const byDay = {};
+            const yearsSet = new Set([String(new Date().getFullYear())]);
+            for (const item of Object.values(summariesMap)) {
+              if (!item || typeof item !== 'object') continue;
+              const rawTs = item.lastModifiedTime || item.createdTime || (item.trajectoryMetadata && item.trajectoryMetadata.createdAt);
+              let ms = 0;
+              if (typeof rawTs === 'number') ms = rawTs > 1e12 ? rawTs : rawTs * 1000;
+              else if (typeof rawTs === 'string') ms = Date.parse(rawTs) || 0;
+              else if (rawTs && typeof rawTs === 'object' && rawTs.seconds !== undefined) ms = Number(rawTs.seconds) * 1000 || 0;
+              if (!ms) continue;
+              const key = dayKeyLocal(ms);
+              yearsSet.add(key.slice(0, 4));
+              if (!byDay[key]) byDay[key] = { tokens: 0, inputTokens: 0, outputTokens: 0, cacheReadTokens: 0, calls: 0 };
+              byDay[key].calls += (typeof item.stepCount === 'number' && item.stepCount > 0) ? item.stepCount : 1;
+            }
+            return {
+              byDay,
+              byModel: [],
+              byYearModel: {},
+              years: Array.from(yearsSet).sort((a, b) => b.localeCompare(a)),
+              totalTokens: 0,
+              totalCacheTokens: 0,
+              totalCalls: 0,
+              totalConvos: summariesCount
+            };
+          }, [usageStats, summariesMap, summariesCount]);
+
+          const years = (effectiveStats && Array.isArray(effectiveStats.years) && effectiveStats.years.length > 0)
+            ? effectiveStats.years
             : [String(new Date().getFullYear())];
 
           const heatmap = D.useMemo(
-            () => computeGithubHeatmap(usageStats, selectedYear, UI.activityMonths),
-            [usageStats, selectedYear]
+            () => computeGithubHeatmap(effectiveStats, selectedYear, UI.activityMonths),
+            [effectiveStats, selectedYear]
           );
 
           const modelsList = D.useMemo(() => {

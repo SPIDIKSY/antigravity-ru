@@ -2957,10 +2957,23 @@
     "Internal": "Внутренняя ошибка",
     "Unavailable": "Недоступно",
     "Data loss": "Потеря данных",
-    "Unauthenticated": "Требуется авторизация"
+    "Unauthenticated": "Требуется авторизация",
+    "Free": "Свободно"
   };
 
 const RULES = [
+    {
+      regex: /^(\d+)%\s+used$/i,
+      replace: function (m) { return m[1] + "% использовано"; }
+    },
+    {
+      regex: /^([0-9.,]+[KMB]?)\s+of\s+([0-9.,]+[KMB]?)\s+tokens$/i,
+      replace: function (m) { return m[1] + " из " + m[2] + " токенов"; }
+    },
+    {
+      regex: /^([0-9.,]+[KMB]?)\s+of\s+([0-9.,]+[KMB]?)$/i,
+      replace: function (m) { return m[1] + " из " + m[2]; }
+    },
     // Настройки Obsidian Prism (#ag-cs-settings-sec)
     {
       regex: /^Up to date v(.+)$/,
