@@ -16,4 +16,5 @@ yarn-error.log*
 
 # Release archives (stored in GitHub Releases, not in git)
 antigravity-ru-*.zip
+antigravity-ru-*.sha256
 

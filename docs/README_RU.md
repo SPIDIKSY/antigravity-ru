@@ -14,7 +14,7 @@
 
 <br>
 
-[![Antigravity](https://img.shields.io/badge/Antigravity-2.38.0-6366f1?style=for-the-badge&logo=google&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
+[![Antigravity](https://img.shields.io/badge/Antigravity-2.39.0-6366f1?style=for-the-badge&logo=google&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
 [![Languages](https://img.shields.io/badge/Languages-13%20(Auto--Detect)-10b981?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru)
 [![Platform](https://img.shields.io/badge/Windows%20%7C%20macOS%20%7C%20Linux-0078D6?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
 [![License](https://img.shields.io/badge/MIT-License-f59e0b?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru/blob/main/LICENSE)
@@ -30,11 +30,11 @@
 <summary><b>Поддерживаемые версии, языки и режим совместимости</b></summary>
 <br>
 
-Поддерживаемые версии: `2.38.0`, `2.37.0`, `2.36.0`, `2.35.0`, `2.34.0`, `2.33.0`, `2.32.1`, `2.31.2`, `2.31.0`, `2.29.1`, `2.29.0`, `2.28.0`, `2.26.0`, `2.25.0`.
+Поддерживаемые версии: `2.39.0`, `2.38.0`, `2.37.0`, `2.36.0`, `2.35.0`, `2.34.0`, `2.33.0`, `2.32.1`, `2.31.2`, `2.31.0`, `2.29.1`, `2.29.0`, `2.28.0`, `2.26.0`, `2.25.0`.
 
 Начиная с `2.37.0` поддерживаются **13 языков** (`ru`, `zh-CN`, `zh-TW`, `uk`, `es`, `pt-BR`, `de`, `fr`, `ja`, `ko`, `tr`, `pl`) с автоопределением языка системы и интерактивным меню (а также `--lang <код>` / `-Lang <код>`). Скачивается только движок и выбранный язык. Версии ниже `2.37.0` поддерживают только `ru`.
 
-Если ваша версия Antigravity новее указанных выше, запустите установщик с флагом `-Force` / `--force`, чтобы накатить актуальный пакет (`2.38.0`, возможен частичный перевод новых элементов):
+Если ваша версия Antigravity новее указанных выше, запустите установщик с флагом `-Force` / `--force`, чтобы накатить актуальный пакет (`2.39.0`, возможен частичный перевод новых элементов):
 
 - **Windows (PowerShell):**
   ```powershell

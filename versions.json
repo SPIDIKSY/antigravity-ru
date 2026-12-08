@@ -1,6 +1,6 @@
 {
-  "latestVersion": "2.38.0",
-  "latestRevision": 28,
+  "latestVersion": "2.39.0",
+  "latestRevision": 1,
   "multilangMinVersion": "2.37.0",
   "supportedVersions": [
     "2.25.0",
@@ -16,7 +16,8 @@
     "2.35.0",
     "2.36.0",
     "2.37.0",
-    "2.38.0"
+    "2.38.0",
+    "2.39.0"
   ],
   "languages": [
     "ru",
@@ -32,5 +33,11 @@
     "ko",
     "tr",
     "pl"
-  ]
+  ],
+  "sha256": {
+    "zip": "a3c5fa14f5e4dce1556304bc01935d2e65ec4b6db6d863aab8cafd03312959e2",
+    "asar": "47bc9e268cfd9339b9924f2b4f3d58df0953601249129836c0d1823c161dfa32",
+    "main": "c598f85541e9e57b89fd872cf377337bc6a8e03bbc742ed4aa775b25ca4da377",
+    "engine": "f4b8e1cf61f15d10444a532f0807ab0ec9ffd5afeba3980b2561716998cbec94"
+  }
 }

@@ -1,0 +1,449 @@
+#!/usr/bin/env node
+/**
+ * Линтер контрактов врезок, утечек памяти и консистентности локализации Antigravity.
+ * Использование:
+ *   node scripts/lint.js 2.39.0
+ *   node scripts/lint.js 2.38.0 2.39.0
+ */
+
+const fs = require('fs');
+const crypto = require('crypto');
+const path = require('path');
+const vm = require('vm');
+
+const ROOT = path.resolve(__dirname, '..');
+const EXPECTED_LANGS = ['ru', 'zh-CN', 'zh-TW', 'uk', 'be', 'es', 'pt-BR', 'de', 'fr', 'ja', 'ko', 'tr', 'pl'];
+
+function isAtLeast(ver, majMin) {
+  const [maj, min] = ver.split('.').map(Number);
+  const [tMaj, tMin] = majMin.split('.').map(Number);
+  return maj > tMaj || (maj === tMaj && min >= tMin);
+}
+
+function lintMainJs(ver, errors) {
+  const mainPath = path.join(ROOT, 'resources', ver, 'web_bundle_ru', 'main.js');
+  if (!fs.existsSync(mainPath)) {
+    errors.push(`Отсутствует ${path.relative(ROOT, mainPath)}`);
+    return;
+  }
+  const m = fs.readFileSync(mainPath, 'utf8');
+
+  if (/[а-яА-ЯёЁ]/.test(m)) {
+    errors.push(`В ${ver}/main.js обнаружена зашитая кириллица`);
+  }
+
+  // 1. Проверка навигационного хука в __ruRenderPromptQuickButton и __ruRenderPromptsPage
+  for (const fnName of ['__ruRenderPromptQuickButton', '__ruRenderPromptsPage']) {
+    const re = new RegExp(`window\\.${fnName}\\(([^)]+)\\)`);
+    const match = m.match(re);
+    if (!match) {
+      errors.push(`В ${ver}/main.js не найден вызов ${fnName}`);
+      continue;
+    }
+    const args = match[1].split(',').map((s) => s.trim());
+    const navArg = args[3];
+    if (!navArg) {
+      errors.push(`В ${ver}/main.js у ${fnName} отсутствует 4-й аргумент (useNavigate)`);
+      continue;
+    }
+    const fnDefIdx = m.indexOf(`function ${navArg}(`);
+    const fnDef = fnDefIdx !== -1 ? m.slice(fnDefIdx, fnDefIdx + 200) : '';
+    if (!fnDef.includes('.navigate(')) {
+      errors.push(`В ${ver}/main.js 4-й аргумент ${fnName} (${navArg}) не является хуком навигации (.navigate)`);
+    }
+  }
+
+  // 2. Подборки проектов должны быть внутри customHeaderRenderer (useCallback), а не в виртуализаторе (после translateY)
+  for (const hook of ['__ruRenderCollectionsBar', '__ruRenderCollectionHeader', '__ruRenderCollectionEmpty']) {
+    const idx = m.indexOf(hook);
+    if (idx === -1) {
+      errors.push(`В ${ver}/main.js отсутствует ${hook}`);
+      continue;
+    }
+    const before = m.slice(Math.max(0, idx - 600), idx);
+    if (before.includes('translateY(') && !before.includes('useCallback')) {
+      errors.push(`В ${ver}/main.js хук ${hook} вставлен в виртуализатор вместо customHeaderRenderer`);
+    }
+    if (!before.includes('useCallback')) {
+      errors.push(`В ${ver}/main.js хук ${hook} должен находиться внутри customHeaderRenderer (useCallback)`);
+    }
+  }
+
+  // 3. __ruLsBridge должен инициализироваться рядом с setRemoteControlSummariesEnabled, а не в getDiagnostics
+  const lsIdx = m.indexOf('__ruLsBridge=');
+  if (lsIdx === -1) {
+    errors.push(`В ${ver}/main.js отсутствует инициализация __ruLsBridge`);
+  } else {
+    const lsWin = m.slice(Math.max(0, lsIdx - 600), Math.min(m.length, lsIdx + 400));
+    if (!lsWin.includes('setRemoteControlSummariesEnabled')) {
+      errors.push(`В ${ver}/main.js __ruLsBridge должен инициализироваться при старте lsClient (рядом с setRemoteControlSummariesEnabled)`);
+    }
+    if (lsWin.includes('getDebugDiagnostics')) {
+      errors.push(`В ${ver}/main.js __ruLsBridge ошибочно помещён внутрь getDiagnostics`);
+    }
+  }
+
+  // 4. Вкладка prompts в Customizations: если используется switch для подписей вкладок, должен быть case "prompts"
+  const tabsIdx = m.indexOf('tab:"prompts",to:"/customizations/prompts"');
+  if (tabsIdx === -1) {
+    errors.push(`В ${ver}/main.js отсутствует вкладка tab:"prompts"`);
+  } else {
+    const tabCompWin = m.slice(tabsIdx, tabsIdx + 600);
+    if (tabCompWin.includes('switch(') && !tabCompWin.includes('case "prompts":')) {
+      errors.push(`В ${ver}/main.js компонент вкладок Customizations использует switch, но не содержит case "prompts":`);
+    }
+  }
+
+  // 5. Индикатор контекста (__ruRenderContextPopover)
+  const popIdx = m.indexOf('__ruRenderContextPopover');
+  if (popIdx === -1) {
+    errors.push(`В ${ver}/main.js отсутствует __ruRenderContextPopover`);
+  } else {
+    const popBefore = m.slice(Math.max(0, popIdx - 700), popIdx);
+    if (popBefore.includes('if(!a)return null')) {
+      errors.push(`В ${ver}/main.js перед __ruRenderContextPopover есть ранний выход if(!a)return null (прячет индикатор на 0%)`);
+    }
+    if (!popBefore.includes('h,"%"') && !popBefore.includes('${h}%')) {
+      errors.push(`В ${ver}/main.js в кнопке индикатора контекста отсутствует отображение процентов (h,"%")`);
+    }
+    if (!popBefore.includes('scrollable:!1')) {
+      errors.push(`В ${ver}/main.js поповер контекста должен иметь scrollable:!1`);
+    }
+  }
+
+  // 6. Подборки проектов: передача _ruProjectId в меню проекта
+  if (!m.includes('_ruProjectId:')) {
+    errors.push(`В ${ver}/main.js отсутствует передача _ruProjectId: в меню проекта для __ruPushProjectCollectionMenuItems`);
+  }
+
+  // 7. Кнопка сайдбара prompts-sidebar-button должна быть обёрнута в (P||f==="sidebar")&&
+  const sideBtnIdx = m.indexOf('"prompts-sidebar-button"');
+  if (sideBtnIdx === -1) {
+    errors.push(`В ${ver}/main.js отсутствует prompts-sidebar-button`);
+  } else {
+    const sideBefore = m.slice(Math.max(0, sideBtnIdx - 700), sideBtnIdx);
+    if (!sideBefore.includes('(P||f==="sidebar")&&')) {
+      errors.push(`В ${ver}/main.js prompts-sidebar-button не обёрнут в условие (P||f==="sidebar")&&`);
+    }
+  }
+
+  // 8. Цветные упоминания: 4 <bdi> с data-scope-kind и data-scope-name
+  const kindCount = (m.match(/data-scope-kind/g) || []).length;
+  const nameCount = (m.match(/data-scope-name/g) || []).length;
+  if (kindCount < 4 || nameCount < 4) {
+    errors.push(`В ${ver}/main.js должно быть >= 4 пар data-scope-kind/data-scope-name (найдено ${kindCount}/${nameCount})`);
+  }
+
+  // 9. Проверка отсутствия отладочных console.log в __ru-врезках
+  for (const match of m.matchAll(/__ru[A-Za-z0-9_]+[^;\n]{0,200}console\.log\(/g)) {
+    errors.push(`В ${ver}/main.js обнаружен отладочный console.log рядом с врезкой: ${match[0].slice(0, 80)}`);
+  }
+}
+
+function lintEngine(ver, errors) {
+  const engPath = path.join(ROOT, 'resources', ver, 'web_bundle_ru', 'i18n-engine.js');
+  if (!fs.existsSync(engPath)) {
+    errors.push(`Отсутствует ${path.relative(ROOT, engPath)}`);
+    return;
+  }
+  const src = fs.readFileSync(engPath, 'utf8');
+
+  // Проверка парности addEventListener / removeEventListener в useEffect
+  const lines = src.split(/\r?\n/);
+  for (let i = 0; i < lines.length; i++) {
+    if (!/\buseEffect\s*\(/.test(lines[i])) continue;
+    // Извлекаем тело useEffect до закрытия блока с аналогичным отступом
+    const indent = (lines[i].match(/^(\s*)/) || ['', ''])[1];
+    let block = lines[i] + '\n';
+    let j = i + 1;
+    while (j < lines.length && j < i + 120) {
+      block += lines[j] + '\n';
+      if (lines[j].startsWith(indent + '}') || lines[j].trim() === '}, []);' || /^\s*\},\s*\[/.test(lines[j])) {
+        if (lines[j].indexOf(indent) === 0 && lines[j].length <= indent.length + 25) break;
+      }
+      j++;
+    }
+    const adds = (block.match(/addEventListener\s*\(/g) || []).length;
+    const rems = (block.match(/removeEventListener\s*\(/g) || []).length;
+    if (adds > rems) {
+      errors.push(`В ${ver}/i18n-engine.js:${i + 1} в useEffect addEventListener (${adds}) > removeEventListener (${rems}) — возможна утечка памяти`);
+    }
+  }
+
+  // Проверка парности setInterval / clearInterval
+  const intervals = (src.match(/\bsetInterval\s*\(/g) || []).length;
+  const clearIntervals = (src.match(/\bclearInterval\s*\(/g) || []).length;
+  if (intervals > clearIntervals) {
+    errors.push(`В ${ver}/i18n-engine.js setInterval (${intervals}) > clearInterval (${clearIntervals})`);
+  }
+
+  // Проверка парности URL.createObjectURL / URL.revokeObjectURL
+  const createObjUrl = (src.match(/URL\.createObjectURL\s*\(/g) || []).length;
+  const revokeObjUrl = (src.match(/URL\.revokeObjectURL\s*\(/g) || []).length;
+  if (createObjUrl > revokeObjUrl) {
+    errors.push(`В ${ver}/i18n-engine.js URL.createObjectURL (${createObjUrl}) > URL.revokeObjectURL (${revokeObjUrl})`);
+  }
+
+  // Проверка MutationObserver: ровно 1, на уровне модуля, и не вызывает setState
+  const observers = (src.match(/new\s+MutationObserver\s*\(/g) || []).length;
+  if (observers !== 1) {
+    errors.push(`В ${ver}/i18n-engine.js ожидается ровно 1 MutationObserver (найдено ${observers})`);
+  }
+
+  // Проверка, что IPC-подписки вызываются не чаще 1 раза
+  for (const ipcFn of ['onPromptsChanged', 'onCollectionsChanged', 'onSettingsChanged', 'onUpdateStatus']) {
+    const calls = (src.match(new RegExp(`antigravityI18n\\.${ipcFn}\\(`, 'g')) || []).length;
+    if (calls > 1) {
+      errors.push(`В ${ver}/i18n-engine.js IPC-подписка ${ipcFn} вызывается ${calls} раз (ожидается <= 1 на уровне модуля)`);
+    }
+  }
+}
+
+function lintHtmlAndCss(ver, errors) {
+  const htmlPath = path.join(ROOT, 'resources', ver, 'web_bundle_ru', 'index.html');
+  if (!fs.existsSync(htmlPath)) {
+    errors.push(`Отсутствует ${path.relative(ROOT, htmlPath)}`);
+    return;
+  }
+  const html = fs.readFileSync(htmlPath, 'utf8');
+  if (!html.includes('lang="ru"')) errors.push(`В ${ver}/index.html не задан lang="ru"`);
+  if (!html.includes('colorScheme')) errors.push(`В ${ver}/index.html отсутствует anti-flash скрипт colorScheme`);
+  if (isAtLeast(ver, '2.39') && !html.includes('/prism_bundle.js')) {
+    errors.push(`В ${ver}/index.html отсутствует /prism_bundle.js`);
+  }
+
+  const requiredSelectors = [
+    'data-scope-kind',
+    'data-context-item',
+    'data-ru-popover',
+    'data-ru-ctx-panel',
+    'data-ru-ctx-tube',
+    'data-ru-home-card',
+    'data-ru-mode-tabs',
+    'data-ru-collections-bar',
+  ];
+  for (const sel of requiredSelectors) {
+    if (!html.includes(sel)) {
+      errors.push(`В ${ver}/index.html отсутствуют CSS-стили для [${sel}]`);
+    }
+  }
+}
+
+function flattenObj(obj, prefix = '', out = new Map()) {
+  if (!obj || typeof obj !== 'object') return out;
+  for (const [k, v] of Object.entries(obj)) {
+    const p = prefix ? `${prefix}.${k}` : k;
+    if (v && typeof v === 'object' && !Array.isArray(v)) flattenObj(v, p, out);
+    else out.set(p, v);
+  }
+  return out;
+}
+
+function extractPlaceholders(str) {
+  return [...String(str || '').matchAll(/\{[A-Za-z0-9_]+\}/g)].map((m) => m[0]).sort();
+}
+
+function loadWebLang(code) {
+  const webPath = path.join(ROOT, 'langs', code, 'web.js');
+  const src = fs.readFileSync(webPath, 'utf8');
+  const sb = { window: {}, self: {}, console, Set, Map, RegExp, Object, Array, String, Number, Boolean, Math, JSON };
+  sb.window = sb;
+  sb.self = sb;
+  vm.runInNewContext(src, sb);
+  return { src, lang: sb.window.__AGY_LANG || {} };
+}
+
+function checkDictDuplicates(src, code, errors) {
+  const rulesPos = src.indexOf('const RULES = [');
+  if (rulesPos === -1) return;
+  const dictPart = src.slice(0, rulesPos);
+  const seen = new Set();
+  const dups = [];
+  for (const m of dictPart.matchAll(/^[ \t]*"((?:[^"\\]|\\.)+)"\s*:/gm)) {
+    if (seen.has(m[1])) dups.push(m[1]);
+    else seen.add(m[1]);
+  }
+  if (dups.length > 0) {
+    errors.push(`В langs/${code}/web.js найдены дубликаты ключей DICT (${dups.length}): ${dups.slice(0, 3).join(', ')}`);
+  }
+}
+
+function lintAllLanguages(errors) {
+  const ruCoreRaw = JSON.parse(fs.readFileSync(path.join(ROOT, 'langs', 'ru', 'core.json'), 'utf8'));
+  const ruCoreFlat = flattenObj(ruCoreRaw);
+  const { lang: ruWeb } = loadWebLang('ru');
+  const ruDictKeys = Object.keys(ruWeb.dict || {});
+  const ruUiKeys = Object.keys(ruWeb.ui || {});
+  const ruRulesCount = (ruWeb.rules || []).length;
+
+  for (const code of EXPECTED_LANGS) {
+    const corePath = path.join(ROOT, 'langs', code, 'core.json');
+    const webPath = path.join(ROOT, 'langs', code, 'web.js');
+    if (!fs.existsSync(corePath) || !fs.existsSync(webPath)) {
+      errors.push(`Отсутствует языковой пакет langs/${code}/`);
+      continue;
+    }
+
+    let coreFlat;
+    try {
+      coreFlat = flattenObj(JSON.parse(fs.readFileSync(corePath, 'utf8')));
+    } catch (err) {
+      errors.push(`Ошибка JSON в langs/${code}/core.json: ${err.message}`);
+      continue;
+    }
+
+    for (const [k, v] of coreFlat.entries()) {
+      if (typeof v === 'string' && v.trim() === '') {
+        errors.push(`В langs/${code}/core.json пустое значение: ${k}`);
+      }
+    }
+
+    if (code !== 'ru') {
+      const missCore = [...ruCoreFlat.keys()].filter((k) => !coreFlat.has(k));
+      if (missCore.length > 0) {
+        errors.push(`В langs/${code}/core.json отсутствуют ${missCore.length} ключей из ru: ${missCore.slice(0, 5).join(', ')}`);
+      }
+      for (const [k, ruVal] of ruCoreFlat.entries()) {
+        if (!coreFlat.has(k) || typeof ruVal !== 'string') continue;
+        const pRu = extractPlaceholders(ruVal);
+        const pCur = extractPlaceholders(coreFlat.get(k));
+        if (pRu.join(',') !== pCur.join(',')) {
+          errors.push(`В langs/${code}/core.json несовпадение плейсхолдеров в ${k}: ожидалось [${pRu.join(', ')}], получено [${pCur.join(', ')}]`);
+        }
+      }
+    }
+
+    let src, lang;
+    try {
+      ({ src, lang } = loadWebLang(code));
+    } catch (err) {
+      errors.push(`Ошибка выполнения langs/${code}/web.js: ${err.message}`);
+      continue;
+    }
+
+    checkDictDuplicates(src, code, errors);
+
+    if (!['ru', 'uk', 'be'].includes(code)) {
+      const noComments = src.replace(/\/\/.*$/gm, '').replace(/\/\*[\s\S]*?\*\//g, '');
+      if (/[а-яА-ЯёЁіІўЎєЄїЇґҐ]/.test(noComments)) {
+        errors.push(`В не-славянском пакете langs/${code}/web.js обнаружена кириллица`);
+      }
+    }
+
+    const dict = lang.dict || {};
+    for (const [k, v] of Object.entries(dict)) {
+      if (typeof v !== 'string' || v.trim() === '') {
+        errors.push(`В langs/${code}/web.js пустое значение DICT: ${JSON.stringify(k)}`);
+      }
+    }
+    const ui = lang.ui || {};
+    for (const [k, v] of Object.entries(ui)) {
+      if (typeof v === 'string' && v.trim() === '') {
+        errors.push(`В langs/${code}/web.js пустое значение UI: ${k}`);
+      }
+    }
+
+    if (code !== 'ru') {
+      const missUi = ruUiKeys.filter((k) => !Object.prototype.hasOwnProperty.call(ui, k));
+      if (missUi.length > 0) {
+        errors.push(`В langs/${code}/web.js отсутствуют ${missUi.length} UI-ключей: ${missUi.slice(0, 5).join(', ')}`);
+      }
+      const missDict = ruDictKeys.filter((k) => !Object.prototype.hasOwnProperty.call(dict, k));
+      if (missDict.length > 0) {
+        errors.push(`В langs/${code}/web.js отсутствуют ${missDict.length} ключей DICT из ru (примеры: ${missDict.slice(0, 3).map((s) => JSON.stringify(s)).join(', ')})`);
+      }
+      const rulesCount = (lang.rules || []).length;
+      if (rulesCount < ruRulesCount) {
+        errors.push(`В langs/${code}/web.js правил RULES меньше, чем в ru (${rulesCount} < ${ruRulesCount}, не хватает ${ruRulesCount - rulesCount})`);
+      }
+    }
+  }
+}
+
+function lintChecksums(ver, errors) {
+  const sha256Of = (filePath) => crypto.createHash('sha256').update(fs.readFileSync(filePath)).digest('hex');
+  const zipPath = path.join(ROOT, `antigravity-ru-${ver}.zip`);
+  const shaPath = path.join(ROOT, `antigravity-ru-${ver}.sha256`);
+
+  let vj = null;
+  try {
+    vj = JSON.parse(fs.readFileSync(path.join(ROOT, 'versions.json'), 'utf8'));
+  } catch {}
+  const isLatest = vj && vj.latestVersion === ver;
+
+  if (fs.existsSync(zipPath) && (isLatest || fs.existsSync(shaPath))) {
+    if (!fs.existsSync(shaPath)) {
+      errors.push(`Отсутствует файл контрольных сумм antigravity-ru-${ver}.sha256`);
+    } else {
+      const lines = fs.readFileSync(shaPath, 'utf8').split(/\r?\n/).filter(Boolean);
+      for (const line of lines) {
+        const m = line.match(/^([a-f0-9]{64})  (.+)$/);
+        if (!m) {
+          errors.push(`Неверный формат строки в antigravity-ru-${ver}.sha256: ${line}`);
+          continue;
+        }
+        const target = path.join(ROOT, m[2]);
+        if (!fs.existsSync(target)) {
+          errors.push(`Файл из antigravity-ru-${ver}.sha256 не найден: ${m[2]}`);
+          continue;
+        }
+        const actual = sha256Of(target);
+        if (actual !== m[1]) {
+          errors.push(`Несовпадение SHA-256 для ${m[2]} в antigravity-ru-${ver}.sha256`);
+        }
+      }
+    }
+  }
+
+  if (isLatest && vj && vj.sha256) {
+    const mapTargets = {
+      zip: `antigravity-ru-${ver}.zip`,
+      asar: `resources/${ver}/app.asar`,
+      main: `resources/${ver}/web_bundle_ru/main.js`,
+      engine: `resources/${ver}/web_bundle_ru/i18n-engine.js`,
+    };
+    for (const [k, rel] of Object.entries(mapTargets)) {
+      if (!vj.sha256[k]) continue;
+      const full = path.join(ROOT, rel);
+      if (!fs.existsSync(full)) {
+        errors.push(`Отсутствует файл из versions.json.sha256.${k}: ${rel}`);
+        continue;
+      }
+      if (sha256Of(full) !== vj.sha256[k]) {
+        errors.push(`Несовпадение versions.json.sha256.${k} для ${rel}`);
+      }
+    }
+  }
+}
+
+function main() {
+  const args = process.argv.slice(2);
+  const skipParity = args.includes('--skip-i18n-parity');
+  const versions = args.filter((a) => !a.startsWith('--'));
+  if (versions.length === 0) {
+    console.error('Использование: node scripts/lint.js [--skip-i18n-parity] <версия> [версия2 ...]');
+    process.exit(2);
+  }
+  let failed = false;
+  for (const ver of versions) {
+    const errors = [];
+    lintMainJs(ver, errors);
+    lintEngine(ver, errors);
+    lintHtmlAndCss(ver, errors);
+    lintChecksums(ver, errors);
+    if (!skipParity) {
+      lintAllLanguages(errors);
+    }
+
+    if (errors.length === 0) {
+      console.log(`[LINT OK] Antigravity ${ver}: контракты, утечки${skipParity ? ' и CSS' : ', CSS и паритет 13 языков'} в норме`);
+    } else {
+      failed = true;
+      console.error(`[LINT FAIL] Antigravity ${ver}: ошибок ${errors.length}`);
+      for (const e of errors) console.error('  -', e);
+    }
+  }
+  process.exit(failed ? 1 : 0);
+}
+
+main();

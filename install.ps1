@@ -20,7 +20,7 @@ param(
     [switch]$NoHelper
 )
 
-$SupportedVersions = @("2.25.0", "2.26.0", "2.28.0", "2.29.0", "2.29.1", "2.31.0", "2.31.2", "2.32.1", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0")
+$SupportedVersions = @("2.25.0", "2.26.0", "2.28.0", "2.29.0", "2.29.1", "2.31.0", "2.31.2", "2.32.1", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0", "2.39.0")
 $MultilangMinVersion = [version]"2.37.0"
 $LanguageCatalog = @'
 [{"Code":"ru","Name":"Russian","Native":"\u0420\u0443\u0441\u0441\u043a\u0438\u0439"},{"Code":"zh-CN","Name":"Chinese (Simple)","Native":"\u7b80\u4f53\u4e2d\u6587"},{"Code":"zh-TW","Name":"Chinese (Trad)","Native":"\u7e41\u9ad4\u4e2d\u6587"},{"Code":"uk","Name":"Ukrainian","Native":"\u0423\u043a\u0440\u0430\u0457\u043d\u0441\u044c\u043a\u0430"},{"Code":"be","Name":"Belarusian","Native":"\u0411\u0435\u043b\u0430\u0440\u0443\u0441\u043a\u0430\u044f"},{"Code":"es","Name":"Spanish","Native":"Espa\u00f1ol"},{"Code":"pt-BR","Name":"Portuguese (BR)","Native":"Portugu\u00eas (Brasil)"},{"Code":"de","Name":"German","Native":"Deutsch"},{"Code":"fr","Name":"French","Native":"Fran\u00e7ais"},{"Code":"ja","Name":"Japanese","Native":"\u65e5\u672c\u8a9e"},{"Code":"ko","Name":"Korean","Native":"\ud55c\uad6d\uc5b4"},{"Code":"tr","Name":"Turkish","Native":"T\u00fcrk\u00e7e"},{"Code":"pl","Name":"Polish","Native":"Polski"}]

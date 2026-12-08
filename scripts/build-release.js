@@ -1,8 +1,16 @@
 const { execFileSync } = require('child_process');
+const crypto = require('crypto');
+const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
-const ver = process.argv[2] || '2.38.0';
+const ver = process.argv[2] || '2.39.0';
+
+function sha256File(filePath) {
+  const hash = crypto.createHash('sha256');
+  hash.update(fs.readFileSync(filePath));
+  return hash.digest('hex');
+}
 
 const pyScript = [
   'import os, sys, time, zipfile',
@@ -38,3 +46,38 @@ const pyScript = [
 ].join('\n');
 
 execFileSync('python', ['-c', pyScript, ROOT, ver], { stdio: 'inherit' });
+
+const targets = [
+  { key: 'zip', rel: `antigravity-ru-${ver}.zip` },
+  { key: 'asar', rel: `resources/${ver}/app.asar` },
+  { key: 'main', rel: `resources/${ver}/web_bundle_ru/main.js` },
+  { key: 'engine', rel: `resources/${ver}/web_bundle_ru/i18n-engine.js` },
+];
+
+const shaLines = [];
+const shaMap = {};
+for (const { key, rel } of targets) {
+  const full = path.join(ROOT, rel);
+  if (!fs.existsSync(full)) continue;
+  const h = sha256File(full);
+  shaMap[key] = h;
+  shaLines.push(`${h}  ${rel}`);
+}
+
+const shaPath = path.join(ROOT, `antigravity-ru-${ver}.sha256`);
+fs.writeFileSync(shaPath, shaLines.join('\n') + '\n', 'utf8');
+console.log(`[+] Wrote antigravity-ru-${ver}.sha256 (${shaLines.length} entries)`);
+
+const versionsPath = path.join(ROOT, 'versions.json');
+if (fs.existsSync(versionsPath)) {
+  try {
+    const vj = JSON.parse(fs.readFileSync(versionsPath, 'utf8'));
+    if (vj.latestVersion === ver) {
+      vj.sha256 = shaMap;
+      fs.writeFileSync(versionsPath, JSON.stringify(vj, null, 2) + '\n', 'utf8');
+      console.log(`[+] Updated versions.json sha256 for ${ver}`);
+    }
+  } catch (err) {
+    console.warn('[!] Failed to update versions.json sha256:', err.message);
+  }
+}

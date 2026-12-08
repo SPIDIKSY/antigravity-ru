@@ -7,6 +7,7 @@
  */
 
 const fs = require('fs');
+const crypto = require('crypto');
 const path = require('path');
 const vm = require('vm');
 const { execFileSync } = require('child_process');
@@ -571,6 +572,60 @@ function checkInstallersAndZip(ver, errors) {
   const zipPath = path.join(ROOT, `antigravity-ru-${ver}.zip`);
   if (fs.existsSync(zipPath)) {
     checkZipCentralDir(zipPath, ver, errors);
+  }
+
+  const sha256Of = (filePath) => crypto.createHash('sha256').update(fs.readFileSync(filePath)).digest('hex');
+  const shaPath = path.join(ROOT, `antigravity-ru-${ver}.sha256`);
+  let isLatest = false;
+  let vj = null;
+  try {
+    vj = JSON.parse(fs.readFileSync(path.join(ROOT, 'versions.json'), 'utf8'));
+    isLatest = vj && vj.latestVersion === ver;
+  } catch {}
+
+  if (fs.existsSync(zipPath) && (isLatest || fs.existsSync(shaPath))) {
+    if (!fs.existsSync(shaPath)) {
+      errors.push(`Отсутствует файл контрольных сумм antigravity-ru-${ver}.sha256`);
+    } else {
+      const lines = fs.readFileSync(shaPath, 'utf8').split(/\r?\n/).filter(Boolean);
+      for (const line of lines) {
+        const m = line.match(/^([a-f0-9]{64})  (.+)$/);
+        if (!m) {
+          errors.push(`Неверный формат строки в antigravity-ru-${ver}.sha256: ${line}`);
+          continue;
+        }
+        const targetFile = path.join(ROOT, m[2]);
+        if (!fs.existsSync(targetFile)) {
+          errors.push(`Файл из antigravity-ru-${ver}.sha256 не найден: ${m[2]}`);
+          continue;
+        }
+        const actual = sha256Of(targetFile);
+        if (actual !== m[1]) {
+          errors.push(`Несовпадение SHA-256 для ${m[2]}: ожидалось ${m[1]}, фактически ${actual}`);
+        }
+      }
+    }
+  }
+
+  if (isLatest && vj && vj.sha256) {
+    const mapTargets = {
+      zip: `antigravity-ru-${ver}.zip`,
+      asar: `resources/${ver}/app.asar`,
+      main: `resources/${ver}/web_bundle_ru/main.js`,
+      engine: `resources/${ver}/web_bundle_ru/i18n-engine.js`,
+    };
+    for (const [k, rel] of Object.entries(mapTargets)) {
+      if (!vj.sha256[k]) continue;
+      const full = path.join(ROOT, rel);
+      if (!fs.existsSync(full)) {
+        errors.push(`Отсутствует файл из versions.json.sha256.${k}: ${rel}`);
+        continue;
+      }
+      const actual = sha256Of(full);
+      if (actual !== vj.sha256[k]) {
+        errors.push(`Несовпадение versions.json.sha256.${k} (${rel}): ожидалось ${vj.sha256[k]}, фактически ${actual}`);
+      }
+    }
   }
 }
 
