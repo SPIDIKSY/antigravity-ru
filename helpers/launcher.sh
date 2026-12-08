@@ -1,8 +1,18 @@
 #!/usr/bin/env bash
-# Antigravity Localizer Helper (macOS & Linux)
-# Runs on launch: exits immediately if localization is intact, or shows recovery dialog if IDE updated.
+# Antigravity Localizer Helper (macOS Intel/Apple Silicon & Linux x64/arm64)
+# Supports: normal launch, --wait-update (post-updater hook), and --check-only (login check).
 
 set -u
+
+WAIT_UPDATE=0
+CHECK_ONLY=0
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --wait-update) WAIT_UPDATE=1; shift ;;
+        --check-only) CHECK_ONLY=1; shift ;;
+        *) break ;;
+    esac
+done
 
 APP_PATH="${1:-}"
 TARGET_LANG="${2:-ru}"
@@ -60,6 +70,10 @@ launch_app() {
     fi
 }
 
+has_bundle() {
+    [ -f "$1" ] && LC_ALL=C grep -F -q "web_bundle_ru" "$1" 2>/dev/null
+}
+
 APP_TARGET="$(find_app || true)"
 [ -z "$APP_TARGET" ] && exit 1
 
@@ -73,9 +87,21 @@ else
     APP_FLAG="--app-dir"
 fi
 
-# If localization is present inside app.asar, launch app and exit immediately.
-if [ -f "$ASAR_FILE" ] && LC_ALL=C grep -F -q "web_bundle_ru" "$ASAR_FILE" 2>/dev/null; then
-    launch_app "$APP_TARGET" "$@"
+if [ "$WAIT_UPDATE" -eq 1 ]; then
+    UPDATED=0
+    i=0
+    while [ "$i" -lt 45 ]; do
+        sleep 2
+        if [ -f "$ASAR_FILE" ] && ! has_bundle "$ASAR_FILE"; then
+            UPDATED=1
+            break
+        fi
+        i=$((i + 1))
+    done
+    [ "$UPDATED" -eq 0 ] && exit 0
+    sleep 2
+elif has_bundle "$ASAR_FILE"; then
+    [ "$CHECK_ONLY" -eq 0 ] && launch_app "$APP_TARGET" "$@"
     exit 0
 fi
 
@@ -89,45 +115,60 @@ esac
 
 if [ "$UI" = "ru" ]; then
     TITLE="Antigravity Localizer"
-    TEXT="Antigravity обновился, и локализация была сброшена.\nЧто сделать перед запуском?"
-    B_UPD="Обновить / Перенести перевод"
-    B_ENG="Запустить на английском"
+    TEXT="Antigravity обновился, и локализация была сброшена.\nВыберите действие:"
+    B_GH="Установить с GitHub"
+    B_COMPAT="Перенести со старой версии"
+    B_ENG="На английском"
 elif [ "$UI" = "zh" ]; then
     TITLE="Antigravity Localizer"
-    TEXT="Antigravity 已更新，语言包已被重置。\n启动前请选择操作："
-    B_UPD="更新 / 迁移语言包"
-    B_ENG="以英文原版启动"
+    TEXT="Antigravity 已更新，语言包已被重置。\n请选择操作："
+    B_GH="从 GitHub 更新"
+    B_COMPAT="兼容迁移旧版翻译"
+    B_ENG="以英文启动"
 else
     TITLE="Antigravity Localizer"
-    TEXT="Antigravity was updated and localization was reset.\nChoose how to launch:"
-    B_UPD="Update / Apply Localization"
+    TEXT="Antigravity was updated and localization was reset.\nChoose an action:"
+    B_GH="Check & Install from GitHub"
+    B_COMPAT="Carry over previous pack"
     B_ENG="Launch in English"
 fi
 
 ACTION="english"
 if [ "$OS_NAME" = "Darwin" ] && command -v osascript >/dev/null 2>&1; then
-    RES="$(osascript -e "display dialog \"$TEXT\" with title \"$TITLE\" buttons {\"$B_ENG\", \"$B_UPD\"} default button \"$B_UPD\"" 2>/dev/null || true)"
+    RES="$(osascript -e "display dialog \"$TEXT\" with title \"$TITLE\" buttons {\"$B_ENG\", \"$B_COMPAT\", \"$B_GH\"} default button \"$B_GH\"" 2>/dev/null || true)"
     case "$RES" in
-        *"$B_UPD"*) ACTION="update" ;;
+        *"$B_GH"*) ACTION="github" ;;
+        *"$B_COMPAT"*) ACTION="compat" ;;
     esac
 elif command -v zenity >/dev/null 2>&1; then
-    if zenity --question --title="$TITLE" --text="$TEXT" --ok-label="$B_UPD" --cancel-label="$B_ENG" 2>/dev/null; then
-        ACTION="update"
+    if zenity --question --title="$TITLE" --text="$TEXT" --ok-label="$B_GH" --cancel-label="$B_ENG" --extra-button="$B_COMPAT" 2>/dev/null; then
+        ACTION="github"
+    else
+        ACTION="english"
     fi
 elif command -v kdialog >/dev/null 2>&1; then
-    if kdialog --title "$TITLE" --yesno "$TEXT" --yes-label "$B_UPD" --no-label "$B_ENG" 2>/dev/null; then
-        ACTION="update"
+    if kdialog --title "$TITLE" --yesnocancel "$TEXT" --yes-label "$B_GH" --no-label "$B_COMPAT" --cancel-label "$B_ENG" 2>/dev/null; then
+        ACTION="github"
+    else
+        rc=$?
+        [ "$rc" -eq 1 ] && ACTION="compat"
     fi
 fi
 
-if [ "$ACTION" = "update" ]; then
+if [ "$ACTION" = "github" ] || [ "$ACTION" = "compat" ]; then
     TMP_SH="$(mktemp /tmp/agy_upd_XXXXXX.sh)"
     if curl -fsSL "$INSTALLER_URL" -o "$TMP_SH" 2>/dev/null; then
-        bash "$TMP_SH" --install --force --lang "$TARGET_LANG" "$APP_FLAG" "$APP_TARGET" || true
+        if [ "$ACTION" = "compat" ]; then
+            bash "$TMP_SH" --install --force --lang "$TARGET_LANG" "$APP_FLAG" "$APP_TARGET" || true
+        else
+            bash "$TMP_SH" --install --lang "$TARGET_LANG" "$APP_FLAG" "$APP_TARGET" || true
+        fi
         rm -f "$TMP_SH"
         exit 0
     fi
     rm -f "$TMP_SH"
+elif [ "$CHECK_ONLY" -eq 1 ]; then
+    exit 0
 fi
 
 launch_app "$APP_TARGET" "$@"

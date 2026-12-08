@@ -1249,6 +1249,7 @@ if [ "$UNINSTALL_MODE" = true ]; then
 
     rm -rf "${XDG_DATA_HOME:-$HOME/.local/share}/antigravity-ru" 2>/dev/null || true
     rm -f "${XDG_DATA_HOME:-$HOME/.local/share}/applications/antigravity-localizer.desktop" 2>/dev/null || true
+    rm -f "${XDG_CONFIG_HOME:-$HOME/.config}/autostart/antigravity-localizer-check.desktop" 2>/dev/null || true
     if [ -d "$BACKUP_DIR" ] && ! run_priv rm -rf "$BACKUP_DIR"; then
         printf "${C_YELLOW}[!] Оригинал восстановлен, но не удалось удалить резервную копию.${C_RESET}\n"
     fi
@@ -1514,6 +1515,17 @@ Terminal=false
 Type=Application
 Categories=Development;IDE;
 DESK
+        AUTOSTART_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/autostart"
+        mkdir -p "$AUTOSTART_DIR" 2>/dev/null || true
+        cat > "$AUTOSTART_DIR/antigravity-localizer-check.desktop" <<AUTO || true
+[Desktop Entry]
+Name=Antigravity Localizer Watch
+Comment=Check Antigravity localization after IDE updates
+Exec="$HELPER_DIR/launcher.sh" --check-only "$APP_DIR" "$TARGET_LANG"
+Terminal=false
+Type=Application
+X-GNOME-Autostart-enabled=true
+AUTO
     fi
 fi
 

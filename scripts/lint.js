@@ -10,6 +10,7 @@ const fs = require('fs');
 const crypto = require('crypto');
 const path = require('path');
 const vm = require('vm');
+const { execFileSync } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..');
 const EXPECTED_LANGS = ['ru', 'zh-CN', 'zh-TW', 'uk', 'be', 'es', 'pt-BR', 'de', 'fr', 'ja', 'ko', 'tr', 'pl'];
@@ -416,6 +417,150 @@ function lintChecksums(ver, errors) {
   }
 }
 
+function readAsarFileText(asarPath, relPath) {
+  const fd = fs.openSync(asarPath, 'r');
+  try {
+    const hdr = Buffer.alloc(16);
+    fs.readSync(fd, hdr, 0, 16, 0);
+    const headerSize = hdr.readUInt32LE(4);
+    const jsonLen = hdr.readUInt32LE(12);
+    const jsonBuf = Buffer.alloc(jsonLen);
+    fs.readSync(fd, jsonBuf, 0, jsonLen, 16);
+    const tree = JSON.parse(jsonBuf.toString('utf8'));
+    let node = tree;
+    for (const part of relPath.split('/')) {
+      if (!node.files || !node.files[part]) return null;
+      node = node.files[part];
+    }
+    if (node.unpacked) return null;
+    const buf = Buffer.alloc(Number(node.size));
+    fs.readSync(fd, buf, 0, buf.length, 8 + headerSize + Number(node.offset));
+    return buf.toString('utf8');
+  } finally {
+    fs.closeSync(fd);
+  }
+}
+
+function findWorkingBash() {
+  const candidates = [
+    'C:\\Program Files\\Git\\bin\\bash.exe',
+    'C:\\Program Files (x86)\\Git\\bin\\bash.exe',
+    '/bin/bash',
+    '/usr/bin/bash',
+  ];
+  for (const cand of candidates) {
+    if (!fs.existsSync(cand)) continue;
+    try {
+      execFileSync(cand, ['-c', 'exit 0'], { stdio: 'pipe', timeout: 3000 });
+      return cand;
+    } catch {}
+  }
+  return null;
+}
+
+function lintCrossPlatform(ver, errors) {
+  // 1. Windows PowerShell scripts: no BOM + real AST parse
+  const psFiles = ['install.ps1', path.join('helpers', 'launcher.ps1')];
+  for (const rel of psFiles) {
+    const full = path.join(ROOT, rel);
+    if (!fs.existsSync(full)) {
+      errors.push(`Отсутствует ${rel}`);
+      continue;
+    }
+    const buf = fs.readFileSync(full);
+    if (buf.length >= 3 && buf[0] === 0xef && buf[1] === 0xbb && buf[2] === 0xbf) {
+      errors.push(`${rel} содержит UTF-8 BOM`);
+    }
+  }
+  if (process.platform === 'win32') {
+    const psCheck = [
+      "$errs = $null; $toks = $null;",
+      "foreach ($f in @('install.ps1', 'helpers\\launcher.ps1')) {",
+      "  [void][System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path $f).Path, [ref]$toks, [ref]$errs);",
+      "  if ($errs -and $errs.Count -gt 0) { Write-Error ($f + ': ' + $errs[0].Message); exit 1 }",
+      "}",
+    ].join(' ');
+    try {
+      execFileSync('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-Command', psCheck], {
+        cwd: ROOT,
+        stdio: 'pipe',
+        timeout: 15000,
+      });
+    } catch (err) {
+      errors.push(`Ошибка синтаксиса PowerShell AST: ${err.stderr?.toString().trim() || err.message}`);
+    }
+  }
+
+  // 2. launcher.vbs sanity
+  const vbsPath = path.join(ROOT, 'helpers', 'launcher.vbs');
+  if (!fs.existsSync(vbsPath)) {
+    errors.push('Отсутствует helpers/launcher.vbs');
+  } else {
+    const vbs = fs.readFileSync(vbsPath, 'utf8');
+    if (!vbs.includes('WScript.Shell') || !vbs.includes('launcher.ps1')) {
+      errors.push('helpers/launcher.vbs повреждён (нет WScript.Shell или launcher.ps1)');
+    }
+  }
+
+  // 3. macOS (Intel & Apple Silicon) + Linux scripts: LF, no Windows commands, bash -n
+  const shFiles = ['install.sh', 'install-linux.sh', path.join('helpers', 'launcher.sh')];
+  const workingBash = findWorkingBash();
+  for (const rel of shFiles) {
+    const full = path.join(ROOT, rel);
+    if (!fs.existsSync(full)) {
+      errors.push(`Отсутствует ${rel}`);
+      continue;
+    }
+    const buf = fs.readFileSync(full);
+    if (buf.includes(0x0d)) {
+      errors.push(`${rel} содержит CRLF (должен быть строго LF)`);
+    }
+    const txt = buf.toString('utf8');
+    if (/\bwscript\.exe\b|powershell\.exe/i.test(txt)) {
+      errors.push(`${rel} содержит Windows-команды (wscript.exe/powershell.exe)`);
+    }
+    if (workingBash) {
+      try {
+        execFileSync(workingBash, ['-n', full], { stdio: 'pipe', timeout: 5000 });
+      } catch (err) {
+        errors.push(`Ошибка синтаксиса bash -n в ${rel}: ${err.stderr?.toString().trim() || err.message}`);
+      }
+    }
+  }
+  const macSh = fs.readFileSync(path.join(ROOT, 'install.sh'), 'utf8');
+  if (!macSh.includes('/Applications/Antigravity.app') || !macSh.includes('LaunchAgents')) {
+    errors.push('install.sh: отсутствует поддержка стандартных путей macOS (/Applications/Antigravity.app или LaunchAgents)');
+  }
+  const helperSh = fs.readFileSync(path.join(ROOT, 'helpers', 'launcher.sh'), 'utf8');
+  if (!helperSh.includes('Darwin') || !helperSh.includes('/Applications/Antigravity.app') || !helperSh.includes('$HOME/Applications/Antigravity.app')) {
+    errors.push('helpers/launcher.sh: отсутствует полная поддержка macOS (Intel & Apple Silicon)');
+  }
+
+  // 4. app.asar cross-platform hooks (updater quitAndInstall + i18nManager platforms)
+  const asarPath = path.join(ROOT, 'resources', ver, 'app.asar');
+  if (fs.existsSync(asarPath)) {
+    const upd = readAsarFileText(asarPath, 'dist/updater.js') || '';
+    if (!upd.includes('-WaitUpdate') || !upd.includes('--wait-update')) {
+      errors.push(`В resources/${ver}/app.asar (dist/updater.js) отсутствует кроссплатформенный хук quitAndInstall`);
+    }
+    const mgr = readAsarFileText(asarPath, 'dist/i18nManager.js') || '';
+    if (!mgr.includes('win32') || !mgr.includes('darwin')) {
+      errors.push(`В resources/${ver}/app.asar (dist/i18nManager.js) отсутствует обработка win32/darwin`);
+    }
+  }
+
+  // 5. Theme CSS variables in index.html
+  const htmlPath = path.join(ROOT, 'resources', ver, 'web_bundle_ru', 'index.html');
+  if (fs.existsSync(htmlPath)) {
+    const html = fs.readFileSync(htmlPath, 'utf8');
+    for (const cssVar of ['var(--foreground)', 'var(--border)', 'var(--card)']) {
+      if (!html.includes(cssVar)) {
+        errors.push(`В ${ver}/index.html не используется системная переменная темы ${cssVar}`);
+      }
+    }
+  }
+}
+
 function main() {
   const args = process.argv.slice(2);
   const skipParity = args.includes('--skip-i18n-parity');
@@ -431,6 +576,7 @@ function main() {
     lintEngine(ver, errors);
     lintHtmlAndCss(ver, errors);
     lintChecksums(ver, errors);
+    lintCrossPlatform(ver, errors);
     if (!skipParity) {
       lintAllLanguages(errors);
     }

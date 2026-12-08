@@ -1,9 +1,20 @@
 param(
     [string]$AppDir = "",
     [string]$Lang = "ru",
+    [switch]$WaitUpdate,
+    [switch]$CheckOnly,
     [Parameter(ValueFromRemainingArguments = $true)]
     [string[]]$ExtraArgs = @()
 )
+
+# Support positional flags passed via launcher.vbs (e.g. -WaitUpdate / -CheckOnly)
+$filteredExtra = New-Object System.Collections.Generic.List[string]
+foreach ($a in $ExtraArgs) {
+    if ($a -ieq "-WaitUpdate" -or $a -ieq "--wait-update") { $WaitUpdate = $true }
+    elseif ($a -ieq "-CheckOnly" -or $a -ieq "--check-only") { $CheckOnly = $true }
+    elseif ($null -ne $a -and $a -ne "") { $filteredExtra.Add($a) }
+}
+$ExtraArgs = $filteredExtra.ToArray()
 
 if (-not $AppDir -or -not (Test-Path -LiteralPath (Join-Path $AppDir "Antigravity.exe"))) {
     $cand = Join-Path $env:LOCALAPPDATA "Programs\antigravity"
@@ -13,6 +24,55 @@ if (-not $AppDir) { return }
 
 $exePath = Join-Path $AppDir "Antigravity.exe"
 $asarPath = Join-Path $AppDir "resources\app.asar"
+$helperDir = Join-Path $env:LOCALAPPDATA "antigravity-ru"
+$hvbs = Join-Path $helperDir "launcher.vbs"
+
+function Test-BundleInstalled {
+    if (-not (Test-Path -LiteralPath $asarPath)) { return $false }
+    try {
+        return [IO.File]::ReadAllText($asarPath, [Text.Encoding]::GetEncoding(28591)).Contains("web_bundle_ru")
+    } catch {
+        return $false
+    }
+}
+
+function Restore-HelperShortcuts {
+    if (-not (Test-Path -LiteralPath $hvbs)) { return }
+    try {
+        $wsh = New-Object -ComObject WScript.Shell
+        $targets = New-Object System.Collections.Generic.HashSet[string] ([StringComparer]::OrdinalIgnoreCase)
+        $scJson = Join-Path $helperDir "shortcuts.json"
+        if (Test-Path -LiteralPath $scJson) {
+            try {
+                $saved = Get-Content -LiteralPath $scJson -Raw -Encoding UTF8 | ConvertFrom-Json
+                foreach ($p in @($saved)) { if ($p) { [void]$targets.Add([string]$p) } }
+            } catch {}
+        }
+        $searchDirs = @(
+            [Environment]::GetFolderPath("Desktop"),
+            (Join-Path ([Environment]::GetFolderPath("Programs")) "Antigravity")
+        )
+        foreach ($sd in $searchDirs) {
+            if (-not $sd -or -not (Test-Path -LiteralPath $sd)) { continue }
+            Get-ChildItem -Path $sd -Filter "*.lnk" -ErrorAction SilentlyContinue | ForEach-Object {
+                [void]$targets.Add($_.FullName)
+            }
+        }
+        foreach ($lnk in $targets) {
+            if (-not (Test-Path -LiteralPath $lnk)) { continue }
+            try {
+                $sc = $wsh.CreateShortcut($lnk)
+                if ($sc.TargetPath -ieq $exePath) {
+                    $sc.TargetPath = "$env:SystemRoot\System32\wscript.exe"
+                    $sc.Arguments = "`"$hvbs`" `"$AppDir`" `"$Lang`""
+                    $sc.WorkingDirectory = $AppDir
+                    $sc.IconLocation = "$exePath,0"
+                    $sc.Save()
+                }
+            } catch {}
+        }
+    } catch {}
+}
 
 function Get-LaunchArgs {
     $list = New-Object System.Collections.Generic.List[string]
@@ -49,16 +109,26 @@ function Start-AntigravityApp([bool]$UseShellExecute) {
     }
 }
 
-$hasBundle = $false
-if (Test-Path -LiteralPath $asarPath) {
-    try {
-        $hasBundle = [IO.File]::ReadAllText($asarPath, [Text.Encoding]::GetEncoding(28591)).Contains("web_bundle_ru")
-    } catch {}
-}
-
-if ($hasBundle) {
-    Start-AntigravityApp $true
-    return
+if ($WaitUpdate) {
+    # Wait up to 90s for the Antigravity updater to replace app.asar
+    $updated = $false
+    for ($i = 0; $i -lt 60; $i++) {
+        Start-Sleep -Milliseconds 1500
+        if (-not (Test-BundleInstalled)) {
+            $updated = $true
+            break
+        }
+    }
+    if (-not $updated) { return }
+    Start-Sleep -Seconds 2
+    Restore-HelperShortcuts
+} else {
+    $hasBundle = Test-BundleInstalled
+    if ($hasBundle) {
+        if (-not $CheckOnly) { Start-AntigravityApp $true }
+        return
+    }
+    Restore-HelperShortcuts
 }
 
 $UiJson = @'
@@ -139,6 +209,8 @@ if ($script:Action -eq "github" -or $script:Action -eq "compat") {
     $url = "https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.ps1"
     $cmd = "& ([scriptblock]::Create((irm '$url'))) -Install -Lang '$Lang' -AppDir '$AppDir' $forceArg"
     Start-Process powershell.exe -ArgumentList @("-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", $cmd) -Wait
+} elseif ($CheckOnly) {
+    return
 }
 
 Start-AntigravityApp $false

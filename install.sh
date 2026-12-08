@@ -1031,6 +1031,8 @@ if [ "$UNINSTALL_MODE" = true ]; then
     fi
 
     rm -rf "$HOME/Library/Application Support/antigravity-ru" 2>/dev/null || true
+    launchctl unload "$HOME/Library/LaunchAgents/com.antigravity.localizer.plist" 2>/dev/null || true
+    rm -f "$HOME/Library/LaunchAgents/com.antigravity.localizer.plist" 2>/dev/null || true
     if [ -d "$BACKUP_DIR" ] && ! run_priv rm -rf "$BACKUP_DIR"; then
         printf "${C_YELLOW}[!] Оригинал восстановлен, но не удалось удалить резервную копию.${C_RESET}\n"
     fi
@@ -1351,6 +1353,28 @@ if [ "$NO_HELPER" = false ]; then
         curl -fsSL "$RAW_BASE/helpers/launcher.sh" -o "$HELPER_DIR/launcher.sh" 2>/dev/null || true
     fi
     chmod +x "$HELPER_DIR/launcher.sh" 2>/dev/null || true
+    LAUNCH_AGENTS_DIR="$HOME/Library/LaunchAgents"
+    PLIST_PATH="$LAUNCH_AGENTS_DIR/com.antigravity.localizer.plist"
+    mkdir -p "$LAUNCH_AGENTS_DIR" 2>/dev/null || true
+    cat > "$PLIST_PATH" <<PLIST || true
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.antigravity.localizer</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>$HELPER_DIR/launcher.sh</string>
+    <string>--check-only</string>
+    <string>$APP_BUNDLE</string>
+    <string>$TARGET_LANG</string>
+  </array>
+  <key>RunAtLoad</key><true/>
+</dict>
+</plist>
+PLIST
+    launchctl load "$PLIST_PATH" 2>/dev/null || true
 fi
 if [ "$NO_KILL" = true ]; then
     printf "${C_YELLOW}[!] Antigravity не перезапущен из-за параметра --no-kill. Откройте его вручную после закрытия старого окна.${C_RESET}\n"

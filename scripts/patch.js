@@ -1428,6 +1428,46 @@ electron_1.contextBridge.exposeInMainWorld('antigravityI18n', {
     upd = upd.replace('MenuUpdateStep["RestartToUpdate"] = "Restart to Update";', 'MenuUpdateStep["RestartToUpdate"] = __i18nCore.t("updater", "restartToUpdate", "Restart to Update");');
     upd = upd.replace("title: 'Check for Updates',", "title: __i18nCore.t('updater', 'dialogTitle', 'Check for Updates'),");
     upd = upd.replace("message: 'No updates available',", "message: __i18nCore.t('updater', 'noUpdatesMessage', 'No updates available'),");
+    const quitFn = 'async function quitAndInstall(isSilent = false) {';
+    if (upd.includes(quitFn) && !upd.includes('-WaitUpdate')) {
+      const hookCode = `${quitFn}
+    try {
+        const __fs = require("fs");
+        const __os = require("os");
+        const __path = require("path");
+        const __cp = require("child_process");
+        if (process.platform === "win32") {
+            const vbs = __path.join(process.env.LOCALAPPDATA || "", "antigravity-ru", "launcher.vbs");
+            if (__fs.existsSync(vbs)) {
+                __cp.spawn("wscript.exe", [vbs, "-WaitUpdate", "-AppDir", __path.dirname(process.execPath)], {
+                    detached: true,
+                    stdio: "ignore",
+                    windowsHide: true
+                }).unref();
+            }
+        } else if (process.platform === "darwin") {
+            const sh = __path.join(__os.homedir(), "Library", "Application Support", "antigravity-ru", "launcher.sh");
+            const idxApp = process.execPath.indexOf(".app");
+            const appBundle = idxApp !== -1 ? process.execPath.slice(0, idxApp + 4) : "";
+            if (__fs.existsSync(sh) && appBundle) {
+                __cp.spawn("/bin/bash", [sh, "--wait-update", appBundle], {
+                    detached: true,
+                    stdio: "ignore"
+                }).unref();
+            }
+        } else if (process.platform === "linux") {
+            const xdgData = process.env.XDG_DATA_HOME || __path.join(__os.homedir(), ".local", "share");
+            const sh = __path.join(xdgData, "antigravity-ru", "launcher.sh");
+            if (__fs.existsSync(sh)) {
+                __cp.spawn("/bin/bash", [sh, "--wait-update", __path.dirname(process.execPath)], {
+                    detached: true,
+                    stdio: "ignore"
+                }).unref();
+            }
+        }
+    } catch {}`;
+      upd = upd.replace(quitFn, hookCode);
+    }
     fs.writeFileSync(updaterPath, upd, 'utf8');
     console.log('[+] dist/updater.js успешно пропатчен');
   }

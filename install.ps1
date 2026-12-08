@@ -458,6 +458,7 @@ if ($Uninstall) {
         } catch {}
     }
     if (Test-Path $HelperDir) { Remove-Item -Path $HelperDir -Recurse -Force -ErrorAction SilentlyContinue }
+    try { & schtasks.exe /Delete /F /TN "AntigravityLocalizerWatch" 2>$null | Out-Null } catch {}
     Write-Host ""
     if ($Script:WasAntigravityRunning) { Start-AntigravityApp }
     Write-Host "==========================================================" -ForegroundColor Green
@@ -636,6 +637,10 @@ try {
             if ($updatedLinks.Count -gt 0) {
                 [IO.File]::WriteAllText((Join-Path $HelperDir "shortcuts.json"), ($updatedLinks | ConvertTo-Json), (New-Object System.Text.UTF8Encoding($false)))
             }
+            try {
+                $taskCmd = "`"$env:SystemRoot\System32\wscript.exe`" `"$hvbs`" -CheckOnly `"$AppDir`" `"$TargetLang`""
+                & schtasks.exe /Create /F /SC ONLOGON /TN "AntigravityLocalizerWatch" /TR $taskCmd 2>$null | Out-Null
+            } catch {}
         } catch {}
     }
 
