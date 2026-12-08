@@ -266,6 +266,9 @@ function lintHtmlAndCss(ver, errors) {
   if (isAtLeast(ver, '2.39') && !html.includes('/prism_bundle.js')) {
     errors.push(`В ${ver}/index.html отсутствует /prism_bundle.js`);
   }
+  if (isAtLeast(ver, '2.39') && !html.includes('[data-popover-popup]:has([data-ru-ctx-panel])')) {
+    errors.push(`В ${ver}/index.html отсутствует CSS-правило [data-popover-popup]:has([data-ru-ctx-panel])`);
+  }
 
   const requiredSelectors = [
     'data-scope-kind',
