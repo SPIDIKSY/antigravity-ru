@@ -111,6 +111,9 @@ function lintMainJs(ver, errors) {
       errors.push(`В ${ver}/main.js поповер контекста должен иметь scrollable:!1`);
     }
   }
+  if (!m.includes('isEnabled("contextIndicator"))&&d?')) {
+    errors.push(`В ${ver}/main.js пропс contextUsageIndicator должен зависеть напрямую от isEnabled("contextIndicator"))&&d? (без скрытого feature-флага)`);
+  }
 
   // 6. Подборки проектов: передача _ruProjectId в меню проекта
   if (!m.includes('_ruProjectId:')) {
