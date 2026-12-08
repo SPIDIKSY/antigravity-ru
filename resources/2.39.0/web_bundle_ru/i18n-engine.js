@@ -362,7 +362,11 @@
       },
       useVersion(D) {
         const [v, setV] = D.useState(() => version);
-        D.useEffect(() => this.subscribe(setV), []);
+        D.useEffect(() => {
+          const unsub = this.subscribe(setV);
+          setV(version);
+          return unsub;
+        }, []);
         return v;
       }
     };
@@ -3175,7 +3179,11 @@
 
     window.__ruUseProjectCollectionsVersion = function useProjectCollectionsVersion(D) {
       const [ver, setVer] = D.useState(() => api.getVersion());
-      D.useEffect(() => api.subscribe(setVer), []);
+      D.useEffect(() => {
+        const unsub = api.subscribe(setVer);
+        setVer(api.getVersion());
+        return unsub;
+      }, []);
       const sVer = window.__ruSettings ? window.__ruSettings.useVersion(D) : 0;
       return ver + ':' + sVer;
     };
@@ -3205,11 +3213,19 @@
     }
 
     window.__ruTransformSidebarItems = function transformSidebarItems(items, surface, groupBy, pinnedSet, projectIdsSet) {
-      if (!Array.isArray(items) || surface !== 'sidebar' || groupBy !== 'project') return items;
+      if (!Array.isArray(items) || surface !== 'sidebar') return items;
       const splitEnabled = !window.__ruSettings || window.__ruSettings.isEnabled('sidebarModeSplit');
       const mode = (window.__ruSettings && window.__ruSettings.get().sidebarMode === 'chats') ? 'chats' : 'code';
       const standaloneIdx = items.findIndex(it =>
-        it && (it.id === 'section-standalone' || it.sectionId === 'standalone' || it.id === 'header-standalone' || it.id === 'standalone')
+        it && (
+          it.id === 'section-standalone' ||
+          it.sectionId === 'standalone' ||
+          it.id === 'header-standalone' ||
+          it.id === 'standalone' ||
+          it.id === 'header-outside-of-project' ||
+          it.id === 'outside-of-project' ||
+          (it.type === 'section-header' && (it.title === 'Conversations' || it.dataTitle === 'Conversations'))
+        )
       );
 
       let standaloneEnd = items.length;
@@ -3224,7 +3240,15 @@
       }
 
       if (splitEnabled && mode === 'chats') {
-        return standaloneIdx !== -1 ? items.slice(standaloneIdx, standaloneEnd) : [];
+        if (standaloneIdx !== -1) {
+          return items.slice(standaloneIdx, standaloneEnd);
+        }
+        return items.filter(it => {
+          if (!it || it.type !== 'row') return false;
+          const owner = it.folderId || it.groupId;
+          if (!owner || owner === 'standalone' || owner === 'outside-of-project') return true;
+          return projectIdsSet ? !projectIdsSet.has(owner) : false;
+        });
       }
 
       let workItems = items;
@@ -3234,6 +3258,9 @@
           removeStart -= 1;
         }
         workItems = [...items.slice(0, removeStart), ...items.slice(standaloneEnd)];
+      }
+      if (groupBy !== 'project' && groupBy !== 'repo') {
+        return workItems;
       }
       if (window.__ruSettings && !window.__ruSettings.isEnabled('projectCollections')) {
         return workItems;

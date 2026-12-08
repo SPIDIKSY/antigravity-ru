@@ -198,6 +198,57 @@ function lintEngine(ver, errors) {
       errors.push(`В ${ver}/i18n-engine.js IPC-подписка ${ipcFn} вызывается ${calls} раз (ожидается <= 1 на уровне модуля)`);
     }
   }
+
+  // Runtime-тест вкладок Код | Чаты для версий с __ruTransformSidebarItems (2.38.0+)
+  if (src.includes('__ruTransformSidebarItems')) {
+    try {
+      const sb = {
+        console: { log() {}, warn() {}, error() {} },
+        Set, Map, WeakMap, RegExp, Math, Array, Object, JSON, Number, String, Boolean, Error,
+        parseInt, parseFloat, encodeURIComponent, decodeURIComponent, setTimeout, clearTimeout,
+        Node: { ELEMENT_NODE: 1, TEXT_NODE: 3 },
+        localStorage: { getItem() { return null; }, setItem() {} },
+        location: { hash: '' },
+        document: {
+          readyState: 'complete',
+          documentElement: { lang: '' },
+          body: { tagName: 'BODY', childNodes: [] },
+          createTreeWalker() { return { nextNode() { return null; } }; },
+          addEventListener() {},
+        },
+        MutationObserver: class { observe() {} },
+      };
+      sb.window = sb;
+      sb.self = sb;
+      vm.runInNewContext(src, sb);
+
+      const sampleItems = [
+        { type: 'section-header', id: 'main-section-header', title: 'Projects', isCollapsed: false },
+        { type: 'header', id: 'header-proj1' },
+        { type: 'row', id: 'chat-p1', cascadeId: 'chat-p1', folderId: 'proj1', groupId: 'proj1' },
+        { type: 'spacer', id: 'spacer-section-standalone' },
+        { type: 'section-header', id: 'section-standalone', sectionId: 'standalone', title: 'Conversations' },
+        { type: 'row', id: 'chat-s1', cascadeId: 'chat-s1', groupId: 'standalone' },
+      ];
+      const projSet = new Set(['proj1']);
+      const pinSet = new Set();
+
+      for (const gb of ['project', 'status']) {
+        sb.window.__ruSettings.set({ sidebarModeSplit: true, sidebarMode: 'code' });
+        const codeOut = sb.window.__ruTransformSidebarItems(sampleItems, 'sidebar', gb, pinSet, projSet);
+        if (codeOut.some((it) => it && (it.id === 'section-standalone' || it.id === 'chat-s1'))) {
+          errors.push(`В ${ver}/i18n-engine.js в режиме Code (groupBy=${gb}) диалоги standalone не вырезаются`);
+        }
+        sb.window.__ruSettings.set({ sidebarModeSplit: true, sidebarMode: 'chats' });
+        const chatsOut = sb.window.__ruTransformSidebarItems(sampleItems, 'sidebar', gb, pinSet, projSet);
+        if (!chatsOut.some((it) => it && it.id === 'chat-s1') || chatsOut.some((it) => it && it.id === 'chat-p1')) {
+          errors.push(`В ${ver}/i18n-engine.js в режиме Chats (groupBy=${gb}) неверная фильтрация списка`);
+        }
+      }
+    } catch (err) {
+      errors.push(`Ошибка runtime-теста Код | Чаты в ${ver}/i18n-engine.js: ${err.message}`);
+    }
+  }
 }
 
 function lintHtmlAndCss(ver, errors) {
