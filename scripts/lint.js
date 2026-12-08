@@ -110,6 +110,9 @@ function lintMainJs(ver, errors) {
     if (!popBefore.includes('scrollable:!1')) {
       errors.push(`В ${ver}/main.js поповер контекста должен иметь scrollable:!1`);
     }
+    if (isAtLeast(ver, '2.39') && !popBefore.includes('!w-auto')) {
+      errors.push(`В ${ver}/main.js поповер контекста должен иметь !w-auto`);
+    }
   }
   if (!m.includes('isEnabled("contextIndicator"))&&d?')) {
     errors.push(`В ${ver}/main.js пропс contextUsageIndicator должен зависеть напрямую от isEnabled("contextIndicator"))&&d? (без скрытого feature-флага)`);

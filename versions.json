@@ -1,6 +1,6 @@
 {
   "latestVersion": "2.39.0",
-  "latestRevision": 5,
+  "latestRevision": 6,
   "multilangMinVersion": "2.37.0",
   "supportedVersions": [
     "2.25.0",
@@ -35,9 +35,9 @@
     "pl"
   ],
   "sha256": {
-    "zip": "0f81d80b94f3ab63b9c18c8d8bc22585e197eae8a0c01162b0b13ccea4c0a968",
-    "asar": "5d478e20fc7c80c68b78e7782d1b1c5aca1f5eed0240d5d807cd3ea6621509dc",
-    "main": "0c3a64c1fa4811eaa5e3b30a812dacb0091ce43b12d0a7ee1c1e084270835c51",
+    "zip": "19ae2d8c77f9f74b33669a62dcd914773e02d77cfc51fcc5773ddbd780c2c363",
+    "asar": "f12e7b0750ee94c92d5136d0eae49cddb18f5f1308483a9bc914c5be481be8ce",
+    "main": "3e9994b93675f80d733298088deebb6cdb64438a20f852cf1326228757ee3ca1",
     "engine": "33bddd1a0c1eb7c0f77b463fb9541264d65127523dfac3608788b5c76cd7e6a6"
   }
 }

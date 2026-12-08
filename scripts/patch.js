@@ -160,8 +160,12 @@ function readMeta() {
 
 function fetchBuffer(url, timeoutMs) {
   const effectiveTimeout = typeof timeoutMs === "number" && timeoutMs > 0 ? timeoutMs : 15000;
+  let reqUrl = url;
+  if (typeof reqUrl === "string" && reqUrl.startsWith(RAW_BASE)) {
+    reqUrl += (reqUrl.includes("?") ? "&" : "?") + "t=" + Date.now();
+  }
   return new Promise((resolve, reject) => {
-    const req = https.get(url, { headers: { "User-Agent": "Antigravity-Localizer" }, timeout: effectiveTimeout }, (res) => {
+    const req = https.get(reqUrl, { headers: { "User-Agent": "Antigravity-Localizer", "Cache-Control": "no-cache" }, timeout: effectiveTimeout }, (res) => {
       if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
         fetchBuffer(res.headers.location, effectiveTimeout).then(resolve, reject);
         return;
@@ -262,6 +266,12 @@ async function applyLanguageOrUpdate(targetLang, remoteInfo) {
     atomicWrite(path.join(bundleDir, "main.js"), mainText);
   }
   atomicWrite(path.join(bundleDir, "meta.json"), JSON.stringify({ version: packVer, revision: rev, lang: targetLang, autoUpdate }, null, 2) + "\\n");
+
+  try {
+    if (electron_1.session && electron_1.session.defaultSession && typeof electron_1.session.defaultSession.clearCache === "function") {
+      await electron_1.session.defaultSession.clearCache();
+    }
+  } catch {}
 
   if (asarBuf) {
     const resDir = process.resourcesPath || path.join(__dirname, "..", "resources");
