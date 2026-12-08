@@ -531,6 +531,13 @@ function lintCrossPlatform(ver, errors) {
   if (!macSh.includes('/Applications/Antigravity.app') || !macSh.includes('LaunchAgents')) {
     errors.push('install.sh: отсутствует поддержка стандартных путей macOS (/Applications/Antigravity.app или LaunchAgents)');
   }
+  const winPs = fs.readFileSync(path.join(ROOT, 'install.ps1'), 'utf8');
+  const linSh = fs.readFileSync(path.join(ROOT, 'install-linux.sh'), 'utf8');
+  for (const [name, content] of [['install.ps1', winPs], ['install.sh', macSh], ['install-linux.sh', linSh]]) {
+    if (!content.includes('language_server') || !content.includes('Code Cache')) {
+      errors.push(`${name}: отсутствует остановка language_server или очистка Code Cache перед перезапуском`);
+    }
+  }
   const helperSh = fs.readFileSync(path.join(ROOT, 'helpers', 'launcher.sh'), 'utf8');
   if (!helperSh.includes('Darwin') || !helperSh.includes('/Applications/Antigravity.app') || !helperSh.includes('$HOME/Applications/Antigravity.app')) {
     errors.push('helpers/launcher.sh: отсутствует полная поддержка macOS (Intel & Apple Silicon)');

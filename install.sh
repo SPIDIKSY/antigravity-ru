@@ -971,6 +971,28 @@ if [ "$INSTALL_MODE" = false ] && [ "$UNINSTALL_MODE" = false ]; then
     fi
 fi
 
+stop_antigravity() {
+    if [ "$NO_KILL" = true ]; then
+        return 0
+    fi
+    if pgrep -f "$MAIN_BIN" >/dev/null 2>&1 || pgrep -f "$RESOURCES_DIR/bin/language_server" >/dev/null 2>&1; then
+        printf "${C_YELLOW}[*] Закрытие запущенных процессов Antigravity...${C_RESET}\n"
+        osascript -e 'tell application "Antigravity" to quit' >/dev/null 2>&1 || true
+        sleep 1
+        pkill -TERM -f "$MAIN_BIN" >/dev/null 2>&1 || true
+        pkill -TERM -f "$RESOURCES_DIR/bin/language_server" >/dev/null 2>&1 || true
+        local timeout=10
+        while [ "$timeout" -gt 0 ] && { pgrep -f "$MAIN_BIN" >/dev/null 2>&1 || pgrep -f "$RESOURCES_DIR/bin/language_server" >/dev/null 2>&1; }; do
+            sleep 0.5
+            timeout=$((timeout - 1))
+        done
+        pkill -KILL -f "$MAIN_BIN" >/dev/null 2>&1 || true
+        pkill -KILL -f "$RESOURCES_DIR/bin/language_server" >/dev/null 2>&1 || true
+        sleep 1
+    fi
+    return 0
+}
+
 # --- РЕЖИМ УДАЛЕНИЯ (ВОССТАНОВЛЕНИЕ ОРИГИНАЛА) ---
 if [ "$UNINSTALL_MODE" = true ]; then
     echo ""
@@ -1379,6 +1401,7 @@ fi
 if [ "$NO_KILL" = true ]; then
     printf "${C_YELLOW}[!] Antigravity не перезапущен из-за параметра --no-kill. Откройте его вручную после закрытия старого окна.${C_RESET}\n"
 else
+    rm -rf "$HOME/Library/Application Support/Antigravity/Cache" "$HOME/Library/Application Support/Antigravity/Code Cache" 2>/dev/null || true
     printf "${C_CYAN}[*] Запуск установленной копии Antigravity: %s${C_RESET}\n" "$APP_BUNDLE"
     if ! open "$APP_BUNDLE"; then
         printf "${C_RED}[-] Файлы установлены, но macOS не смогла открыть Antigravity из указанной папки.${C_RESET}\n"

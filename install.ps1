@@ -351,6 +351,21 @@ function Stop-AntigravityProcesses {
             Start-Sleep -Milliseconds 500
             $timeout--
         }
+        $lsProcs = Get-Process -Name "language_server*" -ErrorAction SilentlyContinue | Where-Object {
+            $_.Path -and $_.Path.StartsWith($AppDir, [StringComparison]::OrdinalIgnoreCase)
+        }
+        if ($lsProcs) {
+            $lsProcs | Stop-Process -Force -ErrorAction SilentlyContinue
+            $lsTimeout = 10
+            while ($lsTimeout -gt 0) {
+                $alive = Get-Process -Name "language_server*" -ErrorAction SilentlyContinue | Where-Object {
+                    $_.Path -and $_.Path.StartsWith($AppDir, [StringComparison]::OrdinalIgnoreCase)
+                }
+                if (-not $alive) { break }
+                Start-Sleep -Milliseconds 500
+                $lsTimeout--
+            }
+        }
         Start-Sleep -Seconds 1
     }
 }
@@ -642,6 +657,16 @@ try {
                 & schtasks.exe /Create /F /SC ONLOGON /TN "AntigravityLocalizerWatch" /TR $taskCmd 2>$null | Out-Null
             } catch {}
         } catch {}
+    }
+
+    if (-not $NoKill) {
+        $agUserData = Join-Path $env:APPDATA "Antigravity"
+        foreach ($cacheSub in @("Cache", "Code Cache")) {
+            $cachePath = Join-Path $agUserData $cacheSub
+            if (Test-Path -LiteralPath $cachePath) {
+                Remove-Item -LiteralPath $cachePath -Recurse -Force -ErrorAction SilentlyContinue
+            }
+        }
     }
 
     Start-AntigravityApp

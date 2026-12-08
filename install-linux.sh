@@ -1205,6 +1205,11 @@ stop_antigravity() {
             sleep 1
         fi
     fi
+    if command -v pkill >/dev/null 2>&1; then
+        run_priv pkill -TERM -f "$APP_DIR/resources/bin/language_server" >/dev/null 2>&1 || true
+        sleep 0.5
+        run_priv pkill -KILL -f "$APP_DIR/resources/bin/language_server" >/dev/null 2>&1 || true
+    fi
     if [ -n "$(find_running_pids)" ]; then
         printf "${C_RED}[-] Antigravity не закрылся. Установка отменена, закройте приложение вручную и повторите запуск.${C_RESET}\n"
         return 1
@@ -1536,6 +1541,9 @@ elif [ -z "${DISPLAY:-}" ] && [ -z "${WAYLAND_DISPLAY:-}" ]; then
 elif [ "$(id -u)" -eq 0 ] && [ -z "${SUDO_USER:-}" ]; then
     printf "${C_YELLOW}[!] Скрипт запущен от root — запустите Antigravity от обычного пользователя: %s${C_RESET}\n" "$MAIN_BIN"
 else
+    if [ "$NO_KILL" != true ]; then
+        rm -rf "${XDG_CONFIG_HOME:-$HOME/.config}/Antigravity/Cache" "${XDG_CONFIG_HOME:-$HOME/.config}/Antigravity/Code Cache" 2>/dev/null || true
+    fi
     printf "${C_CYAN}[*] Запуск Antigravity: %s${C_RESET}\n" "$MAIN_BIN"
     if [ "$(id -u)" -eq 0 ] && [ -n "${SUDO_USER:-}" ]; then
         if command -v setsid >/dev/null 2>&1; then
