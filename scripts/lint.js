@@ -117,6 +117,9 @@ function lintMainJs(ver, errors) {
   if (!m.includes('isEnabled("contextIndicator"))&&d?')) {
     errors.push(`В ${ver}/main.js пропс contextUsageIndicator должен зависеть напрямую от isEnabled("contextIndicator"))&&d? (без скрытого feature-флага)`);
   }
+  if (isAtLeast(ver, '2.39') && !m.includes('a.key.charCodeAt(0)>127')) {
+    errors.push(`В ${ver}/main.js отсутствует фикс горячих клавиш для нелатинских раскладок (Lk -> Hk(a.code))`);
+  }
 
   // 6. Подборки проектов: передача _ruProjectId в меню проекта
   if (!m.includes('_ruProjectId:')) {
