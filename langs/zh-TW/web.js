@@ -3631,7 +3631,19 @@
     "featSidebarModeSplit": "將側邊欄拆分為「程式碼」與「對話」分頁",
        "coreUpdateHint": "核心包 (app.asar / main.js) 已過期，請在終端執行一次安裝指令以啟用全部功能並開啟自動核心更新：",
     "copyUpdateCmd": "複製指令",
-    "copiedCmd": "指令已複製！"
+    "copiedCmd": "指令已複製！",
+    "featPasteAsFile": "將剪貼簿中的長文字作為 .txt 檔案附加（支援預覽）",
+    "featLargeFileAsPath": "將超過 20 MB 的檔案作為檔案路徑插入",
+    "pastePreviewLines": "行",
+    "pastePreviewChars": "字元",
+    "pastePreviewInsertBtn": "插入聊天",
+    "pastePreviewCopyBtn": "複製",
+    "pastePreviewCopiedBtn": "已複製！",
+    "pastePreviewRemoveBtn": "移除",
+    "pastePreviewCloseBtn": "關閉",
+    "pastePreviewLoading": "正在載入預覽...",
+    "pastePreviewEmpty": "（空白檔案）",
+    "pastePreviewUnavailable": "無法預覽"
 },
     formatQuestions(n) {
       return "" + n + " 個問題";

@@ -3630,7 +3630,19 @@
     "featSidebarModeSplit": "Dividir la barra lateral en pestañas Código y Chats",
     "coreUpdateHint": "El núcleo (app.asar / main.js) está desactualizado: ejecuta el instalador una vez en la terminal para activar todas las funciones y las actualizaciones automáticas:",
     "copyUpdateCmd": "Copiar comando",
-    "copiedCmd": "¡Comando copiado!"
+    "copiedCmd": "¡Comando copiado!",
+    "featPasteAsFile": "Adjuntar texto largo del portapapeles como archivo .txt (con vista previa)",
+    "featLargeFileAsPath": "Insertar archivos de más de 20 MB como ruta de archivo",
+    "pastePreviewLines": "líneas",
+    "pastePreviewChars": "caracteres",
+    "pastePreviewInsertBtn": "Insertar en el chat",
+    "pastePreviewCopyBtn": "Copiar",
+    "pastePreviewCopiedBtn": "¡Copiado!",
+    "pastePreviewRemoveBtn": "Eliminar",
+    "pastePreviewCloseBtn": "Cerrar",
+    "pastePreviewLoading": "Cargando vista previa...",
+    "pastePreviewEmpty": "(Archivo vacío)",
+    "pastePreviewUnavailable": "Vista previa no disponible"
 },
     formatQuestions(n) {
       return n + ' ' + plural(n, "pregunta", "preguntas", "preguntas");

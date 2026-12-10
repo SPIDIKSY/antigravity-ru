@@ -120,6 +120,19 @@ function lintMainJs(ver, errors) {
   if (isAtLeast(ver, '2.39') && !m.includes('a.key.charCodeAt(0)>127')) {
     errors.push(`В ${ver}/main.js отсутствует фикс горячих клавиш для нелатинских раскладок (Lk -> Hk(a.code))`);
   }
+  if (isAtLeast(ver, '2.39')) {
+    for (const hook of [
+      '__ruTryPasteAsTextFile',
+      '__ruShouldInsertLargeFileAsPath',
+      '__ruInsertFilePathsFallback',
+      '__ruCanPreviewTextMedia',
+      '__ruRenderTextPreviewModal',
+    ]) {
+      if (!m.includes(hook)) {
+        errors.push(`В ${ver}/main.js отсутствует хук ${hook}`);
+      }
+    }
+  }
 
   // 6. Подборки проектов: передача _ruProjectId в меню проекта
   if (!m.includes('_ruProjectId:')) {
@@ -215,6 +228,8 @@ function lintEngine(ver, errors) {
         console: { log() {}, warn() {}, error() {} },
         Set, Map, WeakMap, RegExp, Math, Array, Object, JSON, Number, String, Boolean, Error,
         parseInt, parseFloat, encodeURIComponent, decodeURIComponent, setTimeout, clearTimeout,
+        Blob: class { constructor(parts) { this.size = Buffer.byteLength((parts || []).join(''), 'utf8'); } },
+        File: class { constructor(parts, name, opts) { this.name = name; this.type = (opts && opts.type) || ''; this.size = Buffer.byteLength((parts || []).join(''), 'utf8'); } },
         Node: { ELEMENT_NODE: 1, TEXT_NODE: 3 },
         localStorage: { getItem() { return null; }, setItem() {} },
         location: { hash: '' },
@@ -252,6 +267,48 @@ function lintEngine(ver, errors) {
         const chatsOut = sb.window.__ruTransformSidebarItems(sampleItems, 'sidebar', gb, pinSet, projSet);
         if (!chatsOut.some((it) => it && it.id === 'chat-s1') || chatsOut.some((it) => it && it.id === 'chat-p1')) {
           errors.push(`В ${ver}/i18n-engine.js в режиме Chats (groupBy=${gb}) неверная фильтрация списка`);
+        }
+      }
+
+      if (typeof sb.window.__ruTryPasteAsTextFile === 'function') {
+        let pastedItem = null;
+        const onPaste = (item) => { pastedItem = item; };
+        sb.window.__ruSettings.set({ pasteAsFile: true });
+        if (sb.window.__ruTryPasteAsTextFile('line1\nline2', onPaste) !== false || pastedItem !== null) {
+          errors.push(`В ${ver}/i18n-engine.js __ruTryPasteAsTextFile сработал на коротком тексте`);
+        }
+        const longText = Array.from({ length: 20 }, (_, i) => `line ${i + 1}`).join('\n');
+        if (sb.window.__ruTryPasteAsTextFile(longText, onPaste) !== true || !pastedItem || pastedItem.getAsFile().name !== 'pasted-1.txt' || pastedItem.getAsFile().type !== 'text/plain') {
+          errors.push(`В ${ver}/i18n-engine.js __ruTryPasteAsTextFile не прикрепил длинный текст как pasted-1.txt`);
+        }
+        sb.window.__ruSettings.set({ pasteAsFile: false });
+        if (sb.window.__ruTryPasteAsTextFile(longText, onPaste) !== false) {
+          errors.push(`В ${ver}/i18n-engine.js __ruTryPasteAsTextFile проигнорировал выключенную настройку pasteAsFile`);
+        }
+        sb.window.__ruSettings.set({ pasteAsFile: true });
+      }
+
+      if (typeof sb.window.__ruShouldInsertLargeFileAsPath === 'function') {
+        sb.window.__ruSettings.set({ largeFileAsPath: true });
+        if (sb.window.__ruShouldInsertLargeFileAsPath({ size: 10 * 1024 * 1024 }) !== false) {
+          errors.push(`В ${ver}/i18n-engine.js __ruShouldInsertLargeFileAsPath вернул true для файла 10 МБ`);
+        }
+        if (sb.window.__ruShouldInsertLargeFileAsPath({ size: 25 * 1024 * 1024 }) !== true) {
+          errors.push(`В ${ver}/i18n-engine.js __ruShouldInsertLargeFileAsPath вернул false для файла 25 МБ`);
+        }
+        sb.window.__ruSettings.set({ largeFileAsPath: false });
+        if (sb.window.__ruShouldInsertLargeFileAsPath({ size: 25 * 1024 * 1024 }) !== false) {
+          errors.push(`В ${ver}/i18n-engine.js __ruShouldInsertLargeFileAsPath проигнорировал выключенную настройку largeFileAsPath`);
+        }
+        sb.window.__ruSettings.set({ largeFileAsPath: true });
+      }
+
+      if (typeof sb.window.__ruCanPreviewTextMedia === 'function') {
+        if (sb.window.__ruCanPreviewTextMedia({ mimeType: 'text/plain', description: 'pasted-1.txt' }) !== true ||
+            sb.window.__ruCanPreviewTextMedia({ mimeType: 'application/json', description: 'data.json' }) !== true ||
+            sb.window.__ruCanPreviewTextMedia({ mimeType: 'image/png', description: 'pic.png' }) !== false ||
+            sb.window.__ruCanPreviewTextMedia({ mimeType: 'application/pdf', description: 'doc.pdf' }) !== false) {
+          errors.push(`В ${ver}/i18n-engine.js __ruCanPreviewTextMedia неверно классифицирует типы вложений`);
         }
       }
     } catch (err) {
@@ -455,6 +512,20 @@ function lintChecksums(ver, errors) {
         if (actual !== m[1]) {
           errors.push(`Несовпадение SHA-256 для ${m[2]} в antigravity-ru-${ver}.sha256`);
         }
+      }
+    }
+  }
+
+  if (isLatest && vj && typeof vj.latestRevision === 'number') {
+    const metaPath = path.join(ROOT, 'resources', ver, 'web_bundle_ru', 'meta.json');
+    if (fs.existsSync(metaPath)) {
+      try {
+        const meta = JSON.parse(fs.readFileSync(metaPath, 'utf8'));
+        if (meta.revision !== vj.latestRevision) {
+          errors.push(`Несовпадение versions.json.latestRevision (${vj.latestRevision}) и meta.json.revision (${meta.revision}) для ${ver}`);
+        }
+      } catch (err) {
+        errors.push(`Ошибка чтения ${path.relative(ROOT, metaPath)}: ${err.message}`);
       }
     }
   }

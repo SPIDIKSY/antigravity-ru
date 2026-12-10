@@ -3631,7 +3631,19 @@
     "featSidebarModeSplit": "Podziel panel boczny na zakładki Kod i Czaty",
     "coreUpdateHint": "Rdzeń (app.asar / main.js) jest nieaktualny: uruchom instalator raz w terminalu, aby włączyć wszystkie funkcje i automatyczne aktualizacje rdzenia:",
     "copyUpdateCmd": "Kopiuj polecenie",
-    "copiedCmd": "Polecenie skopiowane!"
+    "copiedCmd": "Polecenie skopiowane!",
+    "featPasteAsFile": "Dołączaj długi tekst ze schowka jako plik .txt (z podglądem)",
+    "featLargeFileAsPath": "Wstawiaj pliki powyżej 20 MB jako ścieżkę do pliku",
+    "pastePreviewLines": "wierszy",
+    "pastePreviewChars": "znaków",
+    "pastePreviewInsertBtn": "Wstaw do czatu",
+    "pastePreviewCopyBtn": "Kopiuj",
+    "pastePreviewCopiedBtn": "Skopiowano!",
+    "pastePreviewRemoveBtn": "Usuń",
+    "pastePreviewCloseBtn": "Zamknij",
+    "pastePreviewLoading": "Ładowanie podglądu...",
+    "pastePreviewEmpty": "(Pusty plik)",
+    "pastePreviewUnavailable": "Podgląd niedostępny"
 },
     formatQuestions(n) {
       return n + " " + plural(n, "pytanie", "pytania", "pyta\u0144");

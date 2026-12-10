@@ -284,6 +284,8 @@
       contextIndicator: true,
       quickPrompts: true,
       exportChat: true,
+      pasteAsFile: true,
+      largeFileAsPath: true,
       sidebarModeSplit: true,
       sidebarMode: 'code',
       homeActivityCollapsed: false,
@@ -326,7 +328,7 @@
       if (window.antigravityI18n && typeof window.antigravityI18n.getSettings === 'function') {
         Promise.resolve(window.antigravityI18n.getSettings()).then((remote) => {
           if (!remote || typeof remote !== 'object') return;
-          state = normalize(remote);
+          state = normalize(Object.assign({}, state, remote));
           writeCache(state);
           notify();
         }).catch(() => {});
@@ -334,7 +336,7 @@
       if (window.antigravityI18n && typeof window.antigravityI18n.onSettingsChanged === 'function') {
         window.antigravityI18n.onSettingsChanged((remote) => {
           if (!remote || typeof remote !== 'object') return;
-          state = normalize(remote);
+          state = normalize(Object.assign({}, state, remote));
           writeCache(state);
           notify();
         });
@@ -1625,7 +1627,9 @@
             { key: 'homeActivityCard', label: UI.featHomeActivityCard || 'Activity & model usage statistics card on home screen' },
             { key: 'contextIndicator', label: UI.featContextIndicator || 'Context window usage indicator & /compact in chat' },
             { key: 'quickPrompts', label: UI.featQuickPrompts || 'Quick prompts library & composer button' },
-            { key: 'exportChat', label: UI.featExportChat || 'Export conversation to Markdown' }
+            { key: 'exportChat', label: UI.featExportChat || 'Export conversation to Markdown' },
+            { key: 'pasteAsFile', label: UI.featPasteAsFile || 'Attach long clipboard text as a .txt file (with preview)' },
+            { key: 'largeFileAsPath', label: UI.featLargeFileAsPath || 'Insert files over 20 MB as a file path' }
           ];
           return D.createElement('div', { className: 'flex flex-col gap-2.5 pt-3 border-t border-border/50' },
             D.createElement('div', { className: 'text-xs font-medium text-foreground' }, UI.featuresTitle || 'Extra features'),
@@ -4311,6 +4315,254 @@
         };
       }
       return D.createElement(__HomeActivityComp, { D, Nq, useSelector, selectSummaries, QuotaComp });
+    };
+  })();
+
+  (function initPasteAsFileAndPreview() {
+    const LINE_THRESHOLD = 15;
+    const CHAR_THRESHOLD = 1500;
+    const MAX_TEXT_BYTES = 1048576;
+    const MAX_LARGE_FILE_BYTES = 20971520;
+    const MAX_CACHE_SIZE = 50;
+    let pastedCounter = 0;
+    const pastedTextCache = new Map();
+
+    function cacheText(name, text) {
+      if (!name) return;
+      if (pastedTextCache.has(name)) pastedTextCache.delete(name);
+      pastedTextCache.set(name, text);
+      if (pastedTextCache.size > MAX_CACHE_SIZE) {
+        const oldest = pastedTextCache.keys().next().value;
+        if (oldest !== undefined) pastedTextCache.delete(oldest);
+      }
+    }
+
+    function formatBytes(bytes) {
+      if (bytes < 1024) return bytes + ' B';
+      if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
+      return (bytes / 1048576).toFixed(1) + ' MB';
+    }
+
+    window.__ruTryPasteAsTextFile = function tryPasteAsTextFile(text, onMediaPaste) {
+      if (!text || typeof text !== 'string' || typeof onMediaPaste !== 'function') return false;
+      if (window.__ruSettings && !window.__ruSettings.isEnabled('pasteAsFile')) return false;
+      const lineCount = text.split(/\r\n|\r|\n/).length;
+      if (lineCount < LINE_THRESHOLD && text.length < CHAR_THRESHOLD) return false;
+      try {
+        const byteSize = new Blob([text]).size;
+        if (byteSize > MAX_TEXT_BYTES) return false;
+        const fileName = 'pasted-' + (++pastedCounter) + '.txt';
+        cacheText(fileName, text);
+        const file = new File([text], fileName, { type: 'text/plain' });
+        onMediaPaste({
+          kind: 'file',
+          type: 'text/plain',
+          getAsFile: () => file,
+          webkitGetAsEntry: () => null
+        });
+        return true;
+      } catch {
+        return false;
+      }
+    };
+
+    window.__ruShouldInsertLargeFileAsPath = function shouldInsertLargeFileAsPath(file) {
+      if (!file) return false;
+      if (window.__ruSettings && !window.__ruSettings.isEnabled('largeFileAsPath')) return false;
+      return typeof file.size === 'number' && file.size > MAX_LARGE_FILE_BYTES;
+    };
+
+    window.__ruInsertFilePathsFallback = function insertFilePathsFallback(paths) {
+      if (Array.isArray(paths) && paths.length > 0 && typeof window.__ruInsertIntoActiveEditor === 'function') {
+        window.__ruInsertIntoActiveEditor(paths.join('\n'));
+        return true;
+      }
+      return false;
+    };
+
+    window.__ruCanPreviewTextMedia = function canPreviewTextMedia(media) {
+      if (!media) return false;
+      const mime = String(media.mimeType || '').split(';')[0].trim().toLowerCase();
+      const name = String(media.description || '').toLowerCase();
+      if (mime.startsWith('text/')) return true;
+      if (['application/json', 'application/xml', 'application/javascript', 'application/x-typescript', 'application/x-python'].includes(mime)) {
+        return true;
+      }
+      return /\.(txt|md|markdown|json|jsonc|jsonl|csv|xml|html?|css|scss|less|m?c?jsx?|m?c?tsx?|py|sh|bash|zsh|ps1|bat|cmd|ya?ml|toml|ini|cfg|conf|env|log|sql|go|rs|java|kt|kts|cs|c|cc|cpp|cxx|h|hh|hpp|swift|rb|php)$/i.test(name);
+    };
+
+    function decodeBytes(bytes) {
+      try {
+        return new TextDecoder('utf-8').decode(bytes);
+      } catch {
+        return null;
+      }
+    }
+
+    let __TextPreviewModalComp = null;
+    window.__ruRenderTextPreviewModal = function renderTextPreviewModal(D, Nq, media, onClose, onRemove, readFileFn) {
+      if (!media) return null;
+      if (!__TextPreviewModalComp) {
+        __TextPreviewModalComp = function TextPreviewModal({ D, Nq, media, onClose, onRemove, readFileFn }) {
+          const [text, setText] = D.useState(null);
+          const [loading, setLoading] = D.useState(true);
+          const [error, setError] = D.useState(false);
+          const [copied, setCopied] = D.useState(false);
+
+          D.useEffect(() => {
+            let cancelled = false;
+            setError(false);
+            setCopied(false);
+
+            if (media.payload && media.payload.case === 'inlineData' && media.payload.value && media.payload.value.length > 0) {
+              const decoded = decodeBytes(media.payload.value);
+              if (decoded !== null) {
+                setText(decoded);
+                setLoading(false);
+                return;
+              }
+            }
+
+            if (media.description && pastedTextCache.has(media.description)) {
+              setText(pastedTextCache.get(media.description));
+              setLoading(false);
+              return;
+            }
+
+            if (media.uri && typeof readFileFn === 'function') {
+              setLoading(true);
+              Promise.resolve(readFileFn(media.uri)).then((res) => {
+                if (cancelled) return;
+                let out = null;
+                if (typeof res === 'string') out = res;
+                else if (res instanceof Uint8Array) out = decodeBytes(res);
+                else if (res instanceof ArrayBuffer) out = decodeBytes(new Uint8Array(res));
+                else if (res && typeof res === 'object') {
+                  if (typeof res.content === 'string') out = res.content;
+                  else if (typeof res.text === 'string') out = res.text;
+                  else if (res.content instanceof Uint8Array) out = decodeBytes(res.content);
+                }
+                if (out !== null) {
+                  setText(out);
+                  setError(false);
+                } else {
+                  setError(true);
+                }
+                setLoading(false);
+              }).catch(() => {
+                if (!cancelled) {
+                  setError(true);
+                  setLoading(false);
+                }
+              });
+              return () => { cancelled = true; };
+            }
+
+            setError(true);
+            setLoading(false);
+            return () => { cancelled = true; };
+          }, [media, readFileFn]);
+
+          D.useEffect(() => {
+            function onKeyDown(e) {
+              if (e.key === 'Escape') onClose();
+            }
+            window.addEventListener('keydown', onKeyDown);
+            return () => window.removeEventListener('keydown', onKeyDown);
+          }, [onClose]);
+
+          const hasText = typeof text === 'string';
+          const lineCount = hasText ? text.split(/\r\n|\r|\n/).length : 0;
+          const charCount = hasText ? text.length : 0;
+          const byteCount = hasText ? (() => { try { return new Blob([text]).size; } catch { return text.length; } })() : 0;
+          const statsLabel = hasText
+            ? (lineCount + ' ' + (UI.pastePreviewLines || 'lines') + ' · ' + charCount + ' ' + (UI.pastePreviewChars || 'chars') + ' · ' + formatBytes(byteCount))
+            : '';
+
+          function handleInsert() {
+            if (!hasText) return;
+            if (typeof window.__ruInsertIntoActiveEditor === 'function') {
+              window.__ruInsertIntoActiveEditor(text);
+            }
+            if (typeof onRemove === 'function') onRemove();
+            onClose();
+          }
+
+          function handleCopy() {
+            if (!hasText) return;
+            try {
+              navigator.clipboard.writeText(text).then(() => {
+                setCopied(true);
+                setTimeout(() => setCopied(false), 1500);
+              }).catch(() => {});
+            } catch {}
+          }
+
+          function handleRemove() {
+            if (typeof onRemove === 'function') onRemove();
+            onClose();
+          }
+
+          return D.createElement('div', {
+            className: 'fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-150',
+            onClick: (e) => { if (e.target === e.currentTarget) onClose(); }
+          },
+            D.createElement('div', {
+              className: 'agy-dialog bg-card border border-border rounded-2xl shadow-2xl max-w-3xl w-full max-h-[85vh] p-5 flex flex-col gap-3 animate-in zoom-in-95 duration-150'
+            },
+              D.createElement('div', { className: 'flex items-center justify-between gap-3 border-b border-border/60 pb-3' },
+                D.createElement('div', { className: 'min-w-0 flex flex-col gap-0.5' },
+                  D.createElement('h2', { className: 'text-sm font-medium text-foreground m-0 truncate' }, media.description || 'pasted.txt'),
+                  statsLabel ? D.createElement('div', { className: 'text-xs text-muted-foreground' }, statsLabel) : null
+                ),
+                D.createElement('button', {
+                  type: 'button',
+                  onClick: onClose,
+                  className: 'p-1 rounded-md text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors cursor-pointer shrink-0'
+                }, D.createElement(Nq, { name: 'close', size: 18 }))
+              ),
+              D.createElement('pre', {
+                className: 'flex-1 min-h-[180px] max-h-[60vh] overflow-auto rounded-lg bg-muted/50 border border-border p-3 text-xs font-mono text-foreground whitespace-pre-wrap break-words select-text leading-relaxed m-0'
+              }, loading
+                ? (UI.pastePreviewLoading || 'Loading preview...')
+                : error
+                  ? (UI.pastePreviewUnavailable || 'Preview unavailable')
+                  : text.length === 0
+                    ? (UI.pastePreviewEmpty || '(Empty file)')
+                    : text),
+              D.createElement('div', { className: 'flex items-center justify-between gap-2 pt-2 border-t border-border/40 flex-wrap' },
+                D.createElement('div', { className: 'flex items-center gap-2' },
+                  D.createElement('button', {
+                    type: 'button',
+                    disabled: !hasText,
+                    onClick: handleInsert,
+                    className: 'agy-button agy-button-sm px-3 py-1.5 rounded-lg text-xs font-medium bg-foreground text-background hover:opacity-90 transition-opacity cursor-pointer disabled:opacity-50'
+                  }, UI.pastePreviewInsertBtn || 'Insert into chat'),
+                  D.createElement('button', {
+                    type: 'button',
+                    disabled: !hasText,
+                    onClick: handleCopy,
+                    className: 'agy-button agy-button-sm px-3 py-1.5 rounded-lg text-xs font-medium text-secondary-foreground hover:bg-secondary border border-border transition-colors cursor-pointer disabled:opacity-50'
+                  }, copied ? (UI.pastePreviewCopiedBtn || 'Copied!') : (UI.pastePreviewCopyBtn || 'Copy'))
+                ),
+                D.createElement('div', { className: 'flex items-center gap-2' },
+                  D.createElement('button', {
+                    type: 'button',
+                    onClick: handleRemove,
+                    className: 'agy-button agy-button-sm px-3 py-1.5 rounded-lg text-xs font-medium text-error hover:bg-error/10 transition-colors cursor-pointer'
+                  }, UI.pastePreviewRemoveBtn || 'Remove'),
+                  D.createElement('button', {
+                    type: 'button',
+                    onClick: onClose,
+                    className: 'agy-button agy-button-sm px-3 py-1.5 rounded-lg text-xs font-medium text-secondary-foreground hover:bg-secondary transition-colors cursor-pointer'
+                  }, UI.pastePreviewCloseBtn || 'Close')
+                )
+              )
+            )
+          );
+        };
+      }
+      return D.createElement(__TextPreviewModalComp, { D, Nq, media, onClose, onRemove, readFileFn });
     };
   })();
 

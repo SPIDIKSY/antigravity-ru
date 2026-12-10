@@ -4301,7 +4301,19 @@ const RULES = [
     "featSidebarModeSplit": "Разделение боковой панели на вкладки «Код» и «Чаты»",
     "coreUpdateHint": "Ядро (app.asar / main.js) устарело — выполните установщик в терминале один раз, чтобы включить все функции и дальнейшее автообновление ядра:",
     "copyUpdateCmd": "Скопировать команду",
-    "copiedCmd": "Команда скопирована!"
+    "copiedCmd": "Команда скопирована!",
+    "featPasteAsFile": "Прикреплять длинный текст из буфера как .txt-файл (с предпросмотром)",
+    "featLargeFileAsPath": "Вставлять файлы больше 20 МБ как путь к файлу",
+    "pastePreviewLines": "строк",
+    "pastePreviewChars": "символов",
+    "pastePreviewInsertBtn": "Вставить в чат",
+    "pastePreviewCopyBtn": "Копировать",
+    "pastePreviewCopiedBtn": "Скопировано!",
+    "pastePreviewRemoveBtn": "Удалить",
+    "pastePreviewCloseBtn": "Закрыть",
+    "pastePreviewLoading": "Загрузка предпросмотра...",
+    "pastePreviewEmpty": "(Пустой файл)",
+    "pastePreviewUnavailable": "Предпросмотр недоступен"
 },
     formatQuestions(n) {
       return n + ' ' + plural(n, 'вопрос', 'вопроса', 'вопросов');

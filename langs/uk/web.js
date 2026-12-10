@@ -3633,7 +3633,19 @@
     "featSidebarModeSplit": "Поділ бічної панелі на вкладки «Код» і «Чати»",
     "coreUpdateHint": "Ядро (app.asar / main.js) застаріло — запустіть інсталятор у терміналі один раз, щоб увімкнути всі функції та подальше автооновлення ядра:",
     "copyUpdateCmd": "Скопіювати команду",
-    "copiedCmd": "Команду скопійовано!"
+    "copiedCmd": "Команду скопійовано!",
+    "featPasteAsFile": "Прикріплювати довгий текст із буфера як .txt-файл (із попереднім переглядом)",
+    "featLargeFileAsPath": "Вставляти файли понад 20 МБ як шлях до файлу",
+    "pastePreviewLines": "рядків",
+    "pastePreviewChars": "символів",
+    "pastePreviewInsertBtn": "Вставити в чат",
+    "pastePreviewCopyBtn": "Копіювати",
+    "pastePreviewCopiedBtn": "Скопійовано!",
+    "pastePreviewRemoveBtn": "Видалити",
+    "pastePreviewCloseBtn": "Закрити",
+    "pastePreviewLoading": "Завантаження перегляду...",
+    "pastePreviewEmpty": "(Порожній файл)",
+    "pastePreviewUnavailable": "Попередній перегляд недоступний"
 },
     formatQuestions(n) {
       return n + ' ' + plural(n, "питання", "питання", "питань");

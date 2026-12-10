@@ -3629,7 +3629,19 @@
     "featSidebarModeSplit": "サイドバーを「コード」と「チャット」タブに分割",
        "coreUpdateHint": "コア (app.asar / main.js) が古いため、ターミナルでインストーラーを1回実行して全機能と自動コア更新を有効にしてください：",
     "copyUpdateCmd": "コマンドをコピー",
-    "copiedCmd": "コピーしました！"
+    "copiedCmd": "コピーしました！",
+    "featPasteAsFile": "長いクリップボードテキストを .txt ファイルとして添付（プレビュー付き）",
+    "featLargeFileAsPath": "20 MB を超えるファイルをファイルパスとして挿入",
+    "pastePreviewLines": "行",
+    "pastePreviewChars": "文字",
+    "pastePreviewInsertBtn": "チャットに挿入",
+    "pastePreviewCopyBtn": "コピー",
+    "pastePreviewCopiedBtn": "コピーしました！",
+    "pastePreviewRemoveBtn": "削除",
+    "pastePreviewCloseBtn": "閉じる",
+    "pastePreviewLoading": "プレビューを読み込み中...",
+    "pastePreviewEmpty": "（空のファイル）",
+    "pastePreviewUnavailable": "プレビューを利用できません"
 },
     formatQuestions(n) {
       return n + " 件の質問";

@@ -3628,7 +3628,19 @@
     "featSidebarModeSplit": "Séparer la barre latérale en onglets Code et Chats",
     "coreUpdateHint": "Le noyau (app.asar / main.js) est obsolète : exécutez l'installateur une fois dans le terminal pour activer toutes les fonctionnalités et les mises à jour automatiques :",
     "copyUpdateCmd": "Copier la commande",
-    "copiedCmd": "Commande copiée !"
+    "copiedCmd": "Commande copiée !",
+    "featPasteAsFile": "Joindre le texte long du presse-papiers en fichier .txt (avec aperçu)",
+    "featLargeFileAsPath": "Insérer les fichiers de plus de 20 Mo sous forme de chemin",
+    "pastePreviewLines": "lignes",
+    "pastePreviewChars": "caractères",
+    "pastePreviewInsertBtn": "Insérer dans le chat",
+    "pastePreviewCopyBtn": "Copier",
+    "pastePreviewCopiedBtn": "Copié !",
+    "pastePreviewRemoveBtn": "Supprimer",
+    "pastePreviewCloseBtn": "Fermer",
+    "pastePreviewLoading": "Chargement de l'aperçu...",
+    "pastePreviewEmpty": "(Fichier vide)",
+    "pastePreviewUnavailable": "Aperçu indisponible"
 },
     formatQuestions(n) {
       return n + " " + plural(n, "question", "questions", "questions");

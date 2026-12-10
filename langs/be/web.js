@@ -3631,7 +3631,19 @@
     "featSidebarModeSplit": "Падзел бакавой панэлі на ўкладкі «Код» і «Чаты»",
     "coreUpdateHint": "Ядро (app.asar / main.js) састарэла — запусціце ўсталёўшчык у тэрмінале адзін раз, каб уключыць усе функцыі і далейшае аўтаабнаўленне ядра:",
     "copyUpdateCmd": "Скапіраваць каманду",
-    "copiedCmd": "Каманда скапіравана!"
+    "copiedCmd": "Каманда скапіравана!",
+    "featPasteAsFile": "Прымацоўваць доўгі тэкст з буфера як .txt-файл (з перадпраглядам)",
+    "featLargeFileAsPath": "Устаўляць файлы больш за 20 МБ як шлях да файла",
+    "pastePreviewLines": "радкоў",
+    "pastePreviewChars": "сімвалаў",
+    "pastePreviewInsertBtn": "Уставіць у чат",
+    "pastePreviewCopyBtn": "Капіраваць",
+    "pastePreviewCopiedBtn": "Скапіравана!",
+    "pastePreviewRemoveBtn": "Выдаліць",
+    "pastePreviewCloseBtn": "Закрыць",
+    "pastePreviewLoading": "Загрузка перадпрагляду...",
+    "pastePreviewEmpty": "(Пусты файл)",
+    "pastePreviewUnavailable": "Перадпрагляд недаступны"
 },
     formatQuestions(n) {
       return n + ' ' + plural(n, "пытанне", "пытанні", "пытанняў");

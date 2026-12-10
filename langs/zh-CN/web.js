@@ -3631,7 +3631,19 @@
     "featSidebarModeSplit": "将侧边栏拆分为“代码”和“对话”标签页",
        "coreUpdateHint": "核心包 (app.asar / main.js) 已过期，请在终端运行一次安装命令以启用全部功能并开启自动核心更新：",
     "copyUpdateCmd": "复制命令",
-    "copiedCmd": "命令已复制！"
+    "copiedCmd": "命令已复制！",
+    "featPasteAsFile": "将剪贴板中的长文本作为 .txt 文件附加（支持预览）",
+    "featLargeFileAsPath": "将超过 20 MB 的文件作为文件路径插入",
+    "pastePreviewLines": "行",
+    "pastePreviewChars": "字符",
+    "pastePreviewInsertBtn": "插入聊天",
+    "pastePreviewCopyBtn": "复制",
+    "pastePreviewCopiedBtn": "已复制！",
+    "pastePreviewRemoveBtn": "移除",
+    "pastePreviewCloseBtn": "关闭",
+    "pastePreviewLoading": "正在加载预览...",
+    "pastePreviewEmpty": "（空文件）",
+    "pastePreviewUnavailable": "无法预览"
 },
     formatQuestions(n) {
       return "" + n + " 个问题";

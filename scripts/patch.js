@@ -811,6 +811,8 @@ const DEFAULT_RU_SETTINGS = {
   contextIndicator: true,
   quickPrompts: true,
   exportChat: true,
+  pasteAsFile: true,
+  largeFileAsPath: true,
   sidebarModeSplit: true,
   sidebarMode: "code",
   homeActivityCollapsed: false,

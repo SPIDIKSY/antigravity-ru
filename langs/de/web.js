@@ -3629,7 +3629,19 @@
     "featSidebarModeSplit": "Seitenleiste in „Code“ und „Chats“ aufteilen",
     "coreUpdateHint": "Das Kernpaket (app.asar / main.js) ist veraltet: Führe den Installer einmalig im Terminal aus, um alle Funktionen und automatische Kern-Updates zu aktivieren:",
     "copyUpdateCmd": "Befehl kopieren",
-    "copiedCmd": "Befehl kopiert!"
+    "copiedCmd": "Befehl kopiert!",
+    "featPasteAsFile": "Langen Zwischenablage-Text als .txt-Datei anhängen (mit Vorschau)",
+    "featLargeFileAsPath": "Dateien über 20 MB als Dateipfad einfügen",
+    "pastePreviewLines": "Zeilen",
+    "pastePreviewChars": "Zeichen",
+    "pastePreviewInsertBtn": "In Chat einfügen",
+    "pastePreviewCopyBtn": "Kopieren",
+    "pastePreviewCopiedBtn": "Kopiert!",
+    "pastePreviewRemoveBtn": "Entfernen",
+    "pastePreviewCloseBtn": "Schließen",
+    "pastePreviewLoading": "Vorschau wird geladen...",
+    "pastePreviewEmpty": "(Leere Datei)",
+    "pastePreviewUnavailable": "Vorschau nicht verfügbar"
 },
     formatQuestions(n) {
       return n + " " + plural(n, "Frage", "Fragen", "Fragen");

@@ -3629,7 +3629,19 @@
     "featSidebarModeSplit": "사이드바를 코드 및 채팅 탭으로 분할",
        "coreUpdateHint": "코어(app.asar / main.js)가 오래되었습니다. 터미널에서 설치 프로그램을 한 번 실행해 모든 기능과 자동 코어 업데이트를 활성화하세요:",
     "copyUpdateCmd": "명령 복사",
-    "copiedCmd": "명령이 복사되었습니다!"
+    "copiedCmd": "명령이 복사되었습니다!",
+    "featPasteAsFile": "긴 클립보드 텍스트를 .txt 파일로 첨부(미리보기 지원)",
+    "featLargeFileAsPath": "20MB 초과 파일을 파일 경로로 삽입",
+    "pastePreviewLines": "줄",
+    "pastePreviewChars": "자",
+    "pastePreviewInsertBtn": "채팅에 삽입",
+    "pastePreviewCopyBtn": "복사",
+    "pastePreviewCopiedBtn": "복사됨!",
+    "pastePreviewRemoveBtn": "제거",
+    "pastePreviewCloseBtn": "닫기",
+    "pastePreviewLoading": "미리보기 불러오는 중...",
+    "pastePreviewEmpty": "(빈 파일)",
+    "pastePreviewUnavailable": "미리보기를 사용할 수 없음"
 },
     formatQuestions(n) {
       return "질문 " + n + "개";
