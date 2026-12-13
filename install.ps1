@@ -20,7 +20,7 @@ param(
     [switch]$NoHelper
 )
 
-$SupportedVersions = @("2.25.0", "2.26.0", "2.28.0", "2.29.0", "2.29.1", "2.31.0", "2.31.2", "2.32.1", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0", "2.39.0")
+$SupportedVersions = @("2.25.0", "2.26.0", "2.28.0", "2.29.0", "2.29.1", "2.31.0", "2.31.2", "2.32.1", "2.33.0", "2.34.0", "2.35.0", "2.36.0", "2.37.0", "2.38.0", "2.39.0", "2.40.0")
 $MultilangMinVersion = [version]"2.37.0"
 $LanguageCatalog = @'
 [{"Code":"ru","Name":"Russian","Native":"\u0420\u0443\u0441\u0441\u043a\u0438\u0439"},{"Code":"zh-CN","Name":"Chinese (Simple)","Native":"\u7b80\u4f53\u4e2d\u6587"},{"Code":"zh-TW","Name":"Chinese (Trad)","Native":"\u7e41\u9ad4\u4e2d\u6587"},{"Code":"uk","Name":"Ukrainian","Native":"\u0423\u043a\u0440\u0430\u0457\u043d\u0441\u044c\u043a\u0430"},{"Code":"be","Name":"Belarusian","Native":"\u0411\u0435\u043b\u0430\u0440\u0443\u0441\u043a\u0430\u044f"},{"Code":"es","Name":"Spanish","Native":"Espa\u00f1ol"},{"Code":"pt-BR","Name":"Portuguese (BR)","Native":"Portugu\u00eas (Brasil)"},{"Code":"de","Name":"German","Native":"Deutsch"},{"Code":"fr","Name":"French","Native":"Fran\u00e7ais"},{"Code":"ja","Name":"Japanese","Native":"\u65e5\u672c\u8a9e"},{"Code":"ko","Name":"Korean","Native":"\ud55c\uad6d\uc5b4"},{"Code":"tr","Name":"Turkish","Native":"T\u00fcrk\u00e7e"},{"Code":"pl","Name":"Polish","Native":"Polski"}]
@@ -472,6 +472,17 @@ if ($Uninstall) {
             }
         } catch {}
     }
+    try {
+        Get-CimInstance Win32_Process -Filter "Name='wscript.exe' OR Name='cscript.exe'" -ErrorAction SilentlyContinue |
+            Where-Object { $_.CommandLine -and $_.CommandLine -like "*antigravity-ru*watch.vbs*" } |
+            ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
+    } catch {}
+    try {
+        $runKey = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Run"
+        if (Test-Path $runKey) {
+            Remove-ItemProperty -Path $runKey -Name "AntigravityLocalizerWatch" -ErrorAction SilentlyContinue
+        }
+    } catch {}
     if (Test-Path $HelperDir) { Remove-Item -Path $HelperDir -Recurse -Force -ErrorAction SilentlyContinue }
     try { & schtasks.exe /Delete /F /TN "AntigravityLocalizerWatch" 2>$null | Out-Null } catch {}
     Write-Host ""
@@ -622,12 +633,15 @@ try {
             New-Item -ItemType Directory -Path $HelperDir -Force | Out-Null
             $hp1 = Join-Path $HelperDir "launcher.ps1"
             $hvbs = Join-Path $HelperDir "launcher.vbs"
+            $hwvbs = Join-Path $HelperDir "watch.vbs"
             if (Test-Path "$ScriptDir\helpers\launcher.ps1") {
                 Copy-Item "$ScriptDir\helpers\launcher.ps1" $hp1 -Force
                 Copy-Item "$ScriptDir\helpers\launcher.vbs" $hvbs -Force
+                if (Test-Path "$ScriptDir\helpers\watch.vbs") { Copy-Item "$ScriptDir\helpers\watch.vbs" $hwvbs -Force }
             } else {
                 Invoke-WebRequest -Uri "$RawBase/helpers/launcher.ps1" -OutFile $hp1 -UseBasicParsing -ErrorAction Stop
                 Invoke-WebRequest -Uri "$RawBase/helpers/launcher.vbs" -OutFile $hvbs -UseBasicParsing -ErrorAction Stop
+                try { Invoke-WebRequest -Uri "$RawBase/helpers/watch.vbs" -OutFile $hwvbs -UseBasicParsing -ErrorAction Stop } catch {}
             }
             $wsh = New-Object -ComObject WScript.Shell
             $updatedLinks = @()
@@ -652,10 +666,23 @@ try {
             if ($updatedLinks.Count -gt 0) {
                 [IO.File]::WriteAllText((Join-Path $HelperDir "shortcuts.json"), ($updatedLinks | ConvertTo-Json), (New-Object System.Text.UTF8Encoding($false)))
             }
-            try {
-                $taskCmd = "`"$env:SystemRoot\System32\wscript.exe`" `"$hvbs`" -CheckOnly `"$AppDir`" `"$TargetLang`""
-                & schtasks.exe /Create /F /SC ONLOGON /TN "AntigravityLocalizerWatch" /TR $taskCmd 2>$null | Out-Null
-            } catch {}
+            try { & schtasks.exe /Delete /F /TN "AntigravityLocalizerWatch" 2>$null | Out-Null } catch {}
+            if (Test-Path -LiteralPath $hwvbs) {
+                try {
+                    Get-CimInstance Win32_Process -Filter "Name='wscript.exe' OR Name='cscript.exe'" -ErrorAction SilentlyContinue |
+                        Where-Object { $_.CommandLine -and $_.CommandLine -like "*antigravity-ru*watch.vbs*" } |
+                        ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
+                } catch {}
+                try {
+                    $runKey = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Run"
+                    if (-not (Test-Path $runKey)) { New-Item -Path $runKey -Force | Out-Null }
+                    $watchCmd = "`"$env:SystemRoot\System32\wscript.exe`" `"$hwvbs`" `"$AppDir`" `"$TargetLang`""
+                    Set-ItemProperty -Path $runKey -Name "AntigravityLocalizerWatch" -Value $watchCmd -ErrorAction SilentlyContinue
+                } catch {}
+                try {
+                    Start-Process -FilePath "$env:SystemRoot\System32\wscript.exe" -ArgumentList @("`"$hwvbs`"", "`"$AppDir`"", "`"$TargetLang`"") -WindowStyle Hidden
+                } catch {}
+            }
         } catch {}
     }
 

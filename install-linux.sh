@@ -4,7 +4,7 @@
 
 set -u
 
-SUPPORTED_VERSIONS=("2.25.0" "2.26.0" "2.28.0" "2.29.0" "2.29.1" "2.31.0" "2.31.2" "2.32.1" "2.33.0" "2.34.0" "2.35.0" "2.36.0" "2.37.0" "2.38.0" "2.39.0")
+SUPPORTED_VERSIONS=("2.25.0" "2.26.0" "2.28.0" "2.29.0" "2.29.1" "2.31.0" "2.31.2" "2.32.1" "2.33.0" "2.34.0" "2.35.0" "2.36.0" "2.37.0" "2.38.0" "2.39.0" "2.40.0")
 
 INSTALL_MODE=false
 UNINSTALL_MODE=false
@@ -1252,6 +1252,7 @@ if [ "$UNINSTALL_MODE" = true ]; then
         printf "${C_GREEN}[+] Каталог web_bundle_ru удалён.${C_RESET}\n"
     fi
 
+    pkill -f "antigravity-ru/launcher.sh --watch" 2>/dev/null || true
     rm -rf "${XDG_DATA_HOME:-$HOME/.local/share}/antigravity-ru" 2>/dev/null || true
     rm -f "${XDG_DATA_HOME:-$HOME/.local/share}/applications/antigravity-localizer.desktop" 2>/dev/null || true
     rm -f "${XDG_CONFIG_HOME:-$HOME/.config}/autostart/antigravity-localizer-check.desktop" 2>/dev/null || true
@@ -1525,12 +1526,18 @@ DESK
         cat > "$AUTOSTART_DIR/antigravity-localizer-check.desktop" <<AUTO || true
 [Desktop Entry]
 Name=Antigravity Localizer Watch
-Comment=Check Antigravity localization after IDE updates
-Exec="$HELPER_DIR/launcher.sh" --check-only "$APP_DIR" "$TARGET_LANG"
+Comment=Check Antigravity localization when IDE launches
+Exec="$HELPER_DIR/launcher.sh" --watch "$APP_DIR" "$TARGET_LANG"
 Terminal=false
 Type=Application
 X-GNOME-Autostart-enabled=true
 AUTO
+        pkill -f "antigravity-ru/launcher.sh --watch" 2>/dev/null || true
+        if command -v setsid >/dev/null 2>&1; then
+            setsid "$HELPER_DIR/launcher.sh" --watch "$APP_DIR" "$TARGET_LANG" >/dev/null 2>&1 </dev/null &
+        else
+            nohup "$HELPER_DIR/launcher.sh" --watch "$APP_DIR" "$TARGET_LANG" >/dev/null 2>&1 </dev/null &
+        fi
     fi
 fi
 

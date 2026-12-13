@@ -2571,7 +2571,83 @@
   "Send Message": "Адправіць паведамленне",
   "Voice recording is unavailable while the Chief of Staff mic is on": "Запіс голасу недаступны, пакуль уключаны мікрафон асістэнта",
   "Select Model to Send Message": "Выберыце мадэль для адпраўкі паведамлення",
-  "Select a model using the model selector in the input box": "Выберыце мадэль у спісе мадэляў поля ўводу"
+  "Select a model using the model selector in the input box": "Выберыце мадэль у спісе мадэляў поля ўводу",
+  "Resolve / Return to Inbox": "Вырашыць / Вярнуць ва ўваходныя",
+  "Rewind": "Адкаціць",
+  "We couldn't load your available plans. Please try again.": "Не ўдалося загрузіць даступныя тарыфы. Паспрабуйце яшчэ раз.",
+  "Scroll to Top": "Уверх",
+  "Plugins are disabled by your organization. Built-in plugins remain active.": "Убудовы адключаны вашай арганізацыяй. Убудаваныя застаюцца актыўнымі.",
+  "Daily voice dictation limit reached. Try again later.": "Дасягнуты дзённы ліміт галасавога ўводу. Паспрабуйце пазней.",
+  "Insert emoji": "Уставіць эмодзі",
+  "Pick an emoji": "Абраць эмодзі",
+  "Pressing Space": "Націск прабелу",
+  "Scrolling up": "Пракрутка ўверх",
+  "Scrolling left": "Пракрутка ўлева",
+  "Scrolling right": "Пракрутка ўправа",
+  "Browser is disabled by administrator": "Браўзер адключаны адміністратарам",
+  "Local Chrome": "Лакальны Chrome",
+  "Workspace Browser": "Браўзер працоўнай вобласці",
+  "Open any web app or dev server in an isolated browser tab shared with the agent.": "Адкрыйце вэб-праграму або сервер распрацоўкі ў ізаляванай укладцы браўзера, агульнай з агентам.",
+  "Shared control": "Агульнае кіраванне",
+  "Open and control tabs from your own Chrome with your sign-ins, security key, and Split View.": "Адкрывайце і кіруйце ўкладкамі з вашага Chrome з уваходамі, ключом бяспекі і падзелам экрана.",
+  "Your Chrome tabs": "Вашы ўкладкі Chrome",
+  "Enter a URL above to open a tab here, attach an open tab from this window, or place it side-by-side with Split View.": "Увядзіце URL вышэй, каб адкрыць укладку тут, прымацаваць адкрытую ўкладку або размясціць побач.",
+  "Manage workspace agent settings and permissions.": "Кіраванне наладамі і правамі агента працоўнай вобласці.",
+  "Manage project agent settings and permissions.": "Кіраванне наладамі і правамі агента праекта.",
+  "Manage workspace settings.": "Кіраванне наладамі працоўнай вобласці.",
+  "Manage project settings.": "Кіраванне наладамі праекта.",
+  "Remote skill storage limit reached.": "Дасягнуты ліміт аддаленага сховішча навыкаў.",
+  "Too many environments created recently": "Нядаўна створана занадта шмат асяроддзяў",
+  "Hosted remote agents are disabled by your organization administrator.": "Аддаленыя агенты адключаны адміністратарам вашай арганізацыі.",
+  "This service is disabled by your organization administrator.": "Гэты сэрвіс адключаны адміністратарам вашай арганізацыі.",
+  "Unable to verify organization policy": "Не ўдалося праверыць палітыку арганізацыі",
+  "No models are enabled by your organization policy. Contact your administrator to allow models.": "Палітыка вашай арганізацыі не дазваляе ніводнай мадэлі. Звярніцеся да адміністратара.",
+  "Code search is only available for local workspaces.": "Пошук па кодзе даступны толькі для лакальных працоўных абласцей.",
+  "URL cannot open in preview pane": "Немагчыма адкрыць URL на панэлі папярэдняга прагляду",
+  "Failed to reorder queued messages": "Не ўдалося змяніць парадак паведамленняў у чарзе",
+  "Watch live": "Глядзець ужывую",
+  "Open the Swarm UI": "Адкрыць інтэрфейс рою (Swarm)",
+  "Pending message cancelled": "Адкладзенае паведамленне адменена",
+  "Added customizations are available on your next message": "Дададзеныя налады пачнуць дзейнічаць з наступнага паведамлення",
+  "Available on your next message": "Даступна з наступнага паведамлення",
+  "Installed plugins sync across your desktop and remote sessions.": "Усталяваныя ўбудовы сінхранізуюцца паміж лакальнымі і аддаленымі сеансамі.",
+  "Conversation Link": "Спасылка на дыялог",
+  "Link copied": "Спасылка скапіявана",
+  "Shared team agent": "Агульны агент каманды",
+  "Image and media attachments are not supported with /btw in remote conversations": "Выявы і медыяфайлы не падтрымліваюцца ў /btw для аддаленых дыялогаў",
+  "Choose model": "Абраць мадэль",
+  "About thinking effort": "Пра ўзровень разважанняў",
+  "Out of quota": "Квота вычарпана",
+  "Reorder": "Змяніць парадак",
+  "Message subagent": "Напісаць субагенту",
+  "Side question message": "Паведамленне пабочнага пытання",
+  "Ask a side question": "Задаць пабочнае пытанне",
+  "Opens the New Conversation screen for this workspace": "Адкрывае экран новага дыялогу для гэтай працоўнай вобласці",
+  "Opens the New Conversation screen for this project": "Адкрывае экран новага дыялогу для гэтага праекта",
+  "Expand Plugins": "Разгарнуць убудовы",
+  "Collapse Plugins": "Згарнуць убудовы",
+  "Plugins Options": "Параметры ўбудоў",
+  "Select ABFS Workspace (Beta)": "Абраць працоўную вобласць ABFS (бэта)",
+  "Create ABFS Workspace (Beta)": "Стварыць працоўную вобласць ABFS (бэта)",
+  "Accept an invitation to add the project to your sidebar.": "Прыміце запрашэнне, каб дадаць праект на бакавую панэль.",
+  "Close project invitations popover": "Закрыць акно запрашэнняў у праект",
+  "Admin": "Адміністратар",
+  "Workspace archived": "Працоўная вобласць архівавана",
+  "Project archived": "Праект архіваваны",
+  "Failed to archive workspace": "Не ўдалося архіваваць працоўную вобласць",
+  "Failed to archive project": "Не ўдалося архіваваць праект",
+  "Remove this conversation from its workspace?": "Прыбраць гэты дыялог з працоўнай вобласці?",
+  "Remove this conversation from its project?": "Прыбраць гэты дыялог з праекта?",
+  "Unmute Tab": "Уключыць гук укладкі",
+  "Mute Tab": "Выключыць гук укладкі",
+  "Unmute tab": "Уключыць гук укладкі",
+  "Mute tab": "Выключыць гук укладкі",
+  "Browser is working": "Браўзер працуе",
+  "No active browser session": "Няма актыўнага сеансу браўзера",
+  "Signed in to Gemini Enterprise": "Уваход у Gemini Enterprise выкананы",
+  "Signed in with Google": "Уваход праз Google выкананы",
+  "You can close this tab and return to your IDE.": "Гэту ўкладку можна закрыць і вярнуцца ў IDE.",
+  "The conversation was compacted to fit within the context window.": "Дыялог быў сціснуты, каб змясціцца ў акно кантэксту."
 };
 
   function formatTime(str) {
@@ -2644,6 +2720,74 @@
   };
 
   const RULES = [
+    {
+      regex: /^Rewind to before (.+)$/,
+      replace: function (m) { return "Адкаціць да " + m[1]; }
+    },
+    {
+      regex: /^Choose model for (.+)$/,
+      replace: function (m) { return "Абраць мадэль для " + m[1]; }
+    },
+    {
+      regex: /^Thinking effort for (.+)$/,
+      replace: function (m) { return "Узровень разважанняў для " + m[1]; }
+    },
+    {
+      regex: /^Models for (.+)$/,
+      replace: function (m) { return "Мадэлі для " + m[1]; }
+    },
+    {
+      regex: /^Detached at (.+)$/,
+      replace: function (m) { return "Адлучана на " + m[1]; }
+    },
+    {
+      regex: /^Checked out in (.+)$/,
+      replace: function (m) { return "Адкрыта ў " + m[1]; }
+    },
+    {
+      regex: /^Moved queued message to position (.+)$/,
+      replace: function (m) { return "Паведамленне ў чарзе перамешчана на пазіцыю " + m[1]; }
+    },
+    {
+      regex: /^Could not open folder:\s*(.+)$/,
+      replace: function (m) { return "Не ўдалося адкрыць папку: " + m[1]; }
+    },
+    {
+      regex: /^Failed to load MCP servers:\s*(.+)$/,
+      replace: function (m) { return "Не ўдалося загрузіць серверы MCP: " + m[1]; }
+    },
+    {
+      regex: /^Failed to add server:\s*(.+)$/,
+      replace: function (m) { return "Не ўдалося дадаць сервер: " + m[1]; }
+    },
+    {
+      regex: /^Failed to start sign-in to (.+)$/,
+      replace: function (m) { return "Не ўдалося пачаць уваход у " + m[1]; }
+    },
+    {
+      regex: /^Failed to remove (.+)$/,
+      replace: function (m) { return "Не ўдалося выдаліць " + m[1]; }
+    },
+    {
+      regex: /^Cancel sending message:\s*(.+)$/,
+      replace: function (m) { return "Адмяніць адпраўку паведамлення: " + m[1]; }
+    },
+    {
+      regex: /^Where the agent runs, current:\s*(.+)$/,
+      replace: function (m) { return "Дзе працуе агент, зараз: " + m[1]; }
+    },
+    {
+      regex: /^Remove context from (.+)$/,
+      replace: function (m) { return "Прыбраць кантэкст з " + m[1]; }
+    },
+    {
+      regex: /^Back to modes, choose model for (.+)$/,
+      replace: function (m) { return "Назад да рэжымаў, абраць мадэль для " + m[1]; }
+    },
+    {
+      regex: /^Sort and filter conversations \((.+)\)$/,
+      replace: function (m) { return "Сартаванне і фільтр дыялогаў (" + m[1] + ")"; }
+    },
       // --- HTTP Errors & Status Codes (400, etc.) ---
       {
         regex: /^HTTP ERROR\s*(\d+)$/i,

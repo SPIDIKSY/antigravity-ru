@@ -2,8 +2,8 @@
 /**
  * Линтер контрактов врезок, утечек памяти и консистентности локализации Antigravity.
  * Использование:
- *   node scripts/lint.js 2.39.0
- *   node scripts/lint.js 2.38.0 2.39.0
+ *   node scripts/lint.js 2.40.0
+ *   node scripts/lint.js 2.39.0 2.40.0
  */
 
 const fs = require('fs');
@@ -95,27 +95,29 @@ function lintMainJs(ver, errors) {
     }
   }
 
-  // 5. Индикатор контекста (__ruRenderContextPopover)
-  const popIdx = m.indexOf('__ruRenderContextPopover');
-  if (popIdx === -1) {
-    errors.push(`В ${ver}/main.js отсутствует __ruRenderContextPopover`);
-  } else {
-    const popBefore = m.slice(Math.max(0, popIdx - 700), popIdx);
-    if (popBefore.includes('if(!a)return null')) {
-      errors.push(`В ${ver}/main.js перед __ruRenderContextPopover есть ранний выход if(!a)return null (прячет индикатор на 0%)`);
+  // 5. Индикатор контекста (__ruRenderContextPopover) — до 2.40 (в 2.40 нативный)
+  if (!isAtLeast(ver, '2.40')) {
+    const popIdx = m.indexOf('__ruRenderContextPopover');
+    if (popIdx === -1) {
+      errors.push(`В ${ver}/main.js отсутствует __ruRenderContextPopover`);
+    } else {
+      const popBefore = m.slice(Math.max(0, popIdx - 700), popIdx);
+      if (popBefore.includes('if(!a)return null')) {
+        errors.push(`В ${ver}/main.js перед __ruRenderContextPopover есть ранний выход if(!a)return null (прячет индикатор на 0%)`);
+      }
+      if (!popBefore.includes('h,"%"') && !popBefore.includes('${h}%')) {
+        errors.push(`В ${ver}/main.js в кнопке индикатора контекста отсутствует отображение процентов (h,"%")`);
+      }
+      if (!popBefore.includes('scrollable:!1')) {
+        errors.push(`В ${ver}/main.js поповер контекста должен иметь scrollable:!1`);
+      }
+      if (isAtLeast(ver, '2.39') && !popBefore.includes('!w-auto')) {
+        errors.push(`В ${ver}/main.js поповер контекста должен иметь !w-auto`);
+      }
     }
-    if (!popBefore.includes('h,"%"') && !popBefore.includes('${h}%')) {
-      errors.push(`В ${ver}/main.js в кнопке индикатора контекста отсутствует отображение процентов (h,"%")`);
+    if (!m.includes('isEnabled("contextIndicator"))&&d?')) {
+      errors.push(`В ${ver}/main.js пропс contextUsageIndicator должен зависеть напрямую от isEnabled("contextIndicator"))&&d? (без скрытого feature-флага)`);
     }
-    if (!popBefore.includes('scrollable:!1')) {
-      errors.push(`В ${ver}/main.js поповер контекста должен иметь scrollable:!1`);
-    }
-    if (isAtLeast(ver, '2.39') && !popBefore.includes('!w-auto')) {
-      errors.push(`В ${ver}/main.js поповер контекста должен иметь !w-auto`);
-    }
-  }
-  if (!m.includes('isEnabled("contextIndicator"))&&d?')) {
-    errors.push(`В ${ver}/main.js пропс contextUsageIndicator должен зависеть напрямую от isEnabled("contextIndicator"))&&d? (без скрытого feature-флага)`);
   }
   if (isAtLeast(ver, '2.39') && !m.includes('a.key.charCodeAt(0)>127')) {
     errors.push(`В ${ver}/main.js отсутствует фикс горячих клавиш для нелатинских раскладок (Lk -> Hk(a.code))`);
@@ -145,8 +147,8 @@ function lintMainJs(ver, errors) {
     errors.push(`В ${ver}/main.js отсутствует prompts-sidebar-button`);
   } else {
     const sideBefore = m.slice(Math.max(0, sideBtnIdx - 700), sideBtnIdx);
-    if (!sideBefore.includes('(P||f==="sidebar")&&')) {
-      errors.push(`В ${ver}/main.js prompts-sidebar-button не обёрнут в условие (P||f==="sidebar")&&`);
+    if (!/\([A-Za-z_$][\w$]*\|\|f==="sidebar"\)&&/.test(sideBefore)) {
+      errors.push(`В ${ver}/main.js prompts-sidebar-button не обёрнут в условие (<pluginsFlag>||f==="sidebar")&&`);
     }
   }
 
@@ -329,7 +331,7 @@ function lintHtmlAndCss(ver, errors) {
   if (isAtLeast(ver, '2.39') && !html.includes('/prism_bundle.js')) {
     errors.push(`В ${ver}/index.html отсутствует /prism_bundle.js`);
   }
-  if (isAtLeast(ver, '2.39') && !html.includes('[data-popover-popup]:has([data-ru-ctx-panel])')) {
+  if (isAtLeast(ver, '2.39') && !isAtLeast(ver, '2.40') && !html.includes('[data-popover-popup]:has([data-ru-ctx-panel])')) {
     errors.push(`В ${ver}/index.html отсутствует CSS-правило [data-popover-popup]:has([data-ru-ctx-panel])`);
   }
 
@@ -337,8 +339,7 @@ function lintHtmlAndCss(ver, errors) {
     'data-scope-kind',
     'data-context-item',
     'data-ru-popover',
-    'data-ru-ctx-panel',
-    'data-ru-ctx-tube',
+    ...(isAtLeast(ver, '2.40') ? [] : ['data-ru-ctx-panel', 'data-ru-ctx-tube']),
     'data-ru-home-card',
     'data-ru-mode-tabs',
     'data-ru-collections-bar',
@@ -675,6 +676,15 @@ function lintCrossPlatform(ver, errors) {
   const helperSh = fs.readFileSync(path.join(ROOT, 'helpers', 'launcher.sh'), 'utf8');
   if (!helperSh.includes('Darwin') || !helperSh.includes('/Applications/Antigravity.app') || !helperSh.includes('$HOME/Applications/Antigravity.app')) {
     errors.push('helpers/launcher.sh: отсутствует полная поддержка macOS (Intel & Apple Silicon)');
+  }
+  if (!fs.existsSync(path.join(ROOT, 'helpers', 'watch.vbs'))) {
+    errors.push('Отсутствует helpers/watch.vbs');
+  }
+  if (!winPs.includes('watch.vbs') || !winPs.includes('CurrentVersion\\Run')) {
+    errors.push('install.ps1: отсутствует установка автозапуска watch.vbs через CurrentVersion\\Run');
+  }
+  if (!macSh.includes('--watch') || !linSh.includes('--watch') || !helperSh.includes('--watch')) {
+    errors.push('install.sh/install-linux.sh/launcher.sh: отсутствует режим наблюдателя --watch');
   }
 
   // 4. app.asar cross-platform hooks (updater quitAndInstall + i18nManager platforms)

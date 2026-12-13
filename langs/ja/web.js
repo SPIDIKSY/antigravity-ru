@@ -2571,7 +2571,83 @@
   "Send Message": "メッセージを送信",
   "Voice recording is unavailable while the Chief of Staff mic is on": "アシスタントのマイクがオンの間は音声録音を利用できません",
   "Select Model to Send Message": "メッセージを送信するモデルを選択",
-  "Select a model using the model selector in the input box": "入力欄のモデルセレクターからモデルを選択してください"
+  "Select a model using the model selector in the input box": "入力欄のモデルセレクターからモデルを選択してください",
+  "Resolve / Return to Inbox": "解決 / 受信トレイに戻す",
+  "Rewind": "巻き戻す",
+  "We couldn't load your available plans. Please try again.": "利用可能なプランを読み込めませんでした。もう一度お試しください。",
+  "Scroll to Top": "トップへスクロール",
+  "Plugins are disabled by your organization. Built-in plugins remain active.": "プラグインは組織によって無効化されています。組み込みプラグインは有効のままです。",
+  "Daily voice dictation limit reached. Try again later.": "1日の音声入力の上限に達しました。後でもう一度お試しください。",
+  "Insert emoji": "絵文字を挿入",
+  "Pick an emoji": "絵文字を選択",
+  "Pressing Space": "Spaceキーを押したとき",
+  "Scrolling up": "上へスクロール",
+  "Scrolling left": "左へスクロール",
+  "Scrolling right": "右へスクロール",
+  "Browser is disabled by administrator": "ブラウザは管理者によって無効化されています",
+  "Local Chrome": "ローカル Chrome",
+  "Workspace Browser": "ワークスペースブラウザ",
+  "Open any web app or dev server in an isolated browser tab shared with the agent.": "エージェントと共有された分離ブラウザタブで任意のWebアプリや開発サーバーを開きます。",
+  "Shared control": "共有コントロール",
+  "Open and control tabs from your own Chrome with your sign-ins, security key, and Split View.": "ログイン状態やセキュリティキー、分割ビューを保ったまま、ご自身のChromeからタブを開いて操作します。",
+  "Your Chrome tabs": "Chrome のタブ",
+  "Enter a URL above to open a tab here, attach an open tab from this window, or place it side-by-side with Split View.": "上にURLを入力してここでタブを開くか、このウィンドウの開いているタブを添付・分割表示できます。",
+  "Manage workspace agent settings and permissions.": "ワークスペースのエージェント設定と権限を管理します。",
+  "Manage project agent settings and permissions.": "プロジェクトのエージェント設定と権限を管理します。",
+  "Manage workspace settings.": "ワークスペース設定を管理します。",
+  "Manage project settings.": "プロジェクト設定を管理します。",
+  "Remote skill storage limit reached.": "リモートスキルの保存上限に達しました。",
+  "Too many environments created recently": "最近作成された環境が多すぎます",
+  "Hosted remote agents are disabled by your organization administrator.": "ホスト型リモートエージェントは組織の管理者によって無効化されています。",
+  "This service is disabled by your organization administrator.": "このサービスは組織の管理者によって無効化されています。",
+  "Unable to verify organization policy": "組織ポリシーを確認できませんでした",
+  "No models are enabled by your organization policy. Contact your administrator to allow models.": "組織ポリシーで有効なモデルがありません。管理者に連絡してモデルを許可してください。",
+  "Code search is only available for local workspaces.": "コード検索はローカルワークスペースでのみ利用可能です。",
+  "URL cannot open in preview pane": "プレビューペインでURLを開けません",
+  "Failed to reorder queued messages": "キュー内メッセージの並べ替えに失敗しました",
+  "Watch live": "ライブで見る",
+  "Open the Swarm UI": "Swarm UI を開く",
+  "Pending message cancelled": "保留中のメッセージがキャンセルされました",
+  "Added customizations are available on your next message": "追加したカスタマイズは次のメッセージから利用できます",
+  "Available on your next message": "次のメッセージから利用可能",
+  "Installed plugins sync across your desktop and remote sessions.": "インストール済みプラグインはデスクトップとリモートのセッション間で同期されます。",
+  "Conversation Link": "会話のリンク",
+  "Link copied": "リンクをコピーしました",
+  "Shared team agent": "共有チームエージェント",
+  "Image and media attachments are not supported with /btw in remote conversations": "リモート会話の /btw では画像やメディア添付はサポートされていません",
+  "Choose model": "モデルを選択",
+  "About thinking effort": "思考量について",
+  "Out of quota": "クォータ不足",
+  "Reorder": "並べ替え",
+  "Message subagent": "サブエージェントに送信",
+  "Side question message": "サイドクエスチョンメッセージ",
+  "Ask a side question": "サイドクエスチョンを質問",
+  "Opens the New Conversation screen for this workspace": "このワークスペースの新しい会話画面を開きます",
+  "Opens the New Conversation screen for this project": "このプロジェクトの新しい会話画面を開きます",
+  "Expand Plugins": "プラグインを展開",
+  "Collapse Plugins": "プラグインを折りたたむ",
+  "Plugins Options": "プラグインオプション",
+  "Select ABFS Workspace (Beta)": "ABFS ワークスペースを選択 (ベータ)",
+  "Create ABFS Workspace (Beta)": "ABFS ワークスペースを作成 (ベータ)",
+  "Accept an invitation to add the project to your sidebar.": "招待を承認してプロジェクトをサイドバーに追加します。",
+  "Close project invitations popover": "プロジェクト招待ポップオーバーを閉じる",
+  "Admin": "管理者",
+  "Workspace archived": "ワークスペースをアーカイブしました",
+  "Project archived": "プロジェクトをアーカイブしました",
+  "Failed to archive workspace": "ワークスペースのアーカイブに失敗しました",
+  "Failed to archive project": "プロジェクトのアーカイブに失敗しました",
+  "Remove this conversation from its workspace?": "この会話をワークスペースから削除しますか？",
+  "Remove this conversation from its project?": "この会話をプロジェクトから削除しますか？",
+  "Unmute Tab": "タブのミュートを解除",
+  "Mute Tab": "タブをミュート",
+  "Unmute tab": "タブのミュートを解除",
+  "Mute tab": "タブをミュート",
+  "Browser is working": "ブラウザが動作中",
+  "No active browser session": "アクティブなブラウザセッションがありません",
+  "Signed in to Gemini Enterprise": "Gemini Enterprise にサインインしました",
+  "Signed in with Google": "Google でサインインしました",
+  "You can close this tab and return to your IDE.": "このタブを閉じて IDE に戻ることができます。",
+  "The conversation was compacted to fit within the context window.": "コンテキストウィンドウに収まるように会話が圧縮されました。"
 };
 
   function formatTime(str) {
@@ -2641,6 +2717,74 @@
   };
 
   const RULES = [
+    {
+      regex: /^Rewind to before (.+)$/,
+      replace: function (m) { return "次の時点まで巻き戻す: " + m[1]; }
+    },
+    {
+      regex: /^Choose model for (.+)$/,
+      replace: function (m) { return "モデルを選択: " + m[1]; }
+    },
+    {
+      regex: /^Thinking effort for (.+)$/,
+      replace: function (m) { return "思考量: " + m[1]; }
+    },
+    {
+      regex: /^Models for (.+)$/,
+      replace: function (m) { return "モデル: " + m[1]; }
+    },
+    {
+      regex: /^Detached at (.+)$/,
+      replace: function (m) { return "デタッチ位置: " + m[1]; }
+    },
+    {
+      regex: /^Checked out in (.+)$/,
+      replace: function (m) { return "チェックアウト先: " + m[1]; }
+    },
+    {
+      regex: /^Moved queued message to position (.+)$/,
+      replace: function (m) { return "キュー内メッセージを位置に移動: " + m[1]; }
+    },
+    {
+      regex: /^Could not open folder:\s*(.+)$/,
+      replace: function (m) { return "フォルダを開けませんでした: " + m[1]; }
+    },
+    {
+      regex: /^Failed to load MCP servers:\s*(.+)$/,
+      replace: function (m) { return "MCP サーバーの読み込みに失敗しました: " + m[1]; }
+    },
+    {
+      regex: /^Failed to add server:\s*(.+)$/,
+      replace: function (m) { return "サーバーの追加に失敗しました: " + m[1]; }
+    },
+    {
+      regex: /^Failed to start sign-in to (.+)$/,
+      replace: function (m) { return "サインインを開始できませんでした: " + m[1]; }
+    },
+    {
+      regex: /^Failed to remove (.+)$/,
+      replace: function (m) { return "削除に失敗しました: " + m[1]; }
+    },
+    {
+      regex: /^Cancel sending message:\s*(.+)$/,
+      replace: function (m) { return "メッセージの送信をキャンセル: " + m[1]; }
+    },
+    {
+      regex: /^Where the agent runs, current:\s*(.+)$/,
+      replace: function (m) { return "エージェントの実行場所（現在: ）" + m[1]; }
+    },
+    {
+      regex: /^Remove context from (.+)$/,
+      replace: function (m) { return "コンテキストを削除: " + m[1]; }
+    },
+    {
+      regex: /^Back to modes, choose model for (.+)$/,
+      replace: function (m) { return "モードに戻る、モデルを選択: " + m[1]; }
+    },
+    {
+      regex: /^Sort and filter conversations \((.+)\)$/,
+      replace: function (m) { return "会話の並べ替えとフィルター (" + m[1] + ")"; }
+    },
       // --- HTTP Errors & Status Codes (400, etc.) ---
       {
         regex: /^HTTP ERROR\s*(\d+)$/i,

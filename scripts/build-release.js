@@ -4,7 +4,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
-const ver = process.argv[2] || '2.39.0';
+const ver = process.argv[2] || '2.40.0';
 
 function sha256File(filePath) {
   const hash = crypto.createHash('sha256');

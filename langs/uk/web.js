@@ -2571,7 +2571,83 @@
   "Send Message": "Надіслати повідомлення",
   "Voice recording is unavailable while the Chief of Staff mic is on": "Запис голосу недоступний, поки ввімкнено мікрофон асистента",
   "Select Model to Send Message": "Виберіть модель для надсилання повідомлення",
-  "Select a model using the model selector in the input box": "Виберіть модель у списку моделей поля вводу"
+  "Select a model using the model selector in the input box": "Виберіть модель у списку моделей поля вводу",
+  "Resolve / Return to Inbox": "Вирішити / Повернути до вхідних",
+  "Rewind": "Відкотити",
+  "We couldn't load your available plans. Please try again.": "Не вдалося завантажити доступні тарифи. Спробуйте ще раз.",
+  "Scroll to Top": "Нагору",
+  "Plugins are disabled by your organization. Built-in plugins remain active.": "Плагіни вимкнено вашою організацією. Вбудовані плагіни залишаються активними.",
+  "Daily voice dictation limit reached. Try again later.": "Досягнуто денний ліміт голосового введення. Спробуйте пізніше.",
+  "Insert emoji": "Вставити емодзі",
+  "Pick an emoji": "Вибрати емодзі",
+  "Pressing Space": "Натискання пробілу",
+  "Scrolling up": "Прокручування вгору",
+  "Scrolling left": "Прокручування вліво",
+  "Scrolling right": "Прокручування вправо",
+  "Browser is disabled by administrator": "Браузер вимкнено адміністратором",
+  "Local Chrome": "Локальний Chrome",
+  "Workspace Browser": "Браузер робочої області",
+  "Open any web app or dev server in an isolated browser tab shared with the agent.": "Відкрийте вебзастосунок або сервер розробки в ізольованій вкладці браузера, спільній з агентом.",
+  "Shared control": "Спільне керування",
+  "Open and control tabs from your own Chrome with your sign-ins, security key, and Split View.": "Відкривайте та керуйте вкладками з вашого Chrome із входами, ключем безпеки та розділеним екраном.",
+  "Your Chrome tabs": "Ваші вкладки Chrome",
+  "Enter a URL above to open a tab here, attach an open tab from this window, or place it side-by-side with Split View.": "Введіть URL вище, щоб відкрити вкладку тут, прикріпити відкриту вкладку цього вікна або розмістити її поруч.",
+  "Manage workspace agent settings and permissions.": "Керування налаштуваннями та правами агента робочої області.",
+  "Manage project agent settings and permissions.": "Керування налаштуваннями та правами агента проєкту.",
+  "Manage workspace settings.": "Керування налаштуваннями робочої області.",
+  "Manage project settings.": "Керування налаштуваннями проєкту.",
+  "Remote skill storage limit reached.": "Досягнуто ліміт віддаленого сховища навичок.",
+  "Too many environments created recently": "Нещодавно створено забагато середовищ",
+  "Hosted remote agents are disabled by your organization administrator.": "Розміщені віддалені агенти вимкнено адміністратором вашої організації.",
+  "This service is disabled by your organization administrator.": "Цей сервіс вимкнено адміністратором вашої організації.",
+  "Unable to verify organization policy": "Не вдалося перевірити політику організації",
+  "No models are enabled by your organization policy. Contact your administrator to allow models.": "Політика вашої організації не дозволяє жодної моделі. Зверніться до адміністратора.",
+  "Code search is only available for local workspaces.": "Пошук по коду доступний лише для локальних робочих областей.",
+  "URL cannot open in preview pane": "Неможливо відкрити URL на панелі попереднього перегляду",
+  "Failed to reorder queued messages": "Не вдалося змінити порядок повідомлень у черзі",
+  "Watch live": "Дивитися наживо",
+  "Open the Swarm UI": "Відкрити інтерфейс рою (Swarm)",
+  "Pending message cancelled": "Відкладене повідомлення скасовано",
+  "Added customizations are available on your next message": "Додані налаштування почнуть діяти з наступного повідомлення",
+  "Available on your next message": "Доступно з наступного повідомлення",
+  "Installed plugins sync across your desktop and remote sessions.": "Встановлені плагіни синхронізуються між локальними та віддаленими сеансами.",
+  "Conversation Link": "Посилання на діалог",
+  "Link copied": "Посилання скопійовано",
+  "Shared team agent": "Спільний агент команди",
+  "Image and media attachments are not supported with /btw in remote conversations": "Зображення та медіафайли не підтримуються в /btw у віддалених діалогах",
+  "Choose model": "Вибрати модель",
+  "About thinking effort": "Про рівень міркувань",
+  "Out of quota": "Квоту вичерпано",
+  "Reorder": "Змінити порядок",
+  "Message subagent": "Написати субагенту",
+  "Side question message": "Повідомлення побічного питання",
+  "Ask a side question": "Поставити побічне питання",
+  "Opens the New Conversation screen for this workspace": "Відкриває екран нового діалогу для цієї робочої області",
+  "Opens the New Conversation screen for this project": "Відкриває екран нового діалогу для цього проєкту",
+  "Expand Plugins": "Розгорнути плагіни",
+  "Collapse Plugins": "Згорнути плагіни",
+  "Plugins Options": "Параметри плагінів",
+  "Select ABFS Workspace (Beta)": "Вибрати робочу область ABFS (бета)",
+  "Create ABFS Workspace (Beta)": "Створити робочу область ABFS (бета)",
+  "Accept an invitation to add the project to your sidebar.": "Прийміть запрошення, щоб додати проєкт на бічну панель.",
+  "Close project invitations popover": "Закрити вікно запрошень у проєкт",
+  "Admin": "Адміністратор",
+  "Workspace archived": "Робочу область архівовано",
+  "Project archived": "Проєкт архівовано",
+  "Failed to archive workspace": "Не вдалося архівувати робочу область",
+  "Failed to archive project": "Не вдалося архівувати проєкт",
+  "Remove this conversation from its workspace?": "Прибрати цей діалог із робочої області?",
+  "Remove this conversation from its project?": "Прибрати цей діалог із проєкту?",
+  "Unmute Tab": "Увімкнути звук вкладки",
+  "Mute Tab": "Вимкнути звук вкладки",
+  "Unmute tab": "Увімкнути звук вкладки",
+  "Mute tab": "Вимкнути звук вкладки",
+  "Browser is working": "Браузер працює",
+  "No active browser session": "Немає активного сеансу браузера",
+  "Signed in to Gemini Enterprise": "Вхід до Gemini Enterprise виконано",
+  "Signed in with Google": "Вхід через Google виконано",
+  "You can close this tab and return to your IDE.": "Цю вкладку можна закрити та повернутися до IDE.",
+  "The conversation was compacted to fit within the context window.": "Діалог було стиснуто, щоб вміститися у вікно контексту."
 };
 
   function formatTime(str) {
@@ -2646,6 +2722,74 @@
   };
 
   const RULES = [
+    {
+      regex: /^Rewind to before (.+)$/,
+      replace: function (m) { return "Відкотити до " + m[1]; }
+    },
+    {
+      regex: /^Choose model for (.+)$/,
+      replace: function (m) { return "Вибрати модель для " + m[1]; }
+    },
+    {
+      regex: /^Thinking effort for (.+)$/,
+      replace: function (m) { return "Рівень міркувань для " + m[1]; }
+    },
+    {
+      regex: /^Models for (.+)$/,
+      replace: function (m) { return "Моделі для " + m[1]; }
+    },
+    {
+      regex: /^Detached at (.+)$/,
+      replace: function (m) { return "Від'єднано на " + m[1]; }
+    },
+    {
+      regex: /^Checked out in (.+)$/,
+      replace: function (m) { return "Відкрито в " + m[1]; }
+    },
+    {
+      regex: /^Moved queued message to position (.+)$/,
+      replace: function (m) { return "Повідомлення в черзі переміщено на позицію " + m[1]; }
+    },
+    {
+      regex: /^Could not open folder:\s*(.+)$/,
+      replace: function (m) { return "Не вдалося відкрити папку: " + m[1]; }
+    },
+    {
+      regex: /^Failed to load MCP servers:\s*(.+)$/,
+      replace: function (m) { return "Не вдалося завантажити сервери MCP: " + m[1]; }
+    },
+    {
+      regex: /^Failed to add server:\s*(.+)$/,
+      replace: function (m) { return "Не вдалося додати сервер: " + m[1]; }
+    },
+    {
+      regex: /^Failed to start sign-in to (.+)$/,
+      replace: function (m) { return "Не вдалося почати вхід до " + m[1]; }
+    },
+    {
+      regex: /^Failed to remove (.+)$/,
+      replace: function (m) { return "Не вдалося видалити " + m[1]; }
+    },
+    {
+      regex: /^Cancel sending message:\s*(.+)$/,
+      replace: function (m) { return "Скасувати надсилання повідомлення: " + m[1]; }
+    },
+    {
+      regex: /^Where the agent runs, current:\s*(.+)$/,
+      replace: function (m) { return "Де працює агент, зараз: " + m[1]; }
+    },
+    {
+      regex: /^Remove context from (.+)$/,
+      replace: function (m) { return "Прибрати контекст із " + m[1]; }
+    },
+    {
+      regex: /^Back to modes, choose model for (.+)$/,
+      replace: function (m) { return "Назад до режимів, вибрати модель для " + m[1]; }
+    },
+    {
+      regex: /^Sort and filter conversations \((.+)\)$/,
+      replace: function (m) { return "Сортування та фільтр діалогів (" + m[1] + ")"; }
+    },
       // --- HTTP Errors & Status Codes (400, etc.) ---
       {
         regex: /^HTTP ERROR\s*(\d+)$/i,

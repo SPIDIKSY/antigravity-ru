@@ -2571,7 +2571,83 @@
   "Send Message": "메시지 보내기",
   "Voice recording is unavailable while the Chief of Staff mic is on": "어시스턴트 마이크가 켜져 있는 동안에는 음성 녹음을 사용할 수 없습니다",
   "Select Model to Send Message": "메시지를 보낼 모델 선택",
-  "Select a model using the model selector in the input box": "입력 상자의 모델 선택기에서 모델을 선택하세요"
+  "Select a model using the model selector in the input box": "입력 상자의 모델 선택기에서 모델을 선택하세요",
+  "Resolve / Return to Inbox": "해결 / 받은편지함으로 되돌리기",
+  "Rewind": "되감기",
+  "We couldn't load your available plans. Please try again.": "사용 가능한 요금제를 불러오지 못했습니다. 다시 시도해 주세요.",
+  "Scroll to Top": "맨 위로 스크롤",
+  "Plugins are disabled by your organization. Built-in plugins remain active.": "조직에서 플러그인을 비활성화했습니다. 기본 플러그인은 활성 상태로 유지됩니다.",
+  "Daily voice dictation limit reached. Try again later.": "일일 음성 받아쓰기 한도에 도달했습니다. 나중에 다시 시도해 주세요.",
+  "Insert emoji": "이모지 삽입",
+  "Pick an emoji": "이모지 선택",
+  "Pressing Space": "스페이스바를 누를 때",
+  "Scrolling up": "위로 스크롤 중",
+  "Scrolling left": "왼쪽으로 스크롤 중",
+  "Scrolling right": "오른쪽으로 스크롤 중",
+  "Browser is disabled by administrator": "관리자가 브라우저를 비활성화했습니다",
+  "Local Chrome": "로컬 Chrome",
+  "Workspace Browser": "작업 공간 브라우저",
+  "Open any web app or dev server in an isolated browser tab shared with the agent.": "에이전트와 공유되는 격리된 브라우저 탭에서 웹 앱이나 개발 서버를 엽니다.",
+  "Shared control": "공유 제어",
+  "Open and control tabs from your own Chrome with your sign-ins, security key, and Split View.": "로그인 정보, 보안 키 및 분할 보기가 유지된 상태로 내 Chrome의 탭을 열고 제어합니다.",
+  "Your Chrome tabs": "내 Chrome 탭",
+  "Enter a URL above to open a tab here, attach an open tab from this window, or place it side-by-side with Split View.": "위에 URL을 입력해 여기에 탭을 열거나 이 창의 열린 탭을 연결하거나 분할 보기로 나란히 배치하세요.",
+  "Manage workspace agent settings and permissions.": "작업 공간 에이전트 설정 및 권한을 관리합니다.",
+  "Manage project agent settings and permissions.": "프로젝트 에이전트 설정 및 권한을 관리합니다.",
+  "Manage workspace settings.": "작업 공간 설정을 관리합니다.",
+  "Manage project settings.": "프로젝트 설정을 관리합니다.",
+  "Remote skill storage limit reached.": "원격 스킬 저장 용량 한도에 도달했습니다.",
+  "Too many environments created recently": "최근에 너무 많은 환경이 생성되었습니다",
+  "Hosted remote agents are disabled by your organization administrator.": "호스팅 원격 에이전트가 조직 관리자에 의해 비활성화되었습니다.",
+  "This service is disabled by your organization administrator.": "이 서비스는 조직 관리자에 의해 비활성화되었습니다.",
+  "Unable to verify organization policy": "조직 정책을 확인할 수 없습니다",
+  "No models are enabled by your organization policy. Contact your administrator to allow models.": "조직 정책에 의해 활성화된 모델이 없습니다. 관리자에게 문의하여 모델을 허용하세요.",
+  "Code search is only available for local workspaces.": "코드 검색은 로컬 작업 공간에서만 사용할 수 있습니다.",
+  "URL cannot open in preview pane": "미리보기 창에서 URL을 열 수 없습니다",
+  "Failed to reorder queued messages": "대기 중인 메시지 순서 변경에 실패했습니다",
+  "Watch live": "실시간 보기",
+  "Open the Swarm UI": "Swarm UI 열기",
+  "Pending message cancelled": "대기 중인 메시지가 취소되었습니다",
+  "Added customizations are available on your next message": "추가된 사용자 지정은 다음 메시지부터 적용됩니다",
+  "Available on your next message": "다음 메시지부터 사용 가능",
+  "Installed plugins sync across your desktop and remote sessions.": "설치된 플러그인은 데스크톱 및 원격 세션 간에 동기화됩니다.",
+  "Conversation Link": "대화 링크",
+  "Link copied": "링크가 복사됨",
+  "Shared team agent": "공유 팀 에이전트",
+  "Image and media attachments are not supported with /btw in remote conversations": "원격 대화의 /btw에서는 이미지 및 미디어 첨부가 지원되지 않습니다",
+  "Choose model": "모델 선택",
+  "About thinking effort": "사고 수준 정보",
+  "Out of quota": "할당량 소진",
+  "Reorder": "순서 변경",
+  "Message subagent": "하위 에이전트에 메시지 보내기",
+  "Side question message": "보조 질문 메시지",
+  "Ask a side question": "보조 질문하기",
+  "Opens the New Conversation screen for this workspace": "이 작업 공간의 새 대화 화면을 엽니다",
+  "Opens the New Conversation screen for this project": "이 프로젝트의 새 대화 화면을 엽니다",
+  "Expand Plugins": "플러그인 펼치기",
+  "Collapse Plugins": "플러그인 접기",
+  "Plugins Options": "플러그인 옵션",
+  "Select ABFS Workspace (Beta)": "ABFS 작업 공간 선택(베타)",
+  "Create ABFS Workspace (Beta)": "ABFS 작업 공간 만들기(베타)",
+  "Accept an invitation to add the project to your sidebar.": "초대를 수락하여 사이드바에 프로젝트를 추가하세요.",
+  "Close project invitations popover": "프로젝트 초대 팝오버 닫기",
+  "Admin": "관리자",
+  "Workspace archived": "작업 공간이 보관됨",
+  "Project archived": "프로젝트가 보관됨",
+  "Failed to archive workspace": "작업 공간 보관 실패",
+  "Failed to archive project": "프로젝트 보관 실패",
+  "Remove this conversation from its workspace?": "이 대화를 작업 공간에서 제거할까요?",
+  "Remove this conversation from its project?": "이 대화를 프로젝트에서 제거할까요?",
+  "Unmute Tab": "탭 음소거 해제",
+  "Mute Tab": "탭 음소거",
+  "Unmute tab": "탭 음소거 해제",
+  "Mute tab": "탭 음소거",
+  "Browser is working": "브라우저 작업 중",
+  "No active browser session": "활성 브라우저 세션이 없습니다",
+  "Signed in to Gemini Enterprise": "Gemini Enterprise에 로그인됨",
+  "Signed in with Google": "Google로 로그인됨",
+  "You can close this tab and return to your IDE.": "이 탭을 닫고 IDE로 돌아가실 수 있습니다.",
+  "The conversation was compacted to fit within the context window.": "컨텍스트 창에 맞추기 위해 대화가 압축되었습니다."
 };
 
   function formatTime(str) {
@@ -2641,6 +2717,74 @@
   };
 
   const RULES = [
+    {
+      regex: /^Rewind to before (.+)$/,
+      replace: function (m) { return "이전으로 되감기: " + m[1]; }
+    },
+    {
+      regex: /^Choose model for (.+)$/,
+      replace: function (m) { return "모델 선택: " + m[1]; }
+    },
+    {
+      regex: /^Thinking effort for (.+)$/,
+      replace: function (m) { return "사고 수준: " + m[1]; }
+    },
+    {
+      regex: /^Models for (.+)$/,
+      replace: function (m) { return "모델: " + m[1]; }
+    },
+    {
+      regex: /^Detached at (.+)$/,
+      replace: function (m) { return "분리됨: " + m[1]; }
+    },
+    {
+      regex: /^Checked out in (.+)$/,
+      replace: function (m) { return "체크아웃됨: " + m[1]; }
+    },
+    {
+      regex: /^Moved queued message to position (.+)$/,
+      replace: function (m) { return "대기 중인 메시지를 다음 위치로 이동: " + m[1]; }
+    },
+    {
+      regex: /^Could not open folder:\s*(.+)$/,
+      replace: function (m) { return "폴더를 열 수 없음: " + m[1]; }
+    },
+    {
+      regex: /^Failed to load MCP servers:\s*(.+)$/,
+      replace: function (m) { return "MCP 서버 로드 실패: " + m[1]; }
+    },
+    {
+      regex: /^Failed to add server:\s*(.+)$/,
+      replace: function (m) { return "서버 추가 실패: " + m[1]; }
+    },
+    {
+      regex: /^Failed to start sign-in to (.+)$/,
+      replace: function (m) { return "로그인 시작 실패: " + m[1]; }
+    },
+    {
+      regex: /^Failed to remove (.+)$/,
+      replace: function (m) { return "제거 실패: " + m[1]; }
+    },
+    {
+      regex: /^Cancel sending message:\s*(.+)$/,
+      replace: function (m) { return "메시지 전송 취소: " + m[1]; }
+    },
+    {
+      regex: /^Where the agent runs, current:\s*(.+)$/,
+      replace: function (m) { return "에이전트 실행 위치, 현재: " + m[1]; }
+    },
+    {
+      regex: /^Remove context from (.+)$/,
+      replace: function (m) { return "컨텍스트 제거: " + m[1]; }
+    },
+    {
+      regex: /^Back to modes, choose model for (.+)$/,
+      replace: function (m) { return "모드로 돌아가기, 모델 선택: " + m[1]; }
+    },
+    {
+      regex: /^Sort and filter conversations \((.+)\)$/,
+      replace: function (m) { return "대화 정렬 및 필터링 (" + m[1] + ")"; }
+    },
       // --- HTTP Errors & Status Codes (400, etc.) ---
       {
         regex: /^HTTP ERROR\s*(\d+)$/i,

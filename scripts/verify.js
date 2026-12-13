@@ -317,6 +317,10 @@ function checkWebBundle(ver, errors) {
       errors.push(`В ${ver}/main.js отсутствует хук: ${name}`);
     }
   }
+  const nativeContext = (() => {
+    const [maj, min] = ver.split('.').map(Number);
+    return maj > 2 || (maj === 2 && min >= 40);
+  })();
   if (nativePins) {
     if (!main.includes('pinnedProjectIds')) errors.push(`В ${ver}/main.js отсутствует нативный признак pinnedProjectIds`);
     for (const hook of pinHooks) {
@@ -326,7 +330,7 @@ function checkWebBundle(ver, errors) {
       { name: 'Подборки проектов (__ruTransformSidebarItems)', needle: '__ruTransformSidebarItems' },
       { name: 'Подборки проектов (__ruPushProjectCollectionMenuItems)', needle: '__ruPushProjectCollectionMenuItems' },
       { name: 'Подборки проектов (__ruRenderAddCollectionButton)', needle: '__ruRenderAddCollectionButton' },
-      { name: 'Контекст и /compact (__ruRenderContextActions)', needle: '__ruRenderContextActions' },
+      ...(nativeContext ? [] : [{ name: 'Контекст и /compact (__ruRenderContextActions)', needle: '__ruRenderContextActions' }]),
       { name: 'Карточка активности (__ruRenderHomeActivityCard)', needle: '__ruRenderHomeActivityCard' },
     ];
     for (const { name, needle } of extraHooks238) {

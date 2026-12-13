@@ -4,7 +4,7 @@
 
 set -u
 
-SUPPORTED_VERSIONS=("2.25.0" "2.26.0" "2.28.0" "2.29.0" "2.29.1" "2.31.0" "2.31.2" "2.32.1" "2.33.0" "2.34.0" "2.35.0" "2.36.0" "2.37.0" "2.38.0" "2.39.0")
+SUPPORTED_VERSIONS=("2.25.0" "2.26.0" "2.28.0" "2.29.0" "2.29.1" "2.31.0" "2.31.2" "2.32.1" "2.33.0" "2.34.0" "2.35.0" "2.36.0" "2.37.0" "2.38.0" "2.39.0" "2.40.0")
 
 INSTALL_MODE=false
 UNINSTALL_MODE=false
@@ -1388,14 +1388,16 @@ if [ "$NO_HELPER" = false ]; then
   <array>
     <string>/bin/bash</string>
     <string>$HELPER_DIR/launcher.sh</string>
-    <string>--check-only</string>
+    <string>--watch</string>
     <string>$APP_BUNDLE</string>
     <string>$TARGET_LANG</string>
   </array>
   <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
 </dict>
 </plist>
 PLIST
+    launchctl unload "$PLIST_PATH" 2>/dev/null || true
     launchctl load "$PLIST_PATH" 2>/dev/null || true
 fi
 if [ "$NO_KILL" = true ]; then

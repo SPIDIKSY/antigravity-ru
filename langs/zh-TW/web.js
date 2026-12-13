@@ -2571,7 +2571,83 @@
   "Send Message": "傳送訊息",
   "Voice recording is unavailable while the Chief of Staff mic is on": "幕僚長麥克風開啟時無法錄製語音",
   "Select Model to Send Message": "選擇模型以傳送訊息",
-  "Select a model using the model selector in the input box": "請在輸入框的模型選擇器中選擇模型"
+  "Select a model using the model selector in the input box": "請在輸入框的模型選擇器中選擇模型",
+  "Resolve / Return to Inbox": "解決 / 移回收件匣",
+  "Rewind": "回退",
+  "We couldn't load your available plans. Please try again.": "無法載入可用方案，請重試。",
+  "Scroll to Top": "回到頂部",
+  "Plugins are disabled by your organization. Built-in plugins remain active.": "您的組織已停用外掛程式。內建外掛程式維持啟用。",
+  "Daily voice dictation limit reached. Try again later.": "已達每日語音聽寫上限，請稍後再試。",
+  "Insert emoji": "插入表情符號",
+  "Pick an emoji": "選擇表情符號",
+  "Pressing Space": "按空白鍵",
+  "Scrolling up": "向上捲動",
+  "Scrolling left": "向左捲動",
+  "Scrolling right": "向右捲動",
+  "Browser is disabled by administrator": "瀏覽器已被管理員停用",
+  "Local Chrome": "本機 Chrome",
+  "Workspace Browser": "工作區瀏覽器",
+  "Open any web app or dev server in an isolated browser tab shared with the agent.": "在與代理共用的隔離瀏覽器分頁中開啟任何網頁應用程式或開發伺服器。",
+  "Shared control": "共用控制",
+  "Open and control tabs from your own Chrome with your sign-ins, security key, and Split View.": "使用您自己的 Chrome 開啟並控制分頁，保留登入狀態、安全金鑰與分割檢視。",
+  "Your Chrome tabs": "您的 Chrome 分頁",
+  "Enter a URL above to open a tab here, attach an open tab from this window, or place it side-by-side with Split View.": "在上方輸入 URL 以在此開啟分頁、附加目前視窗中的分頁，或透過分割檢視並排顯示。",
+  "Manage workspace agent settings and permissions.": "管理工作區代理設定與權限。",
+  "Manage project agent settings and permissions.": "管理專案代理設定與權限。",
+  "Manage workspace settings.": "管理工作區設定。",
+  "Manage project settings.": "管理專案設定。",
+  "Remote skill storage limit reached.": "已達遠端技能儲存空間上限。",
+  "Too many environments created recently": "近期建立的環境過多",
+  "Hosted remote agents are disabled by your organization administrator.": "您的組織管理員已停用託管的遠端代理。",
+  "This service is disabled by your organization administrator.": "此服務已被您的組織管理員停用。",
+  "Unable to verify organization policy": "無法驗證組織原則",
+  "No models are enabled by your organization policy. Contact your administrator to allow models.": "您的組織原則未啟用任何模型。請聯絡管理員以允許使用模型。",
+  "Code search is only available for local workspaces.": "程式碼搜尋僅適用於本機工作區。",
+  "URL cannot open in preview pane": "無法在預覽窗格中開啟 URL",
+  "Failed to reorder queued messages": "重新排序排隊訊息失敗",
+  "Watch live": "即時觀看",
+  "Open the Swarm UI": "開啟 Swarm 介面",
+  "Pending message cancelled": "待傳送訊息已取消",
+  "Added customizations are available on your next message": "新增的自訂項目將在下一則訊息中生效",
+  "Available on your next message": "將在下一則訊息中可用",
+  "Installed plugins sync across your desktop and remote sessions.": "已安裝的外掛程式會在桌面與遠端工作階段之間同步。",
+  "Conversation Link": "對話連結",
+  "Link copied": "連結已複製",
+  "Shared team agent": "團隊共用代理",
+  "Image and media attachments are not supported with /btw in remote conversations": "遠端對話中的 /btw 不支援圖片和媒體附件",
+  "Choose model": "選擇模型",
+  "About thinking effort": "關於思考強度",
+  "Out of quota": "配額已用盡",
+  "Reorder": "調整順序",
+  "Message subagent": "傳訊給子代理",
+  "Side question message": "旁路提問訊息",
+  "Ask a side question": "發起旁路提問",
+  "Opens the New Conversation screen for this workspace": "開啟此工作區的新對話畫面",
+  "Opens the New Conversation screen for this project": "開啟此專案的新對話畫面",
+  "Expand Plugins": "展開外掛程式",
+  "Collapse Plugins": "摺疊外掛程式",
+  "Plugins Options": "外掛程式選項",
+  "Select ABFS Workspace (Beta)": "選擇 ABFS 工作區（測試版）",
+  "Create ABFS Workspace (Beta)": "建立 ABFS 工作區（測試版）",
+  "Accept an invitation to add the project to your sidebar.": "接受邀請以將專案新增至側邊欄。",
+  "Close project invitations popover": "關閉專案邀請彈窗",
+  "Admin": "管理員",
+  "Workspace archived": "工作區已封存",
+  "Project archived": "專案已封存",
+  "Failed to archive workspace": "封存工作區失敗",
+  "Failed to archive project": "封存專案失敗",
+  "Remove this conversation from its workspace?": "要將此對話從工作區移除嗎？",
+  "Remove this conversation from its project?": "要將此對話從專案移除嗎？",
+  "Unmute Tab": "取消靜音分頁",
+  "Mute Tab": "靜音分頁",
+  "Unmute tab": "取消靜音分頁",
+  "Mute tab": "靜音分頁",
+  "Browser is working": "瀏覽器正在運作",
+  "No active browser session": "沒有作用中的瀏覽器工作階段",
+  "Signed in to Gemini Enterprise": "已登入 Gemini Enterprise",
+  "Signed in with Google": "已使用 Google 登入",
+  "You can close this tab and return to your IDE.": "您可以關閉此分頁並返回 IDE。",
+  "The conversation was compacted to fit within the context window.": "對話已壓縮以適應上下文視窗。"
 };
 
   function formatTime(str) {
@@ -2643,6 +2719,74 @@
   };
 
   const RULES = [
+    {
+      regex: /^Rewind to before (.+)$/,
+      replace: function (m) { return "回退到 " + m[1]; }
+    },
+    {
+      regex: /^Choose model for (.+)$/,
+      replace: function (m) { return "為以下項目選擇模型: " + m[1]; }
+    },
+    {
+      regex: /^Thinking effort for (.+)$/,
+      replace: function (m) { return "思考強度: " + m[1]; }
+    },
+    {
+      regex: /^Models for (.+)$/,
+      replace: function (m) { return "適用於以下項目的模型: " + m[1]; }
+    },
+    {
+      regex: /^Detached at (.+)$/,
+      replace: function (m) { return "分離於 " + m[1]; }
+    },
+    {
+      regex: /^Checked out in (.+)$/,
+      replace: function (m) { return "已檢出至 " + m[1]; }
+    },
+    {
+      regex: /^Moved queued message to position (.+)$/,
+      replace: function (m) { return "已將排隊訊息移至位置 " + m[1]; }
+    },
+    {
+      regex: /^Could not open folder:\s*(.+)$/,
+      replace: function (m) { return "無法開啟資料夾: " + m[1]; }
+    },
+    {
+      regex: /^Failed to load MCP servers:\s*(.+)$/,
+      replace: function (m) { return "載入 MCP 伺服器失敗: " + m[1]; }
+    },
+    {
+      regex: /^Failed to add server:\s*(.+)$/,
+      replace: function (m) { return "新增伺服器失敗: " + m[1]; }
+    },
+    {
+      regex: /^Failed to start sign-in to (.+)$/,
+      replace: function (m) { return "無法啟動登入: " + m[1]; }
+    },
+    {
+      regex: /^Failed to remove (.+)$/,
+      replace: function (m) { return "移除失敗: " + m[1]; }
+    },
+    {
+      regex: /^Cancel sending message:\s*(.+)$/,
+      replace: function (m) { return "取消傳送訊息: " + m[1]; }
+    },
+    {
+      regex: /^Where the agent runs, current:\s*(.+)$/,
+      replace: function (m) { return "代理執行位置，目前: " + m[1]; }
+    },
+    {
+      regex: /^Remove context from (.+)$/,
+      replace: function (m) { return "從以下項目移除上下文: " + m[1]; }
+    },
+    {
+      regex: /^Back to modes, choose model for (.+)$/,
+      replace: function (m) { return "返回模式，選擇模型: " + m[1]; }
+    },
+    {
+      regex: /^Sort and filter conversations \((.+)\)$/,
+      replace: function (m) { return "排序與篩選對話 (" + m[1] + ")"; }
+    },
       // --- HTTP Errors & Status Codes (400, etc.) ---
       {
         regex: /^HTTP ERROR\s*(\d+)$/i,

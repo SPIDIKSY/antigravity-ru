@@ -3140,7 +3140,83 @@
   "Failed to mark as unread conversation": "Ошибка отметки непрочитанным",
   "Failed to move conversation": "Ошибка перемещения чата",
   "Failed to set permissions for conversation": "Ошибка настройки прав чата",
-  "Type a message or attach a file to send": "Введите сообщение или прикрепите файл"
+  "Type a message or attach a file to send": "Введите сообщение или прикрепите файл",
+  "Resolve / Return to Inbox": "Решить / Вернуть во входящие",
+  "Rewind": "Откатить",
+  "We couldn't load your available plans. Please try again.": "Не удалось загрузить доступные тарифы. Попробуйте ещё раз.",
+  "Scroll to Top": "Наверх",
+  "Plugins are disabled by your organization. Built-in plugins remain active.": "Плагины отключены вашей организацией. Встроенные плагины остаются активными.",
+  "Daily voice dictation limit reached. Try again later.": "Достигнут дневной лимит голосового ввода. Попробуйте позже.",
+  "Insert emoji": "Вставить эмодзи",
+  "Pick an emoji": "Выбрать эмодзи",
+  "Pressing Space": "Нажатие пробела",
+  "Scrolling up": "Прокрутка вверх",
+  "Scrolling left": "Прокрутка влево",
+  "Scrolling right": "Прокрутка вправо",
+  "Browser is disabled by administrator": "Браузер отключён администратором",
+  "Local Chrome": "Локальный Chrome",
+  "Workspace Browser": "Браузер рабочей области",
+  "Open any web app or dev server in an isolated browser tab shared with the agent.": "Откройте веб-приложение или сервер разработки в изолированной вкладке браузера, доступной агенту.",
+  "Shared control": "Общее управление",
+  "Open and control tabs from your own Chrome with your sign-ins, security key, and Split View.": "Открывайте вкладки из вашего Chrome со всеми входами, ключом безопасности и разделением экрана и управляйте ими.",
+  "Your Chrome tabs": "Ваши вкладки Chrome",
+  "Enter a URL above to open a tab here, attach an open tab from this window, or place it side-by-side with Split View.": "Введите URL выше, чтобы открыть вкладку здесь, прикрепить открытую вкладку этого окна или разместить её рядом.",
+  "Manage workspace agent settings and permissions.": "Управление настройками и правами агента в рабочей области.",
+  "Manage project agent settings and permissions.": "Управление настройками и правами агента проекта.",
+  "Manage workspace settings.": "Управление настройками рабочей области.",
+  "Manage project settings.": "Управление настройками проекта.",
+  "Remote skill storage limit reached.": "Достигнут лимит удалённого хранилища навыков.",
+  "Too many environments created recently": "Недавно создано слишком много сред",
+  "Hosted remote agents are disabled by your organization administrator.": "Размещённые удалённые агенты отключены администратором вашей организации.",
+  "This service is disabled by your organization administrator.": "Этот сервис отключён администратором вашей организации.",
+  "Unable to verify organization policy": "Не удалось проверить политику организации",
+  "No models are enabled by your organization policy. Contact your administrator to allow models.": "Политика вашей организации не разрешает ни одной модели. Обратитесь к администратору.",
+  "Code search is only available for local workspaces.": "Поиск по коду доступен только для локальных рабочих областей.",
+  "URL cannot open in preview pane": "Невозможно открыть URL в панели предпросмотра",
+  "Failed to reorder queued messages": "Не удалось изменить порядок сообщений в очереди",
+  "Watch live": "Смотреть в реальном времени",
+  "Open the Swarm UI": "Открыть интерфейс роя (Swarm)",
+  "Pending message cancelled": "Отложенное сообщение отменено",
+  "Added customizations are available on your next message": "Добавленные настройки вступят в силу со следующего сообщения",
+  "Available on your next message": "Доступно со следующего сообщения",
+  "Installed plugins sync across your desktop and remote sessions.": "Установленные плагины синхронизируются между локальными и удалёнными сеансами.",
+  "Conversation Link": "Ссылка на диалог",
+  "Link copied": "Ссылка скопирована",
+  "Shared team agent": "Общий агент команды",
+  "Image and media attachments are not supported with /btw in remote conversations": "Изображения и медиафайлы не поддерживаются в /btw для удалённых диалогов",
+  "Choose model": "Выбрать модель",
+  "About thinking effort": "Об уровне размышлений",
+  "Out of quota": "Квота исчерпана",
+  "Reorder": "Изменить порядок",
+  "Message subagent": "Написать субагенту",
+  "Side question message": "Сообщение побочного вопроса",
+  "Ask a side question": "Задать побочный вопрос",
+  "Opens the New Conversation screen for this workspace": "Открывает экран нового диалога для этой рабочей области",
+  "Opens the New Conversation screen for this project": "Открывает экран нового диалога для этого проекта",
+  "Expand Plugins": "Развернуть плагины",
+  "Collapse Plugins": "Свернуть плагины",
+  "Plugins Options": "Параметры плагинов",
+  "Select ABFS Workspace (Beta)": "Выбрать рабочую область ABFS (бета)",
+  "Create ABFS Workspace (Beta)": "Создать рабочую область ABFS (бета)",
+  "Accept an invitation to add the project to your sidebar.": "Примите приглашение, чтобы добавить проект на боковую панель.",
+  "Close project invitations popover": "Закрыть окно приглашений в проект",
+  "Admin": "Администратор",
+  "Workspace archived": "Рабочая область архивирована",
+  "Project archived": "Проект архивирован",
+  "Failed to archive workspace": "Не удалось архивировать рабочую область",
+  "Failed to archive project": "Не удалось архивировать проект",
+  "Remove this conversation from its workspace?": "Убрать этот диалог из рабочей области?",
+  "Remove this conversation from its project?": "Убрать этот диалог из проекта?",
+  "Unmute Tab": "Включить звук вкладки",
+  "Mute Tab": "Отключить звук вкладки",
+  "Unmute tab": "Включить звук вкладки",
+  "Mute tab": "Отключить звук вкладки",
+  "Browser is working": "Браузер работает",
+  "No active browser session": "Нет активного сеанса браузера",
+  "Signed in to Gemini Enterprise": "Вход в Gemini Enterprise выполнен",
+  "Signed in with Google": "Вход через Google выполнен",
+  "You can close this tab and return to your IDE.": "Эту вкладку можно закрыть и вернуться в IDE.",
+  "The conversation was compacted to fit within the context window.": "Диалог был сжат, чтобы уместиться в окно контекста."
 };
 
   function formatTime(str) {
@@ -3216,6 +3292,74 @@
   };
 
 const RULES = [
+    {
+      regex: /^Rewind to before (.+)$/,
+      replace: function (m) { return "Откатить до " + m[1]; }
+    },
+    {
+      regex: /^Choose model for (.+)$/,
+      replace: function (m) { return "Выбрать модель для " + m[1]; }
+    },
+    {
+      regex: /^Thinking effort for (.+)$/,
+      replace: function (m) { return "Уровень размышлений для " + m[1]; }
+    },
+    {
+      regex: /^Models for (.+)$/,
+      replace: function (m) { return "Модели для " + m[1]; }
+    },
+    {
+      regex: /^Detached at (.+)$/,
+      replace: function (m) { return "Отсоединено на " + m[1]; }
+    },
+    {
+      regex: /^Checked out in (.+)$/,
+      replace: function (m) { return "Открыто в " + m[1]; }
+    },
+    {
+      regex: /^Moved queued message to position (.+)$/,
+      replace: function (m) { return "Сообщение в очереди перемещено на позицию " + m[1]; }
+    },
+    {
+      regex: /^Could not open folder:\s*(.+)$/,
+      replace: function (m) { return "Не удалось открыть папку: " + m[1]; }
+    },
+    {
+      regex: /^Failed to load MCP servers:\s*(.+)$/,
+      replace: function (m) { return "Не удалось загрузить серверы MCP: " + m[1]; }
+    },
+    {
+      regex: /^Failed to add server:\s*(.+)$/,
+      replace: function (m) { return "Не удалось добавить сервер: " + m[1]; }
+    },
+    {
+      regex: /^Failed to start sign-in to (.+)$/,
+      replace: function (m) { return "Не удалось начать вход в " + m[1]; }
+    },
+    {
+      regex: /^Failed to remove (.+)$/,
+      replace: function (m) { return "Не удалось удалить " + m[1]; }
+    },
+    {
+      regex: /^Cancel sending message:\s*(.+)$/,
+      replace: function (m) { return "Отменить отправку сообщения: " + m[1]; }
+    },
+    {
+      regex: /^Where the agent runs, current:\s*(.+)$/,
+      replace: function (m) { return "Где работает агент, сейчас: " + m[1]; }
+    },
+    {
+      regex: /^Remove context from (.+)$/,
+      replace: function (m) { return "Убрать контекст из " + m[1]; }
+    },
+    {
+      regex: /^Back to modes, choose model for (.+)$/,
+      replace: function (m) { return "Назад к режимам, выбрать модель для " + m[1]; }
+    },
+    {
+      regex: /^Sort and filter conversations \((.+)\)$/,
+      replace: function (m) { return "Сортировка и фильтр диалогов (" + m[1] + ")"; }
+    },
     {
       regex: /^(\d+)%\s+used$/i,
       replace: function (m) { return m[1] + "% использовано"; }

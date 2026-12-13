@@ -2571,7 +2571,83 @@
   "Send Message": "Nachricht senden",
   "Voice recording is unavailable while the Chief of Staff mic is on": "Sprachaufnahme nicht verfügbar, solange das Assistenten-Mikrofon aktiv ist",
   "Select Model to Send Message": "Modell zum Senden der Nachricht auswählen",
-  "Select a model using the model selector in the input box": "Wählen Sie ein Modell in der Modellauswahl des Eingabefelds"
+  "Select a model using the model selector in the input box": "Wählen Sie ein Modell in der Modellauswahl des Eingabefelds",
+  "Resolve / Return to Inbox": "Erledigen / Zurück in Posteingang",
+  "Rewind": "Zurückspulen",
+  "We couldn't load your available plans. Please try again.": "Verfügbare Tarife konnten nicht geladen werden. Bitte erneut versuchen.",
+  "Scroll to Top": "Nach oben scrollen",
+  "Plugins are disabled by your organization. Built-in plugins remain active.": "Plugins wurden von Ihrer Organisation deaktiviert. Integrierte Plugins bleiben aktiv.",
+  "Daily voice dictation limit reached. Try again later.": "Tägliches Limit für Spracheingabe erreicht. Bitte später erneut versuchen.",
+  "Insert emoji": "Emoji einfügen",
+  "Pick an emoji": "Emoji auswählen",
+  "Pressing Space": "Leertaste drücken",
+  "Scrolling up": "Nach oben scrollen",
+  "Scrolling left": "Nach links scrollen",
+  "Scrolling right": "Nach rechts scrollen",
+  "Browser is disabled by administrator": "Browser wurde vom Administrator deaktiviert",
+  "Local Chrome": "Lokaler Chrome",
+  "Workspace Browser": "Arbeitsbereichs-Browser",
+  "Open any web app or dev server in an isolated browser tab shared with the agent.": "Öffnen Sie beliebige Web-Apps oder Dev-Server in einem isolierten Tab, das mit dem Agenten geteilt wird.",
+  "Shared control": "Geteilte Steuerung",
+  "Open and control tabs from your own Chrome with your sign-ins, security key, and Split View.": "Öffnen und steuern Sie Tabs aus Ihrem eigenen Chrome mit Ihren Logins, Sicherheitsschlüsseln und der geteilten Ansicht.",
+  "Your Chrome tabs": "Ihre Chrome-Tabs",
+  "Enter a URL above to open a tab here, attach an open tab from this window, or place it side-by-side with Split View.": "Geben Sie oben eine URL ein, um hier einen Tab zu öffnen, einen offenen Tab anzuhängen oder nebeneinander anzuzeigen.",
+  "Manage workspace agent settings and permissions.": "Agenten-Einstellungen und -Berechtigungen des Arbeitsbereichs verwalten.",
+  "Manage project agent settings and permissions.": "Agenten-Einstellungen und -Berechtigungen des Projekts verwalten.",
+  "Manage workspace settings.": "Arbeitsbereichs-Einstellungen verwalten.",
+  "Manage project settings.": "Projekteinstellungen verwalten.",
+  "Remote skill storage limit reached.": "Speicherlimit für Remote-Skills erreicht.",
+  "Too many environments created recently": "Kürzlich zu viele Umgebungen erstellt",
+  "Hosted remote agents are disabled by your organization administrator.": "Gehostete Remote-Agenten sind von Ihrem Organisationsadministrator deaktiviert.",
+  "This service is disabled by your organization administrator.": "Dieser Dienst wurde von Ihrem Organisationsadministrator deaktiviert.",
+  "Unable to verify organization policy": "Organisationsrichtlinie konnte nicht überprüft werden",
+  "No models are enabled by your organization policy. Contact your administrator to allow models.": "Gemäß Organisationsrichtlinie sind keine Modelle aktiviert. Kontaktieren Sie Ihren Administrator.",
+  "Code search is only available for local workspaces.": "Die Codesuche ist nur für lokale Arbeitsbereiche verfügbar.",
+  "URL cannot open in preview pane": "URL kann nicht im Vorschaufenster geöffnet werden",
+  "Failed to reorder queued messages": "Warteschlangennachrichten konnten nicht neu sortiert werden",
+  "Watch live": "Live ansehen",
+  "Open the Swarm UI": "Swarm-UI öffnen",
+  "Pending message cancelled": "Ausstehende Nachricht abgebrochen",
+  "Added customizations are available on your next message": "Hinzugefügte Anpassungen sind ab der nächsten Nachricht verfügbar",
+  "Available on your next message": "Ab der nächsten Nachricht verfügbar",
+  "Installed plugins sync across your desktop and remote sessions.": "Installierte Plugins werden zwischen Desktop- und Remote-Sitzungen synchronisiert.",
+  "Conversation Link": "Unterhaltungslink",
+  "Link copied": "Link kopiert",
+  "Shared team agent": "Geteilter Team-Agent",
+  "Image and media attachments are not supported with /btw in remote conversations": "Bild- und Medienanhänge werden bei /btw in Remote-Unterhaltungen nicht unterstützt",
+  "Choose model": "Modell wählen",
+  "About thinking effort": "Über die Denktiefe",
+  "Out of quota": "Kontingent erschöpft",
+  "Reorder": "Neu anordnen",
+  "Message subagent": "Nachricht an Subagent",
+  "Side question message": "Nebenfrage-Nachricht",
+  "Ask a side question": "Nebenfrage stellen",
+  "Opens the New Conversation screen for this workspace": "Öffnet den Bildschirm für eine neue Unterhaltung in diesem Arbeitsbereich",
+  "Opens the New Conversation screen for this project": "Öffnet den Bildschirm für eine neue Unterhaltung in diesem Projekt",
+  "Expand Plugins": "Plugins ausklappen",
+  "Collapse Plugins": "Plugins einklappen",
+  "Plugins Options": "Plugin-Optionen",
+  "Select ABFS Workspace (Beta)": "ABFS-Arbeitsbereich auswählen (Beta)",
+  "Create ABFS Workspace (Beta)": "ABFS-Arbeitsbereich erstellen (Beta)",
+  "Accept an invitation to add the project to your sidebar.": "Nehmen Sie eine Einladung an, um das Projekt zur Seitenleiste hinzuzufügen.",
+  "Close project invitations popover": "Projekteinladungs-Popover schließen",
+  "Admin": "Admin",
+  "Workspace archived": "Arbeitsbereich archiviert",
+  "Project archived": "Projekt archiviert",
+  "Failed to archive workspace": "Arbeitsbereich konnte nicht archiviert werden",
+  "Failed to archive project": "Projekt konnte nicht archiviert werden",
+  "Remove this conversation from its workspace?": "Diese Unterhaltung aus ihrem Arbeitsbereich entfernen?",
+  "Remove this conversation from its project?": "Diese Unterhaltung aus ihrem Projekt entfernen?",
+  "Unmute Tab": "Tab-Stummschaltung aufheben",
+  "Mute Tab": "Tab stummschalten",
+  "Unmute tab": "Tab-Stummschaltung aufheben",
+  "Mute tab": "Tab stummschalten",
+  "Browser is working": "Browser arbeitet",
+  "No active browser session": "Keine aktive Browsersitzung",
+  "Signed in to Gemini Enterprise": "Bei Gemini Enterprise angemeldet",
+  "Signed in with Google": "Mit Google angemeldet",
+  "You can close this tab and return to your IDE.": "Sie können diesen Tab schließen und zu Ihrer IDE zurückkehren.",
+  "The conversation was compacted to fit within the context window.": "Die Unterhaltung wurde komprimiert, um in das Kontextfenster zu passen."
 };
 
   function formatTime(str) {
@@ -2641,6 +2717,74 @@
   };
 
   const RULES = [
+    {
+      regex: /^Rewind to before (.+)$/,
+      replace: function (m) { return "Zurückspulen vor " + m[1]; }
+    },
+    {
+      regex: /^Choose model for (.+)$/,
+      replace: function (m) { return "Modell wählen für " + m[1]; }
+    },
+    {
+      regex: /^Thinking effort for (.+)$/,
+      replace: function (m) { return "Denktiefe für " + m[1]; }
+    },
+    {
+      regex: /^Models for (.+)$/,
+      replace: function (m) { return "Modelle für " + m[1]; }
+    },
+    {
+      regex: /^Detached at (.+)$/,
+      replace: function (m) { return "Getrennt bei " + m[1]; }
+    },
+    {
+      regex: /^Checked out in (.+)$/,
+      replace: function (m) { return "Ausgecheckt in " + m[1]; }
+    },
+    {
+      regex: /^Moved queued message to position (.+)$/,
+      replace: function (m) { return "Warteschlangennachricht verschoben auf Position " + m[1]; }
+    },
+    {
+      regex: /^Could not open folder:\s*(.+)$/,
+      replace: function (m) { return "Ordner konnte nicht geöffnet werden: " + m[1]; }
+    },
+    {
+      regex: /^Failed to load MCP servers:\s*(.+)$/,
+      replace: function (m) { return "MCP-Server konnten nicht geladen werden: " + m[1]; }
+    },
+    {
+      regex: /^Failed to add server:\s*(.+)$/,
+      replace: function (m) { return "Server konnte nicht hinzugefügt werden: " + m[1]; }
+    },
+    {
+      regex: /^Failed to start sign-in to (.+)$/,
+      replace: function (m) { return "Anmeldung konnte nicht gestartet werden für " + m[1]; }
+    },
+    {
+      regex: /^Failed to remove (.+)$/,
+      replace: function (m) { return "Entfernen fehlgeschlagen: " + m[1]; }
+    },
+    {
+      regex: /^Cancel sending message:\s*(.+)$/,
+      replace: function (m) { return "Senden der Nachricht abbrechen: " + m[1]; }
+    },
+    {
+      regex: /^Where the agent runs, current:\s*(.+)$/,
+      replace: function (m) { return "Wo der Agent läuft, aktuell: " + m[1]; }
+    },
+    {
+      regex: /^Remove context from (.+)$/,
+      replace: function (m) { return "Kontext entfernen aus " + m[1]; }
+    },
+    {
+      regex: /^Back to modes, choose model for (.+)$/,
+      replace: function (m) { return "Zurück zu Modi, Modell wählen für " + m[1]; }
+    },
+    {
+      regex: /^Sort and filter conversations \((.+)\)$/,
+      replace: function (m) { return "Unterhaltungen sortieren und filtern (" + m[1] + ")"; }
+    },
       // --- HTTP Errors & Status Codes (400, etc.) ---
       {
         regex: /^HTTP ERROR\s*(\d+)$/i,

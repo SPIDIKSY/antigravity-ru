@@ -1,15 +1,19 @@
 #!/usr/bin/env bash
 # Antigravity Localizer Helper (macOS Intel/Apple Silicon & Linux x64/arm64)
-# Supports: normal launch, --wait-update (post-updater hook), and --check-only (login check).
+# Supports: normal launch, --wait-update, --watch, --from-watch, and --check-only.
 
 set -u
 
 WAIT_UPDATE=0
 CHECK_ONLY=0
+WATCH_MODE=0
+FROM_WATCH=0
 while [ $# -gt 0 ]; do
     case "$1" in
         --wait-update) WAIT_UPDATE=1; shift ;;
         --check-only) CHECK_ONLY=1; shift ;;
+        --watch) WATCH_MODE=1; shift ;;
+        --from-watch) FROM_WATCH=1; shift ;;
         *) break ;;
     esac
 done
@@ -74,23 +78,114 @@ has_bundle() {
     [ -f "$1" ] && LC_ALL=C grep -F -q "web_bundle_ru" "$1" 2>/dev/null
 }
 
+is_app_running() {
+    if [ "$OS_NAME" = "Darwin" ]; then
+        pgrep -f "$APP_TARGET/Contents/MacOS/" >/dev/null 2>&1
+    else
+        pgrep -f "$APP_TARGET/antigravity" >/dev/null 2>&1
+    fi
+}
+
+file_size_bytes() {
+    if [ "$OS_NAME" = "Darwin" ]; then
+        stat -f %z "$1" 2>/dev/null || printf '0'
+    else
+        stat -c %s "$1" 2>/dev/null || printf '0'
+    fi
+}
+
+get_app_version_key() {
+    if [ "$OS_NAME" = "Darwin" ]; then
+        local v=""
+        v="$(defaults read "$APP_TARGET/Contents/Info" CFBundleShortVersionString 2>/dev/null || true)"
+        [ -n "$v" ] && { printf '%s' "$v"; return 0; }
+    fi
+    if [ -f "$ASAR_FILE" ]; then
+        if [ "$OS_NAME" = "Darwin" ]; then
+            stat -f '%z:%m' "$ASAR_FILE" 2>/dev/null || printf 'unknown'
+        else
+            stat -c '%s:%Y' "$ASAR_FILE" 2>/dev/null || printf 'unknown'
+        fi
+    else
+        printf 'unknown'
+    fi
+}
+
 APP_TARGET="$(find_app || true)"
 [ -z "$APP_TARGET" ] && exit 1
 
 if [ "$OS_NAME" = "Darwin" ]; then
     ASAR_FILE="$APP_TARGET/Contents/Resources/app.asar"
     INSTALLER_URL="$RAW_BASE/install.sh"
+    HELPER_DIR="$HOME/Library/Application Support/antigravity-ru"
     APP_FLAG="--app-dir"
 else
     ASAR_FILE="$APP_TARGET/resources/app.asar"
     INSTALLER_URL="$RAW_BASE/install-linux.sh"
+    HELPER_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/antigravity-ru"
     APP_FLAG="--app-dir"
 fi
+DISMISS_FILE="$HELPER_DIR/dismissed.txt"
+SELF_SCRIPT="$0"
 
+is_dismissed() {
+    local key="$1"
+    [ -n "$key" ] && [ -f "$DISMISS_FILE" ] && [ "$(tr -d ' \r\n' < "$DISMISS_FILE" 2>/dev/null)" = "$key" ]
+}
+
+set_dismissed() {
+    local key="$1"
+    [ -z "$key" ] && return 0
+    mkdir -p "$HELPER_DIR" 2>/dev/null || true
+    printf '%s' "$key" > "$DISMISS_FILE" 2>/dev/null || true
+}
+
+if [ "$WATCH_MODE" -eq 1 ]; then
+    mkdir -p "$HELPER_DIR" 2>/dev/null || true
+    LOCK_DIR="$HELPER_DIR/.watch.lock"
+    PID_FILE="$LOCK_DIR/pid"
+    if ! mkdir "$LOCK_DIR" 2>/dev/null; then
+        OLD_PID="$(cat "$PID_FILE" 2>/dev/null || true)"
+        if [ -n "$OLD_PID" ] && kill -0 "$OLD_PID" 2>/dev/null; then
+            exit 0
+        fi
+        rm -rf "$LOCK_DIR" 2>/dev/null || true
+        mkdir "$LOCK_DIR" 2>/dev/null || exit 0
+    fi
+    printf '%s' "$$" > "$PID_FILE" 2>/dev/null || true
+    trap 'rm -rf "$LOCK_DIR" 2>/dev/null || true' EXIT INT TERM
+
+    WAS_RUNNING=0
+    while true; do
+        if is_app_running; then
+            IS_RUNNING=1
+        else
+            IS_RUNNING=0
+        fi
+        if [ "$IS_RUNNING" -eq 1 ] && [ "$WAS_RUNNING" -eq 0 ]; then
+            (
+                sleep 5
+                if ! has_bundle "$ASAR_FILE"; then
+                    VER_KEY="$(get_app_version_key)"
+                    if ! is_dismissed "$VER_KEY"; then
+                        /bin/bash "$SELF_SCRIPT" --from-watch "$APP_TARGET" "$TARGET_LANG" >/dev/null 2>&1 || true
+                    fi
+                fi
+            ) &
+        fi
+        WAS_RUNNING="$IS_RUNNING"
+        sleep 4
+    done
+    exit 0
+fi
+
+MODE_PASSIVE=0
 if [ "$WAIT_UPDATE" -eq 1 ]; then
+    MODE_PASSIVE=1
     UPDATED=0
     i=0
-    while [ "$i" -lt 45 ]; do
+    # Wait up to 10 minutes (300 * 2s) for app.asar to lose localization
+    while [ "$i" -lt 300 ]; do
         sleep 2
         if [ -f "$ASAR_FILE" ] && ! has_bundle "$ASAR_FILE"; then
             UPDATED=1
@@ -99,10 +194,43 @@ if [ "$WAIT_UPDATE" -eq 1 ]; then
         i=$((i + 1))
     done
     [ "$UPDATED" -eq 0 ] && exit 0
-    sleep 2
+
+    # Wait up to 120s for the updated app process to launch
+    j=0
+    while [ "$j" -lt 60 ]; do
+        if is_app_running; then
+            break
+        fi
+        sleep 2
+        j=$((j + 1))
+    done
+
+    # Wait until app.asar size is stable over 3s
+    k=0
+    while [ "$k" -lt 20 ]; do
+        s1="$(file_size_bytes "$ASAR_FILE")"
+        sleep 3
+        s2="$(file_size_bytes "$ASAR_FILE")"
+        if [ "$s1" = "$s2" ] && [ "$s1" -gt 0 ]; then
+            break
+        fi
+        k=$((k + 1))
+    done
+    has_bundle "$ASAR_FILE" && exit 0
+elif [ "$FROM_WATCH" -eq 1 ] || [ "$CHECK_ONLY" -eq 1 ]; then
+    MODE_PASSIVE=1
+    has_bundle "$ASAR_FILE" && exit 0
+    VER_KEY="$(get_app_version_key)"
+    is_dismissed "$VER_KEY" && exit 0
 elif has_bundle "$ASAR_FILE"; then
-    [ "$CHECK_ONLY" -eq 0 ] && launch_app "$APP_TARGET" "$@"
+    launch_app "$APP_TARGET" "$@"
     exit 0
+else
+    VER_KEY="$(get_app_version_key)"
+    if is_dismissed "$VER_KEY"; then
+        launch_app "$APP_TARGET" "$@"
+        exit 0
+    fi
 fi
 
 # Localization was overwritten by an IDE update. Detect UI language.
@@ -167,9 +295,12 @@ if [ "$ACTION" = "github" ] || [ "$ACTION" = "compat" ]; then
         exit 0
     fi
     rm -f "$TMP_SH"
-elif [ "$CHECK_ONLY" -eq 1 ]; then
-    exit 0
 fi
 
-launch_app "$APP_TARGET" "$@"
+VER_KEY="$(get_app_version_key)"
+set_dismissed "$VER_KEY"
+
+if [ "$MODE_PASSIVE" -eq 0 ] || ! is_app_running; then
+    launch_app "$APP_TARGET" "$@"
+fi
 exit 0

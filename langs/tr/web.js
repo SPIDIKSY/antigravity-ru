@@ -2571,7 +2571,83 @@
   "Send Message": "Mesaj gönder",
   "Voice recording is unavailable while the Chief of Staff mic is on": "Asistan mikrofonu açıkken ses kaydı kullanılamaz",
   "Select Model to Send Message": "Mesaj göndermek için model seçin",
-  "Select a model using the model selector in the input box": "Giriş kutusundaki model seçiciden bir model seçin"
+  "Select a model using the model selector in the input box": "Giriş kutusundaki model seçiciden bir model seçin",
+  "Resolve / Return to Inbox": "Çöz / Gelen Kutusuna Döndür",
+  "Rewind": "Geri Sar",
+  "We couldn't load your available plans. Please try again.": "Mevcut planlarınız yüklenemedi. Lütfen tekrar deneyin.",
+  "Scroll to Top": "Başa Dön",
+  "Plugins are disabled by your organization. Built-in plugins remain active.": "Eklentiler kuruluşunuz tarafından devre dışı bırakıldı. Yerleşik eklentiler etkin kalır.",
+  "Daily voice dictation limit reached. Try again later.": "Günlük sesli dikte sınırına ulaşıldı. Daha sonra tekrar deneyin.",
+  "Insert emoji": "Emoji ekle",
+  "Pick an emoji": "Emoji seç",
+  "Pressing Space": "Boşluk tuşuna basınca",
+  "Scrolling up": "Yukarı kaydırılıyor",
+  "Scrolling left": "Sola kaydırılıyor",
+  "Scrolling right": "Sağa kaydırılıyor",
+  "Browser is disabled by administrator": "Tarayıcı yönetici tarafından devre dışı bırakıldı",
+  "Local Chrome": "Yerel Chrome",
+  "Workspace Browser": "Çalışma Alanı Tarayıcısı",
+  "Open any web app or dev server in an isolated browser tab shared with the agent.": "Herhangi bir web uygulamasını veya geliştirme sunucusunu ajanla paylaşılan yalıtılmış bir sekmede açın.",
+  "Shared control": "Paylaşılan kontrol",
+  "Open and control tabs from your own Chrome with your sign-ins, security key, and Split View.": "Oturumlarınız, güvenlik anahtarınız ve Bölünmüş Görünüm ile kendi Chrome'unuzdan sekmeleri açın ve yönetin.",
+  "Your Chrome tabs": "Chrome Sekmeleriniz",
+  "Enter a URL above to open a tab here, attach an open tab from this window, or place it side-by-side with Split View.": "Burada bir sekme açmak, bu pencereden açık bir sekme eklemek veya Bölünmüş Görünüm ile yan yana yerleştirmek için yukarıya bir URL girin.",
+  "Manage workspace agent settings and permissions.": "Çalışma alanı ajan ayarlarını ve izinlerini yönetin.",
+  "Manage project agent settings and permissions.": "Proje ajan ayarlarını ve izinlerini yönetin.",
+  "Manage workspace settings.": "Çalışma alanı ayarlarını yönetin.",
+  "Manage project settings.": "Proje ayarlarını yönetin.",
+  "Remote skill storage limit reached.": "Uzak beceri depolama sınırına ulaşıldı.",
+  "Too many environments created recently": "Yakın zamanda çok fazla ortam oluşturuldu",
+  "Hosted remote agents are disabled by your organization administrator.": "Barındırılan uzak ajanlar kuruluş yöneticiniz tarafından devre dışı bırakıldı.",
+  "This service is disabled by your organization administrator.": "Bu hizmet kuruluş yöneticiniz tarafından devre dışı bırakıldı.",
+  "Unable to verify organization policy": "Kuruluş politikası doğrulanamadı",
+  "No models are enabled by your organization policy. Contact your administrator to allow models.": "Kuruluş politikanız tarafından etkinleştirilen model yok. Modellere izin verilmesi için yöneticinizle iletişime geçin.",
+  "Code search is only available for local workspaces.": "Kod araması yalnızca yerel çalışma alanları için kullanılabilir.",
+  "URL cannot open in preview pane": "URL önizleme bölmesinde açılamıyor",
+  "Failed to reorder queued messages": "Sıradaki mesajlar yeniden sıralanamadı",
+  "Watch live": "Canlı izle",
+  "Open the Swarm UI": "Swarm arayüzünü aç",
+  "Pending message cancelled": "Bekleyen mesaj iptal edildi",
+  "Added customizations are available on your next message": "Eklenen özelleştirmeler bir sonraki mesajınızda kullanılabilir",
+  "Available on your next message": "Bir sonraki mesajınızda kullanılabilir",
+  "Installed plugins sync across your desktop and remote sessions.": "Yüklü eklentiler masaüstü ve uzak oturumlarınız arasında eşitlenir.",
+  "Conversation Link": "Konuşma Bağlantısı",
+  "Link copied": "Bağlantı kopyalandı",
+  "Shared team agent": "Paylaşılan ekip ajanı",
+  "Image and media attachments are not supported with /btw in remote conversations": "Uzak konuşmalarda /btw ile görsel ve medya ekleri desteklenmez",
+  "Choose model": "Model seç",
+  "About thinking effort": "Düşünme çabası hakkında",
+  "Out of quota": "Kota tükendi",
+  "Reorder": "Yeniden sırala",
+  "Message subagent": "Alt ajana mesaj gönder",
+  "Side question message": "Yan soru mesajı",
+  "Ask a side question": "Yan soru sor",
+  "Opens the New Conversation screen for this workspace": "Bu çalışma alanı için Yeni Konuşma ekranını açar",
+  "Opens the New Conversation screen for this project": "Bu proje için Yeni Konuşma ekranını açar",
+  "Expand Plugins": "Eklentileri Genişlet",
+  "Collapse Plugins": "Eklentileri Daralt",
+  "Plugins Options": "Eklenti Seçenekleri",
+  "Select ABFS Workspace (Beta)": "ABFS Çalışma Alanı Seç (Beta)",
+  "Create ABFS Workspace (Beta)": "ABFS Çalışma Alanı Oluştur (Beta)",
+  "Accept an invitation to add the project to your sidebar.": "Projeyi kenar çubuğunuza eklemek için bir daveti kabul edin.",
+  "Close project invitations popover": "Proje davetleri penceresini kapat",
+  "Admin": "Yönetici",
+  "Workspace archived": "Çalışma alanı arşivlendi",
+  "Project archived": "Proje arşivlendi",
+  "Failed to archive workspace": "Çalışma alanı arşivlenemedi",
+  "Failed to archive project": "Proje arşivlenemedi",
+  "Remove this conversation from its workspace?": "Bu konuşma çalışma alanından kaldırılsın mı?",
+  "Remove this conversation from its project?": "Bu konuşma projesinden kaldırılsın mı?",
+  "Unmute Tab": "Sekmenin Sesini Aç",
+  "Mute Tab": "Sekmeyi Sessize Al",
+  "Unmute tab": "Sekmenin sesini aç",
+  "Mute tab": "Sekmeyi sessize al",
+  "Browser is working": "Tarayıcı çalışıyor",
+  "No active browser session": "Etkin tarayıcı oturumu yok",
+  "Signed in to Gemini Enterprise": "Gemini Enterprise oturumu açıldı",
+  "Signed in with Google": "Google ile oturum açıldı",
+  "You can close this tab and return to your IDE.": "Bu sekmeyi kapatıp IDE'nize dönebilirsiniz.",
+  "The conversation was compacted to fit within the context window.": "Konuşma, bağlam penceresine sığacak şekilde sıkıştırıldı."
 };
 
   function formatTime(str) {
@@ -2641,6 +2717,74 @@
   };
 
   const RULES = [
+    {
+      regex: /^Rewind to before (.+)$/,
+      replace: function (m) { return "Şundan öncesine geri sar: " + m[1]; }
+    },
+    {
+      regex: /^Choose model for (.+)$/,
+      replace: function (m) { return "Şunun için model seç: " + m[1]; }
+    },
+    {
+      regex: /^Thinking effort for (.+)$/,
+      replace: function (m) { return "Şunun için düşünme çabası: " + m[1]; }
+    },
+    {
+      regex: /^Models for (.+)$/,
+      replace: function (m) { return "Şunun için modeller: " + m[1]; }
+    },
+    {
+      regex: /^Detached at (.+)$/,
+      replace: function (m) { return "Şurada ayrıldı: " + m[1]; }
+    },
+    {
+      regex: /^Checked out in (.+)$/,
+      replace: function (m) { return "Şurada kontrol edildi: " + m[1]; }
+    },
+    {
+      regex: /^Moved queued message to position (.+)$/,
+      replace: function (m) { return "Sıradaki mesaj şu konuma taşındı: " + m[1]; }
+    },
+    {
+      regex: /^Could not open folder:\s*(.+)$/,
+      replace: function (m) { return "Klasör açılamadı: " + m[1]; }
+    },
+    {
+      regex: /^Failed to load MCP servers:\s*(.+)$/,
+      replace: function (m) { return "MCP sunucuları yüklenemedi: " + m[1]; }
+    },
+    {
+      regex: /^Failed to add server:\s*(.+)$/,
+      replace: function (m) { return "Sunucu eklenemedi: " + m[1]; }
+    },
+    {
+      regex: /^Failed to start sign-in to (.+)$/,
+      replace: function (m) { return "Oturum açma başlatılamadı: " + m[1]; }
+    },
+    {
+      regex: /^Failed to remove (.+)$/,
+      replace: function (m) { return "Kaldırılamadı: " + m[1]; }
+    },
+    {
+      regex: /^Cancel sending message:\s*(.+)$/,
+      replace: function (m) { return "Mesaj göndermeyi iptal et: " + m[1]; }
+    },
+    {
+      regex: /^Where the agent runs, current:\s*(.+)$/,
+      replace: function (m) { return "Ajanın çalıştığı yer, mevcut: " + m[1]; }
+    },
+    {
+      regex: /^Remove context from (.+)$/,
+      replace: function (m) { return "Şuradan bağlamı kaldır: " + m[1]; }
+    },
+    {
+      regex: /^Back to modes, choose model for (.+)$/,
+      replace: function (m) { return "Modlara dön, şunun için model seç: " + m[1]; }
+    },
+    {
+      regex: /^Sort and filter conversations \((.+)\)$/,
+      replace: function (m) { return "Konuşmaları sırala ve filtrele (" + m[1] + ")"; }
+    },
       // --- HTTP Errors & Status Codes (400, etc.) ---
       {
         regex: /^HTTP ERROR\s*(\d+)$/i,
