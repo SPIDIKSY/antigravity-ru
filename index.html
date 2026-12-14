@@ -33,7 +33,7 @@
     "description": "Open-source локализатор и русификатор Google Antigravity 2 на 13 языков для Windows, macOS и Linux с автообновлением переводов внутри IDE.",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "Windows, macOS, Linux",
-    "softwareVersion": "2.38.0",
+    "softwareVersion": "2.40.0",
     "url": "https://spidiksy.github.io/antigravity-ru/",
     "downloadUrl": "https://github.com/SPIDIKSY/antigravity-ru",
     "license": "https://opensource.org/licenses/MIT",
@@ -515,6 +515,12 @@
       margin: 12px 2px 0;
       color: var(--muted);
       font-size: 0.86rem;
+      line-height: 1.6;
+    }
+
+    .cmd-note strong {
+      color: var(--text);
+      font-weight: 500;
     }
 
     .cmd-note code {
@@ -800,7 +806,7 @@
         <span>Antigravity 2 Localizer</span>
         <span class="badge" id="version-badge" title="Current supported version">
           <span class="badge-dot" aria-hidden="true"></span>
-          <span>v<span id="version-text">2.38.0</span></span>
+          <span>v<span id="version-text">2.40.0</span></span>
         </span>
       </a>
       <nav class="nav-actions" aria-label="Project links">
@@ -897,7 +903,7 @@
                 </div>
                 <button type="button" class="copy-btn" data-copy-target="cmd-win" data-i18n="copy">Скопировать</button>
               </div>
-              <p class="cmd-note" data-i18n-html="noteWin">Интерактивное меню установки, переключения между 13 языками и отката на английский. Для прямого выбора языка добавьте <code>-Lang ru</code>.</p>
+              <p class="cmd-note" data-i18n-html="noteWin">Интерактивное меню установки, переключения между 13 языками и отката на английский. Для прямого выбора языка добавьте <code>-Lang ru</code>.<br><strong>Особенности:</strong> права администратора не требуются, резервная копия создаётся автоматически, проекты, чаты и API-ключи не затрагиваются.</p>
             </div>
 
             <div class="tab-panel" role="tabpanel" id="panel-mac" aria-labelledby="tab-mac" hidden>
@@ -908,7 +914,7 @@
                 </div>
                 <button type="button" class="copy-btn" data-copy-target="cmd-mac" data-i18n="copy">Скопировать</button>
               </div>
-              <p class="cmd-note" data-i18n-html="noteMac">Поддерживаются Intel (<code>x86_64</code>) и Apple Silicon (<code>arm64</code>). При запросе macOS разрешите доступ в разделе «Управление приложениями».</p>
+              <p class="cmd-note" data-i18n-html="noteMac">Поддерживаются Intel (<code>x86_64</code>) и Apple Silicon (<code>arm64</code>).<br><strong>Ограничения и особенности:</strong> может потребоваться пароль администратора Mac для <code>sudo</code> (символы при вводе скрыты). Если macOS блокирует изменение приложения — откройте «Системные настройки → Конфиденциальность и безопасность → Управление приложениями» и включите Terminal. После патча бандл переподписывается локально (<code>codesign</code>), поэтому macOS может повторно запросить системные разрешения для Antigravity.</p>
             </div>
 
             <div class="tab-panel" role="tabpanel" id="panel-linux" aria-labelledby="tab-linux" hidden>
@@ -919,7 +925,7 @@
                 </div>
                 <button type="button" class="copy-btn" data-copy-target="cmd-linux" data-i18n="copy">Скопировать</button>
               </div>
-              <p class="cmd-note" data-i18n-html="noteLinux">Поддерживаются <code>x64</code> и <code>arm64</code> (официальный <code>.tar.gz</code>). Для нестандартного пути передайте <code>--app-dir /путь/к/Antigravity</code>.</p>
+              <p class="cmd-note" data-i18n-html="noteLinux">Поддерживаются <code>x64</code> и <code>arm64</code> (официальный <code>.tar.gz</code>). Для нестандартного пути передайте <code>--app-dir /путь/к/Antigravity</code>.<br><strong>Ограничение:</strong> пакеты Snap и Flatpak доступны только для чтения и не поддерживаются.</p>
             </div>
           </div>
         </div>
@@ -1089,9 +1095,9 @@
           "installSub": "Выберите операционную систему, скопируйте команду и запустите в терминале. Язык определится автоматически или через меню.",
           "copy": "Скопировать",
           "copied": "Скопировано",
-          "noteWin": "Интерактивное меню установки, переключения между 13 языками и отката на английский. Для прямого выбора языка добавьте <code>-Lang ru</code>.",
-          "noteMac": "Поддерживаются Intel (<code>x86_64</code>) и Apple Silicon (<code>arm64</code>). При запросе macOS разрешите доступ в разделе «Управление приложениями».",
-          "noteLinux": "Поддерживаются <code>x64</code> и <code>arm64</code> (официальный <code>.tar.gz</code>). Для нестандартного пути передайте <code>--app-dir /путь/к/Antigravity</code>.",
+          "noteWin": "Интерактивное меню установки, переключения между 13 языками и отката на английский. Для прямого выбора языка добавьте <code>-Lang ru</code>.<br><strong>Особенности:</strong> права администратора не требуются, резервная копия создаётся автоматически, проекты, чаты и API-ключи не затрагиваются.",
+          "noteMac": "Поддерживаются Intel (<code>x86_64</code>) и Apple Silicon (<code>arm64</code>).<br><strong>Ограничения и особенности:</strong> может потребоваться пароль администратора Mac для <code>sudo</code> (символы при вводе скрыты). Если macOS блокирует изменение приложения — откройте «Системные настройки → Конфиденциальность и безопасность → Управление приложениями» и включите Terminal. После патча бандл переподписывается локально (<code>codesign</code>), поэтому macOS может повторно запросить системные разрешения для Antigravity.",
+          "noteLinux": "Поддерживаются <code>x64</code> и <code>arm64</code> (официальный <code>.tar.gz</code>). Для нестандартного пути передайте <code>--app-dir /путь/к/Antigravity</code>.<br><strong>Ограничение:</strong> пакеты Snap и Flatpak доступны только для чтения и не поддерживаются.",
           "langsTitle": "13 поддерживаемых языков",
           "langsSub": "Начиная с версии 2.37.0 скачивается только движок и выбранный языковой пакет. Переключение доступно без переустановки.",
           "featTitle": "Ключевые возможности",
@@ -1138,9 +1144,9 @@
           "installSub": "Select your OS, copy the command, and run it in your terminal. Your system language is detected automatically.",
           "copy": "Copy",
           "copied": "Copied",
-          "noteWin": "Interactive menu for installation, switching across 13 languages, or restoring English. Add <code>-Lang en</code> / <code>-Lang ru</code> for direct selection.",
-          "noteMac": "Supports Intel (<code>x86_64</code>) and Apple Silicon (<code>arm64</code>). Grant App Management permission when macOS prompts.",
-          "noteLinux": "Supports <code>x64</code> and <code>arm64</code> (official <code>.tar.gz</code>). Pass <code>--app-dir /path/to/Antigravity</code> for custom paths.",
+          "noteWin": "Interactive menu for installation, switching across 13 languages, or restoring English. Add <code>-Lang en</code> / <code>-Lang ru</code> for direct selection.<br><strong>Notes:</strong> no admin rights required, backups are created automatically, and your projects, chats, and API keys stay untouched.",
+          "noteMac": "Supports Intel (<code>x86_64</code>) and Apple Silicon (<code>arm64</code>).<br><strong>Limitations &amp; notes:</strong> may ask for your Mac admin password for <code>sudo</code> (typed characters are hidden). If macOS blocks app modification, open System Settings → Privacy &amp; Security → App Management and enable Terminal. The app bundle is locally re-signed (<code>codesign</code>) after patching, so macOS may re-prompt for Antigravity permissions.",
+          "noteLinux": "Supports <code>x64</code> and <code>arm64</code> (official <code>.tar.gz</code>). Pass <code>--app-dir /path/to/Antigravity</code> for custom paths.<br><strong>Limitation:</strong> Snap and Flatpak packages are read-only and not supported.",
           "langsTitle": "13 supported languages",
           "langsSub": "Starting from v2.37.0 only the engine and your chosen language pack are downloaded. Switch languages anytime without reinstalling.",
           "featTitle": "Key features",
@@ -1187,9 +1193,9 @@
           "installSub": "选择您的操作系统，复制命令并在终端中运行，系统语言将自动识别。",
           "copy": "复制",
           "copied": "已复制",
-          "noteWin": "支持交互式安装、切换 13 种语言以及恢复原版英文。可直接附加 <code>-Lang zh-CN</code> 指定语言。",
-          "noteMac": "支持 Intel (<code>x86_64</code>) 与 Apple Silicon (<code>arm64</code>)。请在 macOS 提示时允许“应用程序管理”权限。",
-          "noteLinux": "支持 <code>x64</code> 与 <code>arm64</code>。如需指定路径，请使用 <code>--app-dir /path/to/Antigravity</code>。",
+          "noteWin": "支持交互式安装、切换 13 种语言以及恢复原版英文。可直接附加 <code>-Lang zh-CN</code> 指定语言。<br><strong>说明：</strong>无需管理员权限，自动创建备份，不会影响项目、聊天记录和 API 密钥。",
+          "noteMac": "支持 Intel (<code>x86_64</code>) 与 Apple Silicon (<code>arm64</code>)。<br><strong>限制与说明：</strong>可能需要输入 Mac 管理员密码用于 <code>sudo</code>（输入时不显示字符）。若 macOS 拦截应用修改，请前往“系统设置 → 隐私与安全性 → 应用程序管理”启用 Terminal。修补后会在本地重新签名（<code>codesign</code>），macOS 可能会重新请求 Antigravity 的系统权限。",
+          "noteLinux": "支持 <code>x64</code> 与 <code>arm64</code>。如需指定路径，请使用 <code>--app-dir /path/to/Antigravity</code>。<br><strong>限制：</strong>Snap 和 Flatpak 软件包为只读，暂不支持。",
           "langsTitle": "支持 13 种语言",
           "langsSub": "从 2.37.0 版本起仅下载引擎和所选语言包，无需重装即可随时切换语言。",
           "featTitle": "核心功能",
@@ -1236,9 +1242,9 @@
           "installSub": "選擇您的作業系統，複製指令並在終端機執行，系統語言將自動偵測。",
           "copy": "複製",
           "copied": "已複製",
-          "noteWin": "支援互動式安裝、切換 13 種語言及還原英文原版。可附加 <code>-Lang zh-TW</code> 直接指定語言。",
-          "noteMac": "支援 Intel (<code>x86_64</code>) 與 Apple Silicon (<code>arm64</code>)。macOS 提示時請允許「應用程式管理」權限。",
-          "noteLinux": "支援 <code>x64</code> 與 <code>arm64</code>。若需自訂路徑請加上 <code>--app-dir /path/to/Antigravity</code>。",
+          "noteWin": "支援互動式安裝、切換 13 種語言及還原英文原版。可附加 <code>-Lang zh-TW</code> 直接指定語言。<br><strong>說明：</strong>無需管理員權限，會自動建立備份，不影響專案、對話與 API 金鑰。",
+          "noteMac": "支援 Intel (<code>x86_64</code>) 與 Apple Silicon (<code>arm64</code>)。<br><strong>限制與說明：</strong>可能需要輸入 Mac 管理員密碼用於 <code>sudo</code>（輸入時不顯示字元）。若 macOS 封鎖修改應用程式，請開啟「系統設定 → 隱私權與安全性 → 應用程式管理」並啟用 Terminal。修補後會於本機重新簽署（<code>codesign</code>），macOS 可能會重新詢問 Antigravity 權限。",
+          "noteLinux": "支援 <code>x64</code> 與 <code>arm64</code>。若需自訂路徑請加上 <code>--app-dir /path/to/Antigravity</code>。<br><strong>限制：</strong>Snap 與 Flatpak 套件為唯讀格式，不支援。",
           "langsTitle": "支援 13 種語言",
           "langsSub": "自 2.37.0 起僅下載核心引擎與所選語言包，無需重新安裝即可切換。",
           "featTitle": "核心功能",
@@ -1285,9 +1291,9 @@
           "installSub": "Оберіть ОС, скопіюйте команду та запустіть у терміналі. Мова визначиться автоматично.",
           "copy": "Копіювати",
           "copied": "Скопійовано",
-          "noteWin": "Інтерактивне меню для встановлення, вибору з 13 мов і повернення англійської. Додайте <code>-Lang uk</code> для прямого вибору.",
-          "noteMac": "Підтримуються Intel (<code>x86_64</code>) та Apple Silicon (<code>arm64</code>).",
-          "noteLinux": "Підтримуються <code>x64</code> та <code>arm64</code>. Для власного шляху передайте <code>--app-dir /шлях</code>.",
+          "noteWin": "Інтерактивне меню для встановлення, вибору з 13 мов і повернення англійської. Додайте <code>-Lang uk</code> для прямого вибору.<br><strong>Особливості:</strong> права адміністратора не потрібні, резервна копія створюється автоматично, проєкти, чати й API-ключі не зачіпаються.",
+          "noteMac": "Підтримуються Intel (<code>x86_64</code>) та Apple Silicon (<code>arm64</code>).<br><strong>Обмеження та особливості:</strong> може знадобитися пароль адміністратора Mac для <code>sudo</code> (символи під час введення приховані). Якщо macOS блокує зміну додатка — відкрийте «Системні параметри → Приватність і безпека → Керування додатками» та увімкніть Terminal. Після патчу бандл перепідписується локально (<code>codesign</code>), тому macOS може повторно запитати дозволи для Antigravity.",
+          "noteLinux": "Підтримуються <code>x64</code> та <code>arm64</code>. Для власного шляху передайте <code>--app-dir /шлях</code>.<br><strong>Обмеження:</strong> пакети Snap і Flatpak доступні лише для читання й не підтримуються.",
           "langsTitle": "13 підтримуваних мов",
           "langsSub": "Починаючи з 2.37.0 завантажується лише рушій та обраний мовний пакет.",
           "featTitle": "Основні можливості",
@@ -1334,9 +1340,9 @@
           "installSub": "Выберыце АС, скапіруйце каманду і запусціце ў тэрмінале.",
           "copy": "Скапіраваць",
           "copied": "Скапіравана",
-          "noteWin": "Інтэрактыўнае меню для 13 моў і вяртання англійскай. Дадайце <code>-Lang be</code> для прамога выбару.",
-          "noteMac": "Падтрымліваюцца Intel (<code>x86_64</code>) і Apple Silicon (<code>arm64</code>).",
-          "noteLinux": "Падтрымліваюцца <code>x64</code> і <code>arm64</code>. Для свайго шляху дадайце <code>--app-dir /шлях</code>.",
+          "noteWin": "Інтэрактыўнае меню для 13 моў і вяртання англійскай. Дадайце <code>-Lang be</code> для прамога выбару.<br><strong>Асаблівасці:</strong> правы адміністратара не патрэбныя, рэзервовая копія ствараецца аўтаматычна, праекты, чаты і API-ключы не закранаюцца.",
+          "noteMac": "Падтрымліваюцца Intel (<code>x86_64</code>) і Apple Silicon (<code>arm64</code>).<br><strong>Абмежаванні і асаблівасці:</strong> можа спатрэбіцца пароль адміністратара Mac для <code>sudo</code> (сімвалы пры ўводзе схаваныя). Калі macOS блакуе змену праграмы — адкрыйце «Сістэмныя налады → Прыватнасць і бяспека → Кіраванне праграмамі» і ўключыце Terminal. Пасля патчу бандл перападпісваецца лакальна (<code>codesign</code>), таму macOS можа паўторна запытаць дазволы для Antigravity.",
+          "noteLinux": "Падтрымліваюцца <code>x64</code> і <code>arm64</code>. Для свайго шляху дадайце <code>--app-dir /шлях</code>.<br><strong>Абмежаванне:</strong> пакеты Snap і Flatpak даступныя толькі для чытання і не падтрымліваюцца.",
           "langsTitle": "13 моў падтрымкі",
           "langsSub": "З версіі 2.37.0 спампоўваецца толькі рухавік і абраны моўны пакет.",
           "featTitle": "Асноўныя магчымасці",
@@ -1383,9 +1389,9 @@
           "installSub": "Elige tu sistema operativo, copia el comando y ejecútalo en la terminal.",
           "copy": "Copiar",
           "copied": "Copiado",
-          "noteWin": "Menú interactivo para instalar, cambiar entre 13 idiomas o restaurar el inglés. Añade <code>-Lang es</code>.",
-          "noteMac": "Compatible con Intel (<code>x86_64</code>) y Apple Silicon (<code>arm64</code>).",
-          "noteLinux": "Compatible con <code>x64</code> y <code>arm64</code>. Usa <code>--app-dir /ruta</code> para rutas personalizadas.",
+          "noteWin": "Menú interactivo para instalar, cambiar entre 13 idiomas o restaurar el inglés. Añade <code>-Lang es</code>.<br><strong>Notas:</strong> no requiere permisos de administrador, crea copias de seguridad automáticamente y no toca proyectos, chats ni claves API.",
+          "noteMac": "Compatible con Intel (<code>x86_64</code>) y Apple Silicon (<code>arm64</code>).<br><strong>Limitaciones y notas:</strong> puede pedir la contraseña de administrador del Mac para <code>sudo</code> (los caracteres no se muestran). Si macOS bloquea la modificación, abre «Ajustes del Sistema → Privacidad y seguridad → Gestión de apps» y activa Terminal. Tras el parche, el paquete se refirma localmente (<code>codesign</code>), por lo que macOS puede volver a pedir permisos para Antigravity.",
+          "noteLinux": "Compatible con <code>x64</code> y <code>arm64</code>. Usa <code>--app-dir /ruta</code> para rutas personalizadas.<br><strong>Limitación:</strong> los paquetes Snap y Flatpak son de solo lectura y no son compatibles.",
           "langsTitle": "13 idiomas disponibles",
           "langsSub": "Desde la versión 2.37.0 solo se descarga el motor y el paquete de idioma elegido.",
           "featTitle": "Características principales",
@@ -1432,9 +1438,9 @@
           "installSub": "Escolha seu sistema operacional, copie o comando e execute no terminal.",
           "copy": "Copiar",
           "copied": "Copiado",
-          "noteWin": "Menu interativo para instalar, alternar entre 13 idiomas ou restaurar o inglês. Adicione <code>-Lang pt-BR</code>.",
-          "noteMac": "Suporte para Intel (<code>x86_64</code>) e Apple Silicon (<code>arm64</code>).",
-          "noteLinux": "Suporte para <code>x64</code> e <code>arm64</code>. Use <code>--app-dir /caminho</code> para pastas personalizadas.",
+          "noteWin": "Menu interativo para instalar, alternar entre 13 idiomas ou restaurar o inglês. Adicione <code>-Lang pt-BR</code>.<br><strong>Notas:</strong> não exige privilégios de administrador, faz backup automático e não altera projetos, chats nem chaves de API.",
+          "noteMac": "Suporte para Intel (<code>x86_64</code>) e Apple Silicon (<code>arm64</code>).<br><strong>Limitações e notas:</strong> pode solicitar a senha de administrador do Mac para <code>sudo</code> (os caracteres ficam ocultos). Se o macOS bloquear a alteração, abra «Ajustes do Sistema → Privacidade e Segurança → Gerenciamento de Apps» e ative o Terminal. Após o patch, o pacote é reassinado localmente (<code>codesign</code>), então o macOS pode pedir permissões do Antigravity novamente.",
+          "noteLinux": "Suporte para <code>x64</code> e <code>arm64</code>. Use <code>--app-dir /caminho</code> para pastas personalizadas.<br><strong>Limitação:</strong> pacotes Snap e Flatpak são somente leitura e não são suportados.",
           "langsTitle": "13 idiomas suportados",
           "langsSub": "A partir da versão 2.37.0, apenas o motor e o pacote de idioma escolhido são baixados.",
           "featTitle": "Principais recursos",
@@ -1481,9 +1487,9 @@
           "installSub": "Betriebssystem wählen, Befehl kopieren und im Terminal ausführen.",
           "copy": "Kopieren",
           "copied": "Kopiert",
-          "noteWin": "Interaktives Menü für 13 Sprachen und Zurücksetzen auf Englisch. Füge <code>-Lang de</code> für Direktauswahl hinzu.",
-          "noteMac": "Unterstützt Intel (<code>x86_64</code>) und Apple Silicon (<code>arm64</code>).",
-          "noteLinux": "Unterstützt <code>x64</code> und <code>arm64</code>. Nutze <code>--app-dir /pfad</code> für eigene Pfade.",
+          "noteWin": "Interaktives Menü für 13 Sprachen und Zurücksetzen auf Englisch. Füge <code>-Lang de</code> für Direktauswahl hinzu.<br><strong>Hinweise:</strong> keine Adminrechte nötig, automatisches Backup, Projekte, Chats und API-Keys bleiben unberührt.",
+          "noteMac": "Unterstützt Intel (<code>x86_64</code>) und Apple Silicon (<code>arm64</code>).<br><strong>Hinweise &amp; Einschränkungen:</strong> fragt ggf. nach dem Mac-Admin-Passwort für <code>sudo</code> (Eingabe wird nicht angezeigt). Falls macOS die Änderung blockiert, aktiviere Terminal unter «Systemeinstellungen → Datenschutz &amp; Sicherheit → App-Verwaltung». Nach dem Patch wird das Bundle lokal neu signiert (<code>codesign</code>), sodass macOS Berechtigungen für Antigravity erneut abfragen kann.",
+          "noteLinux": "Unterstützt <code>x64</code> und <code>arm64</code>. Nutze <code>--app-dir /pfad</code> für eigene Pfade.<br><strong>Einschränkung:</strong> Snap- und Flatpak-Pakete sind schreibgeschützt und werden nicht unterstützt.",
           "langsTitle": "13 unterstützte Sprachen",
           "langsSub": "Ab v2.37.0 werden nur noch Engine und das gewählte Sprachpaket heruntergeladen.",
           "featTitle": "Hauptfunktionen",
@@ -1530,9 +1536,9 @@
           "installSub": "Choisissez votre système, copiez la commande et lancez-la dans votre terminal.",
           "copy": "Copier",
           "copied": "Copié",
-          "noteWin": "Menu interactif pour installer, changer parmi 13 langues ou restaurer l’anglais. Ajoutez <code>-Lang fr</code>.",
-          "noteMac": "Compatible Intel (<code>x86_64</code>) et Apple Silicon (<code>arm64</code>).",
-          "noteLinux": "Compatible <code>x64</code> et <code>arm64</code>. Utilisez <code>--app-dir /chemin</code> si besoin.",
+          "noteWin": "Menu interactif pour installer, changer parmi 13 langues ou restaurer l’anglais. Ajoutez <code>-Lang fr</code>.<br><strong>Remarques :</strong> aucun droit administrateur requis, sauvegarde automatique, vos projets, discussions et clés API restent intacts.",
+          "noteMac": "Compatible Intel (<code>x86_64</code>) et Apple Silicon (<code>arm64</code>).<br><strong>Limites et remarques :</strong> le mot de passe administrateur Mac peut être demandé pour <code>sudo</code> (saisie masquée). Si macOS bloque la modification, ouvrez « Réglages Système → Confidentialité et sécurité → Gestion des apps » et autorisez Terminal. Après le patch, le paquet est resigné localement (<code>codesign</code>) : macOS peut redemander les autorisations pour Antigravity.",
+          "noteLinux": "Compatible <code>x64</code> et <code>arm64</code>. Utilisez <code>--app-dir /chemin</code> si besoin.<br><strong>Limitation :</strong> les paquets Snap et Flatpak sont en lecture seule et ne sont pas pris en charge.",
           "langsTitle": "13 langues prises en charge",
           "langsSub": "Depuis la v2.37.0, seuls le moteur et le pack de langue choisi sont téléchargés.",
           "featTitle": "Fonctionnalités clés",
@@ -1579,9 +1585,9 @@
           "installSub": "OSを選んでコマンドをコピーし、ターミナルで実行してください。言語は自動判定されます。",
           "copy": "コピー",
           "copied": "コピー済み",
-          "noteWin": "13言語の切り替えや英語への復元メニュー付き。<code>-Lang ja</code> で直接指定できます。",
-          "noteMac": "Intel (<code>x86_64</code>) と Apple Silicon (<code>arm64</code>) に対応しています。",
-          "noteLinux": "<code>x64</code> と <code>arm64</code> に対応。カスタムパスには <code>--app-dir /path</code> を指定してください。",
+          "noteWin": "13言語の切り替えや英語への復元メニュー付き。<code>-Lang ja</code> で直接指定できます。<br><strong>補足：</strong>管理者権限は不要で、自動バックアップを作成し、プロジェクト・チャット・APIキーは変更されません。",
+          "noteMac": "Intel (<code>x86_64</code>) と Apple Silicon (<code>arm64</code>) に対応しています。<br><strong>制限と補足：</strong><code>sudo</code> のため Mac の管理者パスワードを求められる場合があります（入力は非表示）。macOS に変更をブロックされた場合は「システム設定 → プライバシーとセキュリティ → アプリケーション管理」で Terminal を許可してください。パッチ後はローカルで再署名（<code>codesign</code>）されるため、macOS が Antigravity の権限を再度求める場合があります。",
+          "noteLinux": "<code>x64</code> と <code>arm64</code> に対応。カスタムパスには <code>--app-dir /path</code> を指定してください。<br><strong>制限：</strong>Snap および Flatpak パッケージは読み取り専用のため非対応です。",
           "langsTitle": "13の対応言語",
           "langsSub": "v2.37.0 以降はエンジンと選択した言語パックのみをダウンロードします。",
           "featTitle": "主な機能",
@@ -1628,9 +1634,9 @@
           "installSub": "운영체제를 선택하고 명령어를 복사해 터미널에서 실행하세요. 시스템 언어가 자동 감지됩니다.",
           "copy": "복사",
           "copied": "복사됨",
-          "noteWin": "13개 언어 전환 및 영어 복원 메뉴 지원. <code>-Lang ko</code> 옵션으로 바로 지정할 수 있습니다.",
-          "noteMac": "Intel (<code>x86_64</code>) 및 Apple Silicon (<code>arm64</code>)을 지원합니다.",
-          "noteLinux": "<code>x64</code> 및 <code>arm64</code> 지원. 사용자 지정 경로는 <code>--app-dir /path</code>를 사용하세요.",
+          "noteWin": "13개 언어 전환 및 영어 복원 메뉴 지원. <code>-Lang ko</code> 옵션으로 바로 지정할 수 있습니다.<br><strong>참고:</strong> 관리자 권한이 필요 없으며 자동 백업을 생성하고 프로젝트, 채팅, API 키는 건드리지 않습니다.",
+          "noteMac": "Intel (<code>x86_64</code>) 및 Apple Silicon (<code>arm64</code>)을 지원합니다.<br><strong>제한 및 참고:</strong> <code>sudo</code> 실행 시 Mac 관리자 암호를 요청할 수 있습니다(입력 문자는 표시되지 않음). macOS가 앱 수정을 차단하면 «시스템 설정 → 개인정보 보호 및 보안 → 앱 관리»에서 Terminal을 허용하세요. 패치 후 번들이 로컬에서 재서명(<code>codesign</code>)되므로 macOS가 Antigravity 권한을 다시 요청할 수 있습니다.",
+          "noteLinux": "<code>x64</code> 및 <code>arm64</code> 지원. 사용자 지정 경로는 <code>--app-dir /path</code>를 사용하세요.<br><strong>제한:</strong> Snap 및 Flatpak 패키지는 읽기 전용이므로 지원되지 않습니다.",
           "langsTitle": "13개 지원 언어",
           "langsSub": "v2.37.0부터는 엔진과 선택한 언어 팩만 다운로드되며 재설치 없이 전환할 수 있습니다.",
           "featTitle": "주요 기능",
@@ -1677,9 +1683,9 @@
           "installSub": "İşletim sisteminizi seçin, komutu kopyalayın ve terminalde çalıştırın.",
           "copy": "Kopyala",
           "copied": "Kopyalandı",
-          "noteWin": "13 dil arası geçiş ve İngilizceye dönüş menüsü içerir. Doğrudan seçim için <code>-Lang tr</code> ekleyin.",
-          "noteMac": "Intel (<code>x86_64</code>) ve Apple Silicon (<code>arm64</code>) desteklenir.",
-          "noteLinux": "<code>x64</code> ve <code>arm64</code> desteklenir. Özel yol için <code>--app-dir /yol</code> kullanın.",
+          "noteWin": "13 dil arası geçiş ve İngilizceye dönüş menüsü içerir. Doğrudan seçim için <code>-Lang tr</code> ekleyin.<br><strong>Notlar:</strong> yönetici izni gerekmez, otomatik yedek alınır; projeler, sohbetler ve API anahtarları etkilenmez.",
+          "noteMac": "Intel (<code>x86_64</code>) ve Apple Silicon (<code>arm64</code>) desteklenir.<br><strong>Kısıtlamalar ve notlar:</strong> <code>sudo</code> için Mac yönetici parolası istenebilir (yazılan karakterler gizlenir). macOS değişikliği engellerse «Sistem Ayarları → Gizlilik ve Güvenlik → Uygulama Yönetimi» bölümünden Terminal’e izin verin. Yama sonrası paket yerel olarak yeniden imzalanır (<code>codesign</code>); bu nedenle macOS Antigravity izinlerini yeniden sorabilir.",
+          "noteLinux": "<code>x64</code> ve <code>arm64</code> desteklenir. Özel yol için <code>--app-dir /yol</code> kullanın.<br><strong>Kısıtlama:</strong> Snap ve Flatpak paketleri salt okunurdur ve desteklenmez.",
           "langsTitle": "Desteklenen 13 dil",
           "langsSub": "v2.37.0 itibarıyla yalnızca motor ve seçilen dil paketi indirilir.",
           "featTitle": "Öne çıkan özellikler",
@@ -1726,9 +1732,9 @@
           "installSub": "Wybierz system operacyjny, skopiuj polecenie i uruchom w terminalu.",
           "copy": "Kopiuj",
           "copied": "Skopiowano",
-          "noteWin": "Interaktywne menu dla 13 języków i powrotu do angielskiego. Dodaj <code>-Lang pl</code>.",
-          "noteMac": "Obsługuje Intel (<code>x86_64</code>) i Apple Silicon (<code>arm64</code>).",
-          "noteLinux": "Obsługuje <code>x64</code> i <code>arm64</code>. Dla własnej ścieżki dodaj <code>--app-dir /ścieżka</code>.",
+          "noteWin": "Interaktywne menu dla 13 języków i powrotu do angielskiego. Dodaj <code>-Lang pl</code>.<br><strong>Uwagi:</strong> nie wymaga uprawnień administratora, tworzy automatyczną kopię zapasową i nie narusza projektów, czatów ani kluczy API.",
+          "noteMac": "Obsługuje Intel (<code>x86_64</code>) i Apple Silicon (<code>arm64</code>).<br><strong>Ograniczenia i uwagi:</strong> może poprosić o hasło administratora Mac dla <code>sudo</code> (wpisywane znaki są ukryte). Jeśli macOS blokuje modyfikację, otwórz «Ustawienia systemowe → Prywatność i bezpieczeństwo → Zarządzanie aplikacjami» i włącz Terminal. Po nałożeniu poprawki pakiet jest ponownie podpisywany lokalnie (<code>codesign</code>), więc macOS może ponownie zapytać o uprawnienia dla Antigravity.",
+          "noteLinux": "Obsługuje <code>x64</code> i <code>arm64</code>. Dla własnej ścieżki dodaj <code>--app-dir /ścieżka</code>.<br><strong>Ograniczenie:</strong> pakiety Snap i Flatpak są tylko do odczytu i nie są obsługiwane.",
           "langsTitle": "13 obsługiwanych języków",
           "langsSub": "Od wersji 2.37.0 pobierany jest tylko silnik oraz wybrany pakiet językowy.",
           "featTitle": "Najważniejsze funkcje",

@@ -511,6 +511,21 @@
         '[data-ru-ctx-cache] { font-size: 10.5px; color: var(--muted-foreground); font-variant-numeric: tabular-nums; white-space: nowrap; }',
         '[data-ru-ctx-cache] strong { color: var(--foreground); font-weight: 500; }',
         '[data-ru-ctx-footer] [data-ru-ctx-compact-btn] { width: auto; height: 26px; padding: 0 10px; font-size: 11px; white-space: nowrap; flex-shrink: 0; }',
+        '[data-ru-ctx-bar] { display: flex; width: 100%; height: 6px; border-radius: 999px; overflow: hidden; background: color-mix(in srgb, var(--muted-foreground) 18%, transparent); }',
+        '[data-ru-ctx-bar-seg] { height: 100%; transition: width 0.25s ease; }',
+        '[data-ru-ctx-bar-seg="instr"] { background: #38bdf8; }',
+        '[data-ru-ctx-bar-seg="conv"] { background: #60a5fa; }',
+        '[data-ru-ctx-bar-seg="conv"][data-tone="warn"] { background: #f59e0b; }',
+        '[data-ru-ctx-bar-seg="conv"][data-tone="high"] { background: #f43f5e; }',
+        '@keyframes ruSpin { to { transform: rotate(360deg); } }',
+        '@keyframes ruIndeterminate { 0% { transform: translateX(-100%); } 100% { transform: translateX(300%); } }',
+        '[data-ru-spin] { display: inline-block; width: 11px; height: 11px; border-radius: 999px; border: 1.5px solid currentColor; border-top-color: transparent; animation: ruSpin 0.75s linear infinite; flex-shrink: 0; }',
+        '[data-ru-upd-progress] { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--border) 80%, transparent); background: color-mix(in srgb, var(--secondary) 55%, transparent); }',
+        '[data-ru-upd-progress-row] { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--foreground); }',
+        '[data-ru-upd-progress-left] { display: inline-flex; align-items: center; gap: 7px; min-width: 0; font-weight: 500; }',
+        '[data-ru-upd-progress-time] { font-size: 11px; font-variant-numeric: tabular-nums; color: var(--muted-foreground); flex-shrink: 0; }',
+        '[data-ru-upd-track] { position: relative; width: 100%; height: 4px; border-radius: 999px; overflow: hidden; background: color-mix(in srgb, var(--muted-foreground) 20%, transparent); }',
+        '[data-ru-upd-bar] { width: 38%; height: 100%; border-radius: 999px; background: var(--foreground); animation: ruIndeterminate 1.25s ease-in-out infinite; }',
         '[data-ru-home-card] { width: 100%; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--border) 70%, transparent); background: color-mix(in srgb, var(--card) 92%, transparent); color: var(--foreground); overflow: hidden; box-sizing: border-box; }',
         '[data-ru-home-card-head] { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; }',
         '[data-ru-home-card-title] { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: var(--foreground); min-width: 0; }',
@@ -1279,9 +1294,16 @@
       );
     }
 
-    // Shared update status store for sidebar Update badge and LocalizationSettingsCard
+    // Shared update status & operation store for sidebar Update badge and LocalizationSettingsCard
     let currentUpdateInfo = null;
     const updateListeners = new Set();
+    let currentUpdateOp = {
+      phase: 'idle', // 'idle' | 'checking' | 'installing' | 'restoring' | 'error'
+      statusText: '',
+      errorText: '',
+      startedAt: 0
+    };
+    const updateOpListeners = new Set();
 
     function setSharedUpdateInfo(info) {
       if (!info || typeof info !== 'object') return;
@@ -1289,6 +1311,141 @@
       updateListeners.forEach((fn) => {
         try { fn(currentUpdateInfo); } catch {}
       });
+    }
+
+    function setSharedUpdateOp(patch) {
+      currentUpdateOp = Object.assign({}, currentUpdateOp, patch);
+      updateOpListeners.forEach((fn) => {
+        try { fn(currentUpdateOp); } catch {}
+      });
+    }
+
+    function isUpdateOpBusy(op) {
+      const p = (op || currentUpdateOp).phase;
+      return p === 'checking' || p === 'installing' || p === 'restoring';
+    }
+
+    function formatElapsedSec(startedAt) {
+      if (!startedAt) return '0:00';
+      const sec = Math.max(0, Math.floor((Date.now() - startedAt) / 1000));
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return m + ':' + (s < 10 ? '0' + s : String(s));
+    }
+
+    async function runSharedCheckUpdates(api, fallbackState, m) {
+      if (!api || isUpdateOpBusy()) return;
+      setSharedUpdateOp({
+        phase: 'checking',
+        statusText: m('checking', 'Checking for updates...'),
+        errorText: '',
+        startedAt: Date.now()
+      });
+      try {
+        const res = await api.checkUpdates();
+        if (res && res.ok) {
+          const nextInfo = {
+            update: !!res.update,
+            text: res.text || m('statusUpToDate', 'Language pack is up to date.'),
+            latestVersion: res.latestVersion || (fallbackState && fallbackState.version) || '2.40.0',
+            latestRevision: res.latestRevision || (fallbackState && fallbackState.revision) || 1,
+            releaseUrl: res.releaseUrl || (fallbackState && fallbackState.releaseUrl) || 'https://github.com/SPIDIKSY/antigravity-ru/releases/latest'
+          };
+          setSharedUpdateInfo(nextInfo);
+          setSharedUpdateOp({
+            phase: 'idle',
+            statusText: nextInfo.text,
+            errorText: '',
+            startedAt: 0
+          });
+        } else {
+          setSharedUpdateOp({
+            phase: 'error',
+            statusText: '',
+            errorText: (res && res.error) || m('statusOffline', 'Could not check updates on GitHub.'),
+            startedAt: 0
+          });
+        }
+      } catch (err) {
+        setSharedUpdateOp({
+          phase: 'error',
+          statusText: '',
+          errorText: (err && err.message) || String(err),
+          startedAt: 0
+        });
+      }
+    }
+
+    async function runSharedApplyLang(api, targetLang, m) {
+      if (!api || isUpdateOpBusy()) return;
+      const statusText = m('updating', 'Downloading and validating...');
+      setSharedUpdateOp({
+        phase: 'installing',
+        statusText,
+        errorText: '',
+        startedAt: Date.now()
+      });
+      try {
+        const res = await api.applyLang(targetLang);
+        if (res && !res.ok) {
+          setSharedUpdateOp({
+            phase: 'error',
+            statusText: '',
+            errorText: res.error || 'Error',
+            startedAt: 0
+          });
+        } else if (res && res.ok) {
+          setSharedUpdateOp({
+            phase: 'idle',
+            statusText,
+            errorText: '',
+            startedAt: 0
+          });
+        }
+      } catch (err) {
+        setSharedUpdateOp({
+          phase: 'error',
+          statusText: '',
+          errorText: (err && err.message) || String(err),
+          startedAt: 0
+        });
+      }
+    }
+
+    async function runSharedRestore(api, m) {
+      if (!api || isUpdateOpBusy()) return;
+      const statusText = m('restoring', 'Restoring original English UI...');
+      setSharedUpdateOp({
+        phase: 'restoring',
+        statusText,
+        errorText: '',
+        startedAt: Date.now()
+      });
+      try {
+        const res = await api.restore();
+        if (res && !res.ok) {
+          setSharedUpdateOp({
+            phase: 'error',
+            statusText: '',
+            errorText: res.error || 'Error',
+            startedAt: 0
+          });
+        } else if (res && res.ok) {
+          setSharedUpdateOp({
+            phase: 'idle',
+            statusText,
+            errorText: '',
+            startedAt: 0
+          });
+        }
+      } catch (err) {
+        setSharedUpdateOp({
+          phase: 'error',
+          statusText: '',
+          errorText: (err && err.message) || String(err),
+          startedAt: 0
+        });
+      }
     }
 
     if (typeof window !== 'undefined' && window.antigravityI18n) {
@@ -1313,19 +1470,63 @@
       if (!__UpdateBadgeComp) {
         __UpdateBadgeComp = function SidebarUpdateBadge({ D }) {
           const [info, setInfo] = D.useState(() => currentUpdateInfo);
+          const [op, setOp] = D.useState(() => currentUpdateOp);
+          const [, setTick] = D.useState(0);
 
           D.useEffect(() => {
-            const listener = (next) => setInfo(next);
-            updateListeners.add(listener);
+            const infoListener = (next) => setInfo(next);
+            const opListener = (next) => setOp(next);
+            updateListeners.add(infoListener);
+            updateOpListeners.add(opListener);
             if (currentUpdateInfo) setInfo(currentUpdateInfo);
+            setOp(currentUpdateOp);
             const api = typeof window !== 'undefined' ? window.antigravityI18n : null;
             if (!currentUpdateInfo && api && typeof api.getState === 'function') {
               api.getState().then((st) => {
                 if (st && st.updateInfo) setSharedUpdateInfo(st.updateInfo);
               }).catch(() => {});
             }
-            return () => { updateListeners.delete(listener); };
+            return () => {
+              updateListeners.delete(infoListener);
+              updateOpListeners.delete(opListener);
+            };
           }, []);
+
+          const busyNow = isUpdateOpBusy(op);
+          D.useEffect(() => {
+            if (!busyNow) return;
+            const id = setInterval(() => setTick((t) => t + 1), 1000);
+            return () => clearInterval(id);
+          }, [busyNow]);
+
+          if (op.phase === 'installing' || op.phase === 'restoring') {
+            return D.createElement('span', {
+              'data-testid': 'localization-update-badge',
+              title: op.statusText || '',
+              className: 'ml-auto inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium tabular-nums bg-foreground text-background shrink-0'
+            },
+              D.createElement('span', { 'data-ru-spin': '1' }),
+              formatElapsedSec(op.startedAt)
+            );
+          }
+
+          if (op.phase === 'checking') {
+            return D.createElement('span', {
+              'data-testid': 'localization-update-badge',
+              title: op.statusText || '',
+              className: 'ml-auto inline-flex items-center justify-center px-1.5 py-0.5 rounded-full text-[10px] font-medium bg-secondary text-foreground border border-border/60 shrink-0'
+            },
+              D.createElement('span', { 'data-ru-spin': '1' })
+            );
+          }
+
+          if (op.phase === 'error') {
+            return D.createElement('span', {
+              'data-testid': 'localization-update-badge',
+              title: op.errorText || 'Error',
+              className: 'ml-auto inline-flex items-center justify-center px-1.5 py-0.5 rounded-full text-[10px] font-semibold bg-error/15 text-error border border-error/40 shrink-0'
+            }, '!');
+          }
 
           if (!info || !info.update) return null;
           return D.createElement('span', {
@@ -1342,18 +1543,32 @@
       const [state, setState] = D.useState(null);
       const [selectedLang, setSelectedLang] = D.useState(LANG.code || 'ru');
       const [autoUpdate, setAutoUpdate] = D.useState(true);
-      const [statusText, setStatusText] = D.useState('');
+      const [localStatusText, setLocalStatusText] = D.useState('');
+      const [localErrorText, setLocalErrorText] = D.useState('');
       const [updateInfo, setUpdateInfo] = D.useState(() => currentUpdateInfo);
-      const [errorText, setErrorText] = D.useState('');
-      const [busy, setBusy] = D.useState(false);
+      const [op, setOp] = D.useState(() => currentUpdateOp);
+      const [, setTick] = D.useState(0);
       const switchLabelId = D.useId();
 
       D.useEffect(() => {
-        const listener = (next) => setUpdateInfo(next);
-        updateListeners.add(listener);
+        const infoListener = (next) => setUpdateInfo(next);
+        const opListener = (next) => setOp(next);
+        updateListeners.add(infoListener);
+        updateOpListeners.add(opListener);
         if (currentUpdateInfo) setUpdateInfo(currentUpdateInfo);
-        return () => { updateListeners.delete(listener); };
+        setOp(currentUpdateOp);
+        return () => {
+          updateListeners.delete(infoListener);
+          updateOpListeners.delete(opListener);
+        };
       }, []);
+
+      const busy = isUpdateOpBusy(op);
+      D.useEffect(() => {
+        if (!busy) return;
+        const id = setInterval(() => setTick((t) => t + 1), 1000);
+        return () => clearInterval(id);
+      }, [busy]);
 
       D.useEffect(() => {
         if (!api || typeof api.getState !== 'function') return;
@@ -1373,6 +1588,8 @@
       const mgr = (state && state.coreManager) || {};
       const m = (k, fb) => mgr[k] || fb;
       const updateAvail = !!(updateInfo && updateInfo.update);
+      const statusText = op.statusText || localStatusText;
+      const errorText = op.errorText || localErrorText;
 
       const handleOpenRelease = (url) => {
         const target = url || (state && state.releaseUrl) || 'https://github.com/SPIDIKSY/antigravity-ru/releases/latest';
@@ -1386,71 +1603,35 @@
       const handleAutoUpdateChange = async (nextVal) => {
         const next = !!nextVal;
         setAutoUpdate(next);
-        setErrorText('');
+        setLocalErrorText('');
         try {
           const res = await api.setAutoUpdate(next);
           if (res && res.ok) {
-            setStatusText(next ? m('autoUpdateOn', 'Auto-update check enabled.') : m('autoUpdateOff', 'Auto-update check disabled.'));
+            setLocalStatusText(next ? m('autoUpdateOn', 'Auto-update check enabled.') : m('autoUpdateOff', 'Auto-update check disabled.'));
           }
         } catch (err) {
-          setErrorText((err && err.message) || String(err));
+          setLocalErrorText((err && err.message) || String(err));
         }
       };
 
-      const handleCheckUpdates = async () => {
-        if (busy) return;
-        setBusy(true);
-        setErrorText('');
-        try {
-          const res = await api.checkUpdates();
-          if (res && res.ok) {
-            const nextInfo = {
-              update: !!res.update,
-              text: res.text || m('statusUpToDate', 'Language pack is up to date.'),
-              latestVersion: res.latestVersion || (state && state.version) || '2.38.0',
-              latestRevision: res.latestRevision || (state && state.revision) || 1,
-              releaseUrl: res.releaseUrl || (state && state.releaseUrl) || 'https://github.com/SPIDIKSY/antigravity-ru/releases/latest'
-            };
-            setSharedUpdateInfo(nextInfo);
-            setStatusText(nextInfo.text);
-          } else {
-            setErrorText((res && res.error) || m('statusOffline', 'Could not check updates on GitHub.'));
-          }
-        } finally {
-          setBusy(false);
-        }
+      const handleCheckUpdates = () => {
+        setLocalStatusText('');
+        setLocalErrorText('');
+        return runSharedCheckUpdates(api, state, m);
       };
 
-      const handleApplyLang = async () => {
-        if (busy) return;
-        setBusy(true);
-        setErrorText('');
-        setStatusText(m('updating', 'Downloading and validating...'));
-        try {
-          const res = await api.applyLang(selectedLang);
-          if (res && !res.ok) {
-            setErrorText(res.error || 'Error');
-            setStatusText('');
-          }
-        } catch (err) {
-          setErrorText((err && err.message) || String(err));
-          setStatusText('');
-        } finally {
-          setBusy(false);
-        }
+      const handleApplyLang = () => {
+        setLocalStatusText('');
+        setLocalErrorText('');
+        return runSharedApplyLang(api, selectedLang, m);
       };
 
-      const handleRestore = async () => {
+      const handleRestore = () => {
         if (busy) return;
         if (typeof window.confirm === 'function' && !window.confirm(m('confirmRestore', 'Restore original English UI and restart Antigravity?'))) return;
-        setBusy(true);
-        setErrorText('');
-        try {
-          const res = await api.restore();
-          if (res && !res.ok) setErrorText(res.error || 'Error');
-        } finally {
-          setBusy(false);
-        }
+        setLocalStatusText('');
+        setLocalErrorText('');
+        return runSharedRestore(api, m);
       };
 
       const langs = (state && Array.isArray(state.langs) && state.langs.length > 0)
@@ -1483,6 +1664,24 @@
             D.createElement(Nq, { name: 'open_in_new', size: 11 })
           ) : null
         ),
+
+        busy ? D.createElement('div', {
+          'data-ru-upd-progress': '1',
+          'data-testid': 'localization-update-progress'
+        },
+          D.createElement('div', { 'data-ru-upd-progress-row': '1' },
+            D.createElement('span', { 'data-ru-upd-progress-left': '1' },
+              D.createElement('span', { 'data-ru-spin': '1' }),
+              D.createElement('span', { className: 'truncate' }, statusText || m('updating', 'Downloading and validating...'))
+            ),
+            D.createElement('span', { 'data-ru-upd-progress-time': '1' }, formatElapsedSec(op.startedAt))
+          ),
+          D.createElement('div', { 'data-ru-upd-track': '1' },
+            D.createElement('div', { 'data-ru-upd-bar': '1' })
+          )
+        ) : null,
+
+        errorText ? D.createElement('div', { className: 'text-xs px-3 py-2 rounded-lg bg-error/10 border border-error/30 text-error' }, errorText) : null,
 
         updateAvail ? D.createElement('div', {
           'data-testid': 'localization-update-banner',
@@ -1538,7 +1737,7 @@
                   ? 'irm https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.ps1 | iex'
                   : 'curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.sh | bash';
                 try { navigator.clipboard.writeText(cmd); } catch {}
-                setStatusText(UI.copiedCmd || 'Command copied!');
+                setLocalStatusText(UI.copiedCmd || 'Command copied!');
               },
               className: 'agy-button agy-button-sm inline-flex items-center gap-1.5 h-7 px-2.5 rounded-lg text-xs font-medium bg-foreground text-background hover:opacity-90 transition-opacity cursor-pointer'
             },
@@ -1659,8 +1858,7 @@
           );
         })(),
 
-        statusText && (!updateAvail || busy) ? D.createElement('div', { className: 'text-xs px-3 py-2 rounded-lg bg-secondary/50 border border-border/60 text-foreground' }, statusText) : null,
-        errorText ? D.createElement('div', { className: 'text-xs px-3 py-2 rounded-lg bg-error/10 border border-error/30 text-error' }, errorText) : null
+        statusText && !busy && !updateAvail ? D.createElement('div', { className: 'text-xs px-3 py-2 rounded-lg bg-secondary/50 border border-border/60 text-foreground' }, statusText) : null
       );
     }
 
@@ -3723,6 +3921,17 @@
                   D.createElement('span', { 'data-ru-ctx-head-val': '1' },
                     maxTok > 0 ? (formatCtxTok(usedTok) + ' / ' + formatCtxTok(maxTok)) : (pct + '%')
                   )
+                ),
+                maxTok > 0 && D.createElement('div', { 'data-ru-ctx-bar': '1' },
+                  D.createElement('div', {
+                    'data-ru-ctx-bar-seg': 'instr',
+                    style: { width: Math.min(100, (instrTok / maxTok) * 100) + '%' }
+                  }),
+                  D.createElement('div', {
+                    'data-ru-ctx-bar-seg': 'conv',
+                    'data-tone': tone,
+                    style: { width: Math.min(100, (convTok / maxTok) * 100) + '%' }
+                  })
                 ),
                 maxTok > 0 && D.createElement('div', { 'data-ru-ctx-rows': '1' },
                   D.createElement('div', { 'data-ru-ctx-row': '1' },
