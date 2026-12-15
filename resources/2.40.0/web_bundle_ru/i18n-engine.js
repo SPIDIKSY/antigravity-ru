@@ -4563,14 +4563,20 @@
         const fileName = 'pasted-' + (++pastedCounter) + '.txt';
         cacheText(fileName, text);
         const file = new File([text], fileName, { type: 'text/plain' });
-        onMediaPaste({
+        const res = onMediaPaste({
           kind: 'file',
           type: 'text/plain',
           getAsFile: () => file,
           webkitGetAsEntry: () => null
         });
+        if (res && typeof res.catch === 'function') {
+          res.catch((err) => {
+            try { console.warn('[i18n-engine] pasteAsFile onMediaPaste error:', err); } catch {}
+          });
+        }
         return true;
-      } catch {
+      } catch (err) {
+        try { console.warn('[i18n-engine] pasteAsFile error:', err); } catch {}
         return false;
       }
     };
