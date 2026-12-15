@@ -1,6 +1,6 @@
 {
-  "latestVersion": "2.40.0",
-  "latestRevision": 6,
+  "latestVersion": "2.41.1",
+  "latestRevision": 1,
   "multilangMinVersion": "2.37.0",
   "supportedVersions": [
     "2.25.0",
@@ -18,7 +18,8 @@
     "2.37.0",
     "2.38.0",
     "2.39.0",
-    "2.40.0"
+    "2.40.0",
+    "2.41.1"
   ],
   "languages": [
     "ru",
@@ -36,9 +37,9 @@
     "pl"
   ],
   "sha256": {
-    "zip": "ed392b4d0bb123e26d41e8c16cff76391a125e4121219b99d443047457c849ec",
-    "asar": "493c283dcd08411602e01ce9d872df998b801a6c8b984b791a22b01a37257eec",
-    "main": "78f179adbaaaea93f15d5a773d8cc4ce69c8e52a3c9142135e3a64e4e3656906",
-    "engine": "2236df903b53f4091f7037deba201adad884cd0847d031814f92096508cf5029"
+    "zip": "58630b57cafe44108d4083ce5b9d8f46590fd3831472c9a7853ca393a8d87c67",
+    "asar": "97768ab560a8047ad69b425ef1ab3b3752bec7ba20c1c1183303708c2fa8cae5",
+    "main": "2d3ac3819fb315f4f02bcd6af2785292a099b31d643554ae83597bd47f4eee37",
+    "engine": "7de11c6bafc691c69a41c374dcfee8c68e95fb9aecf3e3074c4e4df3fcc600ea"
   }
 }

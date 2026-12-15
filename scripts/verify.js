@@ -108,6 +108,11 @@ function isMultilangVersion(ver) {
   return maj > 2 || (maj === 2 && min >= 37);
 }
 
+function isNativeI18nVersion(ver) {
+  const [maj, min] = ver.split('.').map(Number);
+  return maj > 2 || (maj === 2 && min >= 41);
+}
+
 function nodeSyntaxCheck(filePath, errors) {
   try {
     execFileSync(process.execPath, ['--check', filePath], { stdio: 'pipe' });
@@ -309,12 +314,23 @@ function checkWebBundle(ver, errors) {
     const [maj, min] = ver.split('.').map(Number);
     return maj > 2 || (maj === 2 && min >= 38);
   })();
+  const nativeI18n = isNativeI18nVersion(ver);
+  const legacyFormatterHooks = ['__ruFormatQuestions', '__ruFormatEmptySearch', '__ruFormatEmptyList'];
   const pinHooks = ['__ruPinnedProjects', '__ruRegisterProjects', '__ruE3cPin'];
   const hooks = multilang ? MAIN_JS_HOOKS_MULTILANG : MAIN_JS_HOOKS_LEGACY;
   for (const { name, needle } of hooks) {
     if (nativePins && pinHooks.includes(needle)) continue;
+    if (nativeI18n && legacyFormatterHooks.includes(needle)) continue;
     if (!main.includes(needle)) {
       errors.push(`В ${ver}/main.js отсутствует хук: ${name}`);
+    }
+  }
+  if (nativeI18n) {
+    if (!main.includes('dRe({enabled:!0')) {
+      errors.push(`В ${ver}/main.js не включён нативный i18n (dRe({enabled:!0)`);
+    }
+    if (!fs.existsSync(path.join(bundleDir, 'i18n', 'ru.json'))) {
+      errors.push(`В ${ver}/web_bundle_ru/ отсутствует i18n/ru.json`);
     }
   }
   if (nativePins) {
