@@ -6,7 +6,7 @@
 
 # 🌍 Antigravity 2 Localizer
 
-**Full localization of Google Antigravity 2 into 13 languages for Windows, macOS (Intel & Apple Silicon), and Linux (x64 & arm64) in one command.**
+**Full localization & built-in language unlocker for Google Antigravity 2 (18 languages on `2.41.1+`, 13 languages on `2.37.0–2.40.0`) for Windows, macOS (Intel & Apple Silicon), and Linux (x64 & arm64) in one command.**
 
 *Install once — translations auto-update inside the IDE, languages switch in 1 click, and IDE updates are detected automatically.*
 
@@ -15,7 +15,7 @@
 <br>
 
 [![Antigravity](https://img.shields.io/badge/Antigravity-2.41.1-6366f1?style=for-the-badge&logo=google&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
-[![Languages](https://img.shields.io/badge/Languages-13%20(Auto--Detect)-10b981?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru)
+[![Languages](https://img.shields.io/badge/Languages-18%20(Auto--Detect)-10b981?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru)
 [![Platform](https://img.shields.io/badge/Windows%20%7C%20macOS%20%7C%20Linux-0078D6?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
 [![License](https://img.shields.io/badge/MIT-License-f59e0b?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru/blob/main/LICENSE)
 
@@ -32,7 +32,9 @@
 
 Supported versions: `2.41.1`, `2.40.0`, `2.39.0`, `2.38.0`, `2.37.0`, `2.36.0`, `2.35.0`, `2.34.0`, `2.33.0`, `2.32.1`, `2.31.2`, `2.31.0`, `2.29.1`, `2.29.0`, `2.28.0`, `2.26.0`, `2.25.0`.
 
-Starting from `2.37.0`, **13 languages** are supported (`ru`, `zh-CN`, `zh-TW`, `uk`, `be`, `es`, `pt-BR`, `de`, `fr`, `ja`, `ko`, `tr`, `pl`) with automatic OS language detection and an interactive menu (plus `--lang <code>` / `-Lang <code>`). Only the engine and the selected language are downloaded. Versions below `2.37.0` support `ru` only.
+- **`2.41.1+` (Flag Unlocker + Mods, 18 languages):** Google added official `i18n/*.json` translations gated behind the server-side `enable-i18n` flag. This pack **force-unlocks the built-in flag** (`ru`, `en`, `zh-CN`, `zh-TW`, `es`, `pt-BR`, `de`, `fr`, `it`, `ja`, `ko`, `tr`, `vi`, `id`, `th`), keeps our DOM translation for `uk`, `be`, and `pl`, translates the Electron shell (menus, tray, dialogs), and adds all built-in extras.
+- **`2.37.0–2.40.0` (Custom Localization, 13 languages):** installs our full custom UI + Electron translation (`ru`, `zh-CN`, `zh-TW`, `uk`, `be`, `es`, `pt-BR`, `de`, `fr`, `ja`, `ko`, `tr`, `pl`) with automatic OS language detection and `--lang <code>` / `-Lang <code>`.
+- **`2.25.0–2.36.0` (Legacy):** supports `ru` only.
 
 If your Antigravity version is newer than the latest listed above, run with `-Force` / `--force` to install the latest pack (`2.41.1`, partial translation of new elements possible):
 
@@ -55,7 +57,7 @@ If your Antigravity version is newer than the latest listed above, run with `-Fo
 <summary><b>Built-in Extras (Beyond Translation)</b></summary>
 <br>
 
-- **In-App Language & Update Manager** — switch between 13 languages, toggle automatic startup update checks, enable or disable individual extra UI features (`~/.gemini/antigravity/ru_settings.json`), or restore original English in 1 click from `Help → Localization & Updates…` (Windows/Linux).
+- **In-App Language & Update Manager** — switch between 18 languages (15 unlocked built-in locales + 3 custom packs on `2.41.1+`), toggle automatic startup update checks, enable or disable individual extra UI features (`~/.gemini/antigravity/ru_settings.json`), or restore original English in 1 click from `Help → Localization & Updates…` (Windows/Linux).
 - **Update Recovery Helper** — lightweight launcher helper outside the app folder: checks on startup if an IDE update wiped localization and offers 1-click update, compatibility carryover, or launching English.
 - **Code | Chats Sidebar Split & Project Collections** — split the sidebar into dedicated **Code** and **Chats** tabs (`2.38.0+`), combine native project pinning with custom collapsible **Project Collections** and quick filter chips (right-click any project → **Collection**, persisted in `~/.gemini/antigravity/project_collections.json`).
 - **Colored Mentions** — color-coded `@` and `/` context chips in chat and the "Add Context" menu (`2.28.0+`).

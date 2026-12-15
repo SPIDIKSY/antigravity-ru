@@ -25,11 +25,11 @@
 
 ## 3. Патчи веб-бандла (`resources\<версия>\web_bundle_ru\`) и языки (`langs\<код>\`)
 
-- **Языковые пакеты (`langs/<код>/`)** для `2.37.0+` (`ru`, `zh-CN`, `zh-TW`, `uk`, `be`, `es`, `pt-BR`, `de`, `fr`, `ja`, `ko`, `tr`, `pl`):
-  - `core.json` — переводы 6 модулей Electron.
-  - `web.js` — `DICT`, `RULES`, UI-строки, встроенные шаблоны промптов и форматтеры (`formatQuestions`, `formatEmptySearch`, `formatEmptyList`, `formatCommitModal`).
+- **Языковые пакеты (`langs/<код>/`)**:
+  - Для `2.37.0`–`2.40.0` (13 языков: `ru`, `zh-CN`, `zh-TW`, `uk`, `be`, `es`, `pt-BR`, `de`, `fr`, `ja`, `ko`, `tr`, `pl`): полный словарь `DICT`, `RULES`, UI-строки, шаблоны промптов и форматтеры.
+  - Для `2.41.1+` (18 языков: добавлены `en`, `it`, `vi`, `id`, `th`): для 15 официальных языков Google (`ru`, `en`, `zh-CN`, `zh-TW`, `es`, `pt-BR`, `de`, `fr`, `it`, `ja`, `ko`, `tr`, `vi`, `id`, `th`) веб-интерфейс берётся из встроенного `i18n/<код>.json` через принудительное включение флага (`dRe({enabled:!0, appConfigLocale:...})` в `main.js`), а DOM-перевод в `i18n-engine.js` (`USE_NATIVE_I18N`) отключён; наш DOM-перевод работает только для `uk`, `be`, `pl`. `core.json` по-прежнему переводит модули Electron.
 - **`i18n-engine.js`**: универсальный движок без зашитых строк конкретного языка (DOM-хуки, `MutationObserver`, «Закреплённые проекты», «Мои промпты», `__ruTranslateMenu`). Проверить, что используемые иконки (`restart_alt` и др.) присутствуют в карте иконок `main.js`.
-- **`index.html`**: `lang="ru"`, `<script src="/lang.js"></script>` и `<script src="/i18n-engine.js"></script>` перед `<script src="/main.js"></script>`, CSS-правило для `span.capitalize[id^="dropdown-value-"]` и стили цветных упоминаний.
+- **`index.html`**: `lang="ru"`, `<script src="/lang.js"></script>` и `<script src="/i18n-engine.js"></script>` перед `<script src="/main.js"></script>` (для `2.41.1+` сохранять оригинальные `?v=...` хэши в `<script src="/main.js?v=...">`, чтобы работал загрузчик `/i18n/<код>.json`), CSS-правило для `span.capitalize[id^="dropdown-value-"]` и стили цветных упоминаний.
 - **`main.js`**:
   - перевод нативного контекстного меню (`__ruTranslateMenu`);
   - атрибуты цветных упоминаний (`data-scope-kind` / `data-scope-name`, `data-context-item`);

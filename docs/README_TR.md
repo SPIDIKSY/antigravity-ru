@@ -15,7 +15,7 @@
 <br>
 
 [![Antigravity](https://img.shields.io/badge/Antigravity-2.38.0-6366f1?style=for-the-badge&logo=google&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
-[![Languages](https://img.shields.io/badge/Languages-13%20(Auto--Detect)-10b981?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru)
+[![Languages](https://img.shields.io/badge/Languages-18%20(Auto--Detect)-10b981?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru)
 [![Platform](https://img.shields.io/badge/Windows%20%7C%20macOS%20%7C%20Linux-0078D6?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
 [![License](https://img.shields.io/badge/MIT-License-f59e0b?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru/blob/main/LICENSE)
 
@@ -30,6 +30,8 @@
 <summary><b>Desteklenen Sürümler, Diller ve Uyumluluk Modu</b></summary>
 <br>
 
+
+> **`2.41.1+` (18 dil):** Google’ın yerleşik `enable-i18n` bayrağının kilidini açar (15 resmi dil), `uk`, `be`, `pl` için özel DOM çevirimizi korur, Electron kabuğunu çevirir ve tüm ek özellikleri ekler. `2.37.0–2.40.0` sürümleri özel çevirimizi (13 dil) kurar.
 Desteklenen sürümler: `2.38.0`, `2.37.0`, `2.36.0`, `2.35.0`, `2.34.0`, `2.33.0`, `2.32.1`, `2.31.2`, `2.31.0`, `2.29.1`, `2.29.0`, `2.28.0`, `2.26.0`, `2.25.0`.
 
 `2.37.0` sürümünden itibaren otomatik sistem dili algılama ve etkileşimli menü (veya `--lang <kod>` / `-Lang <kod>`) ile **13 dil** (`ru`, `zh-CN`, `zh-TW`, `uk`, `es`, `pt-BR`, `de`, `fr`, `ja`, `ko`, `tr`, `pl`) desteklenir. Yalnızca motor ve seçilen dil indirilir. `2.37.0` altı sürümler yalnızca `ru` destekler.

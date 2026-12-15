@@ -15,7 +15,7 @@
 <br>
 
 [![Antigravity](https://img.shields.io/badge/Antigravity-2.38.0-6366f1?style=for-the-badge&logo=google&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
-[![Languages](https://img.shields.io/badge/Languages-13%20(Auto--Detect)-10b981?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru)
+[![Languages](https://img.shields.io/badge/Languages-18%20(Auto--Detect)-10b981?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru)
 [![Platform](https://img.shields.io/badge/Windows%20%7C%20macOS%20%7C%20Linux-0078D6?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
 [![License](https://img.shields.io/badge/MIT-License-f59e0b?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru/blob/main/LICENSE)
 
@@ -30,6 +30,8 @@
 <summary><b>対応バージョン・言語・互換モード</b></summary>
 <br>
 
+
+> **`2.41.1+` (18言語):** Google 内蔵の `enable-i18n` フラグを強制有効化し（公式15言語）、`uk`・`be`・`pl` は独自 DOM 翻訳を維持、Electron シェル翻訳と全追加機能を提供します。`2.37.0–2.40.0` は独自翻訳（13言語）をインストールします。
 対応バージョン: `2.38.0`, `2.37.0`, `2.36.0`, `2.35.0`, `2.34.0`, `2.33.0`, `2.32.1`, `2.31.2`, `2.31.0`, `2.29.1`, `2.29.0`, `2.28.0`, `2.26.0`, `2.25.0`.
 
 `2.37.0` 以降では **13言語**（`ru`, `zh-CN`, `zh-TW`, `uk`, `es`, `pt-BR`, `de`, `fr`, `ja`, `ko`, `tr`, `pl`）に対応し、OS言語の自動検出と対話型メニュー（または `--lang <コード>` / `-Lang <コード>`）を備えています。ダウンロードされるのはエンジンと選択した言語のみです。`2.37.0` 未満は `ru` のみ対応です。

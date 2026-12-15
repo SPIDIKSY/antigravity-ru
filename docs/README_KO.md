@@ -15,7 +15,7 @@
 <br>
 
 [![Antigravity](https://img.shields.io/badge/Antigravity-2.38.0-6366f1?style=for-the-badge&logo=google&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
-[![Languages](https://img.shields.io/badge/Languages-13%20(Auto--Detect)-10b981?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru)
+[![Languages](https://img.shields.io/badge/Languages-18%20(Auto--Detect)-10b981?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru)
 [![Platform](https://img.shields.io/badge/Windows%20%7C%20macOS%20%7C%20Linux-0078D6?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
 [![License](https://img.shields.io/badge/MIT-License-f59e0b?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru/blob/main/LICENSE)
 
@@ -30,6 +30,8 @@
 <summary><b>지원 버전, 언어 및 호환 모드</b></summary>
 <br>
 
+
+> **`2.41.1+` (18개 언어):** Google 내장 `enable-i18n` 플래그를 잠금 해제하고(공식 15개 언어), `uk`, `be`, `pl`은 자체 DOM 번역을 유지하며 Electron 셸 번역과 모든 추가 기능을 제공합니다. `2.37.0–2.40.0`은 자체 번역(13개 언어)을 설치합니다.
 지원 버전: `2.38.0`, `2.37.0`, `2.36.0`, `2.35.0`, `2.34.0`, `2.33.0`, `2.32.1`, `2.31.2`, `2.31.0`, `2.29.1`, `2.29.0`, `2.28.0`, `2.26.0`, `2.25.0`.
 
 `2.37.0`부터 **13개 언어**(`ru`, `zh-CN`, `zh-TW`, `uk`, `es`, `pt-BR`, `de`, `fr`, `ja`, `ko`, `tr`, `pl`)를 지원하며 OS 언어 자동 감지 및 대화형 메뉴(또는 `--lang <코드>` / `-Lang <코드>`)를 제공합니다. 엔진과 선택한 언어 팩만 다운로드됩니다. `2.37.0` 미만 버전은 `ru`만 지원합니다.

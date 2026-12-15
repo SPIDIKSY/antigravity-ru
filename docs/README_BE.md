@@ -15,7 +15,7 @@
 <br>
 
 [![Antigravity](https://img.shields.io/badge/Antigravity-2.38.0-6366f1?style=for-the-badge&logo=google&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
-[![Languages](https://img.shields.io/badge/Languages-13%20(Auto--Detect)-10b981?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru)
+[![Languages](https://img.shields.io/badge/Languages-18%20(Auto--Detect)-10b981?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru)
 [![Platform](https://img.shields.io/badge/Windows%20%7C%20macOS%20%7C%20Linux-0078D6?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
 [![License](https://img.shields.io/badge/MIT-License-f59e0b?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru/blob/main/LICENSE)
 
@@ -30,6 +30,8 @@
 <summary><b>Падтрымліваемыя версіі, мовы і рэжым сумяшчальнасці</b></summary>
 <br>
 
+
+> **`2.41.1+` (18 моў):** пакет прымусова разблакуе ўбудаваны сцяг лакалізацыі Google (`enable-i18n`, 15 афіцыйных моў), захоўвае наш DOM-пераклад для `uk`, `be`, `pl`, перакладае абалонку Electron і дадае ўсе дапаўненні. Версіі `2.37.0–2.40.0` усталёўваюць наш уласны пераклад (13 моў).
 Падтрымліваемыя версіі: `2.38.0`, `2.37.0`, `2.36.0`, `2.35.0`, `2.34.0`, `2.33.0`, `2.32.1`, `2.31.2`, `2.31.0`, `2.29.1`, `2.29.0`, `2.28.0`, `2.26.0`, `2.25.0`.
 
 Пачынаючы з `2.37.0` падтрымліваюцца **13 моў** (`ru`, `zh-CN`, `zh-TW`, `uk`, `be`, `es`, `pt-BR`, `de`, `fr`, `ja`, `ko`, `tr`, `pl`) з аўтавызначэннем мовы АС і інтэрактыўным меню (або `--lang <код>` / `-Lang <код>`). Спампоўваецца толькі рухавік і выбраная мова. Версіі ніжэй за `2.37.0` падтрымліваюць толькі `ru`.

@@ -15,7 +15,7 @@
 <br>
 
 [![Antigravity](https://img.shields.io/badge/Antigravity-2.38.0-6366f1?style=for-the-badge&logo=google&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
-[![Languages](https://img.shields.io/badge/Languages-13%20(Auto--Detect)-10b981?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru)
+[![Languages](https://img.shields.io/badge/Languages-18%20(Auto--Detect)-10b981?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru)
 [![Platform](https://img.shields.io/badge/Windows%20%7C%20macOS%20%7C%20Linux-0078D6?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
 [![License](https://img.shields.io/badge/MIT-License-f59e0b?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru/blob/main/LICENSE)
 
@@ -30,6 +30,8 @@
 <summary><b>Unterstützte Versionen, Sprachen & Kompatibilitätsmodus</b></summary>
 <br>
 
+
+> **`2.41.1+` (18 Sprachen):** Entsperrt das integrierte Google-i18n-Flag (`enable-i18n`, 15 offizielle Sprachen), behält die eigene DOM-Übersetzung für `uk`, `be`, `pl`, übersetzt die Electron-Oberfläche und fügt alle Extras hinzu. Versionen `2.37.0–2.40.0` installieren die eigene Übersetzung (13 Sprachen).
 Unterstützte Versionen: `2.38.0`, `2.37.0`, `2.36.0`, `2.35.0`, `2.34.0`, `2.33.0`, `2.32.1`, `2.31.2`, `2.31.0`, `2.29.1`, `2.29.0`, `2.28.0`, `2.26.0`, `2.25.0`.
 
 Ab `2.37.0` werden **13 Sprachen** unterstützt (`ru`, `zh-CN`, `zh-TW`, `uk`, `es`, `pt-BR`, `de`, `fr`, `ja`, `ko`, `tr`, `pl`), inklusive automatischer Erkennung der Systemsprache und interaktivem Menü (sowie `--lang <Code>` / `-Lang <Code>`). Es werden nur die Engine und die gewählte Sprache heruntergeladen. Versionen unter `2.37.0` unterstützen nur `ru`.

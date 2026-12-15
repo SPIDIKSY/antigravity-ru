@@ -15,7 +15,7 @@
 <br>
 
 [![Antigravity](https://img.shields.io/badge/Antigravity-2.38.0-6366f1?style=for-the-badge&logo=google&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
-[![Languages](https://img.shields.io/badge/Languages-13%20(Auto--Detect)-10b981?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru)
+[![Languages](https://img.shields.io/badge/Languages-18%20(Auto--Detect)-10b981?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru)
 [![Platform](https://img.shields.io/badge/Windows%20%7C%20macOS%20%7C%20Linux-0078D6?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
 [![License](https://img.shields.io/badge/MIT-License-f59e0b?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru/blob/main/LICENSE)
 
@@ -30,6 +30,8 @@
 <summary><b>支援版本、語言與相容模式</b></summary>
 <br>
 
+
+> **`2.41.1+`（18 種語言）：** 強制解鎖 Google 內建 `enable-i18n` 旗標（15 種官方語言），為 `uk`、`be`、`pl` 保留自訂 DOM 翻譯，並翻譯 Electron 外殼與全部增強功能。`2.37.0–2.40.0` 安裝自訂翻譯套件（13 種語言）。
 支援版本：`2.37.0`、`2.36.0`、`2.35.0`、`2.34.0`、`2.33.0`、`2.32.1`、`2.31.2`、`2.31.0`、`2.29.1`、`2.29.0`、`2.28.0`、`2.26.0`、`2.25.0`。
 
 自 `2.37.0` 起支援 **13 種語言**（`ru`、`zh-CN`、`zh-TW`、`uk`、`es`、`pt-BR`、`de`、`fr`、`ja`、`ko`、`tr`、`pl`），具備自動系統語言偵測與互動式選單（亦可指定 `--lang <代碼>` / `-Lang <代碼>`）。僅下載核心引擎與所選語言。`2.37.0` 以下版本僅支援 `ru`。
