@@ -4531,10 +4531,77 @@
     const LINE_THRESHOLD = 15;
     const CHAR_THRESHOLD = 1500;
     const MAX_TEXT_BYTES = 1048576;
+    const CHUNK_MAX_BYTES = 950 * 1024;
+    const MAX_PASTE_CHUNKS = 5;
     const MAX_LARGE_FILE_BYTES = 20971520;
     const MAX_CACHE_SIZE = 50;
     let pastedCounter = 0;
     const pastedTextCache = new Map();
+    const utf8Encoder = typeof TextEncoder !== 'undefined' ? new TextEncoder() : null;
+
+    function utf8ByteLength(str) {
+      if (utf8Encoder) return utf8Encoder.encode(str).length;
+      return new Blob([str]).size;
+    }
+
+    function splitLongStringByBytes(str, maxBytes) {
+      const parts = [];
+      let cur = '';
+      let curBytes = 0;
+      for (const ch of str) {
+        const chBytes = utf8ByteLength(ch);
+        if (curBytes > 0 && curBytes + chBytes > maxBytes) {
+          parts.push(cur);
+          cur = ch;
+          curBytes = chBytes;
+        } else {
+          cur += ch;
+          curBytes += chBytes;
+        }
+      }
+      if (cur.length > 0) parts.push(cur);
+      return parts;
+    }
+
+    function splitTextByBytes(text, maxBytes) {
+      if (utf8ByteLength(text) <= maxBytes) return [text];
+      const chunks = [];
+      let cur = '';
+      let curBytes = 0;
+      let start = 0;
+      while (start < text.length) {
+        const nl = text.indexOf('\n', start);
+        const end = nl === -1 ? text.length : nl + 1;
+        const segment = text.slice(start, end);
+        const segBytes = utf8ByteLength(segment);
+        if (segBytes > maxBytes) {
+          if (cur.length > 0) {
+            chunks.push(cur);
+            cur = '';
+            curBytes = 0;
+          }
+          const subParts = splitLongStringByBytes(segment, maxBytes);
+          for (let i = 0; i < subParts.length; i++) {
+            if (i < subParts.length - 1) {
+              chunks.push(subParts[i]);
+            } else {
+              cur = subParts[i];
+              curBytes = utf8ByteLength(cur);
+            }
+          }
+        } else if (curBytes > 0 && curBytes + segBytes > maxBytes) {
+          chunks.push(cur);
+          cur = segment;
+          curBytes = segBytes;
+        } else {
+          cur += segment;
+          curBytes += segBytes;
+        }
+        start = end;
+      }
+      if (cur.length > 0) chunks.push(cur);
+      return chunks;
+    }
 
     function cacheText(name, text) {
       if (!name) return;
@@ -4558,21 +4625,28 @@
       const lineCount = text.split(/\r\n|\r|\n/).length;
       if (lineCount < LINE_THRESHOLD && text.length < CHAR_THRESHOLD) return false;
       try {
-        const byteSize = new Blob([text]).size;
-        if (byteSize > MAX_TEXT_BYTES) return false;
-        const fileName = 'pasted-' + (++pastedCounter) + '.txt';
-        cacheText(fileName, text);
-        const file = new File([text], fileName, { type: 'text/plain' });
-        const res = onMediaPaste({
-          kind: 'file',
-          type: 'text/plain',
-          getAsFile: () => file,
-          webkitGetAsEntry: () => null
-        });
-        if (res && typeof res.catch === 'function') {
-          res.catch((err) => {
-            try { console.warn('[i18n-engine] pasteAsFile onMediaPaste error:', err); } catch {}
+        const byteSize = utf8ByteLength(text);
+        const chunks = byteSize > MAX_TEXT_BYTES ? splitTextByBytes(text, CHUNK_MAX_BYTES) : [text];
+        if (chunks.length === 0 || chunks.length > MAX_PASTE_CHUNKS) return false;
+        const baseIdx = ++pastedCounter;
+        for (let i = 0; i < chunks.length; i++) {
+          const part = chunks[i];
+          const fileName = chunks.length === 1
+            ? ('pasted-' + baseIdx + '.txt')
+            : ('pasted-' + baseIdx + '-part' + (i + 1) + '.txt');
+          cacheText(fileName, part);
+          const file = new File([part], fileName, { type: 'text/plain' });
+          const res = onMediaPaste({
+            kind: 'file',
+            type: 'text/plain',
+            getAsFile: () => file,
+            webkitGetAsEntry: () => null
           });
+          if (res && typeof res.catch === 'function') {
+            res.catch((err) => {
+              try { console.warn('[i18n-engine] pasteAsFile onMediaPaste error:', err); } catch {}
+            });
+          }
         }
         return true;
       } catch (err) {
@@ -4580,6 +4654,43 @@
         return false;
       }
     };
+
+    let shiftPasteUntil = 0;
+    if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+      document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.code === 'KeyV' || (e.key && e.key.toLowerCase() === 'v'))) {
+          shiftPasteUntil = Date.now() + 300;
+        }
+      }, true);
+
+      document.addEventListener('paste', (e) => {
+        try {
+          if (Date.now() <= shiftPasteUntil) return;
+          if (window.__ruSettings && !window.__ruSettings.isEnabled('pasteAsFile')) return;
+          const rawTarget = e.target;
+          const target = rawTarget instanceof Element
+            ? rawTarget
+            : (rawTarget && rawTarget.parentElement) || document.activeElement;
+          const editorEl = target && target.closest ? target.closest('[data-lexical-editor="true"]') : null;
+          if (!editorEl) return;
+          const mediaPasteRef = editorEl.__ruOnMediaPaste;
+          const onMediaPaste = mediaPasteRef && typeof mediaPasteRef === 'object' ? mediaPasteRef.current : mediaPasteRef;
+          if (typeof onMediaPaste !== 'function') return;
+          const dt = e.clipboardData;
+          if (!dt) return;
+          if (dt.files && dt.files.length > 0) return;
+          const text = dt.getData('text/plain');
+          if (!text) return;
+          if (window.__ruTryPasteAsTextFile(text, onMediaPaste)) {
+            e.preventDefault();
+            e.stopPropagation();
+            e.stopImmediatePropagation();
+          }
+        } catch (err) {
+          try { console.warn('[i18n-engine] capture paste error:', err); } catch {}
+        }
+      }, true);
+    }
 
     window.__ruShouldInsertLargeFileAsPath = function shouldInsertLargeFileAsPath(file) {
       if (!file) return false;
