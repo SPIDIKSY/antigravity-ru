@@ -6,7 +6,7 @@
 
 # 🌍 Antigravity 2 多語言在地化工具
 
-**一行指令為 Windows、macOS（Intel 與 Apple Silicon）及 Linux（x64 與 arm64）上的 Google Antigravity 2 提供 13 種語言完整在地化。**
+**一行指令為 Windows、macOS（Intel 與 Apple Silicon）及 Linux（x64 與 arm64）上的 Google Antigravity 2 提供 18 種語言完整在地化。**
 
 *一次安裝即可 — 翻譯會在 IDE 內自動更新，12 種語言一鍵切換，IDE 更新也會自動偵測。*
 
@@ -31,10 +31,10 @@
 <br>
 
 
-> **`2.41.1+`（18 種語言）：** 強制解鎖 Google 內建 `enable-i18n` 旗標（15 種官方語言），為 `uk`、`be`、`pl` 保留自訂 DOM 翻譯，並翻譯 Electron 外殼與全部增強功能。`2.37.0–2.40.0` 安裝自訂翻譯套件（13 種語言）。
+> **`2.41.1+`（18 種語言）：** 強制解鎖 Google 內建 `enable-i18n` 旗標（15 種官方語言），為 `uk`、`be`、`pl` 保留自訂 DOM 翻譯，並翻譯 Electron 外殼與全部增強功能。`2.37.0–2.40.0` 安裝自訂翻譯套件（18 種語言）。
 支援版本：`2.37.0`、`2.36.0`、`2.35.0`、`2.34.0`、`2.33.0`、`2.32.1`、`2.31.2`、`2.31.0`、`2.29.1`、`2.29.0`、`2.28.0`、`2.26.0`、`2.25.0`。
 
-自 `2.37.0` 起支援 **13 種語言**（`ru`、`zh-CN`、`zh-TW`、`uk`、`es`、`pt-BR`、`de`、`fr`、`ja`、`ko`、`tr`、`pl`），具備自動系統語言偵測與互動式選單（亦可指定 `--lang <代碼>` / `-Lang <代碼>`）。僅下載核心引擎與所選語言。`2.37.0` 以下版本僅支援 `ru`。
+自 `2.37.0` 起支援 **18 種語言**（`ru`、`zh-CN`、`zh-TW`、`uk`、`es`、`pt-BR`、`de`、`fr`、`ja`、`ko`、`tr`、`pl`），具備自動系統語言偵測與互動式選單（亦可指定 `--lang <代碼>` / `-Lang <代碼>`）。僅下載核心引擎與所選語言。`2.37.0` 以下版本僅支援 `ru`。
 
 若您的 Antigravity 版本高於上述最新版本，請加上 `-Force` / `--force` 安裝最新套件（`2.37.0`，新介面元素可能僅部分翻譯）：
 
@@ -57,7 +57,7 @@
 <summary><b>內建增強功能（不僅止於翻譯）</b></summary>
 <br>
 
-- **內建語言與更新管理員** — 切換 13 種語言、單獨開關各項增強功能（`~/.gemini/antigravity/ru_settings.json`）或一鍵恢復英文原版。
+- **內建語言與更新管理員** — 切換 18 種語言、單獨開關各項增強功能（`~/.gemini/antigravity/ru_settings.json`）或一鍵恢復英文原版。
 - **IDE 更新恢復助手** — 位於應用目錄外的輕量啟動助手，可在 IDE 更新覆蓋翻譯後一鍵恢復。
 - **「程式碼 | 對話」側邊欄拆分與專案合集** — 頂部提供 **程式碼** 與 **對話** 分頁（`2.38.0+`），支援可折疊專案合集與快速篩選（`~/.gemini/antigravity/project_collections.json`）。
 - **彩色提及標籤** — `@` 與 `/` 上下文標籤彩色高亮（`2.28.0+`）。
@@ -88,7 +88,7 @@
 irm https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.ps1 | iex
 ```
 
-互動式選單可讓您確認安裝、在 13 種語言間切換或還原原始檔案。直接指定語言：`-Lang zh-TW`。
+互動式選單可讓您確認安裝、在 18 種語言間切換或還原原始檔案。直接指定語言：`-Lang zh-TW`。
 
 </details>
 
@@ -209,7 +209,7 @@ curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/instal
 
 當翻譯更新或 Antigravity 推出新版本時，不需要每次重新執行安裝指令：
 
-- **自動更新翻譯與切換語言（IDE 內部）：** Antigravity 啟動後，內建模組會檢查 GitHub（`versions.json`）。若有新版翻譯或修正，IDE 內會顯示更新視窗；亦可隨時透過 `說明 → 在地化與更新…`（Windows/Linux）一鍵切換 13 種語言或還原英文原版。
+- **自動更新翻譯與切換語言（IDE 內部）：** Antigravity 啟動後，內建模組會檢查 GitHub（`versions.json`）。若有新版翻譯或修正，IDE 內會顯示更新視窗；亦可隨時透過 `說明 → 在地化與更新…`（Windows/Linux）一鍵切換 18 種語言或還原英文原版。
 - **Antigravity 主程式更新防護：** 在地化啟用時會停用背景靜默更新。若您手動更新 Antigravity 覆寫了 `app.asar`，位於使用者資料夾的輕量啟動小幫手會在啟動時偵測到，並提供一鍵更新、相容模式沿用或開啟英文原版（翻譯正常時小幫手會在毫秒內結束並直接啟動 Antigravity）。
 - **安全驗證與備份：** 所有下載檔案寫入前都會通過語法驗證，原版 `app.asar` 備份永遠完整保留。
 

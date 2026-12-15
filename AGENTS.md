@@ -63,6 +63,6 @@ node scripts/verify.js <версия>
 2. Собрать ZIP-архив через `node scripts/build-release.js <версия>` (структура каталогов строго `resources/<версия>/app.asar` и `resources/<версия>/web_bundle_ru/...` без `langs/` с прямыми слэшами `/` и Unix-правами `0o100644`).
 3. Опубликовать релиз `v<версия>` с прикреплённым архивом и пометкой `--latest`:
    ```bash
-   gh release create v<версия> antigravity-ru-<версия>.zip --target main --title "Antigravity <версия> — Русская локализация (RU)" --latest
+   gh release create v<версия> antigravity-ru-<версия>.zip --target main --title "Antigravity <версия> — Language Unlocker & Mods (18 Languages)" --latest
    ```
    *(На Windows передавать кириллический `--title` и `--notes-file` в UTF-8 без искажения кодировки консоли.)*

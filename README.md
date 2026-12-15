@@ -1,14 +1,12 @@
 <div align="center">
 
-<img src="screenshots/banner.jpg" alt="Antigravity RU — Open Source Localizer" width="100%">
+<img src="screenshots/banner.jpg" alt="Antigravity 2 — Language Unlocker & Mods" width="100%">
 
 <br><br>
 
-# 🌍 Antigravity 2 Localizer
+# 🌍 Antigravity 2 — Language Unlocker & Mods
 
-**Full localization & built-in language unlocker for Google Antigravity 2 (18 languages on `2.41.1+`, 13 languages on `2.37.0–2.40.0`) for Windows, macOS (Intel & Apple Silicon), and Linux (x64 & arm64) in one command.**
-
-*Install once — translations auto-update inside the IDE, languages switch in 1 click, and IDE updates are detected automatically.*
+**Unlock Google's built-in translations (18 languages on `2.41.1+`) + Electron shell localization + productivity mods for Windows, macOS, and Linux in one command.**
 
 **English** · [Русский](docs/README_RU.md) · [简体中文](docs/README_ZH_CN.md) · [繁體中文](docs/README_ZH_TW.md) · [Українська](docs/README_UK.md) · [Беларуская](docs/README_BE.md) · [Español](docs/README_ES.md) · [Português](docs/README_PT_BR.md) · [Deutsch](docs/README_DE.md) · [Français](docs/README_FR.md) · [日本語](docs/README_JA.md) · [한국어](docs/README_KO.md) · [Türkçe](docs/README_TR.md) · [Polski](docs/README_PL.md)
 
@@ -26,117 +24,48 @@
 
 ---
 
-<details>
-<summary><b>Supported Versions, Languages & Compatibility Mode</b></summary>
-<br>
+## How It Works
 
-Supported versions: `2.41.1`, `2.40.0`, `2.39.0`, `2.38.0`, `2.37.0`, `2.36.0`, `2.35.0`, `2.34.0`, `2.33.0`, `2.32.1`, `2.31.2`, `2.31.0`, `2.29.1`, `2.29.0`, `2.28.0`, `2.26.0`, `2.25.0`.
-
-- **`2.41.1+` (Flag Unlocker + Mods, 18 languages):** Google added official `i18n/*.json` translations gated behind the server-side `enable-i18n` flag. This pack **force-unlocks the built-in flag** (`ru`, `en`, `zh-CN`, `zh-TW`, `es`, `pt-BR`, `de`, `fr`, `it`, `ja`, `ko`, `tr`, `vi`, `id`, `th`), keeps our DOM translation for `uk`, `be`, and `pl`, translates the Electron shell (menus, tray, dialogs), and adds all built-in extras.
-- **`2.37.0–2.40.0` (Custom Localization, 13 languages):** installs our full custom UI + Electron translation (`ru`, `zh-CN`, `zh-TW`, `uk`, `be`, `es`, `pt-BR`, `de`, `fr`, `ja`, `ko`, `tr`, `pl`) with automatic OS language detection and `--lang <code>` / `-Lang <code>`.
-- **`2.25.0–2.36.0` (Legacy):** supports `ru` only.
-
-If your Antigravity version is newer than the latest listed above, run with `-Force` / `--force` to install the latest pack (`2.41.1`, partial translation of new elements possible):
-
-- **Windows (PowerShell):**
-  ```powershell
-  & ([scriptblock]::Create((irm https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.ps1))) -Force
-  ```
-- **macOS (Intel & Apple Silicon, Terminal):**
-  ```bash
-  curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.sh | bash -s -- --force
-  ```
-- **Linux (`x64` & `arm64`, Terminal):**
-  ```bash
-  curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install-linux.sh | bash -s -- --force
-  ```
-
-</details>
-
-<details>
-<summary><b>Built-in Extras (Beyond Translation)</b></summary>
-<br>
-
-- **In-App Language & Update Manager** — switch between 18 languages (15 unlocked built-in locales + 3 custom packs on `2.41.1+`), toggle automatic startup update checks, enable or disable individual extra UI features (`~/.gemini/antigravity/ru_settings.json`), or restore original English in 1 click from `Help → Localization & Updates…` (Windows/Linux).
-- **Update Recovery Helper** — lightweight launcher helper outside the app folder: checks on startup if an IDE update wiped localization and offers 1-click update, compatibility carryover, or launching English.
-- **Code | Chats Sidebar Split & Project Collections** — split the sidebar into dedicated **Code** and **Chats** tabs (`2.38.0+`), combine native project pinning with custom collapsible **Project Collections** and quick filter chips (right-click any project → **Collection**, persisted in `~/.gemini/antigravity/project_collections.json`).
-- **Colored Mentions** — color-coded `@` and `/` context chips in chat and the "Add Context" menu (`2.28.0+`).
-- **My Prompts** — built-in prompt manager in Customizations and quick-insert button in the chat input bar (`2.33.0+`, persisted in `~/.gemini/antigravity/user_prompts.json`).
-- **Export Chat to Markdown** — copy or download any conversation as `.md` with selectable detail level and timestamps (`2.37.0+`).
-- **Context Window Tube, Quotas & `/compact`** — visual context tube indicator in the composer with token breakdown, 5h/weekly model quotas, local trajectory cache size, and 1-click `/compact` action (`2.38.0+`).
-- **Home Activity & Models Card** — GitHub-style daily activity heatmap (scanning built-in `lsClient` RPC metadata and local logs across years) plus per-model token/cache breakdown and quotas on the new-chat screen (`2.38.0+`).
-
-</details>
-
-<details>
-<summary><b>Found a Bug or Untranslated String?</b></summary>
-<br>
-
-Open an **[Issue on GitHub](https://github.com/SPIDIKSY/antigravity-ru/issues/new/choose)** or send a screenshot to our Telegram chat **[t.me/spididyanty](https://t.me/spididyanty)**.
-
-</details>
+| Antigravity Version | What This Pack Does | Languages |
+| :--- | :--- | :--- |
+| **`2.41.1+`** *(Current)* | **Unlocks Google's server-gated `enable-i18n` flag** for the selected language, keeps custom DOM translation for `uk`/`be`/`pl`, translates the Electron shell (menus, tray, dialogs), and adds all extra mods. | **18 languages** (15 official built-in: `ru`, `en`, `zh-CN`, `zh-TW`, `es`, `pt-BR`, `de`, `fr`, `it`, `ja`, `ko`, `tr`, `vi`, `id`, `th` + `uk`, `be`, `pl`) |
+| **`2.37.0–2.40.0`** | Installs our full custom UI + Electron translation and all extra mods. | **13 languages** (`ru`, `zh-CN`, `zh-TW`, `uk`, `be`, `es`, `pt-BR`, `de`, `fr`, `ja`, `ko`, `tr`, `pl`) |
+| **`2.25.0–2.36.0`** | Legacy custom UI + Electron translation. | **1 language** (`ru`) |
 
 ---
 
 ## Quick Install
 
-<details>
-<summary><b>Windows (PowerShell)</b></summary>
-<br>
-
+**Windows (PowerShell):**
 ```powershell
 irm https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.ps1 | iex
 ```
 
-The interactive menu lets you confirm installation, switch between all 13 languages, or restore the original files. To specify a language directly: `-Lang zh-CN`.
-
-</details>
-
-<details>
-<summary><b>macOS (Intel <code>x86_64</code> & Apple Silicon <code>arm64</code>, Terminal)</b></summary>
-<br>
-
+**macOS (Intel `x86_64` & Apple Silicon `arm64`, Terminal):**
 ```bash
 curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.sh | bash
 ```
 
-During installation, macOS may ask Terminal for permission to control other apps — allow access. If macOS blocks app modification, open **System Settings → Privacy & Security → App Management** and enable Terminal.
-
-The installer may ask for your Mac admin password for `sudo` (typed characters are hidden).
-
-</details>
-
-<details>
-<summary><b>Linux (<code>x64</code> & <code>arm64</code>, Terminal)</b></summary>
-<br>
-
+**Linux (`x64` & `arm64`, Terminal):**
 ```bash
 curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install-linux.sh | bash
 ```
 
-Uses the official `.tar.gz` archive from [antigravity.google/download](https://antigravity.google/download). If extracted to a custom folder, pass the path explicitly: `... | bash -s -- --app-dir /path/to/Antigravity-x64` (read-only Snap/Flatpak packages are not supported).
+> Auto-detects your OS language and Antigravity version, backs up original `app.asar`, and never touches your projects, chats, API keys, or Google account. Pass `-Lang <code>` / `--lang <code>` (e.g. `-Lang ru` or `--lang zh-CN`) to force a specific language.
 
-</details>
+---
 
-<details>
-<summary><b>Install via Antigravity AI Agent (Self-Install Prompt)</b></summary>
-<br>
+## Extra Features (Included Beyond Language)
 
-Paste this prompt into an Antigravity agent chat to let the agent install localization automatically:
-
-```text
-Install the Antigravity 2 localization from https://github.com/SPIDIKSY/antigravity-ru for my OS and system language:
-- On Windows, run: & ([scriptblock]::Create((irm https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.ps1))) -Install -NoKill
-- On macOS, run: curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.sh | bash -s -- --install --no-kill
-- On Linux, run: curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install-linux.sh | bash -s -- --install --no-kill
-Report the output and let me know when I can restart Antigravity.
-```
-
-</details>
-
-<br>
-
-The installer automatically backs up the original files before patching. Your projects, chats, API keys, and Google account are never touched.
+| Feature | What It Adds |
+| :--- | :--- |
+| **In-App Language & Update Manager** | Switch among all 18 languages, toggle individual mods (`~/.gemini/antigravity/ru_settings.json`), check pack updates, or restore original English in 1 click via `Help → Language & Updates…`. |
+| **Update Recovery Helper** | Lightweight launcher outside the app folder: detects when an IDE update overwrites `app.asar` and offers 1-click update or compatibility carryover. |
+| **Code \| Chats Split & Project Collections** | Split sidebar into **Code** and **Chats** tabs, combine native pinning with collapsible **Project Collections** and quick filter chips (`~/.gemini/antigravity/project_collections.json`). |
+| **Home Activity & Models Card** | GitHub-style daily activity heatmap (via `lsClient` RPC & local logs) + per-model token/cache breakdown and quotas on the new-chat screen. |
+| **Context Window Tube, Quotas & `/compact`** | Visual context indicator with token breakdown, 5h/weekly quotas, local trajectory cache size, and 1-click `/compact`. |
+| **My Prompts & Export to Markdown** | Built-in prompt manager in Customizations + quick-insert button in chat (`user_prompts.json`), plus 1-click conversation export to `.md`. |
+| **Colored Mentions & Paste Fixes** | Color-coded `@` / `/` context chips, attach long clipboard text as `.txt` with preview (`pasteAsFile`), insert `>20 MB` files as path, and Cyrillic hotkeys fix. |
 
 ---
 
@@ -147,7 +76,7 @@ The installer automatically backs up the original files before patching. Your pr
 <table>
   <tr>
     <td align="center" width="50%"><b>Main Window</b><br><img src="screenshots/main-window.png" alt="Main Window" width="100%"></td>
-    <td align="center" width="50%"><b>Localization & Feature Toggles</b><br><img src="screenshots/localization-settings.png" alt="Localization & Feature Toggles" width="100%"></td>
+    <td align="center" width="50%"><b>Language & Feature Toggles</b><br><img src="screenshots/localization-settings.png" alt="Language & Feature Toggles" width="100%"></td>
   </tr>
 </table>
 
@@ -174,76 +103,66 @@ The installer automatically backs up the original files before patching. Your pr
 
 ---
 
-## What Is Localized
+## Uninstall (Restore Original)
 
-| Area | Details |
-| :--- | :--- |
-| **Settings** | General, App, Appearance, Models, Project Settings, Browser. |
-| **Chat & Agent** | Conversation menu, review, agent questions, step summaries, timings, agent plans. |
-| **Extensions & Commands** | Marketplace, plugin descriptions, filters, slash commands, project menu, context chips. |
-| **Security & Git** | Permission presets, access controls, MCP, token usage, Git branches and changes. |
-| **System Menus** | Application menu bar, tray / Dock, splash loading screen, quit dialogs, and background auto-update protection. |
+- **Windows (PowerShell):** `& ([scriptblock]::Create((irm https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.ps1))) -Uninstall`
+- **macOS (Terminal):** `curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.sh | bash -s -- --uninstall`
+- **Linux (Terminal):** `curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install-linux.sh | bash -s -- --uninstall`
 
 ---
 
-## Uninstall & Updates
-
-### Restore Original English
-
-**Windows (PowerShell):**
-```powershell
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.ps1))) -Uninstall
-```
-
-**macOS (Intel & Apple Silicon, Terminal):**
-```bash
-curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.sh | bash -s -- --uninstall
-```
-
-**Linux (`x64` & `arm64`, Terminal):**
-```bash
-curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install-linux.sh | bash -s -- --uninstall
-```
-
-### How Auto-Updates & Recovery Work
-
-You don't need to reinstall localization every time translations are updated or a new IDE version comes out:
-
-- **Automatic translation updates & language switching (inside IDE):** Shortly after Antigravity starts, a built-in module checks GitHub (`versions.json`). If newer dictionaries or fixes are available, an update window appears right inside the IDE. You can also open it anytime via `Help → Localization & Updates…` (Windows/Linux) to switch among all 13 languages, disable automatic startup checks, or roll back to English in 1 click.
-- **Protection against Antigravity IDE updates:** Background silent updates of Antigravity are disabled while localization is active so they don't break your interface. If you update Antigravity manually (which overwrites `app.asar`), the lightweight external launcher helper installed in your user profile detects it on startup and offers a 1-click update, compatibility mode for the new version, or launching English (if localization is already intact, the helper exits silently in milliseconds and starts Antigravity normally).
-- **Safe validation & backup:** Every downloaded translation file is syntax-verified before replacing files on disk, and your original `app.asar` backup is always preserved.
-
 <details>
-<summary><b>Manual Git Installation & Patch Structure</b></summary>
+<summary><b>Supported Versions & Compatibility Mode (<code>-Force</code>)</b></summary>
 <br>
 
-```bash
-git clone https://github.com/SPIDIKSY/antigravity-ru.git
-cd antigravity-ru
+Supported versions: `2.41.1`, `2.40.0`, `2.39.0`, `2.38.0`, `2.37.0`, `2.36.0`, `2.35.0`, `2.34.0`, `2.33.0`, `2.32.1`, `2.31.2`, `2.31.0`, `2.29.1`, `2.29.0`, `2.28.0`, `2.26.0`, `2.25.0`.
 
-# Windows (PowerShell)
-powershell -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create((Get-Content install.ps1 -Raw -Encoding UTF8))) -Install -Lang ru"
-powershell -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create((Get-Content install.ps1 -Raw -Encoding UTF8))) -Uninstall"
-
-# macOS
-./install.sh --install --lang ru
-./install.sh --uninstall
-
-# Linux
-./install-linux.sh --install --lang ru
-./install-linux.sh --uninstall
-```
-
-Core patch modules are in `scripts/patch.js` (`dist/i18nCore.js`, `dist/i18nManager.js`, `dist/languageServer.js`, `dist/menu.js`, `dist/tray.js`, `dist/main.js`, `dist/updater.js`, `dist/loadingOverlay.js`, `dist/ideInstall/wizardHtml.js`), verification in `scripts/verify.js`, release builder in `scripts/build-release.js`, web engine in `resources/<ver>/web_bundle_ru/`, and language packs in `langs/<code>/`.
+If your Antigravity version is newer than `2.41.1`, pass `-Force` / `--force` to apply the latest pack:
+- **Windows:** `& ([scriptblock]::Create((irm https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.ps1))) -Force`
+- **macOS:** `curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.sh | bash -s -- --force`
+- **Linux:** `curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install-linux.sh | bash -s -- --force`
 
 </details>
 
 <details>
-<summary><b>FAQ</b></summary>
+<summary><b>Install via Antigravity AI Agent (Self-Install Prompt)</b></summary>
+<br>
+
+```text
+Install the Antigravity 2 Language Unlocker & Mods from https://github.com/SPIDIKSY/antigravity-ru for my OS and system language:
+- On Windows, run: & ([scriptblock]::Create((irm https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.ps1))) -Install -NoKill
+- On macOS, run: curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.sh | bash -s -- --install --no-kill
+- On Linux, run: curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install-linux.sh | bash -s -- --install --no-kill
+Report the output and let me know when I can restart Antigravity.
+```
+
+</details>
+
+<details>
+<summary><b>Auto-Updates, macOS/Linux Notes & Manual Git Install</b></summary>
+<br>
+
+- **macOS Permissions:** Allow Terminal access if prompted, or enable Terminal in **System Settings → Privacy & Security → App Management**.
+- **Linux Path:** Works with official `.tar.gz` from [antigravity.google/download](https://antigravity.google/download). Custom folder: `... | bash -s -- --app-dir /path/to/Antigravity-x64` (Snap/Flatpak read-only packages are not supported).
+- **Auto-Update Protection:** Silent IDE background updates are disabled while the pack is active; the external launcher helper detects manual IDE updates and offers 1-click recovery.
+- **Manual Git Install:**
+  ```bash
+  git clone https://github.com/SPIDIKSY/antigravity-ru.git
+  cd antigravity-ru
+  # Windows: powershell -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create((Get-Content install.ps1 -Raw -Encoding UTF8))) -Install -Lang ru"
+  # macOS:   ./install.sh --install --lang ru
+  # Linux:   ./install-linux.sh --install --lang ru
+  ```
+
+</details>
+
+<details>
+<summary><b>FAQ & Bug Reports</b></summary>
 <br>
 
 - **Will I lose projects, chats, or my account?** No — user data, history, and sessions are untouched.
-- **Does this bypass regional restrictions?** No, it only localizes the user interface.
+- **Does this bypass regional restrictions?** No — it only unlocks built-in UI languages and adds local UI mods.
+- **Found a bug or untranslated string?** Open an **[Issue on GitHub](https://github.com/SPIDIKSY/antigravity-ru/issues/new/choose)** or write to **[t.me/spididyanty](https://t.me/spididyanty)**.
 
 </details>
 

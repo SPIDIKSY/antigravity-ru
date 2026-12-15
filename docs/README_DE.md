@@ -6,7 +6,7 @@
 
 # 🌍 Antigravity 2 Lokalisierung
 
-**Vollständige Lokalisierung von Google Antigravity 2 in 13 Sprachen für Windows, macOS (Intel & Apple Silicon) und Linux (x64 & arm64) mit einem Befehl.**
+**Vollständige Lokalisierung von Google Antigravity 2 in 18 Sprachen für Windows, macOS (Intel & Apple Silicon) und Linux (x64 & arm64) mit einem Befehl.**
 
 *Einmal installieren — Übersetzungen aktualisieren sich direkt in der IDE, Sprachen wechseln per 1-Klick und IDE-Updates werden automatisch erkannt.*
 
@@ -31,10 +31,10 @@
 <br>
 
 
-> **`2.41.1+` (18 Sprachen):** Entsperrt das integrierte Google-i18n-Flag (`enable-i18n`, 15 offizielle Sprachen), behält die eigene DOM-Übersetzung für `uk`, `be`, `pl`, übersetzt die Electron-Oberfläche und fügt alle Extras hinzu. Versionen `2.37.0–2.40.0` installieren die eigene Übersetzung (13 Sprachen).
+> **`2.41.1+` (18 Sprachen):** Entsperrt das integrierte Google-i18n-Flag (`enable-i18n`, 15 offizielle Sprachen), behält die eigene DOM-Übersetzung für `uk`, `be`, `pl`, übersetzt die Electron-Oberfläche und fügt alle Extras hinzu. Versionen `2.37.0–2.40.0` installieren die eigene Übersetzung (18 Sprachen).
 Unterstützte Versionen: `2.38.0`, `2.37.0`, `2.36.0`, `2.35.0`, `2.34.0`, `2.33.0`, `2.32.1`, `2.31.2`, `2.31.0`, `2.29.1`, `2.29.0`, `2.28.0`, `2.26.0`, `2.25.0`.
 
-Ab `2.37.0` werden **13 Sprachen** unterstützt (`ru`, `zh-CN`, `zh-TW`, `uk`, `es`, `pt-BR`, `de`, `fr`, `ja`, `ko`, `tr`, `pl`), inklusive automatischer Erkennung der Systemsprache und interaktivem Menü (sowie `--lang <Code>` / `-Lang <Code>`). Es werden nur die Engine und die gewählte Sprache heruntergeladen. Versionen unter `2.37.0` unterstützen nur `ru`.
+Ab `2.37.0` werden **18 Sprachen** unterstützt (`ru`, `zh-CN`, `zh-TW`, `uk`, `es`, `pt-BR`, `de`, `fr`, `ja`, `ko`, `tr`, `pl`), inklusive automatischer Erkennung der Systemsprache und interaktivem Menü (sowie `--lang <Code>` / `-Lang <Code>`). Es werden nur die Engine und die gewählte Sprache heruntergeladen. Versionen unter `2.37.0` unterstützen nur `ru`.
 
 Falls Ihre Antigravity-Version neuer ist als oben angegeben, starten Sie mit `-Force` / `--force`, um das aktuelle Paket (`2.38.0`) anzuwenden (teilweise Übersetzung neuer Elemente möglich):
 
@@ -57,7 +57,7 @@ Falls Ihre Antigravity-Version neuer ist als oben angegeben, starten Sie mit `-F
 <summary><b>Integrierte Extras (über die Übersetzung hinaus)</b></summary>
 <br>
 
-- **Integrierter Sprach- und Update-Manager** — zwischen 13 Sprachen wechseln, Zusatzfunktionen einzeln umschalten (`~/.gemini/antigravity/ru_settings.json`) oder Englisch per 1-Klick wiederherstellen.
+- **Integrierter Sprach- und Update-Manager** — zwischen 18 Sprachen wechseln, Zusatzfunktionen einzeln umschalten (`~/.gemini/antigravity/ru_settings.json`) oder Englisch per 1-Klick wiederherstellen.
 - **Update-Wiederherstellungs-Helfer** — erkennt IDE-Updates, die die Übersetzung überschreiben, und stellt sie per 1-Klick wieder her.
 - **Code | Chats-Teilung & Projektsammlungen** — teilt die Seitenleiste in **Code** und **Chats** (`2.38.0+`) plus einklappbare Projektsammlungen (`~/.gemini/antigravity/project_collections.json`).
 - **Farbige Erwähnungen** — farblich markierte `@`- und `/`-Kontext-Chips (`2.28.0+`).
@@ -88,7 +88,7 @@ Erstellen Sie ein **[Issue auf GitHub](https://github.com/SPIDIKSY/antigravity-r
 irm https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.ps1 | iex
 ```
 
-Über das interaktive Menü können Sie die Installation bestätigen, zwischen allen 13 Sprachen wechseln oder die Originaldateien wiederherstellen. Sprache direkt festlegen: `-Lang de`.
+Über das interaktive Menü können Sie die Installation bestätigen, zwischen allen 18 Sprachen wechseln oder die Originaldateien wiederherstellen. Sprache direkt festlegen: `-Lang de`.
 
 </details>
 
@@ -209,7 +209,7 @@ curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/instal
 
 Sie müssen die Lokalisierung nicht bei jedem Sprach- oder IDE-Update neu installieren:
 
-- **Automatische Übersetzungs-Updates & Sprachwechsel (in der IDE):** Nach dem Start prüft ein integriertes Modul GitHub (`versions.json`). Bei neuen Übersetzungen erscheint direkt in der IDE ein Update-Fenster. Jederzeit erreichbar über `Hilfe → Lokalisierung & Updates…` (Windows/Linux) für 1-Klick-Sprachwechsel (13 Sprachen) oder Rückkehr zu Englisch.
+- **Automatische Übersetzungs-Updates & Sprachwechsel (in der IDE):** Nach dem Start prüft ein integriertes Modul GitHub (`versions.json`). Bei neuen Übersetzungen erscheint direkt in der IDE ein Update-Fenster. Jederzeit erreichbar über `Hilfe → Lokalisierung & Updates…` (Windows/Linux) für 1-Klick-Sprachwechsel (18 Sprachen) oder Rückkehr zu Englisch.
 - **Schutz bei Antigravity-Updates:** Stille Hintergrund-Updates der IDE sind deaktiviert. Nach einem manuellen Update von Antigravity erkennt der schlanke externe Helfer im Benutzerprofil beim Start die Änderung und bietet 1-Klick-Update, Kompatibilitätsmodus oder Start auf Englisch.
 - **Sichere Prüfung & Backup:** Jede heruntergeladene Datei wird vor dem Ersetzen syntaktisch geprüft, und das Original-Backup von `app.asar` bleibt stets erhalten.
 

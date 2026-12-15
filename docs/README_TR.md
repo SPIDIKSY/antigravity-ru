@@ -6,7 +6,7 @@
 
 # 🌍 Antigravity 2 Yerelleştirici
 
-**Windows, macOS (Intel ve Apple Silicon) ve Linux (x64 ve arm64) için Google Antigravity 2'nin tek komutla 13 dile tam yerelleştirilmesi.**
+**Windows, macOS (Intel ve Apple Silicon) ve Linux (x64 ve arm64) için Google Antigravity 2'nin tek komutla 18 dile tam yerelleştirilmesi.**
 
 *Tek sefer kurun — çeviriler IDE içinde otomatik güncellenir, diller tek tıkla değişir ve IDE güncellemeleri otomatik algılanır.*
 
@@ -31,10 +31,10 @@
 <br>
 
 
-> **`2.41.1+` (18 dil):** Google’ın yerleşik `enable-i18n` bayrağının kilidini açar (15 resmi dil), `uk`, `be`, `pl` için özel DOM çevirimizi korur, Electron kabuğunu çevirir ve tüm ek özellikleri ekler. `2.37.0–2.40.0` sürümleri özel çevirimizi (13 dil) kurar.
+> **`2.41.1+` (18 dil):** Google’ın yerleşik `enable-i18n` bayrağının kilidini açar (15 resmi dil), `uk`, `be`, `pl` için özel DOM çevirimizi korur, Electron kabuğunu çevirir ve tüm ek özellikleri ekler. `2.37.0–2.40.0` sürümleri özel çevirimizi (18 dil) kurar.
 Desteklenen sürümler: `2.38.0`, `2.37.0`, `2.36.0`, `2.35.0`, `2.34.0`, `2.33.0`, `2.32.1`, `2.31.2`, `2.31.0`, `2.29.1`, `2.29.0`, `2.28.0`, `2.26.0`, `2.25.0`.
 
-`2.37.0` sürümünden itibaren otomatik sistem dili algılama ve etkileşimli menü (veya `--lang <kod>` / `-Lang <kod>`) ile **13 dil** (`ru`, `zh-CN`, `zh-TW`, `uk`, `es`, `pt-BR`, `de`, `fr`, `ja`, `ko`, `tr`, `pl`) desteklenir. Yalnızca motor ve seçilen dil indirilir. `2.37.0` altı sürümler yalnızca `ru` destekler.
+`2.37.0` sürümünden itibaren otomatik sistem dili algılama ve etkileşimli menü (veya `--lang <kod>` / `-Lang <kod>`) ile **18 dil** (`ru`, `zh-CN`, `zh-TW`, `uk`, `es`, `pt-BR`, `de`, `fr`, `ja`, `ko`, `tr`, `pl`) desteklenir. Yalnızca motor ve seçilen dil indirilir. `2.37.0` altı sürümler yalnızca `ru` destekler.
 
 Antigravity sürümünüz yukarıdakilerden yeniyse en güncel paketi (`2.38.0`, yeni öğelerin kısmi çevirisi olabilir) kurmak için `-Force` / `--force` ile çalıştırın:
 
@@ -57,7 +57,7 @@ Antigravity sürümünüz yukarıdakilerden yeniyse en güncel paketi (`2.38.0`,
 <summary><b>Yerleşik Ek Özellikler (Çeviri Dışında)</b></summary>
 <br>
 
-- **Dahili Dil ve Güncelleme Yöneticisi** — 13 dil arasında geçiş yapın, ek özellikleri tek tek açıp kapatın (`~/.gemini/antigravity/ru_settings.json`) veya tek tıkla İngilizceye dönün.
+- **Dahili Dil ve Güncelleme Yöneticisi** — 18 dil arasında geçiş yapın, ek özellikleri tek tek açıp kapatın (`~/.gemini/antigravity/ru_settings.json`) veya tek tıkla İngilizceye dönün.
 - **Güncelleme Kurtarma Yardımcısı** — IDE güncellemesi çeviriyi sildiğinde algılar ve tek tıkla geri yükleme sunar.
 - **Kod | Sohbetler Sekmeleri ve Koleksiyonlar** — kenar çubuğunu **Kod** ve **Sohbetler** olarak ayırır (`2.38.0+`), daraltılabilir proje koleksiyonları sunar (`~/.gemini/antigravity/project_collections.json`).
 - **Renkli Bahsetmeler** — `@` ve `/` bağlam etiketlerini renklendirir (`2.28.0+`).
@@ -88,7 +88,7 @@ Antigravity sürümünüz yukarıdakilerden yeniyse en güncel paketi (`2.38.0`,
 irm https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.ps1 | iex
 ```
 
-Etkileşimli menü kurulumu onaylamanızı, 13 dil arasında geçiş yapmanızı veya orijinal dosyaları geri yüklemenizi sağlar. Dili doğrudan belirtmek için: `-Lang tr`.
+Etkileşimli menü kurulumu onaylamanızı, 18 dil arasında geçiş yapmanızı veya orijinal dosyaları geri yüklemenizi sağlar. Dili doğrudan belirtmek için: `-Lang tr`.
 
 </details>
 
@@ -209,7 +209,7 @@ curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/instal
 
 Çeviriler güncellendiğinde veya yeni Antigravity sürümü çıktığında her seferinde yeniden kurulum yapmanız gerekmez:
 
-- **Otomatik çeviri güncellemeleri ve dil değiştirme (IDE içinde):** Antigravity açıldığında yerleşik modül GitHub'ı (`versions.json`) kontrol eder. Yeni çeviriler varsa IDE içinde güncelleme penceresi açılır; ayrıca `Yardım → Yerelleştirme ve Güncellemeler…` (Windows/Linux) üzerinden 13 dil arasında geçiş yapabilir veya tek tıkla İngilizceye dönebilirsiniz.
+- **Otomatik çeviri güncellemeleri ve dil değiştirme (IDE içinde):** Antigravity açıldığında yerleşik modül GitHub'ı (`versions.json`) kontrol eder. Yeni çeviriler varsa IDE içinde güncelleme penceresi açılır; ayrıca `Yardım → Yerelleştirme ve Güncellemeler…` (Windows/Linux) üzerinden 18 dil arasında geçiş yapabilir veya tek tıkla İngilizceye dönebilirsiniz.
 - **Antigravity güncellemelerine karşı koruma:** Yerelleştirme etkinken arka plan sessiz güncellemeleri devre dışı bırakılır. Antigravity'yi elle güncellerseniz (`app.asar` üzerine yazılırsa), kullanıcı klasöründeki hafif başlatıcı yardımcısı başlangıçta bunu algılar ve tek tıkla güncelleme, uyumluluk modu veya İngilizce başlatma sunar.
 - **Güvenli doğrulama ve yedek:** İndirilen tüm dosyalar diske yazılmadan önce sözdizimi denetiminden geçer ve orijinal `app.asar` yedeğiniz her zaman korunur.
 

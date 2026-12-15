@@ -6,7 +6,7 @@
 
 # 🌍 Lokalizator Antigravity 2
 
-**Pełna lokalizacja Google Antigravity 2 na 13 języków dla Windows, macOS (Intel i Apple Silicon) oraz Linux (x64 i arm64) jednym poleceniem.**
+**Pełna lokalizacja Google Antigravity 2 na 18 języków dla Windows, macOS (Intel i Apple Silicon) oraz Linux (x64 i arm64) jednym poleceniem.**
 
 *Zainstaluj raz — tłumaczenia aktualizują się same w IDE, języki przełączasz jednym kliknięciem, a aktualizacje IDE są wykrywane automatycznie.*
 
@@ -31,10 +31,10 @@
 <br>
 
 
-> **`2.41.1+` (18 języków):** Odblokowuje wbudowaną flagę Google (`enable-i18n`, 15 oficjalnych języków), zachowuje nasze tłumaczenie DOM dla `uk`, `be`, `pl`, tłumaczy powłokę Electron i dodaje wszystkie funkcje. Wersje `2.37.0–2.40.0` instalują nasze własne tłumaczenie (13 języków).
+> **`2.41.1+` (18 języków):** Odblokowuje wbudowaną flagę Google (`enable-i18n`, 15 oficjalnych języków), zachowuje nasze tłumaczenie DOM dla `uk`, `be`, `pl`, tłumaczy powłokę Electron i dodaje wszystkie funkcje. Wersje `2.37.0–2.40.0` instalują nasze własne tłumaczenie (18 języków).
 Obsługiwane wersje: `2.38.0`, `2.37.0`, `2.36.0`, `2.35.0`, `2.34.0`, `2.33.0`, `2.32.1`, `2.31.2`, `2.31.0`, `2.29.1`, `2.29.0`, `2.28.0`, `2.26.0`, `2.25.0`.
 
-Od wersji `2.37.0` obsługiwanych jest **13 języków** (`ru`, `zh-CN`, `zh-TW`, `uk`, `es`, `pt-BR`, `de`, `fr`, `ja`, `ko`, `tr`, `pl`) z automatycznym wykrywaniem języka systemu i menu interaktywnym (oraz `--lang <kod>` / `-Lang <kod>`). Pobierany jest wyłącznie silnik i wybrany język. Wersje poniżej `2.37.0` obsługują tylko `ru`.
+Od wersji `2.37.0` obsługiwanych jest **18 języków** (`ru`, `zh-CN`, `zh-TW`, `uk`, `es`, `pt-BR`, `de`, `fr`, `ja`, `ko`, `tr`, `pl`) z automatycznym wykrywaniem języka systemu i menu interaktywnym (oraz `--lang <kod>` / `-Lang <kod>`). Pobierany jest wyłącznie silnik i wybrany język. Wersje poniżej `2.37.0` obsługują tylko `ru`.
 
 Jeśli Twoja wersja Antigravity jest nowsza niż wymienione powyżej, uruchom instalator z flagą `-Force` / `--force`, aby zastosować najnowszy pakiet (`2.38.0`, możliwe częściowe tłumaczenie nowych elementów):
 
@@ -57,7 +57,7 @@ Jeśli Twoja wersja Antigravity jest nowsza niż wymienione powyżej, uruchom in
 <summary><b>Wbudowane dodatki (poza tłumaczeniem)</b></summary>
 <br>
 
-- **Wbudowany menedżer języków i aktualizacji** — przełączaj 13 języków, włączaj/wyłączaj dodatkowe funkcje (`~/.gemini/antigravity/ru_settings.json`) lub przywróć angielski 1 kliknięciem.
+- **Wbudowany menedżer języków i aktualizacji** — przełączaj 18 języków, włączaj/wyłączaj dodatkowe funkcje (`~/.gemini/antigravity/ru_settings.json`) lub przywróć angielski 1 kliknięciem.
 - **Asystent odzyskiwania po aktualizacjach** — wykrywa nadpisanie tłumaczenia po aktualizacji IDE i przywraca je 1 kliknięciem.
 - **Podział Kod | Czaty i kolekcje projektów** — oddzielne zakładki **Kod** i **Czaty** w panelu bocznym (`2.38.0+`) oraz zwijane kolekcje (`~/.gemini/antigravity/project_collections.json`).
 - **Kolorowe wzmianki** — kolorowe podświetlenie znaczników `@` i `/` (`2.28.0+`).
