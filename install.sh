@@ -38,8 +38,8 @@ else
     C_CYAN='' C_GREEN='' C_YELLOW='' C_RED='' C_GRAY='' C_WHITE='' C_RESET=''
 fi
 
-LANG_CODES=("ru" "zh-CN" "zh-TW" "uk" "be" "es" "pt-BR" "de" "fr" "ja" "ko" "tr" "pl")
-LANG_NATIVES=("Русский" "简体中文" "繁體中文" "Українська" "Беларуская" "Español" "Português (Brasil)" "Deutsch" "Français" "日本語" "한국어" "Türkçe" "Polski")
+LANG_CODES=("ru" "en" "zh-CN" "zh-TW" "es" "pt-BR" "de" "fr" "it" "ja" "ko" "tr" "vi" "id" "th" "uk" "be" "pl")
+LANG_NATIVES=("Русский" "English" "简体中文" "繁體中文" "Español" "Português (Brasil)" "Deutsch" "Français" "Italiano" "日本語" "한국어" "Türkçe" "Tiếng Việt" "Bahasa Indonesia" "ไทย" "Українська" "Беларуская" "Polski")
 
 PIXEL_F18=()
 PIXEL_F18[0]='\033[2;3H\033[0m                  \033[0m\033[3;3H\033[0m                  \033[3;7H\033[38;2;150;159;223m⣶\033[3;8H\033[38;2;150;159;223m⣷\033[3;9H\033[38;2;150;159;223m⡄\033[3;14H\033[38;2;150;159;223m⢠\033[3;15H\033[38;2;150;159;223m⣾\033[3;16H\033[38;2;150;159;223m⣶\033[0m\033[4;3H\033[0m                  \033[4;7H\033[38;2;150;159;223m⣿\033[4;8H\033[38;2;150;159;223m⣿\033[4;9H\033[38;2;150;159;223m⡇\033[4;14H\033[38;2;150;159;223m⢸\033[4;15H\033[38;2;150;159;223m⣿\033[4;16H\033[38;2;150;159;223m⣿\033[0m\033[5;3H\033[0m                  \033[5;5H\033[38;2;150;159;223m⢀\033[5;6H\033[38;2;150;159;223m⣴\033[5;7H\033[38;2;150;159;223m⠟\033[5;8H\033[38;2;150;159;223m⠛\033[5;9H\033[38;2;150;159;223m⠛\033[5;10H\033[38;2;150;159;223m⠛\033[5;11H\033[38;2;150;159;223m⠛\033[5;12H\033[38;2;150;159;223m⠛\033[5;13H\033[38;2;150;159;223m⠛\033[5;14H\033[38;2;150;159;223m⠛\033[5;15H\033[38;2;150;159;223m⠛\033[5;16H\033[38;2;150;159;223m⠻\033[5;17H\033[38;2;150;159;223m⣦\033[5;18H\033[38;2;150;159;223m⡀\033[0m\033[6;3H\033[0m                  \033[6;5H\033[38;2;150;159;223m⣾\033[6;6H\033[38;2;150;159;223m⠃\033[6;17H\033[38;2;150;159;223m⠘\033[6;18H\033[38;2;150;159;223m⣷\033[0m\033[7;3H\033[0m                  \033[7;5H\033[38;2;150;159;223m⣿\033[7;8H\033[38;2;243;245;255m⢰\033[7;9H\033[38;2;243;245;255m⣿\033[7;10H\033[38;2;243;245;255m⣧\033[7;13H\033[38;2;243;245;255m⣼\033[7;14H\033[38;2;243;245;255m⣿\033[7;15H\033[38;2;243;245;255m⡆\033[7;18H\033[38;2;150;159;223m⣿\033[0m\033[8;3H\033[0m                  \033[8;5H\033[38;2;150;159;223m⣿\033[8;8H\033[38;2;243;245;255m⢸\033[8;9H\033[38;2;243;245;255m⣿\033[8;10H\033[38;2;243;245;255m⡿\033[8;13H\033[38;2;243;245;255m⢿\033[8;14H\033[38;2;243;245;255m⣿\033[8;15H\033[38;2;243;245;255m⡇\033[8;18H\033[38;2;150;159;223m⣿\033[0m\033[9;3H\033[0m                  \033[9;5H\033[38;2;150;159;223m⢻\033[9;6H\033[38;2;150;159;223m⣆\033[9;17H\033[38;2;150;159;223m⣰\033[9;18H\033[38;2;150;159;223m⡟\033[0m\033[10;3H\033[0m                  \033[10;6H\033[38;2;150;159;223m⠙\033[10;7H\033[38;2;150;159;223m⠷\033[10;8H\033[38;2;150;159;223m⢶\033[10;9H\033[38;2;150;159;223m⣤\033[10;10H\033[38;2;150;159;223m⣤\033[10;11H\033[38;2;150;159;223m⣤\033[10;12H\033[38;2;150;159;223m⣤\033[10;13H\033[38;2;150;159;223m⣤\033[10;14H\033[38;2;150;159;223m⣤\033[10;15H\033[38;2;150;159;223m⡶\033[10;16H\033[38;2;150;159;223m⠾\033[10;17H\033[38;2;150;159;223m⠋\033[0m\033[11;3H\033[0m                  \033[0m'
@@ -135,6 +135,17 @@ is_multilang_version() {
     return 1
 }
 
+is_native_i18n_version() {
+    local ver="$1"
+    local maj min
+    maj="${ver%%.*}"
+    min="${ver#*.}"
+    min="${min%%.*}"
+    [ "$maj" -gt 2 ] 2>/dev/null && return 0
+    [ "$maj" -eq 2 ] 2>/dev/null && [ "$min" -ge 41 ] 2>/dev/null && return 0
+    return 1
+}
+
 detect_system_lang() {
     local raw=""
     if [ "$(uname -s)" = "Darwin" ] && command -v defaults >/dev/null 2>&1; then
@@ -154,6 +165,27 @@ detect_system_lang() {
 }
 
 init_ui_messages() {
+    MSG_TITLE_UNLOCK="Antigravity Unlocker & Mods"
+    MSG_PATCHED_UNLOCK="unlocked + mods"
+    MSG_ACT_INSTALL_UNLOCK="Unlock built-in language + mods"
+    MSG_ACT_LANG_18="Change language (18 languages)"
+    MSG_ACT_UNINSTALL_UNLOCK="Restore original"
+    if [ "$UI_LANG" = "ru" ]; then
+        MSG_PATCHED_UNLOCK="разблокирован + дополнения"
+        MSG_ACT_INSTALL_UNLOCK="Разблокировать язык + дополнения"
+        MSG_ACT_LANG_18="Сменить язык (18 языков)"
+        MSG_ACT_UNINSTALL_UNLOCK="Вернуть оригинал (откат)"
+    elif [ "$UI_LANG" = "uk" ]; then
+        MSG_PATCHED_UNLOCK="розблоковано + доповнення"
+        MSG_ACT_INSTALL_UNLOCK="Розблокувати мову + доповнення"
+        MSG_ACT_LANG_18="Змінити мову (18 мов)"
+        MSG_ACT_UNINSTALL_UNLOCK="Повернути оригінал (відкат)"
+    elif [ "$UI_LANG" = "be" ]; then
+        MSG_PATCHED_UNLOCK="разблакіравана + дапаўненні"
+        MSG_ACT_INSTALL_UNLOCK="Разблакіраваць мову + дапаўненні"
+        MSG_ACT_LANG_18="Змяніць мову (18 моў)"
+        MSG_ACT_UNINSTALL_UNLOCK="Вярнуць арыгінал (адкат)"
+    fi
     case "$UI_LANG" in
         ru)
             MSG_TITLE="Antigravity Localizer"
@@ -534,8 +566,19 @@ show_interactive_menu() {
         fi
     fi
 
+    local title_str="$title_str"
+    local act_install_str="$act_install_str"
+    local act_lang_str="$act_lang_str"
+    local act_uninstall_str="$act_uninstall_str"
     local status_str="$MSG_CLEAN"
     [ "$is_patched" = "true" ] && status_str="$MSG_PATCHED"
+    if is_native_i18n_version "$app_ver"; then
+        title_str="$MSG_TITLE_UNLOCK"
+        act_install_str="$MSG_ACT_INSTALL_UNLOCK"
+        act_lang_str="$MSG_ACT_LANG_18"
+        act_uninstall_str="$MSG_ACT_UNINSTALL_UNLOCK"
+        [ "$is_patched" = "true" ] && status_str="$MSG_PATCHED_UNLOCK"
+    fi
     local lang_display="$(get_lang_native "$target_lang") ($target_lang) $lang_tag"
 
     local sprite_size=0
@@ -551,15 +594,15 @@ show_interactive_menu() {
         echo ""
         print_pixel_plain
         echo ""
-        printf "  ${C_CYAN}%s  v%s${C_RESET}\n" "$MSG_TITLE" "${SUPPORTED_VERSIONS[${#SUPPORTED_VERSIONS[@]}-1]}"
+        printf "  ${C_CYAN}%s  v%s${C_RESET}\n" "$title_str" "${SUPPORTED_VERSIONS[${#SUPPORTED_VERSIONS[@]}-1]}"
         printf "  ${C_GRAY}%s:${C_RESET} %s\n" "$MSG_PATH" "$app_path"
         printf "  ${C_GRAY}%s:${C_RESET} ${C_GREEN}%s${C_RESET} (%s)\n" "$MSG_VERSION" "$app_ver" "$status_str"
         printf "  ${C_GRAY}%s:${C_RESET} ${C_CYAN}%s${C_RESET}\n" "$MSG_LANG" "$lang_display"
         echo ""
         printf "  ${C_YELLOW}%s${C_RESET}\n" "$MSG_CHOOSE"
-        printf "   ${C_WHITE}[1]${C_RESET} %s (%s)\n" "$MSG_ACT_INSTALL" "$target_lang"
-        printf "   ${C_CYAN}[2]${C_RESET} %s\n" "$MSG_ACT_LANG"
-        printf "   ${C_GRAY}[3]${C_RESET} %s\n" "$MSG_ACT_UNINSTALL"
+        printf "   ${C_WHITE}[1]${C_RESET} %s (%s)\n" "$act_install_str" "$target_lang"
+        printf "   ${C_CYAN}[2]${C_RESET} %s\n" "$act_lang_str"
+        printf "   ${C_GRAY}[3]${C_RESET} %s\n" "$act_uninstall_str"
         printf "   ${C_GRAY}[0]${C_RESET} %s\n" "$MSG_ACT_EXIT"
         echo ""
         printf "  %s" "$MSG_PROMPT"
@@ -588,16 +631,16 @@ show_interactive_menu() {
     local cursor_col=$((3 + ${#MSG_PROMPT}))
 
     printf '\033[?25l\033[2J\033[H'
-    printf '\033[2;%dH\033[1;38;2;150;159;223m%s\033[0m  \033[90mv%s\033[0m' "$info_col" "$MSG_TITLE" "$latest_ver"
+    printf '\033[2;%dH\033[1;38;2;150;159;223m%s\033[0m  \033[90mv%s\033[0m' "$info_col" "$title_str" "$latest_ver"
     printf '\033[3;%dH\033[90m%s\033[0m' "$info_col" "$sep"
     printf '\033[4;%dH\033[90m%s:\033[0m %s' "$info_col" "$MSG_PATH" "$short_path"
     printf '\033[5;%dH\033[90m%s:\033[0m \033[32m%s\033[0m \033[90m(%s)\033[0m' "$info_col" "$MSG_VERSION" "$app_ver" "$status_str"
     printf '\033[6;%dH\033[90m%s:\033[0m \033[1;36m%s\033[0m' "$info_col" "$MSG_LANG" "$lang_display"
     printf '\033[7;%dH\033[90m%s\033[0m' "$info_col" "$sep"
     printf '\033[8;%dH\033[33m%s\033[0m' "$info_col" "$MSG_CHOOSE"
-    printf '\033[9;%dH \033[1;37m[1]\033[0m %s (\033[36m%s\033[0m)' "$info_col" "$MSG_ACT_INSTALL" "$target_lang"
-    printf '\033[10;%dH \033[36m[2]\033[0m %s' "$info_col" "$MSG_ACT_LANG"
-    printf '\033[11;%dH \033[37m[3]\033[0m %s' "$info_col" "$MSG_ACT_UNINSTALL"
+    printf '\033[9;%dH \033[1;37m[1]\033[0m %s (\033[36m%s\033[0m)' "$info_col" "$act_install_str" "$target_lang"
+    printf '\033[10;%dH \033[36m[2]\033[0m %s' "$info_col" "$act_lang_str"
+    printf '\033[11;%dH \033[37m[3]\033[0m %s' "$info_col" "$act_uninstall_str"
     printf '\033[12;%dH \033[90m[0]\033[0m %s' "$info_col" "$MSG_ACT_EXIT"
     printf '\033[%d;3H\033[1;37m%s\033[0m' "$prompt_row" "$MSG_PROMPT"
 

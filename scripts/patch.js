@@ -127,7 +127,12 @@ const LANG_LIST = [
   { code: "ja", name: "日本語" },
   { code: "ko", name: "한국어" },
   { code: "tr", name: "Türkçe" },
-  { code: "pl", name: "Polski" }
+  { code: "pl", name: "Polski" },
+  { code: "en", name: "English" },
+  { code: "it", name: "Italiano" },
+  { code: "vi", name: "Tiếng Việt" },
+  { code: "id", name: "Bahasa Indonesia" },
+  { code: "th", name: "ไทย" }
 ];
 
 let managerWin = null;

@@ -14,7 +14,8 @@ const { execFileSync } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..');
 
-const EXPECTED_LANGS = ['ru', 'zh-CN', 'zh-TW', 'uk', 'be', 'es', 'pt-BR', 'de', 'fr', 'ja', 'ko', 'tr', 'pl'];
+const EXPECTED_LANGS = ['ru', 'zh-CN', 'zh-TW', 'uk', 'be', 'es', 'pt-BR', 'de', 'fr', 'ja', 'ko', 'tr', 'pl', 'en', 'it', 'vi', 'id', 'th'];
+const NATIVE_ONLY_LANGS = new Set(['en', 'it', 'vi', 'id', 'th']);
 
 const ASAR_CHECKS_LEGACY = [
   { file: 'dist/languageServer.js', marker: '--web_bundle_path=' },
@@ -433,7 +434,7 @@ function checkWebBundle(ver, errors) {
       if (!sandbox.window.__ruFormatQuestions(3) || !sandbox.window.__ruFormatEmptyList('files')) {
         errors.push(`Форматтеры ${code} вернули пустую строку`);
       }
-      if (typeof sandbox.window.__agyTranslateString === 'function') {
+      if (typeof sandbox.window.__agyTranslateString === 'function' && !NATIVE_ONLY_LANGS.has(code)) {
         const probe1 = sandbox.window.__agyTranslateString('You have used some of your weekly limit, it will fully refresh in 2 hours.');
         const probe2 = sandbox.window.__agyTranslateString('Explored files');
         const probe3 = sandbox.window.__agyTranslateString('Error ID: 1234abcd');
@@ -578,6 +579,7 @@ function checkInstallersAndZip(ver, errors) {
     }
 
     for (const code of EXPECTED_LANGS) {
+      if (NATIVE_ONLY_LANGS.has(code)) continue;
       const docName = `README_${code.replace(/-/g, '_').toUpperCase()}.md`;
       if (!fs.existsSync(path.join(ROOT, 'docs', docName))) {
         errors.push(`Отсутствует переведённый README: docs/${docName}`);
