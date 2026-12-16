@@ -557,7 +557,7 @@ read_key_timeout() {
 show_interactive_menu() {
     local app_path="$1" app_ver="$2" is_patched="$3" target_lang="$4" lang_tag="$5"
     local cols=80 rows=25
-    if command -v stty >/dev/null 2>&1 && [ -r /dev/tty ]; then
+    if command -v stty >/dev/null 2>&1 && (exec </dev/tty) 2>/dev/null; then
         local sz=""
         sz="$(stty size </dev/tty 2>/dev/null || true)"
         if [ -n "$sz" ]; then
@@ -606,10 +606,11 @@ show_interactive_menu() {
         printf "   ${C_GRAY}[0]${C_RESET} %s\n" "$MSG_ACT_EXIT"
         echo ""
         printf "  %s" "$MSG_PROMPT"
-        if [ -r /dev/tty ]; then
-            read -r MENU_CHOICE </dev/tty
+        MENU_CHOICE=""
+        if (exec </dev/tty) 2>/dev/null; then
+            read -r MENU_CHOICE </dev/tty || true
         else
-            read -r MENU_CHOICE
+            read -r MENU_CHOICE || true
         fi
         return 0
     fi
@@ -1013,6 +1014,36 @@ if [ "$INSTALL_MODE" = false ] && [ "$UNINSTALL_MODE" = false ]; then
         done
     fi
 fi
+
+# Проверка прав записи в бандл приложения
+ensure_write_access() {
+    if [ -w "$CONTENTS_DIR" ] && [ -w "$RESOURCES_DIR" ] && [ -w "$INFO_PLIST" ]; then
+        SUDO_CMD=""
+        return 0
+    fi
+    if [ "$(id -u)" -eq 0 ]; then
+        SUDO_CMD=""
+        return 0
+    fi
+    printf "${C_YELLOW}[*] Для изменения %s требуются права администратора (sudo)...${C_RESET}\n" "$APP_BUNDLE"
+    if [ -t 0 ]; then
+        sudo -v || { printf "${C_RED}[-] Не удалось получить права администратора.${C_RESET}\n"; exit 1; }
+    elif [ -e /dev/tty ]; then
+        sudo -v </dev/tty || { printf "${C_RED}[-] Не удалось получить права администратора.${C_RESET}\n"; exit 1; }
+    else
+        printf "${C_RED}[-] Ошибка: нет прав записи в %s и недоступен интерактивный ввод пароля sudo.${C_RESET}\n" "$APP_BUNDLE"
+        exit 1
+    fi
+    SUDO_CMD="sudo"
+}
+
+run_priv() {
+    if [ -n "$SUDO_CMD" ]; then
+        sudo "$@"
+    else
+        "$@"
+    fi
+}
 
 stop_antigravity() {
     if [ "$NO_KILL" = true ]; then

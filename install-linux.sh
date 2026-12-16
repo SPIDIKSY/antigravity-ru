@@ -556,7 +556,7 @@ read_key_timeout() {
 show_interactive_menu() {
     local app_path="$1" app_ver="$2" is_patched="$3" target_lang="$4" lang_tag="$5"
     local cols=80 rows=25
-    if command -v stty >/dev/null 2>&1 && [ -r /dev/tty ]; then
+    if command -v stty >/dev/null 2>&1 && (exec </dev/tty) 2>/dev/null; then
         local sz=""
         sz="$(stty size </dev/tty 2>/dev/null || true)"
         if [ -n "$sz" ]; then
@@ -605,10 +605,11 @@ show_interactive_menu() {
         printf "   ${C_GRAY}[0]${C_RESET} %s\n" "$MSG_ACT_EXIT"
         echo ""
         printf "  %s" "$MSG_PROMPT"
-        if [ -r /dev/tty ]; then
-            read -r MENU_CHOICE </dev/tty
+        MENU_CHOICE=""
+        if (exec </dev/tty) 2>/dev/null; then
+            read -r MENU_CHOICE </dev/tty || true
         else
-            read -r MENU_CHOICE
+            read -r MENU_CHOICE || true
         fi
         return 0
     fi
