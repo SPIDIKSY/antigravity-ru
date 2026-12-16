@@ -566,10 +566,10 @@ show_interactive_menu() {
         fi
     fi
 
-    local title_str="$title_str"
-    local act_install_str="$act_install_str"
-    local act_lang_str="$act_lang_str"
-    local act_uninstall_str="$act_uninstall_str"
+    local title_str="$MSG_TITLE"
+    local act_install_str="$MSG_ACT_INSTALL"
+    local act_lang_str="$MSG_ACT_LANG"
+    local act_uninstall_str="$MSG_ACT_UNINSTALL"
     local status_str="$MSG_CLEAN"
     [ "$is_patched" = "true" ] && status_str="$MSG_PATCHED"
     if is_native_i18n_version "$app_ver"; then
