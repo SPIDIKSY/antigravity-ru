@@ -22,6 +22,8 @@
 
 </div>
 
+> **Windows 2.42.0:** A [separate Windows web localization installer](docs/2.42.0-source-overlay.md) is available for this build. The classic installer remains on 2.41.1.
+
 ---
 
 ## How It Works
