@@ -327,8 +327,20 @@ function checkWebBundle(ver, errors) {
     }
   }
   if (nativeI18n) {
-    if (!main.includes('dRe({enabled:!0')) {
-      errors.push(`В ${ver}/main.js не включён нативный i18n (dRe({enabled:!0)`);
+    const boot = ver === '2.42.0'
+      ? 'x7e({enabled:!0,appConfigLocale:(window.__ruNativeI18n?window.__AGY_LANG?.code:"en")||"ru"})'
+      : 'dRe({enabled:!0';
+    if (!main.includes(boot)) {
+      errors.push(`В ${ver}/main.js не включён нативный i18n (${boot})`);
+    }
+    if (ver === '2.42.0') {
+      if (!html.includes('/main.js?v=99440909')) errors.push('Не сохранён хэш main.js версии 2.42.0');
+      for (const code of EXPECTED_LANGS) {
+        if (['uk', 'be', 'pl', 'ru'].includes(code)) continue;
+        if (!fs.existsSync(path.join(bundleDir, 'i18n', code + '.json'))) {
+          errors.push(`В ${ver}/web_bundle_ru/ отсутствует i18n/${code}.json`);
+        }
+      }
     }
     if (!fs.existsSync(path.join(bundleDir, 'i18n', 'ru.json'))) {
       errors.push(`В ${ver}/web_bundle_ru/ отсутствует i18n/ru.json`);

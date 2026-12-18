@@ -5,7 +5,7 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "antigravity-ru-2.42.0.zip"
+OUT = ROOT / "antigravity-ru-2.42.0-native-windows.zip"
 FILES = (
     ("LICENSE", "LICENSE"),
     ("README.md", "docs/2.42.0-source-overlay.md"),
