@@ -6,7 +6,7 @@
 
 # 🌍 Antigravity 2 — Language Unlocker & Mods
 
-**Unlock Google's built-in translations (18 languages on `2.41.1+`) + Electron shell localization + productivity mods for Windows, macOS, and Linux in one command.**
+**We don't translate Antigravity's web UI anymore — we unlock Google's own built-in translations (29 languages + English) + localize the Electron shell + add desktop mods for Windows, macOS, and Linux in one command.**
 
 **English** · [Русский](docs/README_RU.md) · [简体中文](docs/README_ZH_CN.md) · [繁體中文](docs/README_ZH_TW.md) · [Українська](docs/README_UK.md) · [Беларуская](docs/README_BE.md) · [Español](docs/README_ES.md) · [Português](docs/README_PT_BR.md) · [Deutsch](docs/README_DE.md) · [Français](docs/README_FR.md) · [日本語](docs/README_JA.md) · [한국어](docs/README_KO.md) · [Türkçe](docs/README_TR.md) · [Polski](docs/README_PL.md)
 
@@ -28,7 +28,7 @@
 
 | Antigravity Version | What This Pack Does | Languages |
 | :--- | :--- | :--- |
-| **`2.41.1+`** *(Current)* | **Unlocks Google's server-gated `enable-i18n` flag** for the selected language, keeps custom DOM translation for `be` (and `uk`/`pl` on `2.41.1–2.42.0`), translates the Electron shell (menus, tray, dialogs), and adds all extra mods. | **18 languages** (`2.43.0+`: 17 official built-in incl. `uk`/`pl` + `be`) |
+| **`2.41.1+`** *(Current)* | **Does not replace Google's web translations — unlocks Google's server-gated `enable-i18n` flag** (29 built-in translated languages + English = 30 locales inside Antigravity). Keeps custom DOM translation only for `be` (and `uk`/`pl` on `2.41.1–2.42.0`), translates the Electron shell (menus, tray, dialogs), and adds all extra mods. | **29 built-in** (+ `en`, 30 locales total); **18 in menu** (`17` built-in incl. `uk`/`pl` + `be`) |
 | **`2.37.0–2.40.0`** | Installs our full custom UI + Electron translation and all extra mods. | **13 languages** (`ru`, `zh-CN`, `zh-TW`, `uk`, `be`, `es`, `pt-BR`, `de`, `fr`, `ja`, `ko`, `tr`, `pl`) |
 | **`2.25.0–2.36.0`** | Legacy custom UI + Electron translation. | **1 language** (`ru`) |
 

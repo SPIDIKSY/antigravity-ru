@@ -327,6 +327,12 @@ function checkWebBundle(ver, errors) {
     }
   }
   if (nativeI18n) {
+    if (ver === '2.43.0') {
+      const mgrText = readAsarFile(path.join(ROOT, 'resources', ver, 'app.asar'), 'dist/i18nManager.js') || '';
+      if (!mgrText.includes('fetchBufferWithNet') || !mgrText.includes('"/i18n/"')) {
+        errors.push(`В ${ver}/app.asar (dist/i18nManager.js) отсутствует докачка i18n/*.json или fallback через net.fetch`);
+      }
+    }
     const boot = ver === '2.43.0'
       ? 'q7e({enabled:!0,appConfigLocale:(window.__ruNativeI18n?window.__AGY_LANG?.code:"en")||"ru"})'
       : ver === '2.42.0'

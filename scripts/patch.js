@@ -163,34 +163,108 @@ function readMeta() {
   return { version: electron_1.app.getVersion() || "2.37.0", revision: 1, lang: "ru", autoUpdate: true };
 }
 
-function fetchBuffer(url, timeoutMs) {
-  const effectiveTimeout = typeof timeoutMs === "number" && timeoutMs > 0 ? timeoutMs : 15000;
-  let reqUrl = url;
-  if (typeof reqUrl === "string" && reqUrl.startsWith(RAW_BASE)) {
-    reqUrl += (reqUrl.includes("?") ? "&" : "?") + "t=" + Date.now();
-  }
+function fetchBufferOnce(url, timeoutMs, redirectsLeft) {
+  const effectiveTimeout = typeof timeoutMs === "number" && timeoutMs > 0 ? timeoutMs : 30000;
+  const maxRedirects = typeof redirectsLeft === "number" ? redirectsLeft : 5;
   return new Promise((resolve, reject) => {
-    const req = https.get(reqUrl, { headers: { "User-Agent": "Antigravity-Localizer", "Cache-Control": "no-cache" }, timeout: effectiveTimeout }, (res) => {
+    let settled = false;
+    const done = (fn, val) => {
+      if (settled) return;
+      settled = true;
+      fn(val);
+    };
+    const req = https.get(url, { headers: { "User-Agent": "Antigravity-Localizer", "Cache-Control": "no-cache" }, timeout: effectiveTimeout }, (res) => {
       if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
-        fetchBuffer(res.headers.location, effectiveTimeout).then(resolve, reject);
+        const nextUrl = res.headers.location;
+        res.resume();
+        if (maxRedirects <= 0) {
+          done(reject, new Error("Too many redirects"));
+          return;
+        }
+        fetchBufferOnce(nextUrl, effectiveTimeout, maxRedirects - 1).then(
+          (buf) => done(resolve, buf),
+          (err) => done(reject, err)
+        );
         return;
       }
       if (res.statusCode !== 200) {
         res.resume();
-        reject(new Error("HTTP " + res.statusCode));
+        done(reject, new Error("HTTP " + res.statusCode));
         return;
       }
       const chunks = [];
       res.on("data", (c) => chunks.push(c));
-      res.on("end", () => resolve(Buffer.concat(chunks)));
+      res.on("end", () => done(resolve, Buffer.concat(chunks)));
+      res.on("error", (err) => done(reject, err));
     });
-    req.on("timeout", () => { req.destroy(new Error("Request timeout")); });
-    req.on("error", reject);
+    req.setTimeout(effectiveTimeout, () => { req.destroy(new Error("Request timeout")); });
+    req.on("error", (err) => done(reject, err));
   });
 }
 
-function fetchText(url, timeoutMs) {
-  return fetchBuffer(url, timeoutMs).then((buf) => buf.toString("utf8"));
+async function fetchBufferWithNet(url, timeoutMs) {
+  if (!electron_1 || !electron_1.net || typeof electron_1.net.fetch !== "function") {
+    throw new Error("net.fetch unavailable");
+  }
+  const effectiveTimeout = typeof timeoutMs === "number" && timeoutMs > 0 ? timeoutMs : 30000;
+  const ctrl = typeof AbortController === "function" ? new AbortController() : null;
+  const timer = ctrl ? setTimeout(() => ctrl.abort(), effectiveTimeout) : null;
+  try {
+    const res = await electron_1.net.fetch(url, {
+      headers: { "User-Agent": "Antigravity-Localizer", "Cache-Control": "no-cache" },
+      signal: ctrl ? ctrl.signal : undefined
+    });
+    if (!res.ok) {
+      throw new Error("HTTP " + res.status);
+    }
+    const ab = await res.arrayBuffer();
+    return Buffer.from(ab);
+  } catch (err) {
+    if (err && err.name === "AbortError") {
+      throw new Error("Request timeout");
+    }
+    throw err;
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+
+async function fetchBuffer(url, timeoutMs, retries) {
+  const effectiveTimeout = typeof timeoutMs === "number" && timeoutMs > 0 ? timeoutMs : 30000;
+  const maxAttempts = typeof retries === "number" && retries > 0 ? retries : 3;
+  let reqUrl = url;
+  if (typeof reqUrl === "string" && reqUrl.startsWith(RAW_BASE)) {
+    reqUrl += (reqUrl.includes("?") ? "&" : "?") + "t=" + Date.now();
+  }
+  let lastErr = null;
+  let netTried = false;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      return await fetchBufferOnce(reqUrl, effectiveTimeout, 5);
+    } catch (err) {
+      lastErr = err;
+      const msg = err && err.message ? String(err.message) : "";
+      if (/^HTTP 4(?!08\\b|29\\b)\\d\\d$/.test(msg)) {
+        throw err;
+      }
+      if (!netTried && electron_1 && electron_1.net && typeof electron_1.net.fetch === "function") {
+        netTried = true;
+        try {
+          return await fetchBufferWithNet(reqUrl, effectiveTimeout);
+        } catch (netErr) {
+          lastErr = netErr || lastErr;
+        }
+      }
+      if (attempt < maxAttempts) {
+        await new Promise((r) => setTimeout(r, attempt * 600));
+      }
+    }
+  }
+  throw lastErr || new Error("Request timeout");
+}
+
+function fetchText(url, timeoutMs, retries) {
+  return fetchBuffer(url, timeoutMs, retries).then((buf) => buf.toString("utf8"));
 }
 
 function hasBackup() {
@@ -207,35 +281,30 @@ function atomicWrite(targetPath, content) {
   fs.renameSync(tmpPath, targetPath);
 }
 
+function validateJsonCatalog(text, label) {
+  const parsed = JSON.parse(text);
+  if (!parsed || typeof parsed !== "object" || Object.keys(parsed).length < 100) {
+    throw new Error("Invalid " + label);
+  }
+}
+
 async function applyLanguageOrUpdate(targetLang, remoteInfo) {
   const bundleDir = i18nCore.resolveBundleDir();
   const prevMeta = readMeta();
   const packVer = (remoteInfo && remoteInfo.latestVersion) || prevMeta.version || "2.37.0";
   const rev = (remoteInfo && remoteInfo.latestRevision) || prevMeta.revision || 2;
+  const isVersionChange = String(packVer) !== String(prevMeta.version || "");
   const needsFullBundle =
     (Number(rev) !== Number(prevMeta.revision || 0)) ||
-    (String(packVer) !== String(prevMeta.version || "")) ||
+    isVersionChange ||
     !fs.existsSync(path.join(bundleDir, "main.js")) ||
     !fs.existsSync(path.join(bundleDir, "index.html"));
 
   const baseBundleUrl = RAW_BASE + "/resources/" + encodeURIComponent(packVer) + "/web_bundle_ru";
-  const fetches = [
-    fetchText(RAW_BASE + "/langs/" + encodeURIComponent(targetLang) + "/core.json", 15000),
-    fetchText(RAW_BASE + "/langs/" + encodeURIComponent(targetLang) + "/web.js", 15000),
-    fetchText(baseBundleUrl + "/i18n-engine.js", 15000)
-  ];
-  if (needsFullBundle) {
-    fetches.push(
-      fetchText(baseBundleUrl + "/index.html", 15000),
-      fetchText(baseBundleUrl + "/main.js", 60000),
-      fetchBuffer(RAW_BASE + "/resources/" + encodeURIComponent(packVer) + "/app.asar", 60000).catch(() => null)
-    );
-  }
-
-  const results = await Promise.all(fetches);
-  const coreText = results[0];
-  const webText = results[1];
-  const engineText = results[2];
+  const i18nDir = path.join(bundleDir, "i18n");
+  const coreText = await fetchText(RAW_BASE + "/langs/" + encodeURIComponent(targetLang) + "/core.json", 30000);
+  const webText = await fetchText(RAW_BASE + "/langs/" + encodeURIComponent(targetLang) + "/web.js", 30000);
+  const engineText = await fetchText(baseBundleUrl + "/i18n-engine.js", 30000);
 
   const parsedCore = JSON.parse(coreText);
   if (!parsedCore || !parsedCore.menu || !parsedCore.menu.items) {
@@ -244,25 +313,60 @@ async function applyLanguageOrUpdate(targetLang, remoteInfo) {
   new vm.Script(webText);
   new vm.Script(engineText);
 
+  const catalogsToWrite = [];
+  const wantsNativeCatalogs =
+    fs.existsSync(i18nDir) ||
+    (() => {
+      const parts = String(packVer).split(".").map(Number);
+      return parts[0] > 2 || (parts[0] === 2 && parts[1] >= 41);
+    })();
+  if (wantsNativeCatalogs) {
+    const catalogCodes = [];
+    if (needsFullBundle || !fs.existsSync(path.join(i18nDir, "en.json"))) {
+      catalogCodes.push("en");
+    }
+    if (targetLang && targetLang !== "en" && targetLang !== "be") {
+      if (needsFullBundle || !fs.existsSync(path.join(i18nDir, targetLang + ".json"))) {
+        catalogCodes.push(targetLang);
+      }
+    }
+    for (const code of catalogCodes) {
+      const catText = await fetchText(baseBundleUrl + "/i18n/" + encodeURIComponent(code) + ".json", 45000);
+      validateJsonCatalog(catText, "i18n/" + code + ".json");
+      catalogsToWrite.push({ code, text: catText });
+    }
+  }
+
   let indexText = null;
   let mainText = null;
   let asarBuf = null;
   if (needsFullBundle) {
-    indexText = results[3];
-    mainText = results[4];
-    const candAsar = results[5];
+    indexText = await fetchText(baseBundleUrl + "/index.html", 30000);
+    mainText = await fetchText(baseBundleUrl + "/main.js", 120000);
     if (typeof indexText !== "string" || !indexText.includes("i18n-engine.js") || !indexText.includes("main.js")) {
       throw new Error("Invalid index.html");
     }
     if (typeof mainText !== "string" || mainText.length <= 1000000 || !mainText.includes("__ruTranslateMenu")) {
       throw new Error("Invalid main.js");
     }
+    const asarPromise = fetchBuffer(RAW_BASE + "/resources/" + encodeURIComponent(packVer) + "/app.asar", 120000);
+    const candAsar = (isVersionChange && process.platform !== "darwin")
+      ? await asarPromise
+      : await asarPromise.catch(() => null);
     if (Buffer.isBuffer(candAsar) && candAsar.length > 1000000 && candAsar.readUInt32LE(0) === 4) {
       asarBuf = candAsar;
+    } else if (isVersionChange && process.platform !== "darwin") {
+      throw new Error("Invalid app.asar");
     }
   }
 
   const autoUpdate = prevMeta.autoUpdate !== false;
+  if (catalogsToWrite.length > 0 && !fs.existsSync(i18nDir)) {
+    fs.mkdirSync(i18nDir, { recursive: true });
+  }
+  for (const cat of catalogsToWrite) {
+    atomicWrite(path.join(i18nDir, cat.code + ".json"), cat.text);
+  }
   atomicWrite(path.join(bundleDir, "core.json"), coreText);
   atomicWrite(path.join(bundleDir, "lang.js"), webText);
   atomicWrite(path.join(bundleDir, "i18n-engine.js"), engineText);
