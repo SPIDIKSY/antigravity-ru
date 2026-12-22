@@ -328,6 +328,12 @@ function checkWebBundle(ver, errors) {
   }
   if (nativeI18n) {
     if (ver === '2.43.0') {
+      if (main.includes('function xLe(){var a=qn(')) {
+        errors.push(`В ${ver}/main.js функция xLe использует неверное имя qn вместо yn (упадёт с Cannot read properties of undefined (reading 'options'))`);
+      }
+      if (!main.includes('function xLe(){var a=yn({select:b=>b.location.pathname});')) {
+        errors.push(`В ${ver}/main.js в функции xLe отсутствует вызов yn({select:b=>b.location.pathname})`);
+      }
       const mgrText = readAsarFile(path.join(ROOT, 'resources', ver, 'app.asar'), 'dist/i18nManager.js') || '';
       if (!mgrText.includes('fetchBufferWithNet') || !mgrText.includes('"/i18n/"')) {
         errors.push(`В ${ver}/app.asar (dist/i18nManager.js) отсутствует докачка i18n/*.json или fallback через net.fetch`);
