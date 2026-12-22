@@ -1337,7 +1337,7 @@ function patchExtractedAsar(extractedDir) {
   if (fs.existsSync(trayPath)) {
     let tray = ensureRequire(fs.readFileSync(trayPath, 'utf8'), './i18nCore');
     const trayTarget = "' running'";
-    if (tray.includes(trayTarget)) {
+    if (tray.includes(trayTarget) && !tray.includes("__i18nCore.t('tray'")) {
       const lineStart = tray.lastIndexOf('(count > 0', tray.indexOf(trayTarget));
       const lineEnd = tray.indexOf("' running'", lineStart) + "' running'".length;
       if (lineStart !== -1 && lineEnd !== -1) {

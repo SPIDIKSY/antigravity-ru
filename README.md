@@ -12,7 +12,7 @@
 
 <br>
 
-[![Antigravity](https://img.shields.io/badge/Antigravity-2.42.0-6366f1?style=for-the-badge&logo=google&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
+[![Antigravity](https://img.shields.io/badge/Antigravity-2.43.0-6366f1?style=for-the-badge&logo=google&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
 [![Languages](https://img.shields.io/badge/Languages-18%20(Auto--Detect)-10b981?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru)
 [![Platform](https://img.shields.io/badge/Windows%20%7C%20macOS%20%7C%20Linux-0078D6?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/SPIDIKSY/antigravity-ru)
 [![License](https://img.shields.io/badge/MIT-License-f59e0b?style=for-the-badge)](https://github.com/SPIDIKSY/antigravity-ru/blob/main/LICENSE)
@@ -28,7 +28,7 @@
 
 | Antigravity Version | What This Pack Does | Languages |
 | :--- | :--- | :--- |
-| **`2.41.1+`** *(Current)* | **Unlocks Google's server-gated `enable-i18n` flag** for the selected language, keeps custom DOM translation for `uk`/`be`/`pl`, translates the Electron shell (menus, tray, dialogs), and adds all extra mods. | **18 languages** (15 official built-in: `ru`, `en`, `zh-CN`, `zh-TW`, `es`, `pt-BR`, `de`, `fr`, `it`, `ja`, `ko`, `tr`, `vi`, `id`, `th` + `uk`, `be`, `pl`) |
+| **`2.41.1+`** *(Current)* | **Unlocks Google's server-gated `enable-i18n` flag** for the selected language, keeps custom DOM translation for `be` (and `uk`/`pl` on `2.41.1–2.42.0`), translates the Electron shell (menus, tray, dialogs), and adds all extra mods. | **18 languages** (`2.43.0+`: 17 official built-in incl. `uk`/`pl` + `be`) |
 | **`2.37.0–2.40.0`** | Installs our full custom UI + Electron translation and all extra mods. | **13 languages** (`ru`, `zh-CN`, `zh-TW`, `uk`, `be`, `es`, `pt-BR`, `de`, `fr`, `ja`, `ko`, `tr`, `pl`) |
 | **`2.25.0–2.36.0`** | Legacy custom UI + Electron translation. | **1 language** (`ru`) |
 
@@ -115,9 +115,9 @@ curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/instal
 <summary><b>Supported Versions & Compatibility Mode (<code>-Force</code>)</b></summary>
 <br>
 
-Supported versions: `2.42.0`, `2.41.1`, `2.40.0`, `2.39.0`, `2.38.0`, `2.37.0`, `2.36.0`, `2.35.0`, `2.34.0`, `2.33.0`, `2.32.1`, `2.31.2`, `2.31.0`, `2.29.1`, `2.29.0`, `2.28.0`, `2.26.0`, `2.25.0`.
+Supported versions: `2.43.0`, `2.42.0`, `2.41.1`, `2.40.0`, `2.39.0`, `2.38.0`, `2.37.0`, `2.36.0`, `2.35.0`, `2.34.0`, `2.33.0`, `2.32.1`, `2.31.2`, `2.31.0`, `2.29.1`, `2.29.0`, `2.28.0`, `2.26.0`, `2.25.0`.
 
-If your Antigravity version is newer than `2.42.0`, pass `-Force` / `--force` to apply the latest pack:
+If your Antigravity version is newer than `2.43.0`, pass `-Force` / `--force` to apply the latest pack:
 - **Windows:** `& ([scriptblock]::Create((irm https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.ps1))) -Force`
 - **macOS:** `curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.sh | bash -s -- --force`
 - **Linux:** `curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install-linux.sh | bash -s -- --force`
