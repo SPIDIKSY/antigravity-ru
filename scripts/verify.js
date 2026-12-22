@@ -331,6 +331,9 @@ function checkWebBundle(ver, errors) {
       if (main.includes('function xLe(){var a=qn(')) {
         errors.push(`В ${ver}/main.js функция xLe использует неверное имя qn вместо yn (упадёт с Cannot read properties of undefined (reading 'options'))`);
       }
+      if (!main.includes('!w-auto shrink-0 px-2 gap-1.5 text-xs tabular-nums whitespace-nowrap')) {
+        errors.push(`В ${ver}/main.js у индикатора контекста не задано !w-auto whitespace-nowrap (процент перенесётся на 2 строки)`);
+      }
       if (!main.includes('function xLe(){var a=yn({select:b=>b.location.pathname});')) {
         errors.push(`В ${ver}/main.js в функции xLe отсутствует вызов yn({select:b=>b.location.pathname})`);
       }
