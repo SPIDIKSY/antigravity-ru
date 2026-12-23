@@ -1151,7 +1151,7 @@ exit 1;
     fi
 
     LC_ALL=C tr -d '\n\r\t ' < "$asar_file" 2>/dev/null | \
-        grep -a -oE '"productName":"Antigravity","version":"[0-9.]+"' | \
+        grep -a -oE '"productName":"Antigravity"[^}]*"version":"[0-9.]+"' | \
         head -n 1 | sed -E 's/.*"version":"([0-9.]+)".*/\1/'
 }
 
