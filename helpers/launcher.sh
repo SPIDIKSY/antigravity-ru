@@ -28,6 +28,20 @@ fi
 OS_NAME="$(uname -s)"
 RAW_BASE="https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main"
 
+find_linux_bin() {
+    local dir="$1"
+    [ -n "$dir" ] && [ -d "$dir" ] || return 1
+    if [ -f "$dir/antigravity" ]; then
+        printf '%s/antigravity' "$dir"
+        return 0
+    fi
+    if [ -f "$dir/antigravity-app" ]; then
+        printf '%s/antigravity-app' "$dir"
+        return 0
+    fi
+    return 1
+}
+
 find_app() {
     [ -n "$APP_PATH" ] && [ -e "$APP_PATH" ] && { printf '%s' "$APP_PATH"; return 0; }
     if [ "$OS_NAME" = "Darwin" ]; then
@@ -35,8 +49,12 @@ find_app() {
         [ -d "$HOME/Applications/Antigravity.app" ] && { printf '%s/Applications/Antigravity.app' "$HOME"; return 0; }
     else
         local d=""
-        for d in "/opt/antigravity" "/opt/Antigravity" "/opt/Antigravity-x64" "/opt/Antigravity-arm64" "$HOME/Antigravity-x64" "$HOME/Antigravity"; do
-            [ -f "$d/antigravity" ] && [ -f "$d/resources/app.asar" ] && { printf '%s' "$d"; return 0; }
+        for d in \
+            "/opt/antigravity" "/opt/Antigravity" "/opt/Antigravity-x64" "/opt/Antigravity-arm64" \
+            "$HOME/Antigravity-x64" "$HOME/Antigravity" \
+            "$HOME/Applications/Antigravity/Antigravity-x64" "$HOME/Applications/Antigravity/Antigravity-arm64" \
+            "$HOME/Applications/Antigravity-x64" "$HOME/Applications/Antigravity-arm64"; do
+            find_linux_bin "$d" >/dev/null && [ -f "$d/resources/app.asar" ] && { printf '%s' "$d"; return 0; }
         done
     fi
     return 1
@@ -66,10 +84,13 @@ launch_app() {
             open "$target" >/dev/null 2>&1 || true
         fi
     else
+        local main_bin=""
+        main_bin="$(find_linux_bin "$target" || true)"
+        [ -z "$main_bin" ] && return 1
         if command -v setsid >/dev/null 2>&1; then
-            setsid "$target/antigravity" "$@" >/dev/null 2>&1 </dev/null &
+            setsid "$main_bin" "$@" >/dev/null 2>&1 </dev/null &
         else
-            nohup "$target/antigravity" "$@" >/dev/null 2>&1 </dev/null &
+            nohup "$main_bin" "$@" >/dev/null 2>&1 </dev/null &
         fi
     fi
 }

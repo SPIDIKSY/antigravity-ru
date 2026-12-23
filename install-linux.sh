@@ -773,7 +773,7 @@ print_usage() {
   --no-kill, -NoKill        Не закрывать запущенный Antigravity автоматически
   --lang, -Lang <код>       Выбрать язык локализации (ru, zh-CN, zh-TW, uk, es, pt-BR, de, fr, ja, ko, tr, pl)
   --force, -Force           Установить самый новый набор, даже если версия приложения не совпадает
-  --app-dir, -AppDir <путь> Путь к папке с Antigravity (где лежит antigravity и resources/)
+  --app-dir, -AppDir <путь> Путь к папке с Antigravity (где лежит antigravity / antigravity-app и resources/)
   -h, --help                Показать справку
 EOF
 }
@@ -907,10 +907,24 @@ resolve_path() {
     printf '%s' "$target"
 }
 
+find_main_bin() {
+    local dir="$1"
+    [ -n "$dir" ] && [ -d "$dir" ] || return 1
+    if [ -f "$dir/antigravity" ]; then
+        printf '%s/antigravity' "$dir"
+        return 0
+    fi
+    if [ -f "$dir/antigravity-app" ]; then
+        printf '%s/antigravity-app' "$dir"
+        return 0
+    fi
+    return 1
+}
+
 is_valid_app_dir() {
     local dir="$1"
     [ -n "$dir" ] && [ -d "$dir" ] && \
-        [ -f "$dir/antigravity" ] && \
+        find_main_bin "$dir" >/dev/null && \
         [ -f "$dir/resources/app.asar" ]
 }
 
@@ -928,6 +942,7 @@ normalize_app_dir() {
         */resources/bin/language_server) p="${p%/resources/bin/language_server}" ;;
         */resources/app.asar) p="${p%/resources/app.asar}" ;;
         */resources) p="${p%/resources}" ;;
+        */antigravity-app) p="${p%/antigravity-app}" ;;
         */antigravity) p="${p%/antigravity}" ;;
     esac
 
@@ -968,7 +983,7 @@ find_app_dir() {
         [ -e "$exe_link" ] || continue
         exe_real="$(readlink "$exe_link" 2>/dev/null || true)"
         case "$exe_real" in
-            */antigravity)
+            */antigravity|*/antigravity-app)
                 candidate="$(normalize_app_dir "$exe_real")"
                 if is_valid_app_dir "$candidate"; then
                     printf '%s' "$candidate"
@@ -978,28 +993,31 @@ find_app_dir() {
         esac
     done
 
-    # 3. Команда antigravity в PATH (симлинк или скрипт-обёртка)
-    if command -v antigravity >/dev/null 2>&1; then
-        local bin_path="" resolved=""
-        bin_path="$(command -v antigravity)"
-        resolved="$(resolve_path "$bin_path")"
-        candidate="$(normalize_app_dir "$resolved")"
-        if is_valid_app_dir "$candidate"; then
-            printf '%s' "$candidate"
-            return 0
-        fi
-        if [ -r "$resolved" ] && head -c 2 "$resolved" 2>/dev/null | grep -q '#!'; then
-            local wrapped=""
-            wrapped="$(grep -oE '/[^"'\''[:space:]]+/antigravity' "$resolved" 2>/dev/null | head -n 1 || true)"
-            if [ -n "$wrapped" ]; then
-                candidate="$(normalize_app_dir "$wrapped")"
-                if is_valid_app_dir "$candidate"; then
-                    printf '%s' "$candidate"
-                    return 0
+    # 3. Команда antigravity / antigravity-app в PATH (симлинк или скрипт-обёртка)
+    local bin_cmd=""
+    for bin_cmd in antigravity antigravity-app; do
+        if command -v "$bin_cmd" >/dev/null 2>&1; then
+            local bin_path="" resolved=""
+            bin_path="$(command -v "$bin_cmd")"
+            resolved="$(resolve_path "$bin_path")"
+            candidate="$(normalize_app_dir "$resolved")"
+            if is_valid_app_dir "$candidate"; then
+                printf '%s' "$candidate"
+                return 0
+            fi
+            if [ -r "$resolved" ] && head -c 2 "$resolved" 2>/dev/null | grep -q '#!'; then
+                local wrapped=""
+                wrapped="$(grep -oE '/[^"'\''[:space:]]+/antigravity(-app)?' "$resolved" 2>/dev/null | head -n 1 || true)"
+                if [ -n "$wrapped" ]; then
+                    candidate="$(normalize_app_dir "$wrapped")"
+                    if is_valid_app_dir "$candidate"; then
+                        printf '%s' "$candidate"
+                        return 0
+                    fi
                 fi
             fi
         fi
-    fi
+    done
 
     # 4. Ярлыки .desktop в стандартных каталогах
     local desktop_dir="" desktop_file="" exec_line="" exec_bin=""
@@ -1073,7 +1091,7 @@ fi
 
 printf "${C_GREEN}[+] Найден Antigravity: %s${C_RESET}\n" "$APP_DIR"
 
-MAIN_BIN="$APP_DIR/antigravity"
+MAIN_BIN="$(find_main_bin "$APP_DIR")"
 RESOURCES_DIR="$APP_DIR/resources"
 TARGET_ASAR="$RESOURCES_DIR/app.asar"
 BACKUP_DIR="$RESOURCES_DIR/.antigravity_ru_backup"
@@ -1212,18 +1230,25 @@ run_priv() {
 }
 
 find_running_pids() {
-    local pid_list="" proc_dir="" pid="" exe_real=""
+    local pid_list="" proc_dir="" pid="" exe_real="" main_real=""
+    main_real="$(resolve_path "$MAIN_BIN")"
     for proc_dir in /proc/[0-9]*; do
         [ -d "$proc_dir" ] || continue
         pid="${proc_dir##*/}"
-        [ "$pid" != "$" ] || continue
+        [ "$pid" != "$$" ] || continue
         exe_real="$(readlink "$proc_dir/exe" 2>/dev/null || true)"
-        if [ "$exe_real" = "$MAIN_BIN" ]; then
+        if [ -n "$exe_real" ] && { \
+            [ "$exe_real" = "$MAIN_BIN" ] || \
+            [ "$exe_real" = "$main_real" ] || \
+            [ "$exe_real" = "$APP_DIR/antigravity" ] || \
+            [ "$exe_real" = "$APP_DIR/antigravity-app" ]; \
+        }; then
             pid_list="$pid_list $pid"
         fi
     done
     if [ -z "$pid_list" ] && command -v pgrep >/dev/null 2>&1; then
-        pid_list="$(pgrep -x "antigravity" 2>/dev/null || true)"
+        pid_list="$({ pgrep -x "antigravity" 2>/dev/null; pgrep -x "antigravity-app" 2>/dev/null; } | sort -u | tr '\n' ' ' || true)"
+        pid_list="${pid_list% }"
     fi
     printf '%s' "$pid_list"
 }
