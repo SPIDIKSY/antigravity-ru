@@ -8,7 +8,7 @@
 
 **Мы больше не переводим веб-интерфейс Antigravity вручную — мы разблокируем встроенный перевод от самого Google (29 языков + английский) + переводим меню Electron + добавляем полезные моды для Windows, macOS и Linux в одну команду.**
 
-[English](../README.md) · **Русский** · [简体中文](README_ZH_CN.md) · [繁體中文](README_ZH_TW.md) · [Українська](README_UK.md) · [Беларуская](README_BE.md) · [Español](README_ES.md) · [Português](README_PT_BR.md) · [Deutsch](README_DE.md) · [Français](README_FR.md) · [日本語](README_JA.md) · [한국어](README_KO.md) · [Türkçe](README_TR.md) · [Polski](README_PL.md)
+[English](../README.md) · **Русский** · [简体中文](README_ZH_CN.md) · [日本語](README_JA.md)
 
 <br>
 

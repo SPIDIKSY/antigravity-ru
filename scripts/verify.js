@@ -657,9 +657,7 @@ function checkInstallersAndZip(ver, errors) {
       errors.push(`Ошибка JSON в versions.json: ${err.message}`);
     }
 
-    for (const code of EXPECTED_LANGS) {
-      if (NATIVE_ONLY_LANGS.has(code)) continue;
-      const docName = `README_${code.replace(/-/g, '_').toUpperCase()}.md`;
+    for (const docName of ['README_RU.md', 'README_ZH_CN.md', 'README_JA.md']) {
       if (!fs.existsSync(path.join(ROOT, 'docs', docName))) {
         errors.push(`Отсутствует переведённый README: docs/${docName}`);
       }

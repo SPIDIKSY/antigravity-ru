@@ -8,7 +8,7 @@
 
 **We don't translate Antigravity's web UI anymore — we unlock Google's own built-in translations (29 languages + English) + localize the Electron shell + add desktop mods for Windows, macOS, and Linux in one command.**
 
-**English** · [Русский](docs/README_RU.md) · [简体中文](docs/README_ZH_CN.md) · [繁體中文](docs/README_ZH_TW.md) · [Українська](docs/README_UK.md) · [Беларуская](docs/README_BE.md) · [Español](docs/README_ES.md) · [Português](docs/README_PT_BR.md) · [Deutsch](docs/README_DE.md) · [Français](docs/README_FR.md) · [日本語](docs/README_JA.md) · [한국어](docs/README_KO.md) · [Türkçe](docs/README_TR.md) · [Polski](docs/README_PL.md)
+**English** · [Русский](docs/README_RU.md) · [简体中文](docs/README_ZH_CN.md) · [日本語](docs/README_JA.md)
 
 <br>
 

@@ -1,16 +1,14 @@
 <div align="center">
 
-<img src="../screenshots/banner.jpg" alt="Antigravity RU — Open Source Localizer" width="100%">
+<img src="../screenshots/banner.jpg" alt="Antigravity 2 — 言語アンロッカー＆拡張機能" width="100%">
 
 <br><br>
 
-# 🌍 Antigravity 2 ローカライザー
+# 🌍 Antigravity 2 — 言語アンロッカー＆拡張機能
 
-**Windows、macOS（Intel・Apple Silicon）、Linux（x64・arm64）向け Google Antigravity 2 を1コマンドで18言語に完全ローカライズ。**
+**Web UI を手作業で翻訳するのではなく、Google 内蔵の公式翻訳（29言語＋英語）を有効化し、Electron メニューのローカライズとデスクトップ拡張機能を Windows / macOS / Linux に1コマンドで導入します。**
 
-*一度インストールすれば完了 — IDE内で翻訳が自動更新され、12言語の切り替えも1クリック、IDEのアップデートも自動検出します。*
-
-[English](../README.md) · [Русский](README_RU.md) · [简体中文](README_ZH_CN.md) · [繁體中文](README_ZH_TW.md) · [Українська](README_UK.md) · [Беларуская](README_BE.md) · [Español](README_ES.md) · [Português](README_PT_BR.md) · [Deutsch](README_DE.md) · [Français](README_FR.md) · **日本語** · [한국어](README_KO.md) · [Türkçe](README_TR.md) · [Polski](README_PL.md)
+[English](../README.md) · [Русский](README_RU.md) · [简体中文](README_ZH_CN.md) · **日本語**
 
 <br>
 
@@ -26,117 +24,49 @@
 
 ---
 
-<details>
-<summary><b>対応バージョン・言語・互換モード</b></summary>
-<br>
+## 仕組み
 
-
-> **`2.41.1+` (18言語):** Google 内蔵の `enable-i18n` フラグを強制有効化し（公式15言語）、`uk`・`be`・`pl` は独自 DOM 翻訳を維持、Electron シェル翻訳と全追加機能を提供します。`2.37.0–2.40.0` は独自翻訳（18言語）をインストールします。
-対応バージョン: `2.38.0`, `2.37.0`, `2.36.0`, `2.35.0`, `2.34.0`, `2.33.0`, `2.32.1`, `2.31.2`, `2.31.0`, `2.29.1`, `2.29.0`, `2.28.0`, `2.26.0`, `2.25.0`.
-
-`2.37.0` 以降では **18言語**（`ru`, `zh-CN`, `zh-TW`, `uk`, `es`, `pt-BR`, `de`, `fr`, `ja`, `ko`, `tr`, `pl`）に対応し、OS言語の自動検出と対話型メニュー（または `--lang <コード>` / `-Lang <コード>`）を備えています。ダウンロードされるのはエンジンと選択した言語のみです。`2.37.0` 未満は `ru` のみ対応です。
-
-お使いの Antigravity が上記より新しい場合は、`-Force` / `--force` を付けて実行し最新パック（`2.37.0`、新要素は一部英語が残る場合あり）を適用してください：
-
-- **Windows (PowerShell):**
-  ```powershell
-  & ([scriptblock]::Create((irm https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.ps1))) -Force
-  ```
-- **macOS (Intel & Apple Silicon, Terminal):**
-  ```bash
-  curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.sh | bash -s -- --force
-  ```
-- **Linux (`x64` & `arm64`, Terminal):**
-  ```bash
-  curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install-linux.sh | bash -s -- --force
-  ```
-
-</details>
-
-<details>
-<summary><b>内蔵機能（翻訳以外の便利機能）</b></summary>
-<br>
-
-- **内蔵言語＆アップデートマネージャー** — 18言語の切り替え、追加機能の個別オン/オフ（`~/.gemini/antigravity/ru_settings.json`）、ワンクリックでの英語復元に対応。
-- **アップデート復旧ヘルパー** — IDE更新で翻訳が上書きされた際に自動検知し、ワンクリックで復元します。
-- **「コード | チャット」分割とコレクション** — サイドバーを **コード** と **チャット** に分割し（`2.38.0+`）、折りたたみ可能なプロジェクトコレクションを提供（`~/.gemini/antigravity/project_collections.json`）。
-- **カラーメンション** — チャット内の `@` / `/` チップを色分け表示（`2.28.0+`）。
-- **マイプロンプト** — プロンプト管理と入力欄へのクイック挿入ボタン（`2.33.0+`）。
-- **Markdown エクスポート** — 会話を `.md` としてコピーまたはダウンロード（`2.37.0+`）。
-- **コンテキストチューブ、クォータ、`/compact`** — 視覚的なコンテキスト使用量、モデルクォータ、キャッシュサイズ、ワンクリック `/compact`（`2.38.0+`）。
-- **アクティビティ＆モデルカード** — GitHub 風の日別ヒートマップ（`lsClient` RPC + ログ）とモデル別トークン統計（`2.38.0+`）。
-
-</details>
-
-<details>
-<summary><b>バグや未翻訳テキストを見つけたら</b></summary>
-<br>
-
-**[GitHub で Issue を作成](https://github.com/SPIDIKSY/antigravity-ru/issues/new/choose)** するか、Telegram チャット **[t.me/spididyanty](https://t.me/spididyanty)** にスクリーンショットをお送りください。
-
-</details>
+| Antigravity バージョン | 本パックの動作 | 言語 |
+| :--- | :--- | :--- |
+| **`2.41.1+`** *（最新）* | **Google の Web 翻訳は置き換えず、サーバー制御の `enable-i18n` フラグを解放**（内蔵29言語＋英語＝計30ロケール；`2.43.1` では Google がサーバー側で段階的に有効化中だが、コード上はまだ `!1`）。独自 DOM 翻訳は `be`（および `2.41.1–2.42.0` の `uk`/`pl`）のみ維持し、Electron シェル（メニュー・トレイ・ダイアログ）、プラグイン説明（`ru`）、全拡張機能を追加します。 | **内蔵29言語**（＋ `en`、計30）；**メニュー18言語**（`uk`/`pl` を含む内蔵 `17` ＋ `be`） |
+| **`2.37.0–2.40.0`** | 独自の完全 Web UI＋Electron 翻訳と全拡張機能を導入します。 | **13言語**（`ru`, `zh-CN`, `zh-TW`, `uk`, `be`, `es`, `pt-BR`, `de`, `fr`, `ja`, `ko`, `tr`, `pl`） |
+| **`2.25.0–2.36.0`** | 旧バージョン向けの独自 UI＋Electron 翻訳。 | **1言語**（`ru`） |
 
 ---
 
 ## クイックインストール
 
-<details>
-<summary><b>Windows (PowerShell)</b></summary>
-<br>
-
+**Windows (PowerShell):**
 ```powershell
 irm https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.ps1 | iex
 ```
 
-対話型メニューからインストールの確定、18言語の切り替え、元ファイルの復元ができます。言語を直接指定する場合：`-Lang ja`。
-
-</details>
-
-<details>
-<summary><b>macOS (Intel <code>x86_64</code> & Apple Silicon <code>arm64</code>, Terminal)</b></summary>
-<br>
-
+**macOS (Intel `x86_64` & Apple Silicon `arm64`, Terminal):**
 ```bash
 curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.sh | bash
 ```
 
-インストール中、macOS が Terminal に他アプリの制御許可を求める場合があります — 許可してください。アプリの変更がブロックされた場合は **システム設定 → プライバシーとセキュリティ → アプリ管理** で Terminal を有効にしてください。
-
-インストーラーは `sudo` のために Mac の管理者パスワードを求める場合があります（入力文字は表示されません）。
-
-</details>
-
-<details>
-<summary><b>Linux (<code>x64</code> & <code>arm64</code>, Terminal)</b></summary>
-<br>
-
+**Linux (`x64` & `arm64`, Terminal):**
 ```bash
 curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install-linux.sh | bash
 ```
 
-[antigravity.google/download](https://antigravity.google/download) の公式 `.tar.gz` アーカイブに対応しています。別のフォルダに展開した場合はパスを明示してください：`... | bash -s -- --app-dir /path/to/Antigravity-x64`（読み取り専用の Snap/Flatpak は非対応です）。
+> OS 言語と Antigravity バージョンを自動検出し、元の `app.asar` をバックアップします。プロジェクト・チャット・API キー・Google アカウントには一切触れません。言語を指定する場合は `-Lang <コード>` / `--lang <コード>`（例：`-Lang ja` / `--lang ru`）を付けてください。
 
-</details>
+---
 
-<details>
-<summary><b>Antigravity AI エージェント経由でインストール（自己インストールプロンプト）</b></summary>
-<br>
+## 追加機能（言語以外）
 
-次のプロンプトを Antigravity エージェントのチャットに貼り付けると、エージェントが自動でローカライズを導入します：
-
-```text
-Install the Antigravity 2 localization from https://github.com/SPIDIKSY/antigravity-ru for my OS and system language:
-- On Windows, run: & ([scriptblock]::Create((irm https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.ps1))) -Install -NoKill
-- On macOS, run: curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.sh | bash -s -- --install --no-kill
-- On Linux, run: curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install-linux.sh | bash -s -- --install --no-kill
-Report the output and let me know when I can restart Antigravity.
-```
-
-</details>
-
-<br>
-
-インストーラーはパッチ適用前に元ファイルを自動バックアップします。プロジェクト、チャット、APIキー、Google アカウントには一切触れません。
+| 機能 | 内容 |
+| :--- | :--- |
+| **内蔵言語＆アップデートマネージャー** | `ヘルプ → ローカライズと更新…` から18言語の切り替え、個別機能のオン/オフ（`~/.gemini/antigravity/ru_settings.json`）、更新確認、ワンクリックでの英語復元が可能です。 |
+| **アップデート復旧ヘルパー** | アプリ外の軽量ランチャーが IDE 更新による `app.asar` 上書きを検知し、ワンクリック復旧を提案します。 |
+| **「コード \| チャット」分割＆プロジェクトコレクション** | サイドバーを **コード** と **チャット** に分割し、ネイティブ固定＋折りたたみ可能な**コレクション**と絞り込みを提供（`~/.gemini/antigravity/project_collections.json`）。 |
+| **ホームのアクティビティ＆モデルカード** | GitHub 風の日別ヒートマップ（`lsClient` RPC とローカルログ）＋モデル別トークン/キャッシュ統計とクォータ。 |
+| **コンテキストゲージ・クォータ・`/compact`** | コンテキスト使用量の内訳、5時間/週間クォータ、ローカルキャッシュサイズ、ワンクリック `/compact`。 |
+| **マイプロンプト＆Markdown エクスポート** | カスタマイズ内のプロンプト管理＋チャット入力欄へのクイック挿入ボタン（`user_prompts.json`）、会話を `.md` にワンクリック出力。 |
+| **カラーメンション＆貼り付け改善** | `@` / `/` チップの色分け、長文クリップボードの `.txt` 添付とプレビュー（`pasteAsFile`）、`>20 MB` ファイルのパス挿入、キリル配列ショートカット修正。 |
+| **プラグイン説明の翻訳（`ru`）** | `/customizations*` 画面のみで完全一致動作する `PLUGIN_DICT`（**196**件：Marketplace **174**＋ローカル **5**＋`Google Workspace` バンドル＋カタログ説明、**10**カテゴリ、棚見出し、`2.43.1+`）。 |
 
 ---
 
@@ -147,7 +77,7 @@ Report the output and let me know when I can restart Antigravity.
 <table>
   <tr>
     <td align="center" width="50%"><b>メインウィンドウ</b><br><img src="../screenshots/main-window.png" alt="メインウィンドウ" width="100%"></td>
-    <td align="center" width="50%"><b>ローカライズ設定と機能トグル</b><br><img src="../screenshots/localization-settings.png" alt="ローカライズ設定と機能トグル" width="100%"></td>
+    <td align="center" width="50%"><b>言語と機能トグル</b><br><img src="../screenshots/localization-settings.png" alt="言語と機能トグル" width="100%"></td>
   </tr>
 </table>
 
@@ -174,76 +104,66 @@ Report the output and let me know when I can restart Antigravity.
 
 ---
 
-## ローカライズ対象
+## アンインストール（オリジナル復元）
 
-| 領域 | 内容 |
-| :--- | :--- |
-| **設定** | 一般、アプリ、外観、モデル、プロジェクト設定、ブラウザ。 |
-| **チャット・エージェント** | 会話メニュー、レビュー、エージェントの質問、ステップ要約、処理時間、実行計画。 |
-| **拡張機能・コマンド** | マーケットプレイス、プラグイン説明、フィルター、スラッシュコマンド、プロジェクトメニュー、コンテキストタグ。 |
-| **セキュリティ・Git** | 権限プリセット、アクセス制御、MCP、トークン使用量、Git ブランチと変更差分。 |
-| **システムメニュー** | アプリメニューバー、トレイ / Dock、起動画面、終了ダイアログ、バックグラウンド自動更新ブロック。 |
+- **Windows (PowerShell):** `& ([scriptblock]::Create((irm https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.ps1))) -Uninstall`
+- **macOS (Terminal):** `curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.sh | bash -s -- --uninstall`
+- **Linux (Terminal):** `curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install-linux.sh | bash -s -- --uninstall`
 
 ---
 
-## アンインストールと更新
-
-### オリジナルの英語に戻す
-
-**Windows (PowerShell):**
-```powershell
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.ps1))) -Uninstall
-```
-
-**macOS (Intel & Apple Silicon, Terminal):**
-```bash
-curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.sh | bash -s -- --uninstall
-```
-
-**Linux (`x64` & `arm64`, Terminal):**
-```bash
-curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install-linux.sh | bash -s -- --uninstall
-```
-
-### 自動更新と復旧の仕組み
-
-翻訳の更新や Antigravity 本体のアップデートのたびに、毎回コマンドから再インストールする必要はありません：
-
-- **翻訳辞書の自動更新と言語切り替え（IDE内）：** Antigravity 起動時に内蔵モジュールが GitHub（`versions.json`）を確認します。新しい翻訳があれば IDE 内に更新ウィンドウが表示され、`ヘルプ → ローカライズと更新…`（Windows/Linux）からいつでも18言語の切り替えや英語への復元ができます。
-- **Antigravity 本体の更新保護：** ローカライズ有効時はバックグラウンド自動更新が無効になります。手動アップデートで `app.asar` が上書きされた場合でも、ユーザーフォルダの軽量起動ヘルパーが起動時に検出し、1クリック更新・互換モード引き継ぎ・英語版起動を提案します。
-- **安全な構文検証とバックアップ：** ダウンロードしたファイルは置き換え前に構文チェックされ、元の `app.asar` バックアップは常に保持されます。
-
 <details>
-<summary><b>Git からの手動インストールとパッチ構成</b></summary>
+<summary><b>対応バージョンと互換モード（<code>-Force</code>）</b></summary>
 <br>
 
-```bash
-git clone https://github.com/SPIDIKSY/antigravity-ru.git
-cd antigravity-ru
+対応バージョン: `2.43.1`, `2.43.0`, `2.42.0`, `2.41.1`, `2.40.0`, `2.39.0`, `2.38.0`, `2.37.0`, `2.36.0`, `2.35.0`, `2.34.0`, `2.33.0`, `2.32.1`, `2.31.2`, `2.31.0`, `2.29.1`, `2.29.0`, `2.28.0`, `2.26.0`, `2.25.0`.
 
-# Windows (PowerShell)
-powershell -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create((Get-Content install.ps1 -Raw -Encoding UTF8))) -Install -Lang ru"
-powershell -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create((Get-Content install.ps1 -Raw -Encoding UTF8))) -Uninstall"
-
-# macOS
-./install.sh --install --lang ru
-./install.sh --uninstall
-
-# Linux
-./install-linux.sh --install --lang ru
-./install-linux.sh --uninstall
-```
-
-コアパッチモジュールは `scripts/patch.js` (`scripts/verify.js`, `scripts/build-release.js`)（`dist/i18nCore.js`, `dist/i18nManager.js`, `dist/languageServer.js`, `dist/menu.js`, `dist/tray.js`, `dist/main.js`, `dist/updater.js`, `dist/loadingOverlay.js`, `dist/ideInstall/wizardHtml.js`）、Web エンジンは `resources/<ver>/web_bundle_ru/`、言語パックは `langs/<code>/` にあります。
+Antigravity が `2.43.1` より新しい場合は、`-Force` / `--force` を付けて最新パックを適用できます：
+- **Windows:** `& ([scriptblock]::Create((irm https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.ps1))) -Force`
+- **macOS:** `curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.sh | bash -s -- --force`
+- **Linux:** `curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install-linux.sh | bash -s -- --force`
 
 </details>
 
 <details>
-<summary><b>よくある質問 (FAQ)</b></summary>
+<summary><b>Antigravity AI エージェント経由でのインストール（自己インストールプロンプト）</b></summary>
 <br>
 
-- **プロジェクト、チャット、アカウントは消えますか？** いいえ — ユーザーデータ、履歴、セッションはそのまま維持されます。
-- **地域制限を回避できますか？** いいえ、UI のローカライズのみを行います。
+```text
+Install the Antigravity 2 Language Unlocker & Mods from https://github.com/SPIDIKSY/antigravity-ru for my OS and system language:
+- On Windows, run: & ([scriptblock]::Create((irm https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.ps1))) -Install -NoKill
+- On macOS, run: curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install.sh | bash -s -- --install --no-kill
+- On Linux, run: curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/install-linux.sh | bash -s -- --install --no-kill
+Report the output and let me know when I can restart Antigravity.
+```
+
+</details>
+
+<details>
+<summary><b>自動更新保護、macOS/Linux の補足、Git 手動インストール</b></summary>
+<br>
+
+- **macOS 権限:** プロンプトが出たら Terminal のアクセスを許可するか、**システム設定 → プライバシーとセキュリティ → アプリ管理** で Terminal を有効にしてください。
+- **Linux パス:** [antigravity.google/download](https://antigravity.google/download) の公式 `.tar.gz` に対応（`2.42.0+` では `antigravity` と `antigravity-app` の両方を自動検出）。任意パス: `... | bash -s -- --app-dir /path/to/Antigravity-x64`（読み取り専用 Snap/Flatpak は非対応）。
+- **自動更新保護:** 有効中はバックグラウンドのサイレント更新を停止します。手動更新後は外部ヘルパーが1クリック復旧を提案します。
+- **Git 手動インストール:**
+  ```bash
+  git clone https://github.com/SPIDIKSY/antigravity-ru.git
+  cd antigravity-ru
+  # Windows: powershell -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create((Get-Content install.ps1 -Raw -Encoding UTF8))) -Install -Lang ja"
+  # macOS:   ./install.sh --install --lang ja
+  # Linux:   ./install-linux.sh --install --lang ja
+  ```
+
+</details>
+
+<details>
+<summary><b>FAQ とバグ報告</b></summary>
+<br>
+
+- **プロジェクトやチャット、アカウントは消えますか？** いいえ — ユーザーデータ、履歴、セッションには触れません。
+- **地域制限を回避しますか？** いいえ — 内蔵 UI 言語の解放とローカル UI 拡張のみを行います。
+- **不具合や未翻訳を見つけたら？** **[GitHub Issue](https://github.com/SPIDIKSY/antigravity-ru/issues/new/choose)** または **[t.me/spididyanty](https://t.me/spididyanty)** までご連絡ください。
 
 </details>
 

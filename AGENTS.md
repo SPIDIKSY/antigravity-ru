@@ -43,7 +43,7 @@
 
 - `install.ps1`: добавить новую версию в `$SupportedVersions`. **Сохранять строго в UTF-8 без BOM**: с BOM ломается `irm ... | iex` в Windows PowerShell 5.1.
 - `install.sh` и `install-linux.sh`: добавить версию в `SUPPORTED_VERSIONS`, **сохранять переводы строк `LF`**. На Linux `install-linux.sh` и `helpers/launcher.sh` должны поддерживать оба имени бинарника (`antigravity` и `antigravity-app` с `2.42.0+`), а `grep`-фолбэк в `read_asar_version` — допускать поле `desktopName` между `productName` и `version`.
-- `README.md`: обновить бейдж версии и список поддерживаемых версий (не раздувая структуру файла).
+- `README.md`, `docs/README_RU.md`, `docs/README_ZH_CN.md`, `docs/README_JA.md`: обновлять бейдж версии и список поддерживаемых версий (не раздувая структуру файла; остальные языковые README удалены).
 
 ## 5. Обязательная автопроверка перед коммитом и релизом
 
