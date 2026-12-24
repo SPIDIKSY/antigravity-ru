@@ -28,7 +28,7 @@
 
 | Antigravity Version | What This Pack Does | Languages |
 | :--- | :--- | :--- |
-| **`2.41.1+`** *(Current)* | **Does not replace Google's web translations — unlocks Google's server-gated `enable-i18n` flag** (29 built-in translated languages + English = 30 locales inside Antigravity). Keeps custom DOM translation only for `be` (and `uk`/`pl` on `2.41.1–2.42.0`), translates the Electron shell (menus, tray, dialogs), and adds all extra mods. | **29 built-in** (+ `en`, 30 locales total); **18 in menu** (`17` built-in incl. `uk`/`pl` + `be`) |
+| **`2.41.1+`** *(Current)* | **Does not replace Google's web translations — unlocks Google's server-gated `enable-i18n` flag** (29 built-in translated languages + English = 30 locales inside Antigravity; on `2.43.1` Google started rolling it out server-side while keeping it `!1` in code). Keeps custom DOM translation only for `be` (and `uk`/`pl` on `2.41.1–2.42.0`), translates the Electron shell (menus, tray, dialogs), translates Marketplace/local plugin descriptions (`ru`), and adds all extra mods. | **29 built-in** (+ `en`, 30 locales total); **18 in menu** (`17` built-in incl. `uk`/`pl` + `be`) |
 | **`2.37.0–2.40.0`** | Installs our full custom UI + Electron translation and all extra mods. | **13 languages** (`ru`, `zh-CN`, `zh-TW`, `uk`, `be`, `es`, `pt-BR`, `de`, `fr`, `ja`, `ko`, `tr`, `pl`) |
 | **`2.25.0–2.36.0`** | Legacy custom UI + Electron translation. | **1 language** (`ru`) |
 
@@ -66,6 +66,7 @@ curl -fsSL https://raw.githubusercontent.com/SPIDIKSY/antigravity-ru/main/instal
 | **Context Window Tube, Quotas & `/compact`** | Visual context indicator with token breakdown, 5h/weekly quotas, local trajectory cache size, and 1-click `/compact`. |
 | **My Prompts & Export to Markdown** | Built-in prompt manager in Customizations + quick-insert button in chat (`user_prompts.json`), plus 1-click conversation export to `.md`. |
 | **Colored Mentions & Paste Fixes** | Color-coded `@` / `/` context chips, attach long clipboard text as `.txt` with preview (`pasteAsFile`), insert `>20 MB` files as path, and Cyrillic hotkeys fix. |
+| **Plugin Descriptions Translation (`ru`)** | Exact-match `PLUGIN_DICT` overlay (**196** entries: **174** Marketplace + **5** local plugins + `Google Workspace` bundle + catalog descriptions, **10** categories, and shelf headers) active only on `/customizations*` routes (`2.43.1+`). |
 
 ---
 
@@ -143,7 +144,7 @@ Report the output and let me know when I can restart Antigravity.
 <br>
 
 - **macOS Permissions:** Allow Terminal access if prompted, or enable Terminal in **System Settings → Privacy & Security → App Management**.
-- **Linux Path:** Works with official `.tar.gz` from [antigravity.google/download](https://antigravity.google/download). Custom folder: `... | bash -s -- --app-dir /path/to/Antigravity-x64` (Snap/Flatpak read-only packages are not supported).
+- **Linux Path:** Works with official `.tar.gz` from [antigravity.google/download](https://antigravity.google/download) (detects both `antigravity` and `antigravity-app` executables automatically on `2.42.0+`). Custom folder: `... | bash -s -- --app-dir /path/to/Antigravity-x64` (Snap/Flatpak read-only packages are not supported).
 - **Auto-Update Protection:** Silent IDE background updates are disabled while the pack is active; the external launcher helper detects manual IDE updates and offers 1-click recovery.
 - **Manual Git Install:**
   ```bash

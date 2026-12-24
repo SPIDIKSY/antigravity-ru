@@ -27,7 +27,7 @@
 
 - **Языковые пакеты (`langs/<код>/`)**:
   - Для `2.37.0`–`2.40.0` (13 языков: `ru`, `zh-CN`, `zh-TW`, `uk`, `be`, `es`, `pt-BR`, `de`, `fr`, `ja`, `ko`, `tr`, `pl`): полный словарь `DICT`, `RULES`, UI-строки, шаблоны промптов и форматтеры.
-  - Для `2.41.1+` (18 языков: добавлены `en`, `it`, `vi`, `id`, `th`): веб-интерфейс берётся из встроенного `i18n/<код>.json` через принудительное включение флага (`dRe` в 2.41.1, `x7e` в 2.42.0, `q7e` в 2.43.0 получают `enabled:!0` и `appConfigLocale` в `main.js`, а в 2.43.0 также отключаются реактивный `V6e` и автопереключение `post_tos`), а DOM-перевод в `i18n-engine.js` (`USE_NATIVE_I18N`) отключён для 15 официальных языков в `2.41.1–2.42.0` и для 17 языков в `2.43.0+` (добавлены `uk` и `pl` — наш DOM-перевод работает только для `be`). `core.json` по-прежнему переводит модули Electron.
+  - Для `2.41.1+` (18 языков: добавлены `en`, `it`, `vi`, `id`, `th`): веб-интерфейс берётся из встроенного `i18n/<код>.json` (в `2.43.0–2.43.1` — 30 файлов: 29 переводов + `en`) через принудительное включение флага (`dRe` в 2.41.1, `x7e` в 2.42.0, `q7e` в 2.43.0 без реактивного `V6e`, `p6e` в 2.43.1 без `v7e` получают `enabled:!0` и `appConfigLocale` в `main.js`, а автопереключение `post_tos` отключается). DOM-перевод в `i18n-engine.js` (`USE_NATIVE_I18N`) отключён для 15 официальных языков в `2.41.1–2.42.0` и для 17 языков в `2.43.0+` (добавлены `uk` и `pl` — полный DOM-перевод работает только для `be`). Для `ru` в `2.43.1+` дополнительно работает `PLUGIN_DICT` (196 записей в `langs/ru/web.js` через лёгкий `startPluginOverlayObserver` строго на `/customizations*`). `core.json` по-прежнему переводит модули Electron.
 - **`i18n-engine.js`**: универсальный движок без зашитых строк конкретного языка (DOM-хуки, `MutationObserver`, «Закреплённые проекты», «Мои промпты», `__ruTranslateMenu`). Проверить, что используемые иконки (`restart_alt` и др.) присутствуют в карте иконок `main.js`.
 - **`index.html`**: `lang="ru"`, `<script src="/lang.js"></script>` и `<script src="/i18n-engine.js"></script>` перед `<script src="/main.js"></script>` (для `2.41.1+` сохранять оригинальные `?v=...` хэши в `<script src="/main.js?v=...">`, чтобы работал загрузчик `/i18n/<код>.json`), CSS-правило для `span.capitalize[id^="dropdown-value-"]` и стили цветных упоминаний.
 - **`main.js`**:
@@ -36,13 +36,13 @@
   - вызовы `__ruFormatQuestions`, `__ruFormatEmptySearch`, `__ruFormatEmptyList`, `__ruT` без зашитых русских строк;
   - закреплённые проекты (`2.32.1`–`2.37.0`: `__ruPinnedProjects`, `__ruRegisterProjects`, `__ruE3cPin`; `2.38.0+`: нативное закрепление + подборки проектов `__ruProjectCollections`, `__ruTransformSidebarItems`, `__ruPushProjectCollectionMenuItems`, `__ruRenderAddCollectionButton`, вкладки «Код | Чаты» `__ruRenderSidebarModeTabs`);
   - окно контекста, квоты и `/compact` (`2.38.0+`: `__ruRenderContextPopover`, `__ruRenderContextActions`), карточка активности и моделей на главном экране (`2.38.0+`: `__ruRenderHomeActivityCard`, `__ruLsBridge` для `getAllCascadeTrajectories` / `getCascadeTrajectoryGeneratorMetadata`), настройки в `~/.gemini/antigravity/{user_prompts.json,project_collections.json,ru_settings.json}`;
-  - менеджер промптов (`__ruRenderPromptsPage`, `__ruRenderPromptQuickButton`, `__ruInsertIntoActiveEditor`, `/customizations/prompts`).
+  - менеджер промптов (`__ruRenderPromptsPage`, `__ruRenderPromptQuickButton`, `__ruInsertIntoActiveEditor`, `/customizations/prompts`; следить за переименованием хука роутера: `yn` в `2.43.0` (`xLe`), `xn` в `2.43.1` (`zLe`)).
 - Проверить `main.js`, `i18n-engine.js` и все `langs/<код>/web.js` через `node --check` и `node scripts/verify.js <версия>`.
 
 ## 4. Скрипты установки и документация
 
 - `install.ps1`: добавить новую версию в `$SupportedVersions`. **Сохранять строго в UTF-8 без BOM**: с BOM ломается `irm ... | iex` в Windows PowerShell 5.1.
-- `install.sh` и `install-linux.sh`: добавить версию в `SUPPORTED_VERSIONS`, **сохранять переводы строк `LF`**.
+- `install.sh` и `install-linux.sh`: добавить версию в `SUPPORTED_VERSIONS`, **сохранять переводы строк `LF`**. На Linux `install-linux.sh` и `helpers/launcher.sh` должны поддерживать оба имени бинарника (`antigravity` и `antigravity-app` с `2.42.0+`), а `grep`-фолбэк в `read_asar_version` — допускать поле `desktopName` между `productName` и `version`.
 - `README.md`: обновить бейдж версии и список поддерживаемых версий (не раздувая структуру файла).
 
 ## 5. Обязательная автопроверка перед коммитом и релизом
