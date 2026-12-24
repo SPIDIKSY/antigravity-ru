@@ -327,6 +327,21 @@ function checkWebBundle(ver, errors) {
     }
   }
   if (nativeI18n) {
+    if (ver === '2.43.1') {
+      if (main.includes('function zLe(){var a=qn(') || main.includes('function zLe(){var a=yn(')) {
+        errors.push(`В ${ver}/main.js функция zLe использует неверное имя вместо xn`);
+      }
+      if (!main.includes('!w-auto shrink-0 px-2 gap-1.5 text-xs tabular-nums whitespace-nowrap')) {
+        errors.push(`В ${ver}/main.js у индикатора контекста не задано !w-auto whitespace-nowrap (процент перенесётся на 2 строки)`);
+      }
+      if (!main.includes('function zLe(){var a=xn({select:b=>b.location.pathname});')) {
+        errors.push(`В ${ver}/main.js в функции zLe отсутствует вызов xn({select:b=>b.location.pathname})`);
+      }
+      const mgrText = readAsarFile(path.join(ROOT, 'resources', ver, 'app.asar'), 'dist/i18nManager.js') || '';
+      if (!mgrText.includes('fetchBufferWithNet') || !mgrText.includes('"/i18n/"')) {
+        errors.push(`В ${ver}/app.asar (dist/i18nManager.js) отсутствует докачка i18n/*.json или fallback через net.fetch`);
+      }
+    }
     if (ver === '2.43.0') {
       if (main.includes('function xLe(){var a=qn(')) {
         errors.push(`В ${ver}/main.js функция xLe использует неверное имя qn вместо yn (упадёт с Cannot read properties of undefined (reading 'options'))`);
@@ -342,13 +357,33 @@ function checkWebBundle(ver, errors) {
         errors.push(`В ${ver}/app.asar (dist/i18nManager.js) отсутствует докачка i18n/*.json или fallback через net.fetch`);
       }
     }
-    const boot = ver === '2.43.0'
-      ? 'q7e({enabled:!0,appConfigLocale:(window.__ruNativeI18n?window.__AGY_LANG?.code:"en")||"ru"})'
-      : ver === '2.42.0'
-        ? 'x7e({enabled:!0,appConfigLocale:(window.__ruNativeI18n?window.__AGY_LANG?.code:"en")||"ru"})'
-        : 'dRe({enabled:!0';
+    const boot = ver === '2.43.1'
+      ? 'p6e({enabled:!0,appConfigLocale:(window.__ruNativeI18n?window.__AGY_LANG?.code:"en")||"ru"})'
+      : ver === '2.43.0'
+        ? 'q7e({enabled:!0,appConfigLocale:(window.__ruNativeI18n?window.__AGY_LANG?.code:"en")||"ru"})'
+        : ver === '2.42.0'
+          ? 'x7e({enabled:!0,appConfigLocale:(window.__ruNativeI18n?window.__AGY_LANG?.code:"en")||"ru"})'
+          : 'dRe({enabled:!0';
     if (!main.includes(boot)) {
       errors.push(`В ${ver}/main.js не включён нативный i18n (${boot})`);
+    }
+    if (ver === '2.43.1') {
+      if (!html.includes('/main.js?v=ab5ba791')) errors.push('Не сохранён хэш main.js версии 2.43.1');
+      for (const code of EXPECTED_LANGS) {
+        if (code === 'be') continue;
+        if (!fs.existsSync(path.join(bundleDir, 'i18n', code + '.json'))) {
+          errors.push(`В ${ver}/web_bundle_ru/ отсутствует i18n/${code}.json`);
+        }
+      }
+      const engineText = fs.readFileSync(path.join(bundleDir, 'i18n-engine.js'), 'utf8');
+      for (const lc of ['uk', 'pl']) {
+        if (!engineText.includes(`'${lc}'`)) {
+          errors.push(`В ${ver}/i18n-engine.js не включён нативный i18n для ${lc}`);
+        }
+      }
+      if (!engineText.includes('startPluginOverlayObserver')) {
+        errors.push(`В ${ver}/i18n-engine.js отсутствует startPluginOverlayObserver для перевода плагинов`);
+      }
     }
     if (ver === '2.43.0') {
       if (!html.includes('/main.js?v=3daa6e17')) errors.push('Не сохранён хэш main.js версии 2.43.0');
