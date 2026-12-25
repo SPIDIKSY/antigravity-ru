@@ -3544,7 +3544,7 @@
           if (!it || it.type !== 'row') return false;
           const owner = it.folderId || it.groupId;
           if (!owner || owner === 'standalone' || owner === 'outside-of-project') return true;
-          return projectIdsSet ? !projectIdsSet.has(owner) : false;
+          return (projectIdsSet && typeof projectIdsSet.has === 'function') ? !projectIdsSet.has(owner) : false;
         });
       }
 
@@ -3605,8 +3605,8 @@
         }
         if (it && it.type === 'header') {
           const pid = typeof it.id === 'string' && it.id.startsWith('header-') ? it.id.slice(7) : it.id;
-          const isProject = !projectIdsSet || projectIdsSet.has(pid);
-          const isPinned = pinnedSet && pinnedSet.has(pid);
+          const isProject = !projectIdsSet || typeof projectIdsSet.has !== 'function' || projectIdsSet.has(pid);
+          const isPinned = !!(pinnedSet && typeof pinnedSet.has === 'function' && pinnedSet.has(pid));
           if (isProject && !isPinned) {
             currentBlock = { projectId: pid, items: [it] };
             blocks.push(currentBlock);

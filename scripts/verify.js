@@ -428,6 +428,32 @@ function checkWebBundle(ver, errors) {
     for (const { name, needle } of extraHooks238) {
       if (!main.includes(needle)) errors.push(`В ${ver}/main.js отсутствует хук: ${name}`);
     }
+    const sbMatch = main.match(/window\.__ruTransformSidebarItems\(([^,]+),([^,]+),([^,]+),([A-Za-z0-9_$]+),([A-Za-z0-9_$]+)\):[^,]+,\[([^,]+),([^,]+),([^,]+),([A-Za-z0-9_$]+),([A-Za-z0-9_$]+),_ruColVer\]/);
+    if (!sbMatch) {
+      errors.push(`В ${ver}/main.js не удалось разобрать аргументы и deps вызова __ruTransformSidebarItems`);
+    } else {
+      const [, , , , pinArg, projArg, , , , depPinArg, depProjArg] = sbMatch;
+      if (pinArg !== depPinArg) {
+        errors.push(`В ${ver}/main.js в __ruTransformSidebarItems переменная pinnedSet (${pinArg}) не совпадает с deps (${depPinArg})`);
+      }
+      if (projArg !== depProjArg) {
+        errors.push(`В ${ver}/main.js в __ruTransformSidebarItems переменная projectIdsSet (${projArg}) не совпадает с deps (${depProjArg})`);
+      }
+      const beforeCall = main.slice(Math.max(0, sbMatch.index - 2500), sbMatch.index);
+      const pinMatches = [...beforeCall.matchAll(/isPinned:([A-Za-z0-9_$]+)\.has\(/g)];
+      if (pinMatches.length === 0) {
+        errors.push(`В ${ver}/main.js не найдено isPinned:<var>.has( перед вызовом __ruTransformSidebarItems`);
+      } else {
+        const expectedPin = pinMatches[pinMatches.length - 1][1];
+        if (pinArg !== expectedPin) {
+          errors.push(`В ${ver}/main.js в __ruTransformSidebarItems передан ${pinArg} вместо Set закреплённых проектов ${expectedPin} (вызовет TypeError: pinnedSet.has is not a function)`);
+        }
+      }
+      const escProj = projArg.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      if (!new RegExp(`\\b${escProj}\\.has\\(`).test(beforeCall)) {
+        errors.push(`В ${ver}/main.js переменная projectIdsSet (${projArg}) не используется как Set (${projArg}.has) перед __ruTransformSidebarItems`);
+      }
+    }
   }
   if (multilang && /[а-яА-ЯёЁ]/.test(main)) {
     errors.push(`В универсальном ${ver}/main.js осталась зашитая кириллица`);
